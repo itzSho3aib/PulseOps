@@ -1,0 +1,430 @@
+import 'dart:math' as math;
+import 'dart:ui';
+import 'package:flutter/material.dart';
+
+enum GlassLevel {
+  subtle, // Glass 01: Secondary items, subtle backings
+  medium, // Glass 02: Primary cards, sidebars, drawer panels
+  strong, // Glass 03: Floating navigation, sticky headers
+  hero, // Glass 04: Refractive Hero, AI workspace, Queue Ticket
+  pill, // Floating Action Pills, Segmented Tabs
+}
+
+/// Nuvio-grade Refractive Liquid Glass Container
+class PulseLiquidGlass extends StatefulWidget {
+  final Widget child;
+  final GlassLevel level;
+  final double? width;
+  final double? height;
+  final EdgeInsetsGeometry? padding;
+  final EdgeInsetsGeometry? margin;
+  final double borderRadius;
+  final VoidCallback? onTap;
+  final bool enableHover;
+  final Color? customGlowColor;
+  final Gradient? customBorderGradient;
+
+  const PulseLiquidGlass({
+    super.key,
+    required this.child,
+    this.level = GlassLevel.medium,
+    this.width,
+    this.height,
+    this.padding,
+    this.margin,
+    this.borderRadius = 22,
+    this.onTap,
+    this.enableHover = true,
+    this.customGlowColor,
+    this.customBorderGradient,
+  });
+
+  @override
+  State<PulseLiquidGlass> createState() => _PulseLiquidGlassState();
+}
+
+class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
+  bool _isHovered = false;
+  bool _isPressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    // True Glass Optical Properties
+    double blurSigma;
+    Color glassBaseColor;
+    double borderWidth;
+    List<BoxShadow> shadows;
+    List<Color> borderGradientColors;
+
+    switch (widget.level) {
+      case GlassLevel.subtle:
+        blurSigma = 12;
+        glassBaseColor = isDark
+            ? const Color(0xFF122238)
+            : Colors.white.withValues(alpha: 0.92);
+        borderWidth = 1.0;
+        borderGradientColors = isDark
+            ? [const Color(0xFF334155), const Color(0xFF1E293B)]
+            : [const Color(0xFFE4F0FA), const Color(0xFFEDF6FD)];
+        shadows = [
+          BoxShadow(
+            color: isDark
+                ? Colors.black.withOpacity(0.20)
+                : const Color(0xFF2A6FA8).withValues(alpha: 0.06),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
+          ),
+        ];
+        break;
+
+      case GlassLevel.medium:
+        blurSigma = 16;
+        glassBaseColor = isDark
+            ? const Color(0xFF122238)
+            : Colors.white.withValues(alpha: 0.96);
+        borderWidth = 1.0;
+        borderGradientColors = isDark
+            ? [const Color(0xFF334155), const Color(0xFF1E293B)]
+            : [const Color(0xFFE1EFFA), const Color(0xFFF3FAFF)];
+        shadows = [
+          BoxShadow(
+            color: isDark
+                ? Colors.black.withOpacity(0.35)
+                : const Color(0xFF2A6FA8).withValues(alpha: 0.09),
+            blurRadius: _isHovered ? 24 : 18,
+            offset: const Offset(0, 7),
+          ),
+        ];
+        break;
+
+      case GlassLevel.strong:
+        blurSigma = 20;
+        glassBaseColor = isDark
+            ? const Color(0xFF122238)
+            : Colors.white.withValues(alpha: 0.97);
+        borderWidth = 1.2;
+        borderGradientColors = isDark
+            ? [const Color(0xFF475569), const Color(0xFF334155)]
+            : [const Color(0xFFD8EAF8), const Color(0xFFEFF8FE)];
+        shadows = [
+          BoxShadow(
+            color: isDark
+                ? Colors.black.withOpacity(0.40)
+                : const Color(0xFF1F5F97).withValues(alpha: 0.10),
+            blurRadius: 26,
+            offset: const Offset(0, 8),
+          ),
+        ];
+        break;
+
+      case GlassLevel.hero:
+        blurSigma = 20;
+        glassBaseColor = isDark
+            ? const Color(0xFF122238)
+            : Colors.white.withValues(alpha: 0.97);
+        borderWidth = 1.4;
+        borderGradientColors = isDark
+            ? [
+                const Color(0xFF2DD4CF).withOpacity(0.4),
+                const Color(0xFF334155),
+              ]
+            : [
+                const Color(0xFF14B8B0).withOpacity(0.35),
+                const Color(0xFFDCEFFA),
+              ];
+        shadows = [
+          BoxShadow(
+            color: isDark
+                ? Colors.black.withOpacity(0.45)
+                : const Color(0xFF1F5F97).withValues(alpha: 0.10),
+            blurRadius: 30,
+            offset: const Offset(0, 10),
+          ),
+        ];
+        break;
+
+      case GlassLevel.pill:
+        blurSigma = 14;
+        glassBaseColor = isDark
+            ? const Color(0xFF0F172A)
+            : Colors.white.withValues(alpha: 0.95);
+        borderWidth = 1.0;
+        borderGradientColors = isDark
+            ? [const Color(0xFF334155), const Color(0xFF1E293B)]
+            : [const Color(0xFFE4F0FA), const Color(0xFFF1F9FE)];
+        shadows = [
+          BoxShadow(
+            color: isDark
+                ? Colors.black.withOpacity(0.25)
+                : const Color(0xFF2A6FA8).withValues(alpha: 0.07),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
+          ),
+        ];
+        break;
+    }
+
+    // Outer Container for Hardware-Accelerated Bevel Specular Border
+    Widget container = Container(
+      width: widget.width,
+      height: widget.height,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(widget.borderRadius),
+        gradient:
+            widget.customBorderGradient ??
+            LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: borderGradientColors,
+            ),
+        boxShadow: shadows,
+      ),
+      padding: EdgeInsets.all(borderWidth),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(
+          math.max(0, widget.borderRadius - borderWidth),
+        ),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              // Liquid Translucent Base Color
+              Positioned.fill(child: Container(color: glassBaseColor)),
+
+              // Top Lens Specular Sheen (Optical Reflection Glare)
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                height: 48,
+                child: IgnorePointer(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.white.withOpacity(isDark ? 0.14 : 0.28),
+                          Colors.white.withOpacity(0.0),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              // Actual Child Content (Centered)
+              Center(
+                child: Padding(
+                  padding: widget.padding ?? const EdgeInsets.all(22),
+                  child: widget.child,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (widget.margin != null) {
+      container = Padding(padding: widget.margin!, child: container);
+    }
+
+    // Smooth Spring Scale & Hover Response
+    final scale = _isPressed
+        ? 0.985
+        : (_isHovered && widget.enableHover ? 1.012 : 1.0);
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final animated = AnimatedScale(
+      scale: scale,
+      duration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 180),
+      curve: Curves.easeOutCubic,
+      child: container,
+    );
+
+    final mouseRegion = MouseRegion(
+      onEnter: (_) {
+        if (widget.enableHover) setState(() => _isHovered = true);
+      },
+      onExit: (_) {
+        if (widget.enableHover) setState(() => _isHovered = false);
+      },
+      cursor: widget.onTap != null
+          ? SystemMouseCursors.click
+          : SystemMouseCursors.basic,
+      child: animated,
+    );
+
+    // Only participate in the gesture arena when this glass actually handles a
+    // tap. An opaque GestureDetector with a null onTap still wins the arena and
+    // makes parent InkWells (assistant suggestion chips, cards) appear dead.
+    if (widget.onTap == null) {
+      return mouseRegion;
+    }
+
+    return MouseRegion(
+      onEnter: (_) {
+        if (widget.enableHover) setState(() => _isHovered = true);
+      },
+      onExit: (_) {
+        if (widget.enableHover) setState(() => _isHovered = false);
+      },
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => setState(() => _isPressed = true),
+        onTapUp: (_) => setState(() => _isPressed = false),
+        onTapCancel: () => setState(() => _isPressed = false),
+        onTap: widget.onTap,
+        child: animated,
+      ),
+    );
+  }
+}
+
+class _LiquidGlassScope extends InheritedWidget {
+  const _LiquidGlassScope({required super.child});
+
+  @override
+  bool updateShouldNotify(covariant InheritedWidget oldWidget) => false;
+}
+
+/// Dynamic Animated Aurora Mesh Background (Living Liquid Mesh behind the Glass)
+class LiquidGlassBackground extends StatelessWidget {
+  final Widget child;
+
+  const LiquidGlassBackground({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    if (context.dependOnInheritedWidgetOfExactType<_LiquidGlassScope>() !=
+        null) {
+      // If already within an active LiquidGlassBackground (e.g. from MainShellScreen),
+      // seamlessly pass through to avoid redundant animation tickers and layered solid backdrops.
+      return child;
+    }
+    return _LiquidGlassBackgroundImpl(child: child);
+  }
+}
+
+class _LiquidGlassBackgroundImpl extends StatelessWidget {
+  final Widget child;
+
+  const _LiquidGlassBackgroundImpl({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return _LiquidGlassScope(
+      child: Stack(
+        children: [
+          // Reference soft clinical-blue canvas
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                color: isDark
+                    ? const Color(0xFF070B14)
+                    : const Color(0xFFF2F9FE),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: isDark
+                      ? [const Color(0xFF070B14), const Color(0xFF03060A)]
+                      : [
+                          const Color(0xFFE9F6FE),
+                          const Color(0xFFF5FBFF),
+                          const Color(0xFFF9FCFF),
+                        ],
+                  stops: isDark ? null : const [0.0, 0.55, 1.0],
+                ),
+              ),
+            ),
+          ),
+
+          // Airy teal aurora top-left
+          Positioned(
+            top: -150,
+            left: -110,
+            child: IgnorePointer(
+              child: Container(
+                width: 420,
+                height: 420,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      (isDark
+                              ? const Color(0xFF0EA5E9)
+                              : const Color(0xFF14B8B0))
+                          .withOpacity(isDark ? 0.10 : 0.13),
+                      Colors.transparent,
+                    ],
+                    stops: const [0.0, 1.0],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Soft blue glow top-right (reference hospital halo)
+          Positioned(
+            top: -90,
+            right: -90,
+            child: IgnorePointer(
+              child: Container(
+                width: 380,
+                height: 380,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      (isDark
+                              ? const Color(0xFF2563EB)
+                              : const Color(0xFF6FBBF5))
+                          .withOpacity(isDark ? 0.10 : 0.16),
+                      Colors.transparent,
+                    ],
+                    stops: const [0.0, 1.0],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Faint cyan wash near the lower third
+          Positioned(
+            bottom: -160,
+            left: 40,
+            right: 40,
+            child: IgnorePointer(
+              child: Container(
+                height: 340,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      const Color(0xFF7FD8F7)
+                          .withOpacity(isDark ? 0.05 : 0.10),
+                      Colors.transparent,
+                    ],
+                    stops: const [0.0, 1.0],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Foreground application content
+          Positioned.fill(child: child),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="PulseOps — Smart Healthcare Operations Platform">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PulseOps">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>PulseOps - Smart Healthcare Operations</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* Instant Clean Navy Base Background */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F4F7FB;
+      color: #061B33;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #040D1A;
+        color: #F8FAFC;
+      }
+    }
+  </style>
+
+  <script>
+    // PulseOps High-Accessibility Text-To-Speech Reader for Visually Impaired Patients
+    window.pulseopsSpeak = function(text) {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          const isArabic = /[\u0600-\u06FF]/.test(text);
+          utterance.lang = isArabic ? 'ar-SA' : 'en-US';
+          utterance.rate = 0.95;
+          utterance.pitch = 1.0;
+          window.speechSynthesis.speak(utterance);
+        }
+      } catch (e) {
+        console.warn('Speech synthesis error:', e);
+      }
+    };
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+
+  <!--
+    Automatic web updates: the server exposes the current build number at
+    /api/v1/version. When a newer build is deployed, drop stale service-worker
+    caches and reload once with a cache-busting query. This keeps the web app
+    current automatically without asking the user to press anything.
+  -->
+  <script>
+    (function () {
+      var BUILD_KEY = 'pulseops_web_build';
+      var CHECK_MS = 8000;
+      var reloading = false;
+
+      function getEmbeddedBuild() {
+        var scripts = document.getElementsByTagName('script');
+        for (var i = 0; i < scripts.length; i++) {
+          var src = scripts[i].getAttribute('src') || '';
+          var m = src.match(/flutter_bootstrap\.js\?v=(\d+)/);
+          if (m && m[1]) {
+            var parsed = parseInt(m[1], 10);
+            if (!isNaN(parsed) && parsed > 0) return parsed;
+          }
+        }
+        return 0;
+      }
+
+      var embeddedBuild = getEmbeddedBuild();
+      if (embeddedBuild > 0) {
+        var stored = parseInt(localStorage.getItem(BUILD_KEY) || '0', 10);
+        if (!stored || embeddedBuild > stored) {
+          localStorage.setItem(BUILD_KEY, String(embeddedBuild));
+        }
+      }
+
+      function versionUrl() {
+        // The production SPA is served by the API host at /app/, so the
+        // relative path is correct there. Local static previews (for example
+        // port 8090) need to reach the backend on port 8001 explicitly.
+        var host = window.location.hostname;
+        var port = window.location.port;
+        var isLocal = host === 'localhost' || host === '127.0.0.1';
+        if (isLocal && port && port !== '8001') {
+          return 'http://localhost:8001/api/v1/version';
+        }
+        return '/api/v1/version';
+      }
+
+      function serverBuild() {
+        return fetch(versionUrl() + '?_t=' + Date.now(), { cache: 'no-store' })
+          .then(function (response) {
+            if (!response.ok) return 0;
+            return response.json();
+          })
+          .then(function (body) {
+            var data = body && body.data ? body.data : body;
+            var build = data && (data.build_number || data.build);
+            var value = parseInt(build, 10);
+            return isNaN(value) ? 0 : value;
+          })
+          .catch(function () { return 0; });
+      }
+
+      function clearWebCaches() {
+        var tasks = [];
+        if ('serviceWorker' in navigator) {
+          tasks.push(
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              return Promise.all(regs.map(function (reg) {
+                return reg.unregister();
+              }));
+            })
+          );
+        }
+        if (window.caches && caches.keys) {
+          tasks.push(
+            caches.keys().then(function (keys) {
+              return Promise.all(keys.map(function (key) {
+                return caches.delete(key);
+              }));
+            })
+          );
+        }
+        return Promise.all(tasks).catch(function () {});
+      }
+
+      function checkForUpdate() {
+        if (reloading || document.visibilityState === 'hidden') return;
+        serverBuild().then(function (build) {
+          if (!build) return;
+          var loaded = embeddedBuild || parseInt(localStorage.getItem(BUILD_KEY) || '0', 10);
+          if (!loaded) {
+            localStorage.setItem(BUILD_KEY, String(build));
+            return;
+          }
+          if (build <= loaded) return;
+          reloading = true;
+          localStorage.setItem(BUILD_KEY, String(build));
+          clearWebCaches().then(function () {
+            var url = new URL(window.location.href);
+            url.searchParams.set('v', String(build));
+            window.location.replace(url.toString());
+          });
+        });
+      }
+
+      checkForUpdate();
+      setInterval(checkForUpdate, CHECK_MS);
+      document.addEventListener('visibilitychange', checkForUpdate);
+      window.addEventListener('focus', checkForUpdate);
+    })();
+  </script>
+</body>
+</html>

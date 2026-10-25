@@ -1,0 +1,100 @@
+{
+  "shared_password": "Password@123!",
+  "seed_command": "cd backend && python -m app.seed",
+  "engagement_migration": "cd backend && python -m scripts.migrate_engagement",
+  "database": "postgresql+psycopg://postgres@localhost:5433/pulseops",
+  "accounts": [
+    {
+      "role": "patient",
+      "name": "Sara Ahmed",
+      "email": "patient.sara@pulseops.dev",
+      "hospital": "Al-Shifa International Hospital"
+    },
+    {
+      "role": "patient",
+      "name": "Mohammed Ali",
+      "email": "patient.mohammed@pulseops.dev",
+      "hospital": "Al-Shifa International Hospital"
+    },
+    {
+      "role": "doctor",
+      "name": "Dr. Youssef El-Sherif",
+      "email": "doctor.youssef@pulseops.dev",
+      "hospital": "Al-Shifa International Hospital",
+      "department": "Cardiology"
+    },
+    {
+      "role": "receptionist",
+      "name": "Karim Mostafa",
+      "email": "reception.karim@pulseops.dev",
+      "hospital": "Al-Shifa International Hospital"
+    },
+    {
+      "role": "nurse",
+      "name": "Huda Nasser",
+      "email": "nurse.huda@pulseops.dev",
+      "hospital": "Al-Shifa International Hospital"
+    },
+    {
+      "role": "hospital_admin",
+      "name": "Ahmed Radwan",
+      "email": "admin.alshifa@pulseops.dev",
+      "hospital": "Al-Shifa International Hospital"
+    },
+    {
+      "role": "department_manager",
+      "name": "Walid El-Amri",
+      "email": "manager.cardio.alshifa@pulseops.dev",
+      "hospital": "Al-Shifa International Hospital",
+      "department": "Cardiology"
+    },
+    {
+      "role": "system_admin",
+      "name": "System Administrator",
+      "email": "sysadmin@pulseops.dev",
+      "hospital": "All hospitals"
+    },
+    {
+      "role": "hospital_admin",
+      "name": "Mahmoud Salem",
+      "email": "admin.cairo@pulseops.dev",
+      "hospital": "Cairo General Hospital"
+    },
+    {
+      "role": "receptionist",
+      "name": "Tamer Refaat",
+      "email": "reception.tamer@pulseops.dev",
+      "hospital": "Cairo General Hospital"
+    },
+    {
+      "role": "nurse",
+      "name": "Mariam Adel",
+      "email": "nurse.mariam@pulseops.dev",
+      "hospital": "Cairo General Hospital"
+    },
+    {
+      "role": "hospital_admin",
+      "name": "Nadia Kawash",
+      "email": "admin.nile@pulseops.dev",
+      "hospital": "Nile Medical Center"
+    },
+    {
+      "role": "hospital_admin",
+      "name": "Hossam Hassan",
+      "email": "admin.alex@pulseops.dev",
+      "hospital": "Alexandria Medical Group"
+    },
+    {
+      "role": "hospital_admin",
+      "name": "Rania Mostafa",
+      "email": "admin.giza@pulseops.dev",
+      "hospital": "Giza Specialist Hospital"
+    },
+    {
+      "role": "hospital_admin",
+      "name": "Sherif Kamal",
+      "email": "admin.delta@pulseops.dev",
+      "hospital": "Delta Care Hospital"
+    }
+  ]
+}
