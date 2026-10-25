@@ -210,7 +210,7 @@ class _SystemAdminDashboardScreenState
       children: [
         FilledButton.icon(
           style: FilledButton.styleFrom(
-            backgroundColor: AppColors.navy,
+            backgroundColor: AppColors.teal,
             foregroundColor: Colors.white,
           ),
           onPressed: () => context.push('/hospitals'),

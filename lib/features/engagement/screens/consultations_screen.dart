@@ -181,7 +181,7 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
                               currentUserId: auth.user?.id,
                             ),
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.navy,
+                        backgroundColor: AppColors.teal,
                         foregroundColor: Colors.white,
                         visualDensity: VisualDensity.compact,
                       ),
@@ -294,7 +294,7 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
                             const SizedBox(height: 14),
                             FilledButton.icon(
                               style: FilledButton.styleFrom(
-                                backgroundColor: AppColors.navy,
+                                backgroundColor: AppColors.teal,
                                 foregroundColor: Colors.white,
                               ),
                               onPressed: () => _startNewConsultation(
@@ -375,7 +375,7 @@ class _ModeTabButton extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: selected
               ? const LinearGradient(
-                  colors: [AppColors.navyDeep, AppColors.navyMid],
+                  colors: [AppColors.teal, Color(0xFF0B8F8A)],
                 )
               : null,
           borderRadius: BorderRadius.circular(12),
@@ -444,7 +444,7 @@ class _PickConsultationDoctorDialog extends StatelessWidget {
                   final d = doctors[index];
                   return ListTile(
                     leading: CircleAvatar(
-                      backgroundColor: AppColors.navy,
+                      backgroundColor: AppColors.teal,
                       child: Text(
                         d.localizedName(isAr).characters.first,
                         style: const TextStyle(
@@ -539,7 +539,7 @@ class _SessionTile extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [AppColors.navy, AppColors.navyMid],
+                    colors: [AppColors.teal, Color(0xFF0B8F8A)],
                   ),
                   borderRadius: BorderRadius.circular(13),
                 ),

@@ -128,7 +128,7 @@ class _OperationsReportScreenState
               FilledButton.icon(
                 onPressed: _exporting ? null : () => _copyCsv(isAr),
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.navy,
+                  backgroundColor: AppColors.teal,
                   foregroundColor: Colors.white,
                   visualDensity: VisualDensity.compact,
                 ),

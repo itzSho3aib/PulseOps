@@ -62,16 +62,16 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
       case GlassLevel.subtle:
         blurSigma = 12;
         glassBaseColor = isDark
-            ? const Color(0xFF122238)
+            ? const Color(0xFF0D0D0D)
             : Colors.white.withValues(alpha: 0.92);
         borderWidth = 1.0;
         borderGradientColors = isDark
-            ? [const Color(0xFF334155), const Color(0xFF1E293B)]
+            ? [const Color(0xFF262626), const Color(0xFF141414)]
             : [const Color(0xFFE4F0FA), const Color(0xFFEDF6FD)];
         shadows = [
           BoxShadow(
             color: isDark
-                ? Colors.black.withOpacity(0.20)
+                ? Colors.black.withOpacity(0.40)
                 : const Color(0xFF2A6FA8).withValues(alpha: 0.06),
             blurRadius: 14,
             offset: const Offset(0, 4),
@@ -82,16 +82,16 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
       case GlassLevel.medium:
         blurSigma = 16;
         glassBaseColor = isDark
-            ? const Color(0xFF122238)
+            ? const Color(0xFF0D0D0D)
             : Colors.white.withValues(alpha: 0.96);
         borderWidth = 1.0;
         borderGradientColors = isDark
-            ? [const Color(0xFF334155), const Color(0xFF1E293B)]
+            ? [const Color(0xFF2A2A2A), const Color(0xFF171717)]
             : [const Color(0xFFE1EFFA), const Color(0xFFF3FAFF)];
         shadows = [
           BoxShadow(
             color: isDark
-                ? Colors.black.withOpacity(0.35)
+                ? Colors.black.withOpacity(0.55)
                 : const Color(0xFF2A6FA8).withValues(alpha: 0.09),
             blurRadius: _isHovered ? 24 : 18,
             offset: const Offset(0, 7),
@@ -102,16 +102,16 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
       case GlassLevel.strong:
         blurSigma = 20;
         glassBaseColor = isDark
-            ? const Color(0xFF122238)
+            ? const Color(0xFF0A0A0A)
             : Colors.white.withValues(alpha: 0.97);
         borderWidth = 1.2;
         borderGradientColors = isDark
-            ? [const Color(0xFF475569), const Color(0xFF334155)]
+            ? [const Color(0xFF333333), const Color(0xFF1F1F1F)]
             : [const Color(0xFFD8EAF8), const Color(0xFFEFF8FE)];
         shadows = [
           BoxShadow(
             color: isDark
-                ? Colors.black.withOpacity(0.40)
+                ? Colors.black.withOpacity(0.60)
                 : const Color(0xFF1F5F97).withValues(alpha: 0.10),
             blurRadius: 26,
             offset: const Offset(0, 8),
@@ -122,13 +122,13 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
       case GlassLevel.hero:
         blurSigma = 20;
         glassBaseColor = isDark
-            ? const Color(0xFF122238)
+            ? const Color(0xFF0D0D0D)
             : Colors.white.withValues(alpha: 0.97);
         borderWidth = 1.4;
         borderGradientColors = isDark
             ? [
-                const Color(0xFF2DD4CF).withOpacity(0.4),
-                const Color(0xFF334155),
+                const Color(0xFF14B8B0).withOpacity(0.4),
+                const Color(0xFF262626),
               ]
             : [
                 const Color(0xFF14B8B0).withOpacity(0.35),
@@ -137,7 +137,7 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
         shadows = [
           BoxShadow(
             color: isDark
-                ? Colors.black.withOpacity(0.45)
+                ? Colors.black.withOpacity(0.65)
                 : const Color(0xFF1F5F97).withValues(alpha: 0.10),
             blurRadius: 30,
             offset: const Offset(0, 10),
@@ -148,16 +148,16 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
       case GlassLevel.pill:
         blurSigma = 14;
         glassBaseColor = isDark
-            ? const Color(0xFF0F172A)
+            ? const Color(0xFF121212)
             : Colors.white.withValues(alpha: 0.95);
         borderWidth = 1.0;
         borderGradientColors = isDark
-            ? [const Color(0xFF334155), const Color(0xFF1E293B)]
+            ? [const Color(0xFF262626), const Color(0xFF141414)]
             : [const Color(0xFFE4F0FA), const Color(0xFFF1F9FE)];
         shadows = [
           BoxShadow(
             color: isDark
-                ? Colors.black.withOpacity(0.25)
+                ? Colors.black.withOpacity(0.40)
                 : const Color(0xFF2A6FA8).withValues(alpha: 0.07),
             blurRadius: 14,
             offset: const Offset(0, 4),
@@ -325,18 +325,18 @@ class _LiquidGlassBackgroundImpl extends StatelessWidget {
     return _LiquidGlassScope(
       child: Stack(
         children: [
-          // Reference soft clinical-blue canvas
+          // Reference soft clinical-blue canvas in light, pure OLED black in dark
           Positioned.fill(
             child: Container(
               decoration: BoxDecoration(
                 color: isDark
-                    ? const Color(0xFF070B14)
+                    ? const Color(0xFF000000)
                     : const Color(0xFFF2F9FE),
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: isDark
-                      ? [const Color(0xFF070B14), const Color(0xFF03060A)]
+                      ? [const Color(0xFF000000), const Color(0xFF000000)]
                       : [
                           const Color(0xFFE9F6FE),
                           const Color(0xFFF5FBFF),

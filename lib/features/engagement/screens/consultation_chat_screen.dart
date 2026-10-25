@@ -556,7 +556,7 @@ class _Composer extends StatelessWidget {
               onPressed: sending ? null : onSend,
               style: FilledButton.styleFrom(
                 padding: EdgeInsets.zero,
-                backgroundColor: AppColors.navy,
+                backgroundColor: AppColors.teal,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),

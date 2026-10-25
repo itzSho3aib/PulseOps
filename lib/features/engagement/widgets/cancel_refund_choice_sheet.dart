@@ -122,7 +122,7 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                       height: 46,
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [AppColors.navy, AppColors.navyMid],
+                          colors: [AppColors.teal, Color(0xFF0B8F8A)],
                         ),
                         borderRadius: BorderRadius.circular(14),
                       ),
@@ -351,7 +351,7 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                       flex: 2,
                       child: FilledButton.icon(
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.navy,
+                          backgroundColor: AppColors.teal,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 13),
                           shape: RoundedRectangleBorder(

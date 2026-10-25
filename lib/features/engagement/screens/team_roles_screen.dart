@@ -378,7 +378,7 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                 const SizedBox(width: 12),
                 FilledButton.icon(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.navy,
+                    backgroundColor: AppColors.teal,
                     foregroundColor: Colors.white,
                   ),
                   onPressed: () => context.go('/hospitals'),
@@ -1080,7 +1080,7 @@ class _AssignRoleDialogState extends ConsumerState<_AssignRoleDialog> {
         ),
         FilledButton(
           style: FilledButton.styleFrom(
-            backgroundColor: AppColors.navy,
+            backgroundColor: AppColors.teal,
             foregroundColor: Colors.white,
           ),
           onPressed: () {

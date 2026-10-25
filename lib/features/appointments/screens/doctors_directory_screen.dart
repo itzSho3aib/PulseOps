@@ -546,7 +546,7 @@ class _DoctorCard extends StatelessWidget {
                 const SizedBox(width: 10),
                 FilledButton.icon(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.navy,
+                    backgroundColor: AppColors.teal,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12,

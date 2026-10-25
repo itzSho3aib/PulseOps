@@ -146,7 +146,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
           FilledButton.icon(
             onPressed: () => context.go('/doctors'),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.navy,
+              backgroundColor: AppColors.teal,
               foregroundColor: Colors.white,
             ),
             icon: const Icon(LucideIcons.calendarPlus, size: 16),

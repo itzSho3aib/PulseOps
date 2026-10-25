@@ -259,7 +259,7 @@ class _RatingSheetState extends ConsumerState<_RatingSheet> {
                 child: FilledButton.icon(
                   onPressed: _saving ? null : _submit,
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.navy,
+                    backgroundColor: AppColors.teal,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),

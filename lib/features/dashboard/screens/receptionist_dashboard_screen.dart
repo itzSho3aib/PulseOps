@@ -444,7 +444,7 @@ class _ReceptionistDashboardScreenState
             FilledButton(
               onPressed: () => Navigator.of(ctx).pop(true),
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.navy,
+                backgroundColor: AppColors.teal,
                 foregroundColor: Colors.white,
               ),
               child: Text(isAr ? 'حفظ التحديث' : 'Save update'),

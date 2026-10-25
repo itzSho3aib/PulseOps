@@ -288,7 +288,7 @@ class _VitalsDialogState extends ConsumerState<_VitalsDialog> {
         FilledButton.icon(
           onPressed: _saving ? null : _save,
           style: FilledButton.styleFrom(
-            backgroundColor: AppColors.navy,
+            backgroundColor: AppColors.teal,
             foregroundColor: Colors.white,
           ),
           icon: _saving

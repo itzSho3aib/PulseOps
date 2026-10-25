@@ -830,7 +830,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
             FilledButton(
               onPressed: () => Navigator.of(ctx).pop(true),
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.navy,
+                backgroundColor: AppColors.teal,
                 foregroundColor: Colors.white,
               ),
               child: Text(isAr ? 'حفظ' : 'Save'),
@@ -1245,7 +1245,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
             FilledButton(
               onPressed: () => Navigator.of(ctx).pop(true),
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.navy,
+                backgroundColor: AppColors.teal,
                 foregroundColor: Colors.white,
               ),
               child: Text(isAr ? 'حفظ' : 'Save'),

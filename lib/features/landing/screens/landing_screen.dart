@@ -77,7 +77,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               Expanded(child: Text('جاري بدء تنزيل التطبيق إلى جهازك...')),
             ],
           ),
-          backgroundColor: AppColors.navy,
+          backgroundColor: AppColors.teal,
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 6),
         ),
@@ -113,16 +113,16 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
     final isTablet = screenWidth >= 640 && screenWidth < 960;
     final cacheBuster = DateTime.now().millisecondsSinceEpoch;
 
-    final bgColor = isDark ? const Color(0xFF040B16) : const Color(0xFFF4F7FB);
-    final cardBg = isDark ? const Color(0xFF0B192E) : Colors.white;
-    final textColor = isDark ? Colors.white : const Color(0xFF061B33);
+    final bgColor = isDark ? const Color(0xFF000000) : const Color(0xFFF2F8FE);
+    final cardBg = isDark ? const Color(0xFF0D0D0D) : Colors.white;
+    final textColor = isDark ? Colors.white : const Color(0xFF0B2848);
     final mutedText = isDark
         ? const Color(0xFF94A3B8)
         : const Color(0xFF475569);
     final borderColor = isDark
-        ? const Color(0xFF1E3A5F).withValues(alpha: 0.45)
-        : const Color(0xFF0A2A4A).withValues(alpha: 0.10);
-    final primaryBtnBg = isDark ? AppColors.navyBright : AppColors.navy;
+        ? const Color(0x26FFFFFF)
+        : const Color(0xFFDCEAF7);
+    final primaryBtnBg = AppColors.teal;
     const primaryBtnFg = Colors.white;
 
     return Scaffold(
@@ -137,7 +137,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             pinned: true,
             elevation: 0,
             scrolledUnderElevation: 2,
-            backgroundColor: (isDark ? const Color(0xFF040B16) : Colors.white)
+            backgroundColor: (isDark ? const Color(0xFF000000) : Colors.white)
                 .withValues(alpha: 0.94),
             toolbarHeight: 68,
             titleSpacing: 16,
@@ -221,7 +221,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                     size: 19,
                     color: isDark
                         ? const Color(0xFFFCD34D)
-                        : AppColors.navy,
+                        : AppColors.teal,
                   ),
                   tooltip: isDark ? 'الوضع النهاري' : 'الوضع الليلي',
                 ),
@@ -235,7 +235,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   icon: Icon(
                     LucideIcons.globe,
                     size: 19,
-                    color: isDark ? Colors.white : AppColors.navy,
+                    color: isDark ? Colors.white : AppColors.teal,
                   ),
                   tooltip: isAr ? 'Switch to English' : 'التحويل للعربية',
                 ),
@@ -312,11 +312,11 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 gradient: LinearGradient(
                   colors: isDark
                       ? [
-                          const Color(0xFF061B33).withValues(alpha: 0.55),
+                          const Color(0xFF0D0D0D),
                           bgColor,
                         ]
                       : [
-                          const Color(0xFFE0ECFF).withValues(alpha: 0.55),
+                          const Color(0xFFE4F2FD),
                           bgColor,
                         ],
                   begin: Alignment.topCenter,
@@ -410,8 +410,8 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                       border: Border.all(color: borderColor),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.navy.withValues(
-                            alpha: isDark ? 0.18 : 0.06,
+                          color: (isDark ? Colors.black : const Color(0xFF2A6FA8)).withValues(
+                            alpha: isDark ? 0.35 : 0.08,
                           ),
                           blurRadius: 28,
                           offset: const Offset(0, 10),
@@ -430,7 +430,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                               ? 'احجز موعدك وتتبع دورك خطوة بخطوة من هاتفك'
                               : 'Book visits & follow your queue live from anywhere',
                           LucideIcons.clock,
-                          AppColors.navyBright,
+                          AppColors.teal,
                           textColor,
                           mutedText,
                         ),
@@ -630,7 +630,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                                 ? 'تصفح قائمة الأطباء والتخصصات، واختر الموعد الأنسب لك في ثوانٍ معدودة دون أي تعقيد.'
                                 : 'Browse doctor profiles, specialties, and available slots to book your visit in seconds.',
                             icon: LucideIcons.calendarCheck,
-                            accentColor: AppColors.navyBright,
+                            accentColor: AppColors.teal,
                             isDark: isDark,
                             cardBg: cardBg,
                             textColor: textColor,
@@ -783,7 +783,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                                 : 'Download Desktop App',
                             downloadUrl: '/PulseOps.exe?v=$cacheBuster',
                             fileName: 'PulseOps.exe',
-                            accentColor: AppColors.navyBright,
+                            accentColor: AppColors.teal,
                             isDark: isDark,
                             cardBg: cardBg,
                             textColor: textColor,
@@ -1071,21 +1071,21 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   colors: [
-                    Color(0xFF061B33),
-                    Color(0xFF0A2A4A),
-                    Color(0xFF1E3A8A),
+                    Color(0xFF06283D),
+                    Color(0xFF0F4C5C),
+                    Color(0xFF0FA3A3),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.14),
+                  color: Colors.white.withValues(alpha: 0.16),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.navy.withValues(
-                      alpha: isDark ? 0.35 : 0.18,
+                    color: (isDark ? Colors.black : AppColors.teal).withValues(
+                      alpha: isDark ? 0.45 : 0.18,
                     ),
                     blurRadius: 35,
                     offset: const Offset(0, 12),
@@ -1280,7 +1280,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 side: BorderSide(
-                  color: isDark ? Colors.white24 : AppColors.navy.withValues(alpha: 0.28),
+                  color: isDark ? const Color(0x26FFFFFF) : AppColors.teal.withValues(alpha: 0.28),
                 ),
               ),
               onPressed: () => _scrollToKey(_rolesKey),
@@ -1315,14 +1315,14 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
         color: cardBg,
         borderRadius: BorderRadius.circular(26),
         border: Border.all(
-          color: (isDark ? AppColors.navyBright : AppColors.navy)
+          color: (isDark ? AppColors.teal : AppColors.teal)
               .withValues(alpha: 0.35),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.navy.withValues(
-              alpha: isDark ? 0.24 : 0.09,
+            color: (isDark ? Colors.black : const Color(0xFF2A6FA8)).withValues(
+              alpha: isDark ? 0.35 : 0.09,
             ),
             blurRadius: 32,
             offset: const Offset(0, 12),
@@ -1364,14 +1364,14 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: isDark
-                    ? [const Color(0xFF0F2642), const Color(0xFF091629)]
+                    ? [const Color(0xFF141414), const Color(0xFF0A0A0A)]
                     : [const Color(0xFFF0F7FF), const Color(0xFFE5F1FC)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
-                color: (isDark ? AppColors.cyanLight : AppColors.navy)
+                color: (isDark ? AppColors.cyanLight : AppColors.teal)
                     .withValues(alpha: 0.20),
               ),
             ),
@@ -1440,7 +1440,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                     ),
                     Row(
                       children: [
-                        const Icon(LucideIcons.qrCode, size: 16, color: AppColors.navyBright),
+                        const Icon(LucideIcons.qrCode, size: 16, color: AppColors.teal),
                         const SizedBox(width: 4),
                         Text(
                           isAr ? 'تم تأكيد الوصول' : 'Checked In',
@@ -1489,7 +1489,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             width: double.infinity,
             child: FilledButton.icon(
               style: FilledButton.styleFrom(
-                backgroundColor: isDark ? AppColors.navyBright : AppColors.navy,
+                backgroundColor: AppColors.teal,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(
@@ -1570,7 +1570,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
   // Role Tab
   Widget _buildRoleTab(int index, String title, IconData icon, bool isDark) {
     final isSelected = _selectedRoleIndex == index;
-    final activeBg = isDark ? AppColors.navyBright : AppColors.navy;
+    final activeBg = AppColors.teal;
     return InkWell(
       onTap: () => setState(() => _selectedRoleIndex = index),
       borderRadius: BorderRadius.circular(16),
@@ -1579,12 +1579,12 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
         decoration: BoxDecoration(
           color: isSelected
               ? activeBg
-              : (isDark ? const Color(0xFF0B192E) : Colors.white),
+              : (isDark ? const Color(0xFF0D0D0D) : Colors.white),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected
               ? activeBg
-              : (isDark ? Colors.white12 : AppColors.navy.withValues(alpha: 0.14)),
+              : (isDark ? const Color(0x24FFFFFF) : AppColors.lightBorder),
           ),
         ),
         child: Row(
@@ -1595,7 +1595,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               size: 16,
               color: isSelected
                   ? Colors.white
-                  : (isDark ? const Color(0xFF93C5FD) : AppColors.navy),
+                  : (isDark ? AppColors.cyanLight : AppColors.navy),
             ),
             const SizedBox(width: 8),
             Text(
@@ -1605,7 +1605,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 fontWeight: isSelected ? FontWeight.w900 : FontWeight.w700,
                 color: isSelected
                     ? Colors.white
-                    : (isDark ? Colors.white : const Color(0xFF061B33)),
+                    : (isDark ? Colors.white : const Color(0xFF0B2848)),
               ),
             ),
           ],
@@ -1654,7 +1654,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 'Flexible online payments via Cards, Meeza, Wallets, or cash points with easy refunds',
               ];
         mainIcon = LucideIcons.user;
-        accentColor = AppColors.navyBright;
+        accentColor = AppColors.teal;
         break;
 
       case 1: // Doctors & Clinics
@@ -1759,7 +1759,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 'Comforting interactive assistance before, during, and after hospital visits',
               ];
         mainIcon = LucideIcons.sparkles;
-        accentColor = AppColors.navyRoyal;
+        accentColor = AppColors.cyan;
         break;
     }
 
@@ -2048,7 +2048,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
     required Color mutedText,
     required Color borderColor,
   }) {
-    final iconColor = isDark ? const Color(0xFF60A5FA) : AppColors.navy;
+    final iconColor = isDark ? AppColors.cyan : AppColors.teal;
     return Container(
       width: 270,
       padding: const EdgeInsets.all(18),
@@ -2131,7 +2131,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   Icon(
                     isOpen ? LucideIcons.chevronUp : LucideIcons.chevronDown,
                     size: 18,
-                    color: isDark ? const Color(0xFF60A5FA) : AppColors.navy,
+                    color: isDark ? AppColors.cyan : AppColors.teal,
                   ),
                 ],
               ),

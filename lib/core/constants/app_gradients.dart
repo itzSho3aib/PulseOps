@@ -34,7 +34,7 @@ class AppGradients {
   );
 
   static const LinearGradient darkSurface = LinearGradient(
-    colors: [Color(0xD9061B33), Color(0xF2040D1A)],
+    colors: [Color(0xD90A0A0A), Color(0xF2000000)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );

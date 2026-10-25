@@ -1261,7 +1261,7 @@ class _DesktopHeader extends ConsumerWidget {
                 children: [
                   CircleAvatar(
                     radius: 13,
-                    backgroundColor: AppColors.navy,
+                    backgroundColor: AppColors.teal,
                     child: Text(
                       auth.user?.name.characters.first ?? 'P',
                       style: const TextStyle(

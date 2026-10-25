@@ -6,9 +6,9 @@
                       "windows_zip":  "/PulseOps-Windows.zip"
                   },
     "updatable":  true,
-    "build_number":  "19",
+    "build_number":  "20",
     "app_name":  "PulseOps",
-    "version":  "2.3.6",
+    "version":  "2.3.7",
     "release_date":  "2026-10-25",
     "package_name":  "pulseops_flutter",
     "platforms":  {
@@ -28,5 +28,5 @@
                                       "updatable":  true
                                   }
                   },
-    "release_name":  "PulseOps 2.3.6 - Navy Identity, Paymob Egypt Demo, 50% Staff Discount \u0026 Dual Consultations"
+    "release_name":  "PulseOps 2.3.7 - Navy Identity, Paymob Egypt Demo, 50% Staff Discount \u0026 Dual Consultations"
 }

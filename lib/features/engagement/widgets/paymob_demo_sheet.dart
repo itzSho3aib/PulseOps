@@ -389,7 +389,7 @@ class _PaymobDemoSheetState extends State<_PaymobDemoSheet> {
               const SizedBox(height: 16),
               FilledButton.icon(
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.navy,
+                  backgroundColor: AppColors.teal,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
@@ -464,7 +464,7 @@ class _PaymobDemoSheetState extends State<_PaymobDemoSheet> {
           color: selected ? Colors.white : null,
         ),
       ),
-      selectedColor: AppColors.navy,
+      selectedColor: AppColors.teal,
       onSelected: (_) => setState(() => _channel = id),
     );
   }
