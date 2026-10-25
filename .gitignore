@@ -63,3 +63,5 @@ app.*.map.json
 /*.py
 /backups/
 /.runtime/
+
+push_to_github.bat
