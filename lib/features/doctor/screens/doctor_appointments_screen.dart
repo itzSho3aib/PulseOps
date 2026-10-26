@@ -392,7 +392,7 @@ class _DoctorAppointmentsScreenState
                 isAr ? 'مواعيدي' : 'My appointments',
                 style: TextStyle(
                   fontSize: 24,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: textPrimary,
                   letterSpacing: -0.4,
                 ),
@@ -749,7 +749,7 @@ class _DoctorAppointmentsScreenState
                       item.initials,
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: item.badgeColor,
                       ),
                     ),

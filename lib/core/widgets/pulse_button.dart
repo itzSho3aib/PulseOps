@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_gradients.dart';
 
@@ -15,6 +16,7 @@ class PulseButton extends StatefulWidget {
   final double height;
   final double borderRadius;
   final EdgeInsetsGeometry? padding;
+  final bool enableHaptic;
 
   const PulseButton({
     super.key,
@@ -28,6 +30,7 @@ class PulseButton extends StatefulWidget {
     this.height = 50,
     this.borderRadius = 14,
     this.padding,
+    this.enableHaptic = true,
   });
 
   @override
@@ -168,7 +171,14 @@ class _PulseButtonState extends State<PulseButton> {
           child: Material(
             color: Colors.transparent,
             child: InkWell(
-              onTap: isDisabled ? null : widget.onPressed,
+              onTap: isDisabled
+                  ? null
+                  : () {
+                      if (widget.enableHaptic) {
+                        HapticFeedback.lightImpact();
+                      }
+                      widget.onPressed?.call();
+                    },
               onHighlightChanged: (highlighted) {
                 if (_isPressed != highlighted) {
                   setState(() => _isPressed = highlighted);

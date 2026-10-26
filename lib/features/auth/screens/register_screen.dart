@@ -209,7 +209,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                           : 'Unified Digital Healthcare Portal',
                                       style: TextStyle(
                                         fontSize: 26,
-                                        fontWeight: FontWeight.w900,
+                                        fontWeight: FontWeight.w700,
                                         color: isDark
                                             ? AppColors.textDarkPrimary
                                             : AppColors.textLightPrimary,
@@ -364,7 +364,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                           : 'Create New Account',
                                       style: TextStyle(
                                         fontSize: 24,
-                                        fontWeight: FontWeight.w900,
+                                        fontWeight: FontWeight.w700,
                                         color: isDark
                                             ? Colors.white
                                             : const Color(0xFF0F172A),

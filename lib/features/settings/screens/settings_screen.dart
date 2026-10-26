@@ -91,7 +91,7 @@ class SettingsScreen extends ConsumerWidget {
               AppStrings.settings(isAr),
               style: const TextStyle(
                 fontSize: 26,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 letterSpacing: -0.5,
               ),
             ),
@@ -140,7 +140,7 @@ class SettingsScreen extends ConsumerWidget {
                                 : 'P',
                             style: const TextStyle(
                               fontSize: 22,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: Colors.white,
                             ),
                           ),

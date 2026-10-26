@@ -253,7 +253,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 isAr ? 'طابور المرضى' : 'Patient queue',
                 style: TextStyle(
                   fontSize: 24,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: textPrimary,
                   letterSpacing: -0.4,
                 ),
@@ -403,7 +403,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
             value,
             style: TextStyle(
               fontSize: 20,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: color,
             ),
           ),
@@ -466,7 +466,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 isAr ? 'قيد الكشف الآن' : 'Currently serving',
                 style: TextStyle(
                   fontSize: 16,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: textPrimary,
                 ),
               ),
@@ -521,7 +521,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                     _getInitials(patientName),
                     style: const TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: Colors.white,
                     ),
                   ),
@@ -536,7 +536,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                       patientName,
                       style: TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: textPrimary,
                       ),
                     ),
@@ -652,7 +652,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 isAr ? 'طابور الانتظار' : 'Patient queue',
                 style: TextStyle(
                   fontSize: 16,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: textPrimary,
                 ),
               ),
@@ -727,7 +727,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                   '$index',
                   style: const TextStyle(
                     fontSize: 13,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: Color(0xFF00B4D8),
                   ),
                 ),
@@ -920,7 +920,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
                 ),

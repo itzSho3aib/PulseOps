@@ -332,7 +332,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                 doctorName,
                 style: TextStyle(
                   fontSize: 22,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: textPrimary,
                   letterSpacing: -0.4,
                 ),
@@ -508,7 +508,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                           _getInitials(patientName),
                           style: const TextStyle(
                             fontSize: 18,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),
                         ),
@@ -523,7 +523,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                             patientName,
                             style: TextStyle(
                               fontSize: 18,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: isDark
                                   ? Colors.white
                                   : const Color(0xFF0B2848),
@@ -668,7 +668,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
           isAr ? 'نظرة سريعة على اليوم' : 'Today at a glance',
           style: TextStyle(
             fontSize: 16,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             color: isDark ? Colors.white : const Color(0xFF0B2848),
           ),
         ),
@@ -765,7 +765,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                 value,
                 style: TextStyle(
                   fontSize: 26,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: isDark ? Colors.white : const Color(0xFF0B2848),
                 ),
               ),
@@ -839,7 +839,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: isDark ? Colors.white : const Color(0xFF0B2848),
                   ),
                 ),
@@ -1030,7 +1030,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: isDark ? Colors.white : const Color(0xFF0B2848),
                   ),
                 ),
@@ -1218,7 +1218,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                           : 'My Staff Appointment • Live Queue',
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: textPrimary,
                       ),
                     ),
@@ -1427,7 +1427,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
                 ),

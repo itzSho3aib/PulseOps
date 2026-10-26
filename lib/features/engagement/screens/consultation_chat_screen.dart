@@ -232,7 +232,7 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: text,
                   ),
                 ),

@@ -151,7 +151,7 @@ class _RatingSheetState extends ConsumerState<_RatingSheet> {
                           isAr ? 'قيّم زيارتك' : 'Rate your visit',
                           style: TextStyle(
                             fontSize: 18,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: text,
                           ),
                         ),

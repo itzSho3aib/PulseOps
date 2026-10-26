@@ -149,7 +149,7 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
                                     : 'Online Consultations'),
                           style: TextStyle(
                             fontSize: 21,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: text,
                           ),
                         ),
@@ -396,7 +396,7 @@ class _ModeTabButton extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 12,
-                  fontWeight: selected ? FontWeight.w900 : FontWeight.w600,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                   color: selected ? Colors.white : null,
                 ),
               ),
@@ -426,7 +426,7 @@ class _PickConsultationDoctorDialog extends StatelessWidget {
         isAr
             ? 'اختر الطبيب للاستشارة الأونلاين'
             : 'Choose Doctor for Online Consultation',
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
       ),
       content: SizedBox(
         width: 440,
@@ -548,7 +548,7 @@ class _SessionTile extends StatelessWidget {
                     other.isEmpty ? '?' : other.substring(0, 1),
                     style: const TextStyle(
                       color: Colors.white,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       fontSize: 16,
                     ),
                   ),
@@ -589,7 +589,7 @@ class _SessionTile extends StatelessWidget {
                                 : (isAr ? 'منتهية' : 'Ended'),
                             style: TextStyle(
                               fontSize: 9,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: active ? AppColors.emerald : muted,
                             ),
                           ),
@@ -614,7 +614,7 @@ class _SessionTile extends StatelessWidget {
                     session.fee.toStringAsFixed(0),
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: isDark ? AppColors.electricCyan : AppColors.navy,
                     ),
                   ),

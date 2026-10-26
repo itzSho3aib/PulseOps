@@ -363,7 +363,7 @@ class _ReceptionistDashboardScreenState
         builder: (ctx, setDialogState) => AlertDialog(
           title: Text(
             isAr ? 'تحديث موقع المريض' : 'Update patient location',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
           content: SizedBox(
             width: 420,
@@ -841,7 +841,7 @@ class _ReceptionistDashboardScreenState
                     isAr ? 'استقبال المرضى' : 'Patient reception',
                     style: TextStyle(
                       fontSize: context.isMobile ? 24 : 30,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: text,
                     ),
                   ),
@@ -1084,7 +1084,7 @@ class _ReceptionistDashboardScreenState
               startTime.length >= 5 ? startTime.substring(0, 5) : startTime,
               style: const TextStyle(
                 fontSize: 11,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 color: AppColors.pulseBlue,
               ),
             ),
@@ -1333,7 +1333,7 @@ class _ReceptionistDashboardScreenState
                             entry.ticketNumber,
                             style: TextStyle(
                               fontSize: 10.5,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: _queueStatusColor(entry.status),
                             ),
                           ),
@@ -1406,7 +1406,7 @@ class _ReceptionistDashboardScreenState
             value,
             style: TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: color,
             ),
           ),

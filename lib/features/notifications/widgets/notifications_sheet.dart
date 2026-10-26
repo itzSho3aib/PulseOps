@@ -87,7 +87,7 @@ class NotificationsSheet extends ConsumerWidget {
                             : 'Live Notification Center',
                         style: TextStyle(
                           fontSize: 17,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: isDark
                               ? Colors.white
                               : const Color(0xFF0F172A),
@@ -340,7 +340,7 @@ class _NotificationTile extends StatelessWidget {
                             fontSize: 13,
                             fontWeight: notif.isRead
                                 ? FontWeight.bold
-                                : FontWeight.w900,
+                                : FontWeight.w700,
                             color: isDark
                                 ? Colors.white
                                 : const Color(0xFF0F172A),

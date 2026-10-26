@@ -146,7 +146,7 @@ class _PaymobDemoSheetState extends State<_PaymobDemoSheet> {
                               : 'Paymob Egypt Payment Gateway',
                           style: TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: text,
                           ),
                         ),
@@ -175,7 +175,7 @@ class _PaymobDemoSheetState extends State<_PaymobDemoSheet> {
                       'SECURE',
                       style: TextStyle(
                         fontSize: 10,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.emerald,
                       ),
                     ),
@@ -244,7 +244,7 @@ class _PaymobDemoSheetState extends State<_PaymobDemoSheet> {
                           '${widget.amountEgp.toStringAsFixed(0)} ${isAr ? 'ج.م' : 'EGP'}',
                           style: TextStyle(
                             fontSize: 20,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: isDark
                                 ? AppColors.electricCyan
                                 : AppColors.navy,
@@ -360,7 +360,7 @@ class _PaymobDemoSheetState extends State<_PaymobDemoSheet> {
                       : 'Confirm Payment (${widget.amountEgp.toStringAsFixed(0)} EGP)',
                   style: const TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),

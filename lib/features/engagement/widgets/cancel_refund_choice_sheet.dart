@@ -147,7 +147,7 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                                       : 'Confirm Appointment Cancellation'),
                             style: TextStyle(
                               fontSize: 16,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: text,
                             ),
                           ),
@@ -216,7 +216,7 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                           isAr ? '$amountStr ج.م' : '$amountStr EGP',
                           style: const TextStyle(
                             fontSize: 17,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: AppColors.emerald,
                           ),
                         ),
@@ -230,7 +230,7 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                         : 'Where would you like to receive your refund?',
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: text,
                     ),
                   ),
@@ -385,7 +385,7 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                                     : 'Confirm Cancellation'),
                           style: const TextStyle(
                             fontSize: 12.5,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),
                         ),
@@ -460,7 +460,7 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                         title,
                         style: TextStyle(
                           fontSize: 13,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: text,
                         ),
                       ),
@@ -477,7 +477,7 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                           badgeText,
                           style: TextStyle(
                             fontSize: 9.5,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: accentColor,
                           ),
                         ),

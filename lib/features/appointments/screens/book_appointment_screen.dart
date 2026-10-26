@@ -12,7 +12,6 @@ import '../../../core/widgets/pulse_badge.dart';
 import '../../../core/widgets/pulse_button.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../../auth/providers/auth_provider.dart';
-import '../../engagement/providers/engagement_providers.dart';
 import '../models/appointment_model.dart';
 import '../models/hospital_model.dart';
 import '../providers/appointments_provider.dart';
@@ -783,7 +782,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                         : 'Book an appointment'),
                               style: TextStyle(
                                 fontSize: context.isMobile ? 24 : 30,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w700,
                                 letterSpacing: -0.6,
                                 color: text,
                               ),
@@ -1095,7 +1094,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                           isAr ? 'اختر التاريخ والوقت' : 'Choose date & time',
                           style: TextStyle(
                             fontSize: 14.5,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: text,
                           ),
                         ),
@@ -1193,7 +1192,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                               '${date.day} ${_monthLabel(date, isAr)}',
                               style: TextStyle(
                                 fontSize: 12.5,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w700,
                                 color: selected ? Colors.white : text,
                               ),
                             ),
@@ -1229,7 +1228,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                           isAr ? 'اختر الوقت المتاح' : 'Choose time',
                           style: TextStyle(
                             fontSize: 14,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: text,
                           ),
                         ),
@@ -1323,7 +1322,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: selected
-                                ? FontWeight.w900
+                                ? FontWeight.w700
                                 : FontWeight.w700,
                             color: selected
                                 ? Colors.white
@@ -1364,7 +1363,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 11,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -1374,7 +1373,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                   isAr ? 'ملخص الموعد' : 'Appointment summary',
                   style: TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: text,
                   ),
                 ),
@@ -1547,7 +1546,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                 title,
                 style: TextStyle(
                   fontSize: 14.5,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: text,
                 ),
               ),
@@ -1621,7 +1620,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                             '$step',
                             style: TextStyle(
                               fontSize: 12,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: isActive ? Colors.white : color,
                             ),
                           ),
@@ -1797,7 +1796,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                     style: TextStyle(
                                       fontWeight:
                                           hospital.id == selectedHospital?.id
-                                          ? FontWeight.w900
+                                          ? FontWeight.w700
                                           : FontWeight.w600,
                                     ),
                                   ),
@@ -1887,7 +1886,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                         selectedHospital.localizedName(isAr),
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: text,
                         ),
                       ),
@@ -2166,7 +2165,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 11,
-                fontWeight: selected ? FontWeight.w900 : FontWeight.w800,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w800,
                 color: text,
                 height: 1.2,
               ),
@@ -2349,7 +2348,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                       fontSize: 14.5,
-                                      fontWeight: FontWeight.w900,
+                                      fontWeight: FontWeight.w700,
                                       color: text,
                                     ),
                                   ),
@@ -2436,7 +2435,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                           : '${_money(displayFee)} ${isAr ? 'ج.م' : 'EGP'}',
                                       style: const TextStyle(
                                         fontSize: 10.5,
-                                        fontWeight: FontWeight.w900,
+                                        fontWeight: FontWeight.w700,
                                         color: AppColors.emerald,
                                       ),
                                     ),
@@ -2469,7 +2468,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                               : (isAr ? 'احجز' : 'Book'),
                           style: const TextStyle(
                             fontSize: 12,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -3003,7 +3002,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             label,
             style: TextStyle(
               fontSize: emphasize ? 12.5 : 11.5,
-              fontWeight: emphasize ? FontWeight.w900 : FontWeight.w600,
+              fontWeight: emphasize ? FontWeight.w700 : FontWeight.w600,
               color: emphasize ? text : muted,
             ),
           ),
@@ -3012,7 +3011,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           value,
           style: TextStyle(
             fontSize: emphasize ? 16 : 12,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             color: emphasize ? AppColors.teal : text,
           ),
         ),

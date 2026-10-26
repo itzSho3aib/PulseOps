@@ -59,7 +59,7 @@ Future<void> maybeShowUpdatePrompt(BuildContext context, WidgetRef ref) async {
                   isAr ? 'تحديث جديد متاح' : 'A new update is available',
                   style: const TextStyle(
                     fontSize: 17,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),

@@ -175,7 +175,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
           isAr ? 'مسار المريض' : 'Patient journey',
           style: TextStyle(
             fontSize: 24,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             color: textPrimary,
             letterSpacing: -0.4,
           ),
@@ -231,7 +231,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                     _getInitials(patientName),
                     style: const TextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: Colors.white,
                     ),
                   ),
@@ -246,7 +246,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                       patientName,
                       style: TextStyle(
                         fontSize: 18,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: textPrimary,
                       ),
                     ),
@@ -386,7 +386,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                     isAr ? 'المسار التشغيلي' : 'Operational journey',
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: textPrimary,
                     ),
                   ),
@@ -558,7 +558,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                           style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: isCurrent
-                                ? FontWeight.w900
+                                ? FontWeight.w700
                                 : isDone
                                     ? FontWeight.w700
                                     : FontWeight.w500,

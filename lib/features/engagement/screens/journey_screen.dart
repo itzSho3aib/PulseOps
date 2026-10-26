@@ -102,7 +102,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
           isAr ? 'رحلتي' : 'My journey',
           style: TextStyle(
             fontSize: 26,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             letterSpacing: -0.6,
             color: text,
           ),
@@ -1112,7 +1112,7 @@ class _JourneyBody extends ConsumerWidget {
                 isAr ? 'محطات الزيارة' : 'Visit milestones',
                 style: TextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: text,
                 ),
               ),

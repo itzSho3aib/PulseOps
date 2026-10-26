@@ -165,7 +165,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                           : 'Operations Command Center'),
                 style: TextStyle(
                   fontSize: context.isMobile ? 24 : 30,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: text,
                 ),
               ),
@@ -480,7 +480,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       '${stages[i].value}',
                       style: TextStyle(
                         fontSize: 26,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         height: 1,
                         color: stages[i].color,
                       ),
@@ -521,7 +521,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             style: TextStyle(
               fontSize: 18,
               height: 1,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: color,
             ),
           ),
@@ -1060,7 +1060,7 @@ class _MetricCard extends StatelessWidget {
               value,
               style: TextStyle(
                 fontSize: 25,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 color: isDark ? Colors.white : AppColors.textLightPrimary,
               ),
             ),

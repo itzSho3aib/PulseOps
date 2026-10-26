@@ -1473,7 +1473,7 @@ class _MobileHeader extends ConsumerWidget {
                         style: const TextStyle(
                           color: AppColors.navy,
                           fontSize: 10.5,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
@@ -1589,7 +1589,7 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 20,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
@@ -1606,7 +1606,7 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 15,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -1915,7 +1915,7 @@ Widget _quickActionTile({
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 12,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: text,
                   ),
                 ),

@@ -91,7 +91,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               isAr ? 'المصادقة البيومترية' : 'Biometric Sign In',
               style: const TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 color: Color(0xFF0B2848),
               ),
             ),
@@ -169,7 +169,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             Text(
               isAr ? 'طوارئ المستشفى' : 'Emergency Assistance',
               style: const TextStyle(
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 fontSize: 16,
                 color: Color(0xFF0B2848),
               ),
@@ -235,7 +235,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             child: Text(
               phone,
               style: const TextStyle(
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 color: Color(0xFFEF4444),
                 fontSize: 13,
               ),
@@ -446,7 +446,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       textAlign: TextAlign.center,
                                       style: const TextStyle(
                                         fontSize: 25,
-                                        fontWeight: FontWeight.w900,
+                                        fontWeight: FontWeight.w700,
                                         color: Color(0xFF0B2848),
                                         letterSpacing: -0.4,
                                       ),
@@ -809,7 +809,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                                 'G',
                                                 style: TextStyle(
                                                   fontSize: 13,
-                                                  fontWeight: FontWeight.w900,
+                                                  fontWeight: FontWeight.w700,
                                                   color: Color(0xFF4285F4),
                                                 ),
                                               ),

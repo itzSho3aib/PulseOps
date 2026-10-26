@@ -100,7 +100,7 @@ class _OperationsReportScreenState
                       isAr ? 'التقارير التشغيلية' : 'Operational reports',
                       style: TextStyle(
                         fontSize: 25,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: -0.5,
                         color: text,
                       ),
@@ -288,7 +288,7 @@ class _ReportBody extends StatelessWidget {
                         isAr ? 'اختناقات تشغيلية' : 'Operational bottlenecks',
                         style: TextStyle(
                           fontSize: 12.5,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: text,
                         ),
                       ),
@@ -316,7 +316,7 @@ class _ReportBody extends StatelessWidget {
                 isAr ? 'الأقسام والطاقة' : 'Departments & capacity',
                 style: TextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: text,
                 ),
               ),
@@ -332,7 +332,7 @@ class _ReportBody extends StatelessWidget {
                   child: DataTable(
                     headingTextStyle: TextStyle(
                       fontSize: 10.5,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: muted,
                     ),
                     dataTextStyle: TextStyle(fontSize: 11, color: text),
@@ -463,7 +463,7 @@ class _Kpi extends StatelessWidget {
             value,
             style: TextStyle(
               fontSize: 19,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: text,
               letterSpacing: -0.4,
             ),

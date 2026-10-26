@@ -90,7 +90,7 @@ class NotFoundScreen extends ConsumerWidget {
                             '404',
                             style: TextStyle(
                               fontSize: 16,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.primary,
                               letterSpacing: 2,
                             ),
@@ -102,7 +102,7 @@ class NotFoundScreen extends ConsumerWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 22,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: textColor,
                           ),
                         ),

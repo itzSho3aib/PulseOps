@@ -291,7 +291,7 @@ class _SystemAdminAiTelemetryScreenState
           isAr ? 'سجلات تدقيق الذكاء الاصطناعي' : 'AI audit logs',
           style: TextStyle(
             fontSize: context.isMobile ? 24 : 30,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             color: text,
           ),
         ),
@@ -459,7 +459,7 @@ class _SystemAdminAiTelemetryScreenState
             value,
             style: TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: color,
             ),
           ),

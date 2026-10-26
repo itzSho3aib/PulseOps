@@ -163,7 +163,7 @@ class _PaymentResultScreenState extends ConsumerState<PaymentResultScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 21,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: text,
                   ),
                 ),

@@ -7,6 +7,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/widgets/pulse_badge.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
+import '../../../core/widgets/pulse_shimmer.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../models/appointment_model.dart';
 import '../providers/doctors_directory_provider.dart';
@@ -76,7 +77,7 @@ class _DoctorsDirectoryScreenState
           elevation: 0,
           title: Text(
             isAr ? 'دليل الأطباء' : 'Doctors directory',
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
           ),
           leading: IconButton(
             icon: const Icon(LucideIcons.arrowRight),
@@ -307,9 +308,9 @@ class _DoctorsDirectoryScreenState
                 const SizedBox(height: 14),
               ],
               if (state.isLoading && doctors.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 60),
-                  child: Center(child: CircularProgressIndicator()),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 20),
+                  child: PulseShimmer.list(count: 4, itemHeight: 120, padding: EdgeInsets.zero),
                 )
               else if (doctors.isEmpty)
                 Padding(
@@ -492,7 +493,7 @@ class _DoctorCard extends StatelessWidget {
                       displayName,
                       style: TextStyle(
                         fontSize: 14.5,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: text,
                       ),
                       maxLines: 1,

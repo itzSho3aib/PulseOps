@@ -71,7 +71,7 @@ class PatientRefGreetingHeader extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: isMobile ? 19 : 22,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white : const Color(0xFF0B2848),
                       letterSpacing: -0.4,
                     ),
@@ -276,7 +276,7 @@ class _StatCard extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             fontSize: valueSize,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             color: isDark ? Colors.white : const Color(0xFF0B2848),
             letterSpacing: -0.2,
           ),
@@ -460,7 +460,7 @@ class _PatientRefUpcomingAppointmentState
                       isAr ? 'المواعيد القادمة' : 'Upcoming appointments',
                       style: TextStyle(
                         fontSize: 15.5,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: isDark ? Colors.white : const Color(0xFF0B2848),
                         letterSpacing: -0.3,
                       ),
@@ -585,7 +585,7 @@ class _UpcomingEmptyState extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: isDark ? Colors.white : const Color(0xFF0B2848),
             ),
           ),
@@ -734,7 +734,7 @@ class _UpcomingTicketCard extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 13.5,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: isDark
                                   ? Colors.white
                                   : const Color(0xFF0F172A),
@@ -1317,7 +1317,7 @@ class PatientRefLiveQueueCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 13.5,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: isDark
                               ? Colors.white
                               : const Color(0xFF0B2848),
@@ -1392,7 +1392,7 @@ class PatientRefLiveQueueCard extends StatelessWidget {
                   waitText,
                   style: TextStyle(
                     fontSize: 17,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: isMissed
                         ? (isDark
                               ? const Color(0xFFFCD34D)
@@ -1646,7 +1646,7 @@ class PatientRefJourneyTodayCard extends StatelessWidget {
                 journeyTitle,
                 style: TextStyle(
                   fontSize: 14.5,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: isDark ? Colors.white : const Color(0xFF0B2848),
                 ),
               ),
@@ -1851,7 +1851,7 @@ class _JourneyMessageCard extends StatelessWidget {
                   title,
                   style: TextStyle(
                     fontSize: 12.5,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: isDark ? Colors.white : const Color(0xFF0B2848),
                   ),
                 ),

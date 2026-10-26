@@ -500,7 +500,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: isDesktop ? 28 : 22,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: textColor,
                         ),
                       ),
@@ -602,7 +602,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: isDesktop ? 28 : 22,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: textColor,
                         ),
                       ),
@@ -706,7 +706,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: isDesktop ? 28 : 22,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: textColor,
                         ),
                       ),
@@ -851,7 +851,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: isDesktop ? 26 : 20,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: textColor,
                         ),
                       ),
@@ -978,7 +978,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: isDesktop ? 26 : 20,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: textColor,
                         ),
                       ),
@@ -1101,7 +1101,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: isDesktop ? 28 : 20,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: Colors.white,
                     ),
                   ),
@@ -1141,7 +1141,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                               ? 'ابدأ تجربتك الآن مجاناً'
                               : 'Start Your Experience Free',
                           style: const TextStyle(
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             fontSize: 13.5,
                           ),
                         ),
@@ -1224,7 +1224,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               : 'Healthcare Made Simple,\nFast & Completely Queue-Free.',
           style: TextStyle(
             fontSize: 32,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             height: 1.25,
             color: textColor,
             letterSpacing: -0.5,
@@ -1264,7 +1264,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                     ? (isAr ? 'فتح لوحة التحكم' : 'Open Dashboard')
                     : (isAr ? 'جرّب التطبيق الآن مجاناً' : 'Try The App Now Free'),
                 style: const TextStyle(
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   fontSize: 13.5,
                 ),
               ),
@@ -1342,7 +1342,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   Text(
                     isAr ? 'تذكرة الحضور الذكية' : 'Smart Live Pass',
                     style: TextStyle(
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       fontSize: 14,
                       color: textColor,
                     ),
@@ -1388,7 +1388,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                           isAr ? 'د. يوسف الشريف' : 'Dr. Youssef El-Sherif',
                           style: TextStyle(
                             fontSize: 14.5,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: textColor,
                           ),
                         ),
@@ -1410,7 +1410,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                       child: Text(
                         'A-1024',
                         style: const TextStyle(
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.cyan,
                           fontSize: 13,
                         ),
@@ -1556,7 +1556,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               title,
               style: TextStyle(
                 fontSize: 15,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 color: textColor,
               ),
             ),
@@ -1602,7 +1602,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               title,
               style: TextStyle(
                 fontSize: 13,
-                fontWeight: isSelected ? FontWeight.w900 : FontWeight.w700,
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w700,
                 color: isSelected
                     ? Colors.white
                     : (isDark ? Colors.white : const Color(0xFF0F172A)),
@@ -1796,7 +1796,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                       title,
                       style: TextStyle(
                         fontSize: 18,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: textColor,
                       ),
                     ),
@@ -1887,7 +1887,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 stepNumber,
                 style: TextStyle(
                   fontSize: 26,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: accentColor.withValues(alpha: 0.45),
                 ),
               ),
@@ -1898,7 +1898,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             title,
             style: TextStyle(
               fontSize: 16,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: textColor,
             ),
           ),
@@ -1971,7 +1971,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             title,
             style: TextStyle(
               fontSize: 16.5,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: textColor,
             ),
           ),
@@ -2026,7 +2026,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               label: Text(
                 buttonText,
                 style: const TextStyle(
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   fontSize: 13,
                 ),
               ),

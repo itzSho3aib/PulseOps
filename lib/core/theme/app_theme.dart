@@ -196,15 +196,15 @@ class AppTheme {
           )
           .copyWith(
             headlineLarge: baseTextTheme.headlineLarge?.copyWith(
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               letterSpacing: -0.6,
             ),
             headlineMedium: baseTextTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               letterSpacing: -0.5,
             ),
             titleLarge: baseTextTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
       appBarTheme: const AppBarTheme(

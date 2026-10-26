@@ -162,7 +162,7 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                 isAr ? 'تذكرة الحضور السريع' : 'Check-in pass',
                 style: TextStyle(
                   fontSize: 24,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: isDark ? Colors.white : const Color(0xFF0B2848),
                   letterSpacing: -0.5,
                 ),
@@ -338,7 +338,7 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                                   appt.getLocalizedDoctorName(isAr),
                                   style: TextStyle(
                                     fontSize: 15,
-                                    fontWeight: FontWeight.w900,
+                                    fontWeight: FontWeight.w700,
                                     color: isDark ? Colors.white : const Color(0xFF0B2848),
                                   ),
                                 ),

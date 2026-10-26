@@ -359,7 +359,7 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                           : 'Accounts & Role Promotions',
                       style: TextStyle(
                         fontSize: 25,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: -0.5,
                         color: text,
                       ),
@@ -575,7 +575,7 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                                     : candidate.fullName.substring(0, 1),
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.electricCyan,
                                 ),
                               ),
@@ -607,7 +607,7 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                                 isAr ? 'ترقية الدور' : 'Promote',
                                 style: const TextStyle(
                                   fontSize: 11,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),
@@ -629,7 +629,7 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                 isAr ? 'أعضاء المستشفى والكادر' : 'Hospital Team Members',
                 style: TextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: text,
                 ),
               ),
@@ -767,7 +767,7 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                   isAr ? 'مديرو النظام السحابي (System Admins)' : 'Platform System Admins',
                   style: TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: text,
                   ),
                 ),
@@ -950,7 +950,7 @@ class _AssignRoleDialogState extends ConsumerState<_AssignRoleDialog> {
             : (isAr
                   ? 'ترقية ${widget.candidate.fullName}'
                   : 'Promote ${widget.candidate.fullName}'),
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
       ),
       content: SizedBox(
         width: 440,

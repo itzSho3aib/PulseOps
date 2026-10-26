@@ -324,7 +324,7 @@ class _PermissionSetupSheetState extends ConsumerState<_PermissionSetupSheet> {
                           isAr ? 'أذونات PulseOps' : 'PulseOps permissions',
                           style: const TextStyle(
                             fontSize: 18,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                         const SizedBox(height: 3),

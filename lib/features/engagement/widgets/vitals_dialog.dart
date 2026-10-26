@@ -154,7 +154,7 @@ class _VitalsDialogState extends ConsumerState<_VitalsDialog> {
                   isAr ? 'العلامات الحيوية' : 'Vitals',
                   style: TextStyle(
                     fontSize: 17,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: text,
                   ),
                 ),

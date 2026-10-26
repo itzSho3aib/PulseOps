@@ -275,7 +275,7 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
                 isAr ? 'مكتب التمريض والعلامات الحيوية' : 'Triage & vitals desk',
                 style: TextStyle(
                   fontSize: context.isMobile ? 23 : 29,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: text,
                 ),
               ),
@@ -364,7 +364,7 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
             value,
             style: TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: color,
             ),
           ),
@@ -404,7 +404,7 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
                   entry.ticketNumber,
                   style: TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: statusColor,
                   ),
                 ),
@@ -425,7 +425,7 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 14,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: text,
                             ),
                           ),

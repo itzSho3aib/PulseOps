@@ -268,7 +268,7 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                                   : 'Ask PulseOps AI',
                               style: TextStyle(
                                 fontSize: context.isMobile ? 20 : 24,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w700,
                                 color: isDark
                                     ? Colors.white
                                     : const Color(0xFF0B2848),
@@ -1183,7 +1183,7 @@ class _PendingActionCard extends StatelessWidget {
                   title,
                   style: TextStyle(
                     fontSize: 13,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: isDark ? Colors.white : const Color(0xFF0F172A),
                   ),
                 ),

@@ -148,7 +148,7 @@ class _SystemAdminDashboardScreenState
                 isAr ? 'صحة النظام والتدقيق' : 'System health & audit',
                 style: TextStyle(
                   fontSize: context.isMobile ? 24 : 30,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: text,
                 ),
               ),
@@ -374,7 +374,7 @@ class _SystemAdminDashboardScreenState
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 16,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: isGood ? color : AppColors.rose,
             ),
           ),

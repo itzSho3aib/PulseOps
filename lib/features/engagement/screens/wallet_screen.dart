@@ -519,7 +519,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
             style: const TextStyle(
               color: AppColors.cyan,
               fontSize: 10,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               letterSpacing: 0.8,
             ),
           ),
@@ -529,7 +529,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           isAr ? 'تفاصيل الدفع' : 'Payment details',
           style: TextStyle(
             fontSize: 22,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             color: textPrimary,
             letterSpacing: -0.5,
           ),
@@ -599,7 +599,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                   '${NumberFormat("#,##0.00").format(currentBalance)} ${isAr ? "ج.م" : "EGP"}',
                   style: TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: textPrimary,
                   ),
                   maxLines: 1,
@@ -647,7 +647,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                         ' ',
                         style: const TextStyle(
                           fontSize: 13.5,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.cyan,
                         ),
                       ),
@@ -684,7 +684,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
             style: const TextStyle(
               color: Colors.white,
               fontSize: 11,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
@@ -694,7 +694,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
             title,
             style: TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: textPrimary,
             ),
             maxLines: 1,
@@ -1316,7 +1316,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                       '${(hasEnough ? balanceAfter : 0.0).toStringAsFixed(2)} ${isAr ? 'ج.م' : 'EGP'}',
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: hasEnough ? AppColors.emerald : AppColors.error,
                       ),
                     ),
@@ -1481,7 +1481,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                     ' ',
                     style: const TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.cyan,
                     ),
                     maxLines: 1,
@@ -1549,7 +1549,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                             buttonLabel,
                             style: const TextStyle(
                               fontSize: 15,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: Colors.white,
                             ),
                             maxLines: 1,
@@ -1587,7 +1587,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
               isAr ? 'سجل العمليات الأخير' : 'Recent Transactions',
               style: TextStyle(
                 fontSize: 14,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 color: text,
               ),
             ),
@@ -1713,7 +1713,7 @@ class _TransactionTile extends StatelessWidget {
             '${credit ? '+' : '−'}${transaction.amount.toStringAsFixed(2)}',
             style: TextStyle(
               fontSize: 12.5,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: color,
             ),
           ),

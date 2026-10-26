@@ -162,7 +162,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                 isAr ? 'عيادة الطبيب' : 'Doctor clinic',
                 style: TextStyle(
                   fontSize: context.isMobile ? 22 : 28,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: text,
                 ),
               ),
@@ -295,7 +295,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                   isAr ? 'الاستشارات الأونلاين المدفوعة' : 'Paid online consultations',
                   style: TextStyle(
                     fontSize: 13.5,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: text,
                   ),
                 ),
@@ -374,7 +374,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                             patient.substring(0, 1).toUpperCase(),
                             style: const TextStyle(
                               fontSize: 13,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.electricCyan,
                             ),
                           ),
@@ -444,7 +444,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
             value,
             style: TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: color,
             ),
           ),
@@ -601,7 +601,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                                         item.value,
                                         style: TextStyle(
                                           fontSize: 11.5,
-                                          fontWeight: FontWeight.w900,
+                                          fontWeight: FontWeight.w700,
                                           color: item.color,
                                         ),
                                       ),
@@ -755,7 +755,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
             value,
             style: TextStyle(
               fontSize: 11.5,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: text,
             ),
           ),
@@ -783,7 +783,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
         builder: (ctx, setDialogState) => AlertDialog(
           title: Text(
             isAr ? 'تعديل رسوم العيادة' : 'Edit clinic fees',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
           content: SizedBox(
             width: 380,
@@ -1088,7 +1088,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                     current.ticketNumber,
                     style: const TextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.emerald,
                     ),
                   ),
@@ -1177,7 +1177,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
         builder: (ctx, setDialogState) => AlertDialog(
           title: Text(
             isAr ? 'تحديث رحلة المريض' : 'Update patient journey',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
           content: SizedBox(
             width: 400,
@@ -1371,7 +1371,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                         child: Text(
                           item.ticketNumber,
                           style: const TextStyle(
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: AppColors.amber,
                           ),
                         ),

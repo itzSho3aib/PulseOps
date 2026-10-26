@@ -394,7 +394,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           isAr ? 'الملف الشخصي' : 'Profile',
           style: TextStyle(
             fontSize: 26,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             color: text,
             letterSpacing: -0.5,
           ),
@@ -463,7 +463,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 24,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -482,7 +482,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 18,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: text,
                             ),
                           ),
@@ -752,7 +752,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     isAr ? 'محفظة PulseOps الرقمية' : 'PulseOps Wallet',
                     style: TextStyle(
                       fontSize: 14.5,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: text,
                     ),
                   ),
@@ -779,7 +779,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 balanceText,
                 style: const TextStyle(
                   fontSize: 12,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.cyan,
                 ),
               ),
@@ -802,7 +802,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         title,
         style: TextStyle(
           fontSize: 11.5,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
           color: muted,
           letterSpacing: 0.8,
         ),
@@ -958,7 +958,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
         content: Text(content),
         actions: [
           TextButton(
@@ -995,7 +995,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           children: [
             Text(
               isAr ? 'تعديل الملف الشخصي' : 'Edit Profile',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 14),
             TextField(

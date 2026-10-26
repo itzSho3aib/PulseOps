@@ -144,7 +144,7 @@ class _DoctorJourneyUpdateSheetState
                     isAr ? 'تحديث مسار المريض' : 'Update journey',
                     style: TextStyle(
                       fontSize: 22,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: textPrimary,
                     ),
                   ),
@@ -177,7 +177,7 @@ class _DoctorJourneyUpdateSheetState
                     isAr ? 'المسار المباشر' : 'Live journey',
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: textPrimary,
                     ),
                   ),
@@ -291,7 +291,7 @@ class _DoctorJourneyUpdateSheetState
                       widget.patientName,
                       style: TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: textPrimary,
                       ),
                     ),
@@ -458,7 +458,7 @@ class _DoctorJourneyUpdateSheetState
                               style: TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: isCurrent
-                                    ? FontWeight.w900
+                                    ? FontWeight.w700
                                     : isDone
                                         ? FontWeight.w700
                                         : FontWeight.w500,
@@ -551,7 +551,7 @@ class _DoctorJourneyUpdateSheetState
             isAr ? 'اختر الحالة التالية' : 'Choose next status',
             style: TextStyle(
               fontSize: 15,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: textPrimary,
             ),
           ),

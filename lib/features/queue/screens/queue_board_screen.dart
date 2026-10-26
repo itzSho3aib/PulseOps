@@ -135,7 +135,7 @@ class _QueueBoardScreenState extends ConsumerState<QueueBoardScreen> {
                 isAr ? 'لوحة الطوابير الحية' : 'Live queue board',
                 style: TextStyle(
                   fontSize: context.isMobile ? 24 : 30,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: text,
                 ),
               ),
@@ -360,7 +360,7 @@ class _QueueBoardScreenState extends ConsumerState<QueueBoardScreen> {
                   entry.ticketNumber,
                   style: TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: statusColor,
                   ),
                 ),
@@ -645,7 +645,7 @@ class _StatPill extends StatelessWidget {
             value,
             style: TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: color,
             ),
           ),

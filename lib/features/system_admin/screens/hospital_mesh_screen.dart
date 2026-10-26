@@ -249,7 +249,7 @@ class _HospitalMeshScreenState extends ConsumerState<HospitalMeshScreen> {
                           isAr ? 'شبكة المستشفيات' : 'Hospital mesh',
                           style: TextStyle(
                             fontSize: context.isMobile ? 24 : 30,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: text,
                           ),
                         ),
@@ -466,7 +466,7 @@ class _HospitalCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: text,
                       ),
                     ),
@@ -816,7 +816,7 @@ class _HospitalEditorDialogState extends State<_HospitalEditorDialog> {
         _isEdit
             ? (isAr ? 'تعديل المستشفى' : 'Edit hospital')
             : (isAr ? 'مستشفى جديد' : 'New hospital'),
-        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
       ),
       content: SizedBox(
         width: 480,

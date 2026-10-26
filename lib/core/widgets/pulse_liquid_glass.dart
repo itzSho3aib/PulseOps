@@ -23,6 +23,9 @@ class PulseLiquidGlass extends StatefulWidget {
   final bool enableHover;
   final Color? customGlowColor;
   final Gradient? customBorderGradient;
+  /// If null, blurs selectively based on level and animation settings.
+  /// Subtle / Medium cards use optimized fake glass by default to guarantee 60fps in lists.
+  final bool? enableBlur;
 
   const PulseLiquidGlass({
     super.key,
@@ -37,6 +40,7 @@ class PulseLiquidGlass extends StatefulWidget {
     this.enableHover = true,
     this.customGlowColor,
     this.customBorderGradient,
+    this.enableBlur,
   });
 
   @override
@@ -50,6 +54,12 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+
+    // Optical blur tuning: Floating nav (strong/pill) & hero modal sheets retain high-fidelity blur,
+    // while list cards use hardware-accelerated translucent sheen for 60fps scroll.
+    final bool shouldApplyBlur = (widget.enableBlur ??
+        (!reduceMotion && (widget.level == GlassLevel.strong || widget.level == GlassLevel.hero || widget.level == GlassLevel.pill)));
 
     // True Glass Optical Properties
     double blurSigma;
@@ -60,7 +70,7 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
 
     switch (widget.level) {
       case GlassLevel.subtle:
-        blurSigma = 12;
+        blurSigma = 8;
         glassBaseColor = isDark
             ? const Color(0xFF0D0D0D)
             : Colors.white.withValues(alpha: 0.92);
@@ -80,7 +90,7 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
         break;
 
       case GlassLevel.medium:
-        blurSigma = 16;
+        blurSigma = 10;
         glassBaseColor = isDark
             ? const Color(0xFF0D0D0D)
             : Colors.white.withValues(alpha: 0.96);
@@ -100,7 +110,7 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
         break;
 
       case GlassLevel.strong:
-        blurSigma = 20;
+        blurSigma = 10;
         glassBaseColor = isDark
             ? const Color(0xFF0A0A0A)
             : Colors.white.withValues(alpha: 0.97);
@@ -120,7 +130,7 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
         break;
 
       case GlassLevel.hero:
-        blurSigma = 20;
+        blurSigma = 10;
         glassBaseColor = isDark
             ? const Color(0xFF0D0D0D)
             : Colors.white.withValues(alpha: 0.97);
@@ -146,7 +156,7 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
         break;
 
       case GlassLevel.pill:
-        blurSigma = 14;
+        blurSigma = 10;
         glassBaseColor = isDark
             ? const Color(0xFF121212)
             : Colors.white.withValues(alpha: 0.95);
@@ -186,9 +196,8 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
         borderRadius: BorderRadius.circular(
           math.max(0, widget.borderRadius - borderWidth),
         ),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
-          child: Stack(
+        child: () {
+          final contentStack = Stack(
             alignment: Alignment.center,
             children: [
               // Liquid Translucent Base Color
@@ -224,8 +233,16 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
                 ),
               ),
             ],
-          ),
-        ),
+          );
+
+          if (shouldApplyBlur) {
+            return BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
+              child: contentStack,
+            );
+          }
+          return contentStack;
+        }(),
       ),
     );
 
@@ -237,8 +254,6 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
     final scale = _isPressed
         ? 0.985
         : (_isHovered && widget.enableHover ? 1.012 : 1.0);
-    final reduceMotion =
-        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     final animated = AnimatedScale(
       scale: scale,
       duration: reduceMotion
