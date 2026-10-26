@@ -8,6 +8,7 @@ import 'package:pulseops_flutter/features/dashboard/screens/doctor_dashboard_scr
 import 'package:pulseops_flutter/features/dashboard/screens/admin_dashboard_screen.dart';
 import 'package:pulseops_flutter/features/shell/screens/main_shell_screen.dart';
 import 'package:pulseops_flutter/core/theme/theme_provider.dart';
+import 'package:pulseops_flutter/core/services/update_service.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -20,7 +21,12 @@ Widget _buildGoldenApp({
     notifier.setThemeMode(ThemeMode.light);
   }
   return ProviderScope(
-    overrides: [themeModeProvider.overrideWith((ref) => notifier)],
+    overrides: [
+      themeModeProvider.overrideWith((ref) => notifier),
+      // Golden tests must not start a real update request (it leaves a pending
+      // Dio timer and makes the test flaky).
+      updateProvider.overrideWith((ref) => _SilentUpdateNotifier()),
+    ],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
       themeMode: themeMode,
@@ -120,4 +126,9 @@ void main() async {
       matchesGoldenFile('goldens/flutter_admin_dashboard.png'),
     );
   });
+}
+
+class _SilentUpdateNotifier extends UpdateNotifier {
+  @override
+  Future<void> checkForUpdates({bool force = false}) async {}
 }

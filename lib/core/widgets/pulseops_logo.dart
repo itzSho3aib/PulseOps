@@ -53,6 +53,7 @@ class PulseOpsLogo extends StatelessWidget {
   final bool? isDark;
   final String? subtitle;
   final bool isStacked;
+  final Color? textColor;
 
   const PulseOpsLogo({
     super.key,
@@ -61,15 +62,17 @@ class PulseOpsLogo extends StatelessWidget {
     this.isDark,
     this.subtitle,
     this.isStacked = false,
+    this.textColor,
   });
 
   @override
   Widget build(BuildContext context) {
     final effectiveDark =
         isDark ?? (Theme.of(context).brightness == Brightness.dark);
-    final titleColor = effectiveDark ? Colors.white : const Color(0xFF0B2848);
+    final titleColor =
+        textColor ?? (effectiveDark ? Colors.white : const Color(0xFF0F172A));
     final opsColor =
-        effectiveDark ? const Color(0xFF38BDF8) : const Color(0xFF00B4D8);
+        effectiveDark ? const Color(0xFF2DD4CF) : const Color(0xFF0FA3A3);
 
     if (isStacked) {
       return Directionality(

@@ -64,7 +64,6 @@ class _PaymobDemoSheetState extends State<_PaymobDemoSheet> {
   final _expCtrl = TextEditingController(text: '12/28');
   final _cvvCtrl = TextEditingController(text: '123');
   final _walletCtrl = TextEditingController(text: '01010101010');
-  final _instapayCtrl = TextEditingController(text: 'pulseops.hospital@instapay');
 
   @override
   void dispose() {
@@ -72,7 +71,6 @@ class _PaymobDemoSheetState extends State<_PaymobDemoSheet> {
     _expCtrl.dispose();
     _cvvCtrl.dispose();
     _walletCtrl.dispose();
-    _instapayCtrl.dispose();
     super.dispose();
   }
 
@@ -283,17 +281,7 @@ class _PaymobDemoSheetState extends State<_PaymobDemoSheet> {
                   _methodChip(
                     id: 'VODAFONE_CASH',
                     icon: LucideIcons.smartphone,
-                    label: isAr ? 'فودافون كاش / محفظة' : 'Vodafone Cash',
-                  ),
-                  _methodChip(
-                    id: 'INSTAPAY',
-                    icon: LucideIcons.zap,
-                    label: isAr ? 'إنستا باي (InstaPay)' : 'InstaPay Egypt',
-                  ),
-                  _methodChip(
-                    id: 'FAWRY',
-                    icon: LucideIcons.qrCode,
-                    label: isAr ? 'كود فوري (Fawry)' : 'Fawry Pay',
+                    label: isAr ? 'فودافون كاش / محفظة إلكترونية' : 'Vodafone Cash / E-Wallet',
                   ),
                 ],
               ),
@@ -333,7 +321,7 @@ class _PaymobDemoSheetState extends State<_PaymobDemoSheet> {
                     ),
                   ],
                 ),
-              ] else if (_channel == 'VODAFONE_CASH') ...[
+              ] else ...[
                 TextField(
                   controller: _walletCtrl,
                   decoration: InputDecoration(
@@ -342,47 +330,6 @@ class _PaymobDemoSheetState extends State<_PaymobDemoSheet> {
                         : 'Mobile Wallet Number',
                     prefixIcon: const Icon(LucideIcons.smartphone, size: 17),
                     isDense: true,
-                  ),
-                ),
-              ] else if (_channel == 'INSTAPAY') ...[
-                TextField(
-                  controller: _instapayCtrl,
-                  decoration: InputDecoration(
-                    labelText: isAr
-                        ? 'عنوان الدفع اللحظي (IPA)'
-                        : 'InstaPay Address (IPA)',
-                    prefixIcon: const Icon(LucideIcons.zap, size: 17),
-                    isDense: true,
-                  ),
-                ),
-              ] else ...[
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppColors.amber.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        LucideIcons.qrCode,
-                        color: AppColors.amber,
-                        size: 20,
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          isAr
-                              ? 'كود فوري: 984-210-445 • اضغط تأكيد لإتمام السداد الفوري.'
-                              : 'Fawry Code: 984-210-445 • Tap confirm to complete payment.',
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                            color: text,
-                          ),
-                        ),
-                      ),
-                    ],
                   ),
                 ),
               ],

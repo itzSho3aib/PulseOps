@@ -1,11 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/locale_provider.dart';
@@ -14,7 +12,6 @@ import '../../../core/widgets/pulse_badge.dart';
 import '../../../core/widgets/pulse_button.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../../auth/providers/auth_provider.dart';
-import '../../engagement/widgets/paymob_demo_sheet.dart';
 import '../../engagement/providers/engagement_providers.dart';
 import '../models/appointment_model.dart';
 import '../models/hospital_model.dart';
@@ -484,109 +481,6 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
     }
   }
 
-  Future<void> _showPaymentPendingDialog(
-    AppointmentModel appointment,
-    String checkoutUrl,
-  ) async {
-    final isAr = ref.read(isArabicProvider);
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            Future<void> verify() async {
-              setDialogState(() => _checkingPayment = true);
-              try {
-                final data = await ref
-                    .read(appointmentsProvider.notifier)
-                    .appointmentPaymentStatus(appointment.id);
-                if (!mounted) return;
-                if (data['status']?.toString().toUpperCase() == 'PAID') {
-                  _pendingAppointmentId = null;
-                  if (dialogContext.mounted) Navigator.of(dialogContext).pop();
-                  await _showPaidDialog(appointment);
-                } else {
-                  _showSnack(
-                    isAr
-                        ? 'لم يصل تأكيد الدفع بعد. أكمل الدفع في المتصفح ثم حاول مرة أخرى.'
-                        : 'Payment is not confirmed yet. Finish the payment in the browser and try again.',
-                  );
-                }
-              } catch (error) {
-                if (mounted) _showSnack(error.toString(), error: true);
-              } finally {
-                if (mounted) setDialogState(() => _checkingPayment = false);
-              }
-            }
-
-            return AlertDialog(
-              title: Row(
-                children: [
-                  const Icon(
-                    LucideIcons.creditCard,
-                    color: AppColors.electricCyan,
-                    size: 24,
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      isAr ? 'أكمل الدفع الإلكتروني' : 'Complete online payment',
-                    ),
-                  ),
-                ],
-              ),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    isAr
-                        ? 'تم حفظ الحجز. أكمل الدفع في صفحة Stripe الآمنة، ثم ارجع لهذه الشاشة واضغط "تحقق من الدفع".'
-                        : 'Your booking is saved. Complete the payment on the secure Stripe page, then return here and tap "Verify payment".',
-                    style: const TextStyle(fontSize: 12.5, height: 1.5),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    isAr
-                        ? 'الموعد محفوظ مؤقتاً. إذا لم يكتمل الدفع يمكنك سداده عند الاستقبال.'
-                        : 'The slot is reserved. If payment does not complete, you can pay at reception.',
-                    style: const TextStyle(fontSize: 11, height: 1.5),
-                  ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.of(dialogContext).pop();
-                  },
-                  child: Text(isAr ? 'لاحقاً' : 'Later'),
-                ),
-                TextButton(
-                  onPressed: () => launchUrl(
-                    Uri.parse(checkoutUrl),
-                    mode: LaunchMode.externalApplication,
-                  ),
-                  child: Text(isAr ? 'فتح صفحة الدفع' : 'Open payment page'),
-                ),
-                FilledButton(
-                  onPressed: _checkingPayment ? null : verify,
-                  child: _checkingPayment
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(isAr ? 'تحقق من الدفع' : 'Verify payment'),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
-  }
-
   Future<void> _checkPendingPayment({bool silent = false}) async {
     final appointmentId = _pendingAppointmentId;
     if (appointmentId == null || _checkingPayment) return;
@@ -902,7 +796,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             context.isMobile ? 16 : 28,
             context.isMobile ? 20 : 28,
             context.isMobile ? 16 : 28,
-            context.isMobile ? 168 : 28,
+            context.isDesktop ? 60 : 180,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -3357,7 +3251,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
         duration: const Duration(milliseconds: 160),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF132238) : Colors.white,
+          color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: selected

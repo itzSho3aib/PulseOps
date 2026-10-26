@@ -217,7 +217,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
           badge: 'LIVE',
         ),
         _ShellNavDestination(
-          title: isAr ? 'المساعد الذكي' : 'Reception AI',
+          title: isAr ? 'المساعد' : 'Assistant',
           icon: LucideIcons.bot,
           path: '/ai-assistant',
           badge: 'AI',
@@ -267,7 +267,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
           path: '/journey',
         ),
         _ShellNavDestination(
-          title: isAr ? 'المساعد الذكي' : 'PulseOps AI',
+          title: isAr ? 'المساعد' : 'Assistant',
           icon: LucideIcons.bot,
           path: '/ai-assistant',
           badge: 'AI',
@@ -354,14 +354,17 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
               backgroundColor: Colors.transparent,
               extendBody:
                   true, // Content flows fluidly beneath floating glass dock
-              appBar: (role == 'patient' || role == 'doctor')
+              // Patients get the reference top bar (brand + notifications +
+              // account) on every non-desktop width. Doctors keep their own
+              // in-page header.
+              appBar: role == 'doctor'
                   ? null
                   : PreferredSize(
                       preferredSize: const Size.fromHeight(64),
                       child: _MobileHeader(),
                     ),
               body: SafeArea(
-                top: (role == 'patient' || role == 'doctor'),
+                top: role == 'doctor',
                 bottom: false,
                 child: widget.child,
               ),
@@ -440,7 +443,7 @@ class _MobileFloatingLiquidDock extends StatelessWidget {
               height: dockHeight,
               decoration: BoxDecoration(
                 color: isDark
-                    ? const Color(0xF00D1424)
+                    ? const Color(0xEE0A0A0A)
                     : Colors.white.withValues(alpha: 0.86),
                 borderRadius: BorderRadius.circular(borderRadius),
                 border: Border.all(
@@ -968,9 +971,12 @@ class _DesktopHeader extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          // Breadcrumb & Hospital Status Indicator
-          Expanded(
-            child: Row(
+          // The desktop sidebar already shows the brand, hospital status and
+          // the signed-in user. Keep the patient header as a pure utility bar
+          // so none of that identity is repeated here.
+          if (currentRole != 'patient')
+            Expanded(
+              child: Row(
               children: [
                 Container(
                   width: 8,
@@ -1034,9 +1040,11 @@ class _DesktopHeader extends ConsumerWidget {
                   ),
               ],
             ),
-          ),
+          )
+          else
+            const Spacer(),
 
-          // Central Hospital Queue Board Link (Staff Only) OR Patient Live Ticket
+          // Central Hospital Queue Board Link (Staff Only)
           if (currentRole != 'patient') ...[
             InkWell(
               onTap: () => context.push('/book?self=1'),
@@ -1125,55 +1133,13 @@ class _DesktopHeader extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 12),
-          ] else ...[
-            InkWell(
-              onTap: () => context.go('/dashboard'),
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 7,
-                ),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? AppColors.deepNavy.withValues(alpha: 0.60)
-                      : AppColors.lightCardHover,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: AppColors.electricCyan.withValues(alpha: 0.35),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      LucideIcons.ticket,
-                      size: 15,
-                      color: AppColors.electricCyan,
-                      semanticLabel: compact
-                          ? (isAr ? 'تذكرتي الحية' : 'My Live Ticket')
-                          : null,
-                    ),
-                    const SizedBox(width: 8),
-                    if (!compact)
-                      Text(
-                        isAr ? 'تذكرتي الحية 🎫' : 'My Live Ticket 🎫',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.electricCyan,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
           ],
 
-
-          // Wallet Quick Access Button
-          InkWell(
-            onTap: () => context.push('/wallet'),
+          // Wallet is reachable from the patient account area; the desktop
+          // patient header stays a pure notification utility bar.
+          if (currentRole != 'patient')
+            InkWell(
+              onTap: () => context.push('/wallet'),
             borderRadius: BorderRadius.circular(10),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
@@ -1240,9 +1206,11 @@ class _DesktopHeader extends ConsumerWidget {
 
           const SizedBox(width: 8),
 
-          // Unified User Account & Quick Preferences Chip
-          InkWell(
-            onTap: () => _showAccountQuickSheet(context, ref),
+          // The sidebar user card is the desktop account entry; do not repeat
+          // the same identity in the patient header.
+          if (currentRole != 'patient')
+            InkWell(
+              onTap: () => _showAccountQuickSheet(context, ref),
             borderRadius: BorderRadius.circular(12),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -1349,10 +1317,12 @@ class _MobileHeader extends ConsumerWidget {
         ),
         actions: [
           if (showQuickActions) ...[
-            // 1. Wallet Quick Access
-            PulseBounce(
-              child: IconButton(
-                onPressed: () => context.push('/wallet'),
+            // 1. Wallet Quick Access (patients reach it from the account
+            // area, keeping the reference top bar to logo + bell + profile).
+            if (currentRole != 'patient')
+              PulseBounce(
+                child: IconButton(
+                  onPressed: () => context.push('/wallet'),
                 icon: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
@@ -1461,7 +1431,7 @@ class _MobileHeader extends ConsumerWidget {
                 ),
                 decoration: BoxDecoration(
                   color: isDark
-                      ? AppColors.navyMid.withValues(alpha: 0.45)
+                      ? Colors.white.withValues(alpha: 0.08)
                       : Colors.white.withValues(alpha: 0.85),
                   borderRadius: BorderRadius.circular(99),
                   border: Border.all(

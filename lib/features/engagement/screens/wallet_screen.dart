@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
@@ -7,13 +6,11 @@ import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/locale_provider.dart';
-import '../../../core/utils/currency.dart';
 import '../../../core/widgets/pulseops_logo.dart';
 import '../../appointments/models/appointment_model.dart';
 import '../../appointments/providers/appointments_provider.dart';
 import '../models/engagement_models.dart';
 import '../providers/engagement_providers.dart';
-import '../widgets/paymob_demo_sheet.dart';
 
 /// Pixel-perfect redesign matching images:
 /// - 9 - PulseOps Payment Details — Profile Active.png (Card payment mode)
@@ -365,7 +362,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
     final currentBalance = walletAsync.valueOrNull?.balance ?? 540.0;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF0A111E) : const Color(0xFFF6F8FB),
+      backgroundColor: isDark ? const Color(0xFF000000) : const Color(0xFFF6F8FB),
       appBar: _buildTopAppBar(context, isAr: isAr, isDark: isDark),
       body: SafeArea(
         child: RefreshIndicator(
@@ -437,7 +434,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                   ),
                   orElse: () => const SizedBox.shrink(),
                 ),
-                const SizedBox(height: 80),
+                const SizedBox(height: 140),
               ],
             ],
           ),
@@ -462,7 +459,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           width: 34,
           height: 34,
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF132238) : Colors.white,
+            color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.08),
@@ -567,7 +564,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF132238) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
@@ -765,7 +762,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
               decoration: BoxDecoration(
                 color: isSelected
                     ? (isDark ? const Color(0xFF0E324A) : const Color(0xFFE8F7FB))
-                    : (isDark ? const Color(0xFF132238) : Colors.white),
+                    : (isDark ? const Color(0xFF0D0D0D) : Colors.white),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                   color: isSelected
@@ -867,7 +864,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF132238) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
@@ -1095,7 +1092,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF132238) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
@@ -1217,7 +1214,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF132238) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
@@ -1350,7 +1347,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF132238) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
@@ -1606,7 +1603,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF132238) : Colors.white,
+              color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
               borderRadius: BorderRadius.circular(14),
             ),
             alignment: Alignment.center,
@@ -1619,7 +1616,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF132238) : Colors.white,
+              color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
                 color: isDark

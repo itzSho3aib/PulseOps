@@ -6,10 +6,10 @@
                       "windows_zip":  "/PulseOps-Windows.zip"
                   },
     "updatable":  true,
-    "build_number":  "20",
+    "build_number":  "26",
     "app_name":  "PulseOps",
-    "version":  "2.3.7",
-    "release_date":  "2026-10-25",
+    "version":  "2.3.10",
+    "release_date":  "2026-10-26",
     "package_name":  "pulseops_flutter",
     "platforms":  {
                       "web":  {
@@ -28,5 +28,5 @@
                                       "updatable":  true
                                   }
                   },
-    "release_name":  "PulseOps 2.3.7 - Navy Identity, Paymob Egypt Demo, 50% Staff Discount \u0026 Dual Consultations"
+    "release_name":  "PulseOps 2.3.10 - Patient Dashboard Metrics \u0026 Dark-Mode Hero"
 }

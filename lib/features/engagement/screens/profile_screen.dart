@@ -711,7 +711,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF132238) : Colors.white,
+          color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: AppColors.cyan.withValues(alpha: 0.35),
@@ -816,7 +816,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF132238) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isDark

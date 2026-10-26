@@ -6,6 +6,7 @@ class AppointmentModel {
   final String? patientName;
   final String? patientPhone;
   final DateTime dateTime;
+  final DateTime? endTime;
   final String status; // 'confirmed', 'completed', 'cancelled', 'in_progress'
   final String clinicRoom;
   final double fee;
@@ -30,6 +31,7 @@ class AppointmentModel {
     this.patientName,
     this.patientPhone,
     required this.dateTime,
+    this.endTime,
     this.status = 'confirmed',
     this.clinicRoom = '',
     this.fee = 0,
@@ -47,15 +49,30 @@ class AppointmentModel {
     this.paymentRefundPending = false,
   });
 
+  /// The appointment is over once its end time passes. A booked slot that
+  /// ended earlier today must not be presented as an upcoming appointment.
+  DateTime get effectiveEndTime =>
+      endTime ?? dateTime.add(const Duration(minutes: 30));
+
+  bool get hasEnded => effectiveEndTime.isBefore(DateTime.now());
+
   bool get isUpcoming {
     if (status == 'cancelled' ||
         status == 'completed' ||
         status == 'no_show') {
       return false;
     }
-    final now = DateTime.now();
-    final todayMidnight = DateTime(now.year, now.month, now.day);
-    return !dateTime.isBefore(todayMidnight);
+    // A patient who already checked in remains part of the live journey even
+    // when the scheduled slot has technically ended.
+    if (const {
+      'arrived',
+      'waiting',
+      'serving',
+      'in_consultation',
+    }.contains(status)) {
+      return true;
+    }
+    return effectiveEndTime.isAfter(DateTime.now());
   }
 
   bool get isCompleted => status == 'completed';
@@ -292,6 +309,7 @@ class AppointmentModel {
     String? patientName,
     String? patientPhone,
     DateTime? dateTime,
+    DateTime? endTime,
     String? status,
     String? clinicRoom,
     double? fee,
@@ -316,6 +334,7 @@ class AppointmentModel {
       patientName: patientName ?? this.patientName,
       patientPhone: patientPhone ?? this.patientPhone,
       dateTime: dateTime ?? this.dateTime,
+      endTime: endTime ?? this.endTime,
       status: status ?? this.status,
       clinicRoom: clinicRoom ?? this.clinicRoom,
       fee: fee ?? this.fee,
@@ -356,6 +375,7 @@ class AppointmentModel {
     final dateStr = json['date']?.toString();
     final timeStr = json['start_time']?.toString() ?? '';
     DateTime dt = DateTime.now();
+    DateTime? endDt;
     if (dateStr != null && dateStr.isNotEmpty) {
       String cleanTime = timeStr.trim();
       final colonCount = cleanTime.split(':').length - 1;
@@ -367,6 +387,22 @@ class AppointmentModel {
           : (DateTime.tryParse('${dateStr}T$cleanTime') ??
                 DateTime.tryParse('$dateStr $cleanTime'));
       if (parsed != null) dt = parsed;
+
+      final endTimeStr = json['end_time']?.toString().trim() ?? '';
+      if (endTimeStr.isNotEmpty) {
+        var cleanEnd = endTimeStr;
+        if (cleanEnd.split(':').length - 1 == 1) {
+          cleanEnd = '$cleanEnd:00';
+        }
+        endDt =
+            DateTime.tryParse('${dateStr}T$cleanEnd') ??
+            DateTime.tryParse('$dateStr $cleanEnd');
+        // A clinic slot never ends on the previous day; if the backend sends
+        // an end time after midnight, roll it forward.
+        if (endDt != null && endDt.isBefore(dt)) {
+          endDt = endDt.add(const Duration(days: 1));
+        }
+      }
     }
     final rawId = json['id']?.toString() ?? '';
     final rawDocName = doc?['name']?.toString();
@@ -384,6 +420,7 @@ class AppointmentModel {
       patientName: patient?['name']?.toString(),
       patientPhone: patient?['phone']?.toString(),
       dateTime: dt,
+      endTime: endDt,
       status: (json['status']?.toString().toLowerCase() ?? 'confirmed'),
       clinicRoom:
           clinic?['name']?.toString() ??
@@ -416,6 +453,7 @@ class AppointmentModel {
       'patient_name': patientName,
       'patient_phone': patientPhone,
       'date_time': dateTime.toIso8601String(),
+      'end_time': endTime?.toIso8601String(),
       'status': status,
       'clinic_room': clinicRoom,
       'fee': fee,

@@ -34,6 +34,7 @@ import '../../features/shell/screens/main_shell_screen.dart';
 import '../../features/splash/screens/splash_screen.dart';
 import '../../features/system_admin/screens/hospital_mesh_screen.dart';
 import '../../features/system_admin/screens/system_admin_ai_telemetry_screen.dart';
+import '../widgets/not_found_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 final GlobalKey<NavigatorState> _shellNavigatorKey =
@@ -79,6 +80,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/splash',
     refreshListenable: authListenable,
+    errorBuilder: (context, state) => NotFoundScreen(
+      location: state.uri.toString(),
+      error: state.error?.toString(),
+    ),
     redirect: (context, state) {
       final auth = authListenable.value;
       final path = state.matchedLocation;

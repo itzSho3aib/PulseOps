@@ -1,12 +1,10 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
@@ -15,7 +13,6 @@ import '../../../core/widgets/pulse_button.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../engagement/providers/engagement_providers.dart';
 import '../../engagement/widgets/cancel_refund_choice_sheet.dart';
-import '../../engagement/widgets/paymob_demo_sheet.dart';
 import '../models/appointment_model.dart';
 import '../providers/appointments_provider.dart';
 import '../screens/checkin_pass_screen.dart';

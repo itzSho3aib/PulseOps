@@ -115,7 +115,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
 
     final bgColor = isDark ? const Color(0xFF000000) : const Color(0xFFF2F8FE);
     final cardBg = isDark ? const Color(0xFF0D0D0D) : Colors.white;
-    final textColor = isDark ? Colors.white : const Color(0xFF0B2848);
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
     final mutedText = isDark
         ? const Color(0xFF94A3B8)
         : const Color(0xFF475569);
@@ -1125,7 +1125,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                       FilledButton.icon(
                         style: FilledButton.styleFrom(
                           backgroundColor: Colors.white,
-                          foregroundColor: AppColors.navyDeep,
+                          foregroundColor: const Color(0xFF0F172A),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 26,
                             vertical: 14,
@@ -1595,7 +1595,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               size: 16,
               color: isSelected
                   ? Colors.white
-                  : (isDark ? AppColors.cyanLight : AppColors.navy),
+                  : (isDark ? AppColors.cyanLight : const Color(0xFF475569)),
             ),
             const SizedBox(width: 8),
             Text(
@@ -1605,7 +1605,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 fontWeight: isSelected ? FontWeight.w900 : FontWeight.w700,
                 color: isSelected
                     ? Colors.white
-                    : (isDark ? Colors.white : const Color(0xFF0B2848)),
+                    : (isDark ? Colors.white : const Color(0xFF0F172A)),
               ),
             ),
           ],

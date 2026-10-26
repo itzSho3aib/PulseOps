@@ -18,6 +18,8 @@ class PatientQueueStatus {
   final String? appointmentTime;
   final String? queueDate;
   final bool? isReservedFlag;
+  final bool? isFutureAppointment;
+  final DateTime? arrivalTime;
   final int? timeUntilAppointmentMinutes;
 
   const PatientQueueStatus({
@@ -35,6 +37,8 @@ class PatientQueueStatus {
     this.appointmentTime,
     this.queueDate,
     this.isReservedFlag,
+    this.isFutureAppointment,
+    this.arrivalTime,
     this.timeUntilAppointmentMinutes,
   });
 
@@ -58,6 +62,8 @@ class PatientQueueStatus {
       appointmentTime: json['appointment_time']?.toString(),
       queueDate: json['date']?.toString(),
       isReservedFlag: json['is_reserved'] == true,
+      isFutureAppointment: json['is_future_appointment'] == true,
+      arrivalTime: _parseArrivalTime(json),
       timeUntilAppointmentMinutes: _asInt(
         json['time_until_appointment_minutes'],
       ),
@@ -70,6 +76,23 @@ class PatientQueueStatus {
   /// Ticket was assigned online at booking time but is not part of the live
   /// staff queue until the patient confirms attendance with the QR pass.
   bool get isReserved => status == 'RESERVED' || isReservedFlag == true;
+
+  /// The backend may return a full ISO timestamp or a time-only value such as
+  /// `10:12:00`. Combine the latter with the queue/appointment date so the
+  /// journey card can show a real arrival time instead of a hardcoded one.
+  static DateTime? _parseArrivalTime(Map<String, dynamic> json) {
+    final raw = json['arrival_time']?.toString().trim() ?? '';
+    if (raw.isEmpty) return null;
+    final direct = DateTime.tryParse(raw);
+    if (direct != null) return direct;
+    final date =
+        json['date']?.toString() ??
+        json['appointment_date']?.toString() ??
+        '';
+    if (date.isEmpty) return null;
+    return DateTime.tryParse('${date}T$raw') ??
+        DateTime.tryParse('$date $raw');
+  }
 
   static int? _asInt(dynamic value) {
     if (value is num) return value.toInt();

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:pulseops_flutter/core/widgets/pulse_stat_card.dart';
+import 'package:pulseops_flutter/core/widgets/pulseops_logo.dart';
 import 'package:pulseops_flutter/features/dashboard/screens/patient_dashboard_screen.dart';
 import 'package:pulseops_flutter/features/dashboard/screens/doctor_dashboard_screen.dart';
 import 'package:pulseops_flutter/features/dashboard/screens/admin_dashboard_screen.dart';
@@ -103,11 +104,35 @@ void main() async {
     }
   });
 
+  group('Patient Shell Top Bar Regression Tests', () {
+    // The patient home must always show the reference top bar (brand +
+    // notifications + account) on phones and tablets. It was accidentally
+    // removed for every width below the desktop breakpoint.
+    for (final w in [320.0, 360.0, 390.0, 676.0, 768.0, 1023.0]) {
+      testWidgets('Patient top bar is visible at width $w', (tester) async {
+        tester.view.physicalSize = Size(w, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(
+          _buildTestApp(child: const MainShellScreen(child: SizedBox.expand())),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(PulseOpsLogo), findsOneWidget);
+      });
+    }
+  });
+
   group('Screen Multi-Viewport Responsiveness Tests', () {
     final viewports = [
       const Size(320, 568), // Small mobile (iPhone SE 1st gen)
       const Size(360, 780), // Compact Android
       const Size(390, 844), // Standard iPhone
+      const Size(676, 900), // Narrow browser window (reported regression)
       const Size(768, 1024), // Tablet
       const Size(1440, 900), // Laptop / Desktop
       const Size(3840, 2160), // 4K Ultra-wide
