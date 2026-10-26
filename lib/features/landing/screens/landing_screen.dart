@@ -111,6 +111,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
     final screenWidth = MediaQuery.of(context).size.width;
     final isDesktop = screenWidth >= 960;
     final isTablet = screenWidth >= 640 && screenWidth < 960;
+    final isMobile = screenWidth < 640;
     final cacheBuster = DateTime.now().millisecondsSinceEpoch;
 
     final bgColor = isDark ? const Color(0xFF000000) : const Color(0xFFF2F8FE);
@@ -139,16 +140,19 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             scrolledUnderElevation: 2,
             backgroundColor: (isDark ? const Color(0xFF000000) : Colors.white)
                 .withValues(alpha: 0.94),
-            toolbarHeight: 68,
-            titleSpacing: 16,
-            title: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: PulseOpsLogo(
-                size: 32,
-                showText: true,
-                isDark: isDark,
-                subtitle: screenWidth >= 640 ? null : '',
+            toolbarHeight: 64,
+            titleSpacing: isMobile ? 8 : 16,
+            title: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: isMobile ? 130 : 220),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: PulseOpsLogo(
+                  size: isMobile ? 26 : 32,
+                  showText: true,
+                  isDark: isDark,
+                  subtitle: screenWidth >= 640 ? null : '',
+                ),
               ),
             ),
             actions: [
@@ -248,8 +252,8 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   style: FilledButton.styleFrom(
                     backgroundColor: primaryBtnBg,
                     foregroundColor: primaryBtnFg,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isMobile ? 10 : 16,
                       vertical: 9,
                     ),
                     shape: RoundedRectangleBorder(
@@ -259,7 +263,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   onPressed: () => context.go('/dashboard'),
                   icon: const Icon(LucideIcons.layoutDashboard, size: 16),
                   label: Text(
-                    isAr ? 'فتح التطبيق' : 'Open App',
+                    isAr ? 'التطبيق' : 'App',
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
@@ -267,33 +271,35 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   ),
                 ),
               ] else ...[
-                TextButton(
-                  onPressed: () => context.go('/login'),
-                  child: Text(
-                    isAr ? 'تسجيل الدخول' : 'Sign In',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13,
-                      color: textColor,
+                if (!isMobile) ...[
+                  TextButton(
+                    onPressed: () => context.go('/login'),
+                    child: Text(
+                      isAr ? 'تسجيل الدخول' : 'Sign In',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                        color: textColor,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 6),
+                  const SizedBox(width: 6),
+                ],
                 FilledButton(
                   style: FilledButton.styleFrom(
                     backgroundColor: primaryBtnBg,
                     foregroundColor: primaryBtnFg,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isMobile ? 12 : 18,
                       vertical: 9,
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
-                  onPressed: () => context.go('/register'),
+                  onPressed: () => context.go('/login'),
                   child: Text(
-                    isAr ? 'ابدأ مجاناً' : 'Get Started',
+                    isAr ? 'دخول' : 'Sign In',
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
@@ -301,7 +307,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   ),
                 ),
               ],
-              const SizedBox(width: 14),
+              SizedBox(width: isMobile ? 8 : 14),
             ],
           ),
 
@@ -1471,7 +1477,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               ),
               _buildMicroFeature(
                 isAr ? 'استشارة أونلاين' : 'Online Consult',
-                LucideIcons.video,
+                LucideIcons.messageSquare,
                 AppColors.cyan,
                 textColor,
               ),

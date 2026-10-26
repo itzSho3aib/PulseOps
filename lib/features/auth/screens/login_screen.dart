@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/services/biometric_auth_service.dart';
+import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/pulseops_logo.dart';
 import '../providers/auth_provider.dart';
 import '../../../core/services/update_service.dart';
@@ -295,25 +297,43 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final isAr = ref.watch(isArabicProvider);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final authState = ref.watch(authProvider);
 
+    final cardBg = isDark ? const Color(0xFF0D0D0D) : Colors.white;
+    final cardBorder = isDark ? Colors.white12 : const Color(0xFFE2E8F0);
+    final inputBg = isDark ? const Color(0xFF141414) : const Color(0xFFF8FAFC);
+    final inputBorder = isDark ? Colors.white12 : const Color(0xFFE2E8F0);
+    final titleColor = isDark ? Colors.white : const Color(0xFF0B2848);
+    final subtitleColor = isDark ? const Color(0xFF94A3B8) : const Color(0xFF6B7F96);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFE8F6FA),
+      backgroundColor: isDark ? const Color(0xFF000000) : const Color(0xFFE8F6FA),
       body: Stack(
         children: [
           // Background Gradient and Soft Ambient Cross
           Positioned.fill(
             child: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Color(0xFFE8F6FA),
-                    Color(0xFFD8F1F7),
-                    Color(0xFFF2F9FB),
-                  ],
-                ),
+              decoration: BoxDecoration(
+                gradient: isDark
+                    ? const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Color(0xFF000000),
+                          Color(0xFF050505),
+                          Color(0xFF000000),
+                        ],
+                      )
+                    : const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Color(0xFFE8F6FA),
+                          Color(0xFFD8F1F7),
+                          Color(0xFFF2F9FB),
+                        ],
+                      ),
               ),
             ),
           ),
@@ -381,43 +401,75 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                       ),
 
-                      // Language Switcher Pill Button
-                      InkWell(
-                        onTap: () =>
-                            ref.read(localeProvider.notifier).toggleLanguage(),
-                        borderRadius: BorderRadius.circular(999),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.85),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          // Theme Switcher Button
+                          InkWell(
+                            onTap: () {
+                              HapticFeedback.lightImpact();
+                              ref.read(themeModeProvider.notifier).toggleTheme();
+                            },
                             borderRadius: BorderRadius.circular(999),
-                            border: Border.all(
-                              color: const Color(0xFFCBD5E1).withValues(alpha: 0.6),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                isAr ? 'English' : 'العربية',
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFF0B2848),
+                            child: Container(
+                              padding: const EdgeInsets.all(9),
+                              decoration: BoxDecoration(
+                                color: isDark ? const Color(0xFF141414) : Colors.white.withValues(alpha: 0.85),
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: isDark ? Colors.white12 : const Color(0xFFCBD5E1).withValues(alpha: 0.6),
                                 ),
                               ),
-                              const SizedBox(width: 6),
-                              const Icon(
-                                LucideIcons.globe,
-                                size: 15,
-                                color: Color(0xFF0B2848),
+                              child: Icon(
+                                isDark ? LucideIcons.sun : LucideIcons.moon,
+                                size: 16,
+                                color: isDark ? const Color(0xFFFCD34D) : AppColors.teal,
                               ),
-                            ],
+                            ),
                           ),
-                        ),
+                          const SizedBox(width: 8),
+
+                          // Language Switcher Pill Button
+                          InkWell(
+                            onTap: () {
+                              HapticFeedback.lightImpact();
+                              ref.read(localeProvider.notifier).toggleLanguage();
+                            },
+                            borderRadius: BorderRadius.circular(999),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isDark ? const Color(0xFF141414) : Colors.white.withValues(alpha: 0.85),
+                                borderRadius: BorderRadius.circular(999),
+                                border: Border.all(
+                                  color: isDark ? Colors.white12 : const Color(0xFFCBD5E1).withValues(alpha: 0.6),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    isAr ? 'English' : 'العربية',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.bold,
+                                      color: isDark ? Colors.white : const Color(0xFF0B2848),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Icon(
+                                    LucideIcons.globe,
+                                    size: 15,
+                                    color: isDark ? Colors.white : const Color(0xFF0B2848),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -436,24 +488,25 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             const SizedBox(height: 8),
 
                             // Official Centered PulseOps Brand Logo
-                            const PulseOpsLogo(
+                            PulseOpsLogo(
                               size: 40,
                               isStacked: true,
                               showText: true,
+                              isDark: isDark,
                             ),
 
                             const SizedBox(height: 28),
 
-                            // Main White Floating Card
+                            // Main Floating Card (Light / OLED Dark)
                             Container(
                               padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: cardBg,
                                 borderRadius: BorderRadius.circular(28),
+                                border: Border.all(color: cardBorder, width: 1),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xFF0B2848)
-                                        .withValues(alpha: 0.07),
+                                    color: isDark ? Colors.black.withOpacity(0.5) : const Color(0xFF0B2848).withValues(alpha: 0.07),
                                     blurRadius: 36,
                                     offset: const Offset(0, 14),
                                   ),
@@ -468,10 +521,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     Text(
                                       isAr ? 'مرحبًا بعودتك' : 'Welcome back',
                                       textAlign: TextAlign.center,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 25,
                                         fontWeight: FontWeight.w700,
-                                        color: Color(0xFF0B2848),
+                                        color: titleColor,
                                         letterSpacing: -0.4,
                                       ),
                                     ),
@@ -481,9 +534,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                           ? 'سجّل الدخول للمتابعة بأمان'
                                           : 'Sign in securely to continue',
                                       textAlign: TextAlign.center,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 13,
-                                        color: Color(0xFF6B7F96),
+                                        color: subtitleColor,
                                       ),
                                     ),
 
@@ -528,17 +581,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     // Email, Phone, or National ID Field
                                     Container(
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFF8FAFC),
+                                        color: inputBg,
                                         borderRadius: BorderRadius.circular(14),
-                                        border: Border.all(
-                                          color: const Color(0xFFE2E8F0),
-                                        ),
+                                        border: Border.all(color: inputBorder),
                                       ),
                                       child: TextFormField(
                                         controller: _identifierController,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 14,
-                                          color: Color(0xFF0B2848),
+                                          color: titleColor,
                                         ),
                                         keyboardType:
                                             TextInputType.emailAddress,
@@ -579,18 +630,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     // Password Field with Eye and Face ID / Biometrics
                                     Container(
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFF8FAFC),
+                                        color: inputBg,
                                         borderRadius: BorderRadius.circular(14),
-                                        border: Border.all(
-                                          color: const Color(0xFFE2E8F0),
-                                        ),
+                                        border: Border.all(color: inputBorder),
                                       ),
                                       child: TextFormField(
                                         controller: _passwordController,
                                         obscureText: _obscurePassword,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 14,
-                                          color: Color(0xFF0B2848),
+                                          color: titleColor,
                                         ),
                                         decoration: InputDecoration(
                                           hintText: isAr ? 'كلمة المرور' : 'Password',
@@ -622,10 +671,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                                 tooltip: isAr
                                                     ? 'المصادقة بالبصمة أو الوجه'
                                                     : 'Face ID / Biometric login',
-                                                icon: const Icon(
+                                                icon: Icon(
                                                   LucideIcons.scanFace,
                                                   size: 20,
-                                                  color: Color(0xFF0B2848),
+                                                  color: isDark ? AppColors.teal : const Color(0xFF0B2848),
                                                 ),
                                                 onPressed:
                                                     _handleBiometricLogin,
@@ -690,10 +739,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                                 isAr
                                                     ? 'تذكرني'
                                                     : 'Remember me',
-                                                style: const TextStyle(
+                                                style: TextStyle(
                                                   fontSize: 12.5,
                                                   fontWeight: FontWeight.w600,
-                                                  color: Color(0xFF2C3E50),
+                                                  color: isDark ? Colors.white70 : const Color(0xFF2C3E50),
                                                 ),
                                               ),
                                             ),
@@ -815,6 +864,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       children: [
                                         Expanded(
                                           child: _buildSocialBtn(
+                                            isDark: isDark,
                                             onTap: () => _showSocialNotice(
                                                 'Google', isAr),
                                             icon: Container(
@@ -846,12 +896,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         const SizedBox(width: 12),
                                         Expanded(
                                           child: _buildSocialBtn(
+                                            isDark: isDark,
                                             onTap: () => _showSocialNotice(
                                                 'Apple', isAr),
-                                            icon: const Icon(
+                                            icon: Icon(
                                               LucideIcons.apple,
                                               size: 20,
-                                              color: Colors.black,
+                                              color: isDark ? Colors.white : Colors.black,
                                             ),
                                             label: isAr
                                                 ? 'Apple'
@@ -959,6 +1010,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     required VoidCallback onTap,
     required Widget icon,
     required String label,
+    bool isDark = false,
   }) {
     return InkWell(
       onTap: onTap,
@@ -966,9 +1018,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: isDark ? const Color(0xFF141414) : Colors.white,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
+          border: Border.all(color: isDark ? Colors.white12 : const Color(0xFFE2E8F0)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -977,10 +1029,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             const SizedBox(width: 8),
             Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF334155),
+                color: isDark ? Colors.white70 : const Color(0xFF334155),
                 height: 1.2,
               ),
             ),
