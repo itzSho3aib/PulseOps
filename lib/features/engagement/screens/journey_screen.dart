@@ -341,7 +341,7 @@ class _JourneyBody extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
@@ -531,7 +531,7 @@ class _JourneyBody extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
               color:
-                  isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                  isDark ? const Color(0xFF0D0D0D) : const Color(0xFFF1F5F9),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
                 color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
@@ -596,7 +596,7 @@ class _JourneyBody extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
               color:
-                  isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
+                  isDark ? const Color(0xFF0D0D0D) : const Color(0xFFF8FAFC),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
                 color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
@@ -713,7 +713,7 @@ class _JourneyBody extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),

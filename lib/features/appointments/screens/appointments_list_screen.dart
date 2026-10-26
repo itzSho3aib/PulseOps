@@ -218,7 +218,9 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
         if (isPatient) ...[
           const SizedBox(width: 8),
           Image.asset(
-            'assets/images/hospital_illustration_transparent.png',
+            isDark
+                ? 'assets/images/hospital_illustration_dark.png'
+                : 'assets/images/hospital_illustration_transparent.png',
             height: 56,
             fit: BoxFit.contain,
             errorBuilder: (context, error, stackTrace) =>
@@ -254,7 +256,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
     return Container(
       height: 46,
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
           color: isDark ? Colors.white12 : const Color(0xFFE6F2FB),
@@ -944,7 +946,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                color: isDark ? const Color(0xFF141414) : const Color(0xFFF1F5F9),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -1035,7 +1037,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             margin: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E293B) : const Color(0xFFFEF2F2),
+              color: isDark ? const Color(0xFF1F1212) : const Color(0xFFFEF2F2),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
                 color: const Color(0xFFEF4444).withOpacity(0.3),
@@ -1167,7 +1169,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isSelected

@@ -427,7 +427,7 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF1E293B) : Colors.white,
+                    color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(
                       color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
@@ -676,7 +676,7 @@ class _ChatBubble extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: message.isTriageWarning
                           ? const Color(0xFFFEF2F2)
-                          : (isDark ? const Color(0xFF1E293B) : Colors.white),
+                          : (isDark ? const Color(0xFF0D0D0D) : Colors.white),
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(isAr ? 18 : 4),
                         topRight: Radius.circular(isAr ? 4 : 18),
@@ -980,7 +980,7 @@ class _QuickSuggestionsCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),

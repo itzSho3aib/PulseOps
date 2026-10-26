@@ -930,7 +930,7 @@ _RemainingTimeInfo _remainingTimeInfo(
   if (status == 'cancelled' || status == 'completed' || status == 'no_show') {
     return _RemainingTimeInfo(
       label: isAr ? 'منتهي' : 'Ended',
-      background: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+      background: isDark ? const Color(0xFF141414) : const Color(0xFFF1F5F9),
       border: isDark ? Colors.white12 : const Color(0xFFCBD5E1),
       foreground: isDark ? Colors.white60 : const Color(0xFF64748B),
       icon: LucideIcons.checkCircle,
@@ -1259,7 +1259,7 @@ class PatientRefLiveQueueCard extends StatelessWidget {
           : 'Scan your QR pass on arrival';
       accent = const Color(0xFF00B4D8);
       badgeBackground = isDark
-          ? const Color(0xFF1E293B)
+          ? const Color(0xFF141414)
           : const Color(0xFFF1F5F9);
       badgeBorder = isDark ? Colors.white12 : const Color(0xFFCBD5E1);
       badgeIcon = LucideIcons.clock;
@@ -1943,7 +1943,7 @@ class _StepItem extends StatelessWidget {
           width: 22,
           height: 22,
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+            color: isDark ? const Color(0xFF141414) : const Color(0xFFF1F5F9),
             shape: BoxShape.circle,
           ),
           child: Icon(
