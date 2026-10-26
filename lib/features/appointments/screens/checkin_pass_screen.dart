@@ -116,8 +116,8 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
         : (barcode?.patientIdentifier ?? 'A-1024');
 
     final validUntilTime = appt != null
-        ? DateFormat('hh:mm a').format(appt.dateTime.add(const Duration(minutes: 45)))
-        : '10:45 AM';
+        ? DateFormat('hh:mm a', isAr ? 'ar' : 'en').format(appt.dateTime.add(const Duration(minutes: 45)))
+        : (isAr ? '١٠:٤٥ ص' : '10:45 AM');
 
     final minutesLeft = appt != null
         ? appt.dateTime.add(const Duration(minutes: 45)).difference(DateTime.now()).inMinutes
@@ -390,7 +390,7 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                         children: [
                           _MetaItem(
                             icon: LucideIcons.calendar,
-                            label: DateFormat('MMM dd, hh:mm a').format(appt.dateTime),
+                            label: DateFormat('MMM dd, hh:mm a', isAr ? 'ar' : 'en').format(appt.dateTime),
                             isDark: isDark,
                           ),
                           _MetaItem(

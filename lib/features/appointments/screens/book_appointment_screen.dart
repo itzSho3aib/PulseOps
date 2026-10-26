@@ -11,6 +11,7 @@ import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/pulse_badge.dart';
 import '../../../core/widgets/pulse_button.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
+import '../../../core/widgets/pulse_shimmer.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../models/appointment_model.dart';
 import '../models/hospital_model.dart';
@@ -842,9 +843,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                 const SizedBox(height: 14),
               ],
               if (state.hospitals.isEmpty && state.isCatalogLoading)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 80),
-                  child: Center(child: CircularProgressIndicator()),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: PulseShimmer.list(count: 3, itemHeight: 90, padding: EdgeInsets.zero),
                 )
               else if (state.hospitals.isEmpty)
                 _emptyCatalog(isAr, muted)

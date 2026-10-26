@@ -93,7 +93,7 @@ class NotificationLocalizer {
           return const LocalizedNotification(
             title: 'تم إلغاء الموعد',
             body:
-                'تم إلغاء الموعد، واسترداد المبلغ إلى بطاقتك قيد التنفيذ لدى Stripe وقد يستغرق عدة أيام عمل.',
+                'تم إلغاء الموعد، واسترداد المبلغ إلى بطاقتك قيد التنفيذ وقد يستغرق عدة أيام عمل بحسب البنك.',
           );
         }
         return LocalizedNotification(

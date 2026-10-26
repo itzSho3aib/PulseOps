@@ -64,7 +64,7 @@ class PatientBarcodeCard extends ConsumerWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.indigo.withAlpha(45)),
+                border: Border.all(color: AppColors.teal.withAlpha(45)),
               ),
               child: BarcodeWidget(
                 barcode: Barcode.qrCode(),
@@ -74,7 +74,7 @@ class PatientBarcodeCard extends ConsumerWidget {
                 height: 50,
                 errorBuilder: (context, error) => const Icon(
                   LucideIcons.qrCode,
-                  color: AppColors.indigo,
+                  color: AppColors.teal,
                   size: 26,
                 ),
               ),
@@ -104,7 +104,7 @@ class PatientBarcodeCard extends ConsumerWidget {
             IconButton(
               tooltip: isAr ? 'عرض رمز QR' : 'Show QR pass',
               onPressed: () => _showQr(context, value),
-              icon: const Icon(LucideIcons.maximize2, color: AppColors.indigo),
+              icon: const Icon(LucideIcons.maximize2, color: AppColors.teal),
             ),
           ],
         ),

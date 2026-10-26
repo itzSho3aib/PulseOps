@@ -142,12 +142,12 @@ class _BarcodeCheckInSheetState extends ConsumerState<BarcodeCheckInSheet> {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: AppColors.indigo.withAlpha(24),
+                      color: AppColors.teal.withAlpha(24),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
                       LucideIcons.scanLine,
-                      color: AppColors.indigo,
+                      color: AppColors.teal,
                     ),
                   ),
                   const SizedBox(width: 12),

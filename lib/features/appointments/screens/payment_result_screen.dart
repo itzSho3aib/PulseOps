@@ -112,8 +112,8 @@ class _PaymentResultScreenState extends ConsumerState<PaymentResultScreen> {
       color = AppColors.electricCyan;
       title = isAr ? 'جاري تأكيد الدفع' : 'Confirming payment';
       message = isAr
-          ? 'نتحقق من عملية الدفع مع Stripe. لحظات من فضلك.'
-          : 'We are verifying the payment with Stripe. One moment please.';
+          ? 'نتحقق من عملية الدفع الإلكتروني. لحظات من فضلك.'
+          : 'We are verifying your online payment. One moment please.';
     } else {
       icon = LucideIcons.clock;
       color = AppColors.amber;

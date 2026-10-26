@@ -448,7 +448,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                           isAr ? 'دفع إلكتروني آمن' : 'Flexible Payments',
                           isAr
                               ? 'سدد بالبطاقات، ميزة، المحافظ الإلكترونية، أو فوري'
-                              : 'Pay with Cards, Meeza, Wallets, or Fawry',
+                        : 'Pay with Bank Cards, Meeza, E-Wallets, or Reception',
                           LucideIcons.creditCard,
                           AppColors.indigo,
                           textColor,
@@ -1003,8 +1003,8 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                             ? 'ما هي طرق الدفع المتاحة لحجز المواعيد والاستشارات؟'
                             : 'What payment methods can I use for visits and consultations?',
                         answer: isAr
-                            ? 'يمكنك الدفع بجميع الوسائل المعتمدة في مصر، بما يشمل البطاقات البنكية، بطاقة ميزة، المحافظ الإلكترونية للهواتف (مثل فودافون كاش وغيرها)، إنستا باي، أو عبر منافذ فوري، كما يتوفر خيار السداد عند شباك الاستقبال بالعيادة.'
-                            : 'You can pay using major debit/credit cards, Meeza, mobile wallets (like Vodafone Cash), InstaPay, or cash outlets like Fawry, as well as paying directly at clinic reception.',
+                          ? 'يمكنك الدفع عبر الوسائل الـ 4 المعتمدة: البطاقات البنكية، بطاقة ميزة، المحافظ الإلكترونية (فودافون كاش وغيرها)، رصيد محفظة التطبيق، أو عند شباك الاستقبال بالعيادة.'
+                          : 'You can pay using our 4 approved methods: Bank Cards, Meeza, Mobile Wallets (Vodafone Cash, etc.), In-App Wallet balance, or directly at clinic reception.',
                         isDark: isDark,
                         cardBg: cardBg,
                         textColor: textColor,
@@ -1644,7 +1644,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 'تذكرة حضور رقمية مع رمز QR لتأكيد وصولك وتجنب الوقوف في طوابير الاستقبال',
                 'تتبع دورك مباشرة من هاتفك واستقبال تنبيهات هاتفية قبل موعد دخولك للعيادة',
                 'استشارات طبية أونلاين صوتاً وكتابة واستلام الروشتات الرقمية وتقارير الزيارة فوراً',
-                'خيارات دفع إلكتروني مرنة وآمنة عبر البطاقات، ميزة، المحافظ، أو فوري مع استرداد سلس',
+                'خيارات سداد معتمدة عبر البطاقات، ميزة، المحافظ الإلكترونية، محفظة التطبيق، أو عند الاستقبال',
               ]
             : [
                 'Book doctor visits in seconds with full department and schedule availability',
