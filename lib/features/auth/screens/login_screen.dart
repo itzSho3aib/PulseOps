@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../core/localization/locale_provider.dart';
+import '../../../core/services/biometric_auth_service.dart';
 import '../../../core/widgets/pulseops_logo.dart';
 import '../providers/auth_provider.dart';
 import '../../../core/services/update_service.dart';
@@ -66,6 +68,28 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _handleBiometricLogin() async {
     final isAr = ref.read(isArabicProvider);
+    HapticFeedback.lightImpact();
+
+    // Check device biometric capability first
+    final isSupported = await BiometricAuthService.instance.isDeviceSupported();
+    if (isSupported) {
+      final authenticated = await BiometricAuthService.instance.authenticate(
+        reasonAr: 'يرجى تأكيد بصمة الإصبع أو الوجه لتسجيل الدخول إلى PulseOps',
+        reasonEn: 'Please verify your fingerprint or face to sign in to PulseOps',
+        isArabic: isAr,
+      );
+
+      if (authenticated && mounted) {
+        final success = await ref.read(authProvider.notifier).loginWithBiometrics();
+        if (success && mounted) {
+          context.go('/dashboard');
+        }
+        return;
+      }
+    }
+
+    // Fallback interactive confirmation sheet
+    if (!mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(

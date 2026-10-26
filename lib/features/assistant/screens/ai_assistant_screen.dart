@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -474,18 +475,33 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                           ),
                         ),
                       ),
-                      IconButton(
-                        onPressed: () => _toggleListening(isAr),
-                        icon: Icon(
-                          _isListening ? LucideIcons.micOff : LucideIcons.mic,
-                          size: 19,
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
                           color: _isListening
-                              ? const Color(0xFFEF4444)
-                              : const Color(0xFF0096C7),
+                              ? const Color(0xFFEF4444).withAlpha(30)
+                              : Colors.transparent,
+                          border: _isListening
+                              ? Border.all(color: const Color(0xFFEF4444), width: 1.5)
+                              : null,
                         ),
-                        tooltip: isAr ? 'الإدخال الصوتي' : 'Voice input',
-                        constraints: const BoxConstraints(),
-                        padding: const EdgeInsets.all(6),
+                        child: IconButton(
+                          onPressed: () {
+                            HapticFeedback.lightImpact();
+                            _toggleListening(isAr);
+                          },
+                          icon: Icon(
+                            _isListening ? LucideIcons.micOff : LucideIcons.mic,
+                            size: 19,
+                            color: _isListening
+                                ? const Color(0xFFEF4444)
+                                : AppColors.teal,
+                          ),
+                          tooltip: isAr ? 'الإدخال الصوتي' : 'Voice input',
+                          constraints: const BoxConstraints(),
+                          padding: const EdgeInsets.all(7),
+                        ),
                       ),
                       const SizedBox(width: 4),
                       Container(
@@ -825,31 +841,75 @@ class _ChatBubble extends StatelessWidget {
                 const SizedBox(height: 14),
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
+                    horizontal: 14,
+                    vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.cyan.withAlpha(25),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: AppColors.cyan.withAlpha(60)),
+                    color: isDark ? const Color(0xFF141414) : const Color(0xFFF0FDF4),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: AppColors.teal.withAlpha(isDark ? 80 : 120),
+                      width: 1.2,
+                    ),
                   ),
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
-                        LucideIcons.stethoscope,
-                        size: 16,
-                        color: AppColors.cyanLight,
+                      Container(
+                        padding: const EdgeInsets.all(7),
+                        decoration: BoxDecoration(
+                          color: AppColors.teal.withAlpha(28),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Icon(
+                          LucideIcons.stethoscope,
+                          size: 18,
+                          color: AppColors.teal,
+                        ),
                       ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          '${isAr ? "العيادة المقترحة لحالتك:" : "Recommended Clinic:"} ${message.recommendedDepartment}',
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.cyanLight,
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              isAr ? "العيادة المقترحة لحالتك" : "Recommended Clinic",
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: isDark ? Colors.white60 : const Color(0xFF64748B),
+                              ),
+                            ),
+                            Text(
+                              message.recommendedDepartment!,
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w700,
+                                color: isDark ? Colors.white : const Color(0xFF0F172A),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      FilledButton.icon(
+                        onPressed: () {
+                          HapticFeedback.lightImpact();
+                          context.push('/book', extra: {
+                            'department': message.recommendedDepartment,
+                          });
+                        },
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.teal,
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
                           ),
+                        ),
+                        icon: const Icon(LucideIcons.calendarPlus, size: 14),
+                        label: Text(
+                          isAr ? 'احجز الآن' : 'Book Now',
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                         ),
                       ),
                     ],

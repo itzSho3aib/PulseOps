@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:screen_brightness/screen_brightness.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/locale_provider.dart';
@@ -26,6 +27,37 @@ class CheckInPassScreen extends ConsumerStatefulWidget {
 }
 
 class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
+  double? _previousBrightness;
+
+  @override
+  void initState() {
+    super.initState();
+    _maximizeBrightnessForScanner();
+  }
+
+  Future<void> _maximizeBrightnessForScanner() async {
+    try {
+      _previousBrightness = await ScreenBrightness.instance.application;
+      await ScreenBrightness.instance.setApplicationScreenBrightness(1.0);
+    } catch (_) {
+      // Ignored if platform does not support hardware brightness
+    }
+  }
+
+  @override
+  void dispose() {
+    try {
+      if (_previousBrightness != null) {
+        ScreenBrightness.instance.setApplicationScreenBrightness(_previousBrightness!);
+      } else {
+        ScreenBrightness.instance.resetApplicationScreenBrightness();
+      }
+    } catch (_) {
+      // Ignored
+    }
+    super.dispose();
+  }
+
   Future<void> _handleCancel(AppointmentModel appt) async {
     final isAr = ref.read(isArabicProvider);
     final paidAmount = appt.isPaid ? (appt.paymentAmount ?? appt.fee) : 0.0;
