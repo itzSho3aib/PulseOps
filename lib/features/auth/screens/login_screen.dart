@@ -172,106 +172,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
-  void _showEmergencyDialog(bool isAr) {
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFEE2E2),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Icon(
-                LucideIcons.phoneCall,
-                color: Color(0xFFEF4444),
-                size: 20,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Text(
-              isAr ? 'طوارئ المستشفى' : 'Emergency Assistance',
-              style: const TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 16,
-                color: Color(0xFF0B2848),
-              ),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              isAr
-                  ? 'إذا كنت في حالة طارئة، يرجى التوجه فوراً لأقرب قسم طوارئ أو الاتصال برقم الإسعاف المباشر.'
-                  : 'If you are experiencing a life-threatening medical emergency, call ambulance immediately.',
-              style: const TextStyle(fontSize: 13, height: 1.5),
-            ),
-            const SizedBox(height: 18),
-            _buildContactRow(
-              isAr ? 'هيئة الإسعاف المصرية' : 'Egyptian Ambulance Service',
-              '123',
-            ),
-            const SizedBox(height: 10),
-            _buildContactRow(
-              isAr ? 'طوارئ مستشفى الشفاء' : 'Hospital Emergency ER',
-              '19000',
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(isAr ? 'إغلاق' : 'Close'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildContactRow(String title, String phone) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F9),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 12.5,
-              color: Color(0xFF0B2848),
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFEE2E2),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              phone,
-              style: const TextStyle(
-                fontWeight: FontWeight.w700,
-                color: Color(0xFFEF4444),
-                fontSize: 13,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   void _showSocialNotice(String provider, bool isAr) {
     showDialog<void>(
       context: context,
@@ -365,7 +265,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     children: [
                       // Emergency Pill Button
                       InkWell(
-                        onTap: () => _showEmergencyDialog(isAr),
+                        onTap: () => context.push('/emergency'),
                         borderRadius: BorderRadius.circular(999),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
@@ -381,16 +281,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
-                            children: const [
-                              Icon(
+                            children: [
+                              const Icon(
                                 LucideIcons.phoneCall,
                                 size: 14,
                                 color: Color(0xFFE05353),
                               ),
-                              SizedBox(width: 6),
+                              const SizedBox(width: 6),
                               Text(
-                                'Emergency',
-                                style: TextStyle(
+                                isAr ? 'طوارئ 123' : 'Emergency',
+                                style: const TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w700,
                                   color: Color(0xFFE05353),

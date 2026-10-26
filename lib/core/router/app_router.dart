@@ -1,4 +1,5 @@
 import '../../features/appointments/screens/checkin_pass_screen.dart';
+import '../../features/emergency/screens/emergency_sos_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -98,7 +99,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           path == '/register' ||
           path == '/verify-email' ||
           path == '/verify-sms' ||
-          path == '/forgot-password';
+          path == '/forgot-password' ||
+          path == '/emergency';
 
       if (!auth.isAuthenticated) {
         if (isPublic) return null;
@@ -121,6 +123,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           context: context,
           state: state,
           child: const LandingScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/emergency',
+        pageBuilder: (context, state) => _buildFluidTransitionPage(
+          context: context,
+          state: state,
+          child: const EmergencySosScreen(),
         ),
       ),
       GoRoute(

@@ -9,6 +9,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/localization/locale_provider.dart';
+import '../../../core/services/medical_pass_pdf_service.dart';
 import '../../../core/widgets/pulse_button.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../engagement/providers/engagement_providers.dart';
@@ -1502,6 +1503,27 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                                   size: 15,
                                 ),
                               ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+
+                        // Button 3: [ 🖨️ Print PDF Pass ]
+                        Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: const Color(0xFF0FA3A3).withOpacity(0.35),
+                              width: 1.2,
+                            ),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: IconButton(
+                            icon: const Icon(LucideIcons.printer, size: 18),
+                            color: const Color(0xFF0FA3A3),
+                            tooltip: isAr ? 'طباعة / تصدير PDF' : 'Print PDF',
+                            onPressed: () => MedicalPassPdfService.instance.exportAndPrintPass(
+                              appointment: apt,
+                              isArabic: isAr,
                             ),
                           ),
                         ),
