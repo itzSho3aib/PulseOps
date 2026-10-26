@@ -303,7 +303,7 @@ class _StatCard extends StatelessWidget {
           vertical: verticalPadding,
         ),
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF10223D) : Colors.white,
+          color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
           borderRadius: BorderRadius.circular(radius),
           border: Border.all(
             color: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
@@ -433,7 +433,7 @@ class _PatientRefUpcomingAppointmentState
       width: double.infinity,
       padding: EdgeInsets.all(widget.isMobile ? 12 : 16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF10223D) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: borderColor, width: 1),
         boxShadow: [
@@ -1272,7 +1272,7 @@ class PatientRefLiveQueueCard extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF10223D) : Colors.white,
+          color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
             color: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
@@ -1489,7 +1489,7 @@ class _LiveQueueShell extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF10223D) : Colors.white,
+          color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
             color: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
@@ -1717,7 +1717,7 @@ class PatientRefJourneyTodayCard extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF10223D) : Colors.white,
+                color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
                 borderRadius: BorderRadius.circular(15),
                 border: Border.all(
                   color: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
@@ -1815,7 +1815,7 @@ class _JourneyMessageCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF10223D) : Colors.white,
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
           color: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
@@ -2058,7 +2058,7 @@ class PatientRefQuickActions extends StatelessWidget {
             icon: LucideIcons.users,
             iconBg: const Color(0xFFE0F7FA),
             iconColor: const Color(0xFF00B4D8),
-            cardBg: isDark ? const Color(0xFF10223D) : Colors.white,
+            cardBg: isDark ? const Color(0xFF0D0D0D) : Colors.white,
             borderColor: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
             label: isAr ? 'مواعيدي' : 'My\nappointments',
             onTap: () => context.push('/appointments'),
@@ -2074,7 +2074,7 @@ class PatientRefQuickActions extends StatelessWidget {
             icon: LucideIcons.messagesSquare,
             iconBg: const Color(0xFFE0F7FA),
             iconColor: const Color(0xFF00B4D8),
-            cardBg: isDark ? const Color(0xFF10223D) : Colors.white,
+            cardBg: isDark ? const Color(0xFF0D0D0D) : Colors.white,
             borderColor: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
             label: isAr ? 'استشارة أونلاين' : 'Online\nConsultation',
             onTap: () => context.push('/consultations'),

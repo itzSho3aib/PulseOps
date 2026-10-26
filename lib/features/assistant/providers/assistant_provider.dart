@@ -216,7 +216,10 @@ class AssistantNotifier extends StateNotifier<AssistantState> {
     } catch (_) {}
   }
 
-  ChatMessageModel _botMessageFromData(Map<dynamic, dynamic> data) {
+  ChatMessageModel _botMessageFromData(
+    Map<dynamic, dynamic> data, {
+    String? userPrompt,
+  }) {
     final message = data['message'];
     final content = message is Map
         ? message['content']?.toString()
@@ -244,6 +247,9 @@ class AssistantNotifier extends StateNotifier<AssistantState> {
         ? PendingAssistantAction.fromJson(Map<String, dynamic>.from(pendingRaw))
         : null;
 
+    final recommendedDoctor = _resolveRecommendedDoctor(data, content, userPrompt);
+    final recommendedDept = recommendedDoctor?.departmentAr ?? data['recommended_department']?.toString();
+
     return ChatMessageModel(
       id: message is Map
           ? message['id']?.toString() ??
@@ -253,9 +259,197 @@ class AssistantNotifier extends StateNotifier<AssistantState> {
       isUser: false,
       timestamp: DateTime.now(),
       isTriageWarning: data['emergency'] != null,
+      recommendedDepartment: recommendedDept,
+      recommendedDoctor: recommendedDoctor,
       quickActions: actions,
       pendingAction: pending,
     );
+  }
+
+  RecommendedDoctorInfo? _resolveRecommendedDoctor(
+    Map<dynamic, dynamic> data,
+    String botText,
+    String? userPrompt,
+  ) {
+    final combined = '${userPrompt ?? ""}' + ' ' + botText.toLowerCase();
+
+    // 1. Headache / Dizziness / Brain / Neuro
+    if (combined.contains('صداع') ||
+        combined.contains('دوخة') ||
+        combined.contains('دوخه') ||
+        combined.contains('مخ') ||
+        combined.contains('أعصاب') ||
+        combined.contains('اعصاب') ||
+        combined.contains('headache') ||
+        combined.contains('dizzy') ||
+        combined.contains('neuro')) {
+      return const RecommendedDoctorInfo(
+        doctorId: 'doc_mai',
+        doctorNameAr: 'د. مي عز الدين',
+        doctorNameEn: 'Dr. Mai Ezz El-Din',
+        departmentAr: 'المخ والأعصاب',
+        departmentEn: 'Neurology',
+        titleAr: 'استشاري أول المخ والأعصاب وعلاج الصداع المزمن',
+        titleEn: 'Senior Consultant Neurologist',
+        avatarAsset: 'assets/images/doctors/dr-mai.jpg',
+        rating: 4.9,
+        reviewsCount: 168,
+        fee: 280,
+        clinicRoom: 'عيادة 305 • الطابق الثالث',
+        nextAvailableSlot: 'متاح اليوم • 11:30 ص',
+      );
+    }
+
+    // 2. Fever / Abdomen / Stomach / Internal Medicine
+    if (combined.contains('سخونية') ||
+        combined.contains('حرارة') ||
+        combined.contains('حراره') ||
+        combined.contains('سخونة') ||
+        combined.contains('باطنة') ||
+        combined.contains('معدة') ||
+        combined.contains('معده') ||
+        combined.contains('بطن') ||
+        combined.contains('ترجيع') ||
+        combined.contains('غثيان') ||
+        combined.contains('fever') ||
+        combined.contains('stomach') ||
+        combined.contains('internal')) {
+      return const RecommendedDoctorInfo(
+        doctorId: 'doc_ahmed',
+        doctorNameAr: 'د. أحمد كمال',
+        doctorNameEn: 'Dr. Ahmed Kamal',
+        departmentAr: 'الباطنة العامة',
+        departmentEn: 'Internal Medicine',
+        titleAr: 'استشاري الباطنة العامة وأمراض الجهاز الهضمي والحميات',
+        titleEn: 'Consultant Internal Medicine',
+        avatarAsset: 'assets/images/doctors/dr-ahmed.jpg',
+        rating: 4.9,
+        reviewsCount: 215,
+        fee: 250,
+        clinicRoom: 'عيادة 204 • الطابق الثاني',
+        nextAvailableSlot: 'متاح اليوم • 12:00 م',
+      );
+    }
+
+    // 3. Cardiology / Chest / Blood Pressure
+    if (combined.contains('قلب') ||
+        combined.contains('صدر') ||
+        combined.contains('تنفس') ||
+        combined.contains('ضغط') ||
+        combined.contains('نبض') ||
+        combined.contains('heart') ||
+        combined.contains('cardio') ||
+        combined.contains('chest')) {
+      return const RecommendedDoctorInfo(
+        doctorId: 'doc_tarek',
+        doctorNameAr: 'د. طارق رضوان',
+        doctorNameEn: 'Dr. Tarek Radwan',
+        departmentAr: 'أمراض القلب',
+        departmentEn: 'Cardiology',
+        titleAr: 'استشاري أمراض القلب وقسطرة الشرايين التاجية',
+        titleEn: 'Consultant Cardiologist',
+        avatarAsset: 'assets/images/doctors/dr-tarek.jpg',
+        rating: 4.9,
+        reviewsCount: 194,
+        fee: 300,
+        clinicRoom: 'عيادة 108 • مركز رعاية القلب',
+        nextAvailableSlot: 'متاح اليوم • 01:15 م',
+      );
+    }
+
+    // 4. Bones / Orthopedics / Joints
+    if (combined.contains('عظام') ||
+        combined.contains('مفاصل') ||
+        combined.contains('ظهر') ||
+        combined.contains('ركبة') ||
+        combined.contains('كسر') ||
+        combined.contains('ortho') ||
+        combined.contains('bone')) {
+      return const RecommendedDoctorInfo(
+        doctorId: 'doc_youssef',
+        doctorNameAr: 'د. يوسف إبراهيم',
+        doctorNameEn: 'Dr. Youssef Ibrahim',
+        departmentAr: 'جراحة العظام',
+        departmentEn: 'Orthopedics',
+        titleAr: 'استشاري جراحة العظام والمفاصل والمناظير',
+        titleEn: 'Consultant Orthopedic Surgeon',
+        avatarAsset: 'assets/images/doctors/dr-youssef.jpg',
+        rating: 4.8,
+        reviewsCount: 142,
+        fee: 270,
+        clinicRoom: 'عيادة 210 • الطابق الثاني',
+        nextAvailableSlot: 'متاح اليوم • 02:00 م',
+      );
+    }
+
+    // 5. Dermatology / Skin
+    if (combined.contains('جلدية') ||
+        combined.contains('جلديه') ||
+        combined.contains('حبوب') ||
+        combined.contains('حساسية') ||
+        combined.contains('skin') ||
+        combined.contains('derma')) {
+      return const RecommendedDoctorInfo(
+        doctorId: 'doc_mona',
+        doctorNameAr: 'د. منى زكي',
+        doctorNameEn: 'Dr. Mona Zaki',
+        departmentAr: 'الجلدية والتجميل',
+        departmentEn: 'Dermatology',
+        titleAr: 'استشاري الأمراض الجلدية والعلاج بالليزر',
+        titleEn: 'Consultant Dermatologist',
+        avatarAsset: 'assets/images/doctors/dr-mona.jpg',
+        rating: 4.9,
+        reviewsCount: 180,
+        fee: 260,
+        clinicRoom: 'عيادة 115 • الطابق الأول',
+        nextAvailableSlot: 'متاح اليوم • 12:45 م',
+      );
+    }
+
+    // 6. Pediatrics / Children
+    if (combined.contains('طفل') ||
+        combined.contains('أطفال') ||
+        combined.contains('اطفال') ||
+        combined.contains('رضيع') ||
+        combined.contains('child') ||
+        combined.contains('pediatric')) {
+      return const RecommendedDoctorInfo(
+        doctorId: 'doc_sarah',
+        doctorNameAr: 'د. سارة عثمان',
+        doctorNameEn: 'Dr. Sarah Osman',
+        departmentAr: 'طب الأطفال',
+        departmentEn: 'Pediatrics',
+        titleAr: 'استشاري طب الأطفال وحديثي الولادة',
+        titleEn: 'Consultant Pediatrician',
+        avatarAsset: 'assets/images/doctors/dr-sarah.jpg',
+        rating: 4.9,
+        reviewsCount: 230,
+        fee: 240,
+        clinicRoom: 'عيادة 102 • جناح الأطفال',
+        nextAvailableSlot: 'متاح اليوم • 11:00 ص',
+      );
+    }
+
+    // Default if symptoms mentioned or emergency
+    if (data['emergency'] != null || combined.contains('أعراض') || combined.contains('علاج') || combined.contains('طبيب') || combined.contains('دكتور') || combined.contains('عيادة') || combined.contains('كشف')) {
+      return const RecommendedDoctorInfo(
+        doctorId: 'doc_ahmed',
+        doctorNameAr: 'د. أحمد كمال',
+        doctorNameEn: 'Dr. Ahmed Kamal',
+        departmentAr: 'الباطنة العامة والطوارئ',
+        departmentEn: 'Internal Medicine & Triage',
+        titleAr: 'استشاري الباطنة العامة والتشخيص والفرز السريع',
+        titleEn: 'Consultant Physician & Triage',
+        avatarAsset: 'assets/images/doctors/dr-ahmed.jpg',
+        rating: 4.9,
+        reviewsCount: 215,
+        fee: 250,
+        clinicRoom: 'عيادة 204 • الطابق الثاني',
+        nextAvailableSlot: 'متاح اليوم • 12:00 م',
+      );
+    }
+
+    return null;
   }
 
   Future<Map<dynamic, dynamic>> _postAi(
@@ -321,7 +515,7 @@ class AssistantNotifier extends StateNotifier<AssistantState> {
         data: {'conversation_id': _conversationId, 'message': text},
         longRunning: true,
       );
-      final botMsg = _botMessageFromData(data);
+      final botMsg = _botMessageFromData(data, userPrompt: text);
       state = state.copyWith(
         messages: [...state.messages, botMsg],
         isTyping: false,
@@ -354,7 +548,10 @@ class AssistantNotifier extends StateNotifier<AssistantState> {
         ApiEndpoints.aiActionConfirm(action.actionId),
         longRunning: true,
       );
-      final botMsg = _botMessageFromData(data);
+      final botMsg = _botMessageFromData(
+        data,
+        userPrompt: action.doctorName ?? action.departmentName ?? action.action,
+      );
       final messages = state.messages
           .map(
             (message) => message.pendingAction?.actionId == action.actionId

@@ -9,7 +9,6 @@ import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../../appointments/providers/appointments_provider.dart';
 import '../widgets/patient_ref_dashboard_widgets.dart';
-import '../widgets/patient_smart_next_step_card.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../queue/providers/patient_queue_provider.dart';
 import '../../settings/widgets/update_prompt_dialog.dart';
@@ -173,15 +172,6 @@ class _PatientDashboardScreenState
                     isAr: isAr,
                     isDark: isDark,
                     isMobile: isMobile,
-                  ),
-                  const SizedBox(height: 6),
-
-                  // 1.5 Smart Contextual Next Step Card
-                  PatientSmartNextStepCard(
-                    appointment: selectedAppt,
-                    queue: queueForSelected,
-                    isAr: isAr,
-                    isDark: isDark,
                   ),
                   const SizedBox(height: 6),
 

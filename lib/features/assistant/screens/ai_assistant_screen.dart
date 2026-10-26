@@ -245,11 +245,10 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
               vertical: 12,
             ),
             decoration: BoxDecoration(
-              color: (isDark ? const Color(0xFF0F172A) : Colors.white)
-                  .withValues(alpha: 0.8),
+              color: isDark ? const Color(0xFF000000) : Colors.white,
               border: Border(
                 bottom: BorderSide(
-                  color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
+                  color: isDark ? const Color(0xFF222222) : const Color(0xFFE2E8F0),
                 ),
               ),
             ),
@@ -345,14 +344,16 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                 ),
                 const SizedBox(width: 4),
                 Image.asset(
-                  'assets/images/ai_robot_avatar.png',
+                  isDark
+                      ? 'assets/images/ai_robot_avatar_dark.png'
+                      : 'assets/images/ai_robot_avatar_light.png',
                   height: 48,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) => Container(
                     width: 42,
                     height: 42,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFE0F2FE),
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF141414) : const Color(0xFFE0F2FE),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -664,21 +665,29 @@ class _ChatBubble extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Sparkle avatar circle
-            Container(
+            // Robot avatar (transparent PNG according to mode)
+            Image.asset(
+              isDark
+                  ? 'assets/images/ai_robot_avatar_dark.png'
+                  : 'assets/images/ai_robot_avatar_light.png',
               width: 36,
               height: 36,
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFFE0F7FA), Color(0xFFB2EBF2)],
+              fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => Container(
+                width: 36,
+                height: 36,
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Color(0xFFE0F7FA), Color(0xFFB2EBF2)],
+                  ),
+                  shape: BoxShape.circle,
                 ),
-                shape: BoxShape.circle,
-              ),
-              child: const Center(
-                child: Icon(
-                  LucideIcons.sparkles,
-                  color: Color(0xFF0096C7),
-                  size: 18,
+                child: const Center(
+                  child: Icon(
+                    LucideIcons.sparkles,
+                    color: Color(0xFF0096C7),
+                    size: 18,
+                  ),
                 ),
               ),
             ),
@@ -691,7 +700,7 @@ class _ChatBubble extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: message.isTriageWarning
-                          ? const Color(0xFFFEF2F2)
+                          ? (isDark ? const Color(0xFF1F0D0D) : const Color(0xFFFEF2F2))
                           : (isDark ? const Color(0xFF0D0D0D) : Colors.white),
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(isAr ? 18 : 4),
@@ -701,16 +710,16 @@ class _ChatBubble extends StatelessWidget {
                       ),
                       border: Border.all(
                         color: message.isTriageWarning
-                            ? const Color(0xFFFCA5A5)
+                            ? const Color(0xFFEF4444)
                             : (isDark
-                                ? Colors.white12
+                                ? const Color(0xFF222222)
                                 : const Color(0xFFE2E8F0)),
                         width: message.isTriageWarning ? 1.5 : 1,
                       ),
                       boxShadow: [
                         BoxShadow(
                           color:
-                              Colors.black.withOpacity(isDark ? 0.2 : 0.04),
+                              Colors.black.withOpacity(isDark ? 0.3 : 0.04),
                           blurRadius: 10,
                           offset: const Offset(0, 3),
                         ),
@@ -771,151 +780,173 @@ class _ChatBubble extends StatelessWidget {
                             ),
                           ],
                         ),
-                        // Live Queue Strip inside bubble matching patient_7 mockup
-                        const SizedBox(height: 12),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isDark
-                                ? Colors.white.withOpacity(0.04)
-                                : const Color(0xFFF0F9FF),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: isDark
-                                  ? Colors.white10
-                                  : const Color(0xFFBAE6FD),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              const Icon(
-                                LucideIcons.clock,
-                                size: 13,
-                                color: Color(0xFF0284C7),
-                              ),
-                              const SizedBox(width: 6),
-                              Expanded(
-                                child: Text(
-                                  isAr ? 'محدّث الآن' : 'Updated just now',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    color: isDark
-                                        ? Colors.white60
-                                        : const Color(0xFF5A7B9A),
-                                  ),
-                                ),
-                              ),
-                              InkWell(
-                                onTap: () => context.go('/journey'),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      isAr
-                                          ? 'عرض الدور الحي'
-                                          : 'View live queue',
-                                      style: const TextStyle(
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: Color(0xFF0096C7),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 3),
-                                    Icon(
-                                      isAr
-                                          ? LucideIcons.chevronLeft
-                                          : LucideIcons.chevronRight,
-                                      size: 13,
-                                      color: const Color(0xFF0096C7),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-              if (message.recommendedDepartment != null) ...[
-                const SizedBox(height: 14),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF141414) : const Color(0xFFF0FDF4),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: AppColors.teal.withAlpha(isDark ? 80 : 120),
-                      width: 1.2,
+                      ],
                     ),
                   ),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(7),
-                        decoration: BoxDecoration(
-                          color: AppColors.teal.withAlpha(28),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: const Icon(
-                          LucideIcons.stethoscope,
-                          size: 18,
-                          color: AppColors.teal,
+                  if (message.isTriageWarning) ...[
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEF4444).withOpacity(isDark ? 0.18 : 0.08),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: const Color(0xFFEF4444).withOpacity(0.4),
+                          width: 1.2,
                         ),
                       ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              isAr ? "العيادة المقترحة لحالتك" : "Recommended Clinic",
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: isDark ? Colors.white60 : const Color(0xFF64748B),
-                              ),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(7),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFEF4444).withOpacity(0.2),
+                              borderRadius: BorderRadius.circular(8),
                             ),
-                            Text(
-                              message.recommendedDepartment!,
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w700,
-                                color: isDark ? Colors.white : const Color(0xFF0F172A),
-                              ),
+                            child: const Icon(
+                              LucideIcons.alertTriangle,
+                              size: 18,
+                              color: Color(0xFFEF4444),
                             ),
-                          ],
-                        ),
-                      ),
-                      FilledButton.icon(
-                        onPressed: () {
-                          HapticFeedback.lightImpact();
-                          context.push('/book', extra: {
-                            'department': message.recommendedDepartment,
-                          });
-                        },
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.teal,
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                          minimumSize: Size.zero,
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
                           ),
-                        ),
-                        icon: const Icon(LucideIcons.calendarPlus, size: 14),
-                        label: Text(
-                          isAr ? 'احجز الآن' : 'Book Now',
-                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  isAr ? 'حالة طوارئ فورية' : 'Immediate Emergency',
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w800,
+                                    color: Color(0xFFEF4444),
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  isAr
+                                      ? 'في حال كانت الأعراض شديدة أو مفاجئة، انتقل فوراً لقسم الطوارئ'
+                                      : 'If symptoms are severe or sudden, proceed directly to ER',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: isDark ? const Color(0xFFFCA5A5) : const Color(0xFF991B1B),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          FilledButton.icon(
+                            onPressed: () {
+                              HapticFeedback.heavyImpact();
+                              context.push('/emergency');
+                            },
+                            style: FilledButton.styleFrom(
+                              backgroundColor: const Color(0xFFEF4444),
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            icon: const Icon(LucideIcons.siren, size: 14),
+                            label: Text(
+                              isAr ? 'فتح الطوارئ' : 'Emergency',
+                              style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  if (message.recommendedDoctor != null) ...[
+                    _buildDoctorRecommendationCard(
+                      context,
+                      message.recommendedDoctor!,
+                      isDark,
+                      isAr,
+                    ),
+                  ] else if (message.recommendedDepartment != null) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isDark ? const Color(0xFF0D0D0D) : const Color(0xFFF0FDF4),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: AppColors.teal.withAlpha(isDark ? 80 : 120),
+                          width: 1.2,
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              ],
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(7),
+                            decoration: BoxDecoration(
+                              color: AppColors.teal.withAlpha(28),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: const Icon(
+                              LucideIcons.stethoscope,
+                              size: 18,
+                              color: AppColors.teal,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  isAr ? "العيادة المقترحة لحالتك" : "Recommended Clinic",
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                    color: isDark ? Colors.white60 : const Color(0xFF64748B),
+                                  ),
+                                ),
+                                Text(
+                                  message.recommendedDepartment!,
+                                  style: TextStyle(
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: isDark ? Colors.white : const Color(0xFF0F172A),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          FilledButton.icon(
+                            onPressed: () {
+                              HapticFeedback.lightImpact();
+                              context.push('/book', extra: {
+                                'department': message.recommendedDepartment,
+                              });
+                            },
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.teal,
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            icon: const Icon(LucideIcons.calendarPlus, size: 14),
+                            label: Text(
+                              isAr ? 'احجز الآن' : 'Book Now',
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
               if (message.pendingAction != null) ...[
                 const SizedBox(height: 16),
                 _PendingActionCard(
@@ -978,22 +1009,264 @@ class _ChatBubble extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 4),
-        Text(
-          timeStr,
-          style: TextStyle(
-            fontSize: 10.5,
-            color: isDark ? Colors.white54 : const Color(0xFF94A3B8),
-          ),
-        ),
       ],
     ),
   ),
-],
-),
-),
 );
 }
+
+  Widget _buildDoctorRecommendationCard(
+    BuildContext context,
+    RecommendedDoctorInfo doc,
+    bool isDark,
+    bool isAr,
+  ) {
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isDark ? const Color(0xFF222222) : const Color(0xFFE2E8F0),
+          width: 1.2,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(isDark ? 0.35 : 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: AppColors.teal.withOpacity(0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      LucideIcons.sparkles,
+                      size: 13,
+                      color: AppColors.teal,
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      isAr ? 'الطبيب المقترح لحالتك' : 'Recommended Doctor',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.teal,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF10B981).withOpacity(0.12),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  doc.nextAvailableSlot,
+                  style: const TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF10B981),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: Image.asset(
+                      doc.avatarAsset,
+                      width: 58,
+                      height: 58,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        width: 58,
+                        height: 58,
+                        decoration: BoxDecoration(
+                          color: AppColors.teal.withOpacity(0.15),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: const Icon(
+                          LucideIcons.user,
+                          color: AppColors.teal,
+                          size: 28,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    bottom: -2,
+                    right: isAr ? -2 : null,
+                    left: isAr ? null : -2,
+                    child: Container(
+                      padding: const EdgeInsets.all(2.5),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF0284C7),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.check,
+                        size: 10,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isAr ? doc.doctorNameAr : doc.doctorNameEn,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? Colors.white : const Color(0xFF0F172A),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      isAr ? doc.titleAr : doc.titleEn,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: isDark ? Colors.white70 : const Color(0xFF64748B),
+                        height: 1.25,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.star_rounded,
+                          size: 15,
+                          color: Color(0xFFF59E0B),
+                        ),
+                        const SizedBox(width: 3),
+                        Text(
+                          '${doc.rating}',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: isDark ? Colors.white : const Color(0xFF0F172A),
+                          ),
+                        ),
+                        const SizedBox(width: 3),
+                        Text(
+                          '(${doc.reviewsCount})',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Icon(
+                          LucideIcons.mapPin,
+                          size: 12,
+                          color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
+                        ),
+                        const SizedBox(width: 3),
+                        Expanded(
+                          child: Text(
+                            doc.clinicRoom,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: isDark ? Colors.white60 : const Color(0xFF64748B),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Divider(
+            height: 1,
+            thickness: 0.8,
+            color: isDark ? const Color(0xFF222222) : const Color(0xFFE2E8F0),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    isAr ? 'سعر الكشف' : 'Consultation Fee',
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
+                    ),
+                  ),
+                  Text(
+                    isAr ? '${doc.fee.toInt()} ج.م' : 'EGP ${doc.fee.toInt()}',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.teal,
+                    ),
+                  ),
+                ],
+              ),
+              FilledButton.icon(
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  context.push('/book', extra: {
+                    'doctor': isAr ? doc.doctorNameAr : doc.doctorNameEn,
+                    'doctorId': doc.doctorId,
+                    'department': isAr ? doc.departmentAr : doc.departmentEn,
+                  });
+                },
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.teal,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  elevation: 0,
+                ),
+                icon: const Icon(LucideIcons.calendarCheck2, size: 15),
+                label: Text(
+                  isAr ? 'احجز الآن مع الطبيب' : 'Book with Doctor',
+                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _QuickSuggestionsCard extends StatelessWidget {

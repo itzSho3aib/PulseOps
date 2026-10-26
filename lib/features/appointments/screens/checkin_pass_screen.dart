@@ -8,7 +8,6 @@ import 'package:screen_brightness/screen_brightness.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/locale_provider.dart';
-import '../../../core/services/medical_pass_pdf_service.dart';
 import '../../../core/widgets/pulseops_logo.dart';
 import '../../appointments/models/appointment_model.dart';
 import '../../appointments/providers/appointments_provider.dart';
@@ -158,7 +157,7 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
     final safeMinutesLeft = minutesLeft > 0 ? minutesLeft : 28;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF0A1526) : const Color(0xFFF4F9FD),
+      backgroundColor: isDark ? const Color(0xFF000000) : const Color(0xFFF4F9FD),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -183,24 +182,6 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
           isDark: isDark,
           subtitle: '',
         ),
-        actions: [
-          if (appt != null)
-            IconButton(
-              icon: Icon(
-                LucideIcons.printer,
-                color: isDark ? Colors.white : AppColors.navy,
-                size: 20,
-              ),
-              tooltip: isAr ? 'طباعة / تصدير PDF' : 'Print / Export PDF',
-              onPressed: () async {
-                await MedicalPassPdfService.instance.exportAndPrintPass(
-                  appointment: appt,
-                  isArabic: isAr,
-                );
-              },
-            ),
-          const SizedBox(width: 6),
-        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -236,7 +217,7 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 26),
                 decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF10223D) : Colors.white,
+                  color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(
                     color: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
@@ -339,7 +320,7 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF10223D) : Colors.white,
+                    color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
@@ -521,38 +502,6 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                   ),
                 ],
               ),
-              if (appt != null) ...[
-                const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF0FA3A3),
-                      side: const BorderSide(color: Color(0xFF0FA3A3), width: 1.5),
-                      padding: const EdgeInsets.symmetric(vertical: 13),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    ),
-                    onPressed: () async {
-                      await MedicalPassPdfService.instance.exportAndPrintPass(
-                        appointment: appt,
-                        isArabic: isAr,
-                      );
-                    },
-                    icon: const Icon(LucideIcons.printer, size: 18),
-                    label: Text(
-                      isAr
-                          ? 'طباعة وتصدير التذكرة كملف PDF رسمي'
-                          : 'Export & Print Official Medical Pass PDF',
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
               const SizedBox(height: 24),
             ],
           ),

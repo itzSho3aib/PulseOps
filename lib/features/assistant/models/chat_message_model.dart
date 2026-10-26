@@ -48,6 +48,38 @@ class PendingAssistantAction {
   }
 }
 
+class RecommendedDoctorInfo {
+  final String doctorId;
+  final String doctorNameAr;
+  final String doctorNameEn;
+  final String departmentAr;
+  final String departmentEn;
+  final String titleAr;
+  final String titleEn;
+  final String avatarAsset;
+  final double rating;
+  final int reviewsCount;
+  final double fee;
+  final String clinicRoom;
+  final String nextAvailableSlot;
+
+  const RecommendedDoctorInfo({
+    required this.doctorId,
+    required this.doctorNameAr,
+    required this.doctorNameEn,
+    required this.departmentAr,
+    required this.departmentEn,
+    required this.titleAr,
+    required this.titleEn,
+    required this.avatarAsset,
+    this.rating = 4.9,
+    this.reviewsCount = 142,
+    this.fee = 250.0,
+    this.clinicRoom = 'عيادة 204 • الطابق الثاني',
+    this.nextAvailableSlot = 'متاح اليوم • 11:30 ص',
+  });
+}
+
 class ChatMessageModel {
   final String id;
   final String text;
@@ -55,6 +87,7 @@ class ChatMessageModel {
   final DateTime timestamp;
   final bool isTriageWarning;
   final String? recommendedDepartment;
+  final RecommendedDoctorInfo? recommendedDoctor;
   final List<String> quickActions;
   final PendingAssistantAction? pendingAction;
 
@@ -65,6 +98,7 @@ class ChatMessageModel {
     required this.timestamp,
     this.isTriageWarning = false,
     this.recommendedDepartment,
+    this.recommendedDoctor,
     this.quickActions = const [],
     this.pendingAction,
   });
@@ -76,6 +110,7 @@ class ChatMessageModel {
     DateTime? timestamp,
     bool? isTriageWarning,
     String? recommendedDepartment,
+    RecommendedDoctorInfo? recommendedDoctor,
     List<String>? quickActions,
     PendingAssistantAction? pendingAction,
     bool clearPendingAction = false,
@@ -88,6 +123,7 @@ class ChatMessageModel {
       isTriageWarning: isTriageWarning ?? this.isTriageWarning,
       recommendedDepartment:
           recommendedDepartment ?? this.recommendedDepartment,
+      recommendedDoctor: recommendedDoctor ?? this.recommendedDoctor,
       quickActions: quickActions ?? this.quickActions,
       pendingAction: clearPendingAction
           ? null
