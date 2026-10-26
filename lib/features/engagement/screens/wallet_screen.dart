@@ -167,11 +167,11 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                   ? 'تم تأكيد اختيار الدفع عند الوصول بالمستشفى لموعدك.'
                   : 'Confirmed: You will pay cash/card at the hospital desk upon arrival.',
             ),
-            backgroundColor: AppColors.cyan,
+            backgroundColor: AppColors.emerald,
             behavior: SnackBarBehavior.floating,
           ),
         );
-        Navigator.of(context).maybePop();
+        context.go('/dashboard');
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -228,7 +228,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
             behavior: SnackBarBehavior.floating,
           ),
         );
-        Navigator.of(context).maybePop();
+        context.go('/dashboard');
       } catch (e) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
@@ -335,7 +335,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
               behavior: SnackBarBehavior.floating,
             ),
           );
-          Navigator.of(context).maybePop();
+          context.go('/dashboard');
         }
       }
     } catch (e) {

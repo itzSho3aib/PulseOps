@@ -51,7 +51,6 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
   bool _booking = false;
   bool _syncScheduled = false;
   bool _checkingPayment = false;
-  String _paymentMethod = 'WALLET';
   String? _pendingAppointmentId;
   final ScrollController _scrollController = ScrollController();
   final GlobalKey _dateSlotSectionKey = GlobalKey();
@@ -387,28 +386,6 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
 
     final rawFee = doctor.fee;
     final payableFee = staffSelfBooking ? (rawFee / 2) : rawFee;
-    final wantsWallet = (isPatient || staffSelfBooking) && _paymentMethod == 'WALLET';
-    final wantsCard = (isPatient || staffSelfBooking) && _paymentMethod == 'ONLINE';
-    final wantsEWallet = (isPatient || staffSelfBooking) && _paymentMethod == 'EWALLET';
-
-    if (wantsWallet) {
-      final currentBal = ref.read(walletProvider).valueOrNull?.balance ?? 0.0;
-      if (currentBal < payableFee) {
-        final isAr = ref.read(isArabicProvider);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              isAr
-                  ? 'رصيد محفظتك (${_money(currentBal)} ج.م) غير كافٍ لسداد ${_money(payableFee)} ج.م. يرجى شحن المحفظة أو اختيار وسيلة دفع أخرى.'
-                  : 'Insufficient wallet balance (${_money(currentBal)} EGP). Please top up or choose another method.',
-            ),
-            backgroundColor: AppColors.error,
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-        return;
-      }
-    }
 
     setState(() => _booking = true);
     try {
@@ -423,33 +400,16 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             patientId: (isPatient || staffSelfBooking)
                 ? null
                 : _selectedPatient?.id,
-            paymentMethod: (wantsCard || wantsEWallet || wantsWallet) ? 'ONLINE' : 'RECEPTION',
+            paymentMethod: (isPatient || staffSelfBooking) ? 'ONLINE' : 'RECEPTION',
           );
       if (!mounted) return;
 
-      if (wantsWallet) {
-        await ref
-            .read(appointmentsProvider.notifier)
-            .payAppointmentWithWallet(appointment.id);
-        ref.invalidate(walletProvider);
-        if (!mounted) return;
-        final isAr = ref.read(isArabicProvider);
-        await _showConfirmation(
-          appointment,
-          doctor,
-          department,
-          (isPatient || staffSelfBooking) ? null : _selectedPatient,
-          staffSelfBooking: staffSelfBooking,
-          paymentNoteAr: isAr ? 'تم السداد فورياً بنجاح وخصم ${_money(payableFee)} ج.م من رصيد محفظة التطبيق.' : null,
-          paymentNoteEn: !isAr ? 'Paid instantly! ${_money(payableFee)} EGP deducted from your app wallet.' : null,
-        );
-      } else if (wantsCard || wantsEWallet) {
+      if (isPatient || staffSelfBooking) {
         _pendingAppointmentId = appointment.id;
         if (mounted) {
           context.push('/payment', extra: {
             'appointment': appointment,
             'amount': payableFee,
-            'method': wantsEWallet ? 2 : 1, // 1: Card, 2: E-Wallets
           });
         }
       } else {
@@ -1457,11 +1417,10 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             _staffDiscountBanner(isAr, doctor),
             const SizedBox(height: 10),
           ],
-          _paymentSection(
+          _feeSummaryBox(
             isAr: isAr,
-            state: state,
+            isDark: isDark,
             doctor: doctor,
-            isPatient: isPatient,
             selfBooking: selfBooking,
             text: text,
             muted: muted,
@@ -1470,7 +1429,13 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           SizedBox(
             width: double.infinity,
             child: PulseButton(
-              text: isAr ? 'متابعة الحجز' : 'Continue',
+              text: isAr
+                  ? (isPatient || selfBooking
+                        ? 'متابعة الدفع والحجز'
+                        : 'تأكيد الحجز')
+                  : (isPatient || selfBooking
+                        ? 'Proceed to Payment'
+                        : 'Confirm Booking'),
               icon: LucideIcons.arrowRight,
               isLoading: _booking || _checkingPayment,
               onPressed: _booking || _checkingPayment
@@ -2967,237 +2932,60 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
     );
   }
 
-  Widget _paymentSection({
+  Widget _feeSummaryBox({
     required bool isAr,
-    required AppointmentsState state,
+    required bool isDark,
     required DoctorModel? doctor,
-    required bool isPatient,
     required bool selfBooking,
     required Color text,
     required Color muted,
   }) {
-    final onlineEnabled =
-        (isPatient || selfBooking) && state.onlinePaymentEnabled;
     final rawFee = doctor?.fee ?? 0.0;
     final payableFee = selfBooking ? (rawFee / 2) : rawFee;
     final discount = selfBooking ? (rawFee - payableFee) : 0.0;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Numbered section title, wallet-style
-        Row(
-          children: [
-            Container(
-              width: 22,
-              height: 22,
-              decoration: const BoxDecoration(
-                color: AppColors.teal,
-                shape: BoxShape.circle,
-              ),
-              alignment: Alignment.center,
-              child: const Text(
-                '2',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              isAr ? 'طريقة الدفع' : 'Payment method',
-              style: TextStyle(
-                fontSize: 14.5,
-                fontWeight: FontWeight.w900,
-                color: text,
-              ),
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF0D0D0D) : const Color(0xFFF7FBFF),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isDark ? Colors.white12 : const Color(0xFFE6F2FB),
+        ),
+      ),
+      child: Column(
+        children: [
+          _amountRow(
+            isAr ? 'قيمة الكشف' : 'Consultation fee',
+            rawFee > 0 ? ' ' : '—',
+            text,
+            muted,
+          ),
+          if (selfBooking && discount > 0) ...[
+            const SizedBox(height: 6),
+            _amountRow(
+              isAr ? 'خصم الكادر 50%' : '50% staff discount',
+              '-  ',
+              const Color(0xFF10B981),
+              muted,
             ),
           ],
-        ),
-        const SizedBox(height: 10),
-        if (isPatient || selfBooking) ...[
-          // 1. App Wallet Option
-          Builder(builder: (ctx) {
-            final walletAsync = ref.watch(walletProvider);
-            final walletBal = walletAsync.valueOrNull?.balance ?? 0.0;
-            final hasEnough = walletBal >= payableFee;
-            return _paymentOption(
-              selected: _paymentMethod == 'WALLET',
-              enabled: true,
-              icon: LucideIcons.wallet,
-              title: isAr ? 'رصيد محفظة التطبيق' : 'App Wallet Balance',
-              subtitle: hasEnough
-                  ? (isAr
-                        ? 'الرصيد المتاح: ${_money(walletBal)} ج.م — سداد فوري مباشر'
-                        : 'Available: ${_money(walletBal)} EGP — instant payment')
-                  : (isAr
-                        ? 'الرصيد المتاح: ${_money(walletBal)} ج.م (غير كافٍ — يلزم شحن المحفظة)'
-                        : 'Available: ${_money(walletBal)} EGP (Insufficient balance)'),
-              text: text,
-              muted: muted,
-              onTap: () => setState(() => _paymentMethod = 'WALLET'),
-            );
-          }),
-          const SizedBox(height: 8),
-
-          // 2. Card Payment Option
-          _paymentOption(
-            selected: _paymentMethod == 'ONLINE' && state.onlinePaymentEnabled,
-            enabled: onlineEnabled,
-            icon: LucideIcons.creditCard,
-            title: isAr ? 'الدفع بالبطاقة البنكية' : 'Credit / Debit Card',
-            subtitle: onlineEnabled
-                ? (isAr
-                      ? 'Visa • Mastercard • ميزة — تأكيد آمن وفوري للحجز'
-                      : 'Visa • Mastercard • Meeza — secure instant confirmation')
-                : (isAr
-                      ? 'غير مفعّل على هذا الخادم'
-                      : 'Not enabled on this server'),
-            text: text,
-            muted: muted,
-            onTap: () => setState(() => _paymentMethod = 'ONLINE'),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Divider(
+              height: 1,
+              color: isDark ? Colors.white10 : const Color(0xFFDCEAF7),
+            ),
           ),
-          const SizedBox(height: 8),
-
-          // 3. E-Wallets Option
-          _paymentOption(
-            selected: _paymentMethod == 'EWALLET' && state.onlinePaymentEnabled,
-            enabled: onlineEnabled,
-            icon: LucideIcons.smartphone,
-            title: isAr ? 'المحافظ الإلكترونية الذكية' : 'Smart E-Wallets',
-            subtitle: onlineEnabled
-                ? (isAr
-                      ? 'فودافون كاش، أورنج، اتصالات، WE، CIB'
-                      : 'Vodafone, Orange, Etisalat, WE, CIB')
-                : (isAr
-                      ? 'غير مفعّل على هذا الخادم'
-                      : 'Not enabled on this server'),
-            text: text,
-            muted: muted,
-            onTap: () => setState(() => _paymentMethod = 'EWALLET'),
-          ),
-          const SizedBox(height: 8),
-        ],
-        _paymentOption(
-          selected: !(isPatient || selfBooking) ||
-              _paymentMethod == 'RECEPTION' ||
-              ((_paymentMethod == 'ONLINE' || _paymentMethod == 'EWALLET') && !state.onlinePaymentEnabled),
-          enabled: true,
-          icon: LucideIcons.building2,
-          title: isAr ? 'الدفع عند الاستقبال' : 'Pay at reception',
-          subtitle: isAr
-              ? 'نقداً أو بالبطاقة عند وصولك للمستشفى'
-              : 'Cash or card when you arrive at the hospital',
-          text: text,
-          muted: muted,
-          onTap: () => setState(() => _paymentMethod = 'RECEPTION'),
-        ),
-        if (!isPatient && !selfBooking) ...[
-          const SizedBox(height: 8),
-          Text(
-            isAr
-                ? 'الحجز من الاستقبال يُحصّل عند وصول المريض.'
-                : 'Reception bookings are collected when the patient arrives.',
-            style: TextStyle(fontSize: 10, color: muted, height: 1.4),
+          _amountRow(
+            isAr ? 'المبلغ المستحق' : 'Amount due',
+            rawFee > 0 ? ' ' : '—',
+            text,
+            muted,
+            emphasize: true,
           ),
         ],
-        const SizedBox(height: 12),
-        // Secure payment banner (wallet pattern)
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(
-            color: const Color(0xFFE9F8F6),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFFBEEBE5)),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Icon(
-                  LucideIcons.shieldCheck,
-                  size: 17,
-                  color: Color(0xFF0E9AA6),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isAr ? 'دفع آمن ومشفّر' : 'Secure & encrypted payment',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w900,
-                        color: text,
-                      ),
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      isAr
-                          ? 'لا نحتفظ ببيانات بطاقتك. تأكيد الحجز فور نجاح الدفع.'
-                          : 'We never store card details. Your booking confirms instantly.',
-                      style: TextStyle(fontSize: 10, color: muted, height: 1.35),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        // Amount summary
-        Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: const Color(0xFFF7FBFF),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFFE6F2FB)),
-          ),
-          child: Column(
-            children: [
-              _amountRow(
-                isAr ? 'قيمة الكشف' : 'Consultation fee',
-                rawFee > 0
-                    ? '${_money(rawFee)} ${isAr ? 'ج.م' : 'EGP'}'
-                    : '—',
-                text,
-                muted,
-              ),
-              if (selfBooking && discount > 0) ...[
-                const SizedBox(height: 6),
-                _amountRow(
-                  isAr ? 'خصم الكادر 50%' : '50% staff discount',
-                  '- ${_money(discount)} ${isAr ? 'ج.م' : 'EGP'}',
-                  const Color(0xFF0B8F6A),
-                  muted,
-                ),
-              ],
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 8),
-                child: Divider(height: 1, color: Color(0xFFDCEAF7)),
-              ),
-              _amountRow(
-                isAr ? 'المبلغ المستحق' : 'Amount due',
-                rawFee > 0
-                    ? '${_money(payableFee)} ${isAr ? 'ج.م' : 'EGP'}'
-                    : '—',
-                text,
-                muted,
-                emphasize: true,
-              ),
-            ],
-          ),
-        ),
-      ],
+      ),
     );
   }
 
@@ -3229,90 +3017,6 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           ),
         ),
       ],
-    );
-  }
-
-  Widget _paymentOption({
-    required bool selected,
-    required bool enabled,
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required Color text,
-    required Color muted,
-    required VoidCallback onTap,
-  }) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accent = enabled ? AppColors.teal : muted;
-    return InkWell(
-      onTap: enabled ? onTap : null,
-      borderRadius: BorderRadius.circular(14),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-        decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: selected
-                ? accent
-                : (isDark
-                      ? Colors.white.withValues(alpha: 0.08)
-                      : const Color(0xFFE6F2FB)),
-            width: selected ? 1.8 : 1.0,
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                color: selected
-                    ? accent.withValues(alpha: 0.14)
-                    : (isDark
-                          ? Colors.white.withValues(alpha: 0.05)
-                          : const Color(0xFFF2F8FD)),
-                borderRadius: BorderRadius.circular(11),
-              ),
-              child: Icon(icon, size: 19, color: accent),
-            ),
-            const SizedBox(width: 11),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w800,
-                      color: enabled ? text : muted,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    style: TextStyle(fontSize: 10.2, color: muted, height: 1.35),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 6),
-            Container(
-              width: 20,
-              height: 20,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: selected ? accent : const Color(0xFFC7D8EC),
-                  width: selected ? 5.5 : 1.5,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
