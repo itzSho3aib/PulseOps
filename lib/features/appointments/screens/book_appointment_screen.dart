@@ -22,6 +22,7 @@ import '../providers/patient_search_provider.dart';
 class BookAppointmentScreen extends ConsumerStatefulWidget {
   final String? initialDepartment;
   final String? initialDoctorId;
+  final String? initialDoctorName;
   final String? initialHospitalId;
   final bool staffSelfBooking;
 
@@ -29,6 +30,7 @@ class BookAppointmentScreen extends ConsumerStatefulWidget {
     super.key,
     this.initialDepartment,
     this.initialDoctorId,
+    this.initialDoctorName,
     this.initialHospitalId,
     this.staffSelfBooking = false,
   });
@@ -150,13 +152,46 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
   void _syncSelection(AppointmentsState state) {
     if (state.hospitals.isEmpty || state.isCatalogLoading) return;
 
-    String? departmentId;
-    for (final department in state.departments) {
-      if (department.id == _departmentId) {
-        departmentId = _departmentId;
-        break;
+    // Check if initial doctor is specified by ID or Name
+    DoctorModel? matchedInitialDoctor;
+    if (_doctorId == null) {
+      final docIdQuery = (widget.initialDoctorId ?? '').trim().toLowerCase();
+      final docNameQuery = (widget.initialDoctorName ?? '').trim().toLowerCase();
+
+      if (docIdQuery.isNotEmpty || docNameQuery.isNotEmpty) {
+        for (final doc in state.doctors) {
+          final idMatches = docIdQuery.isNotEmpty &&
+              (doc.id.toLowerCase() == docIdQuery ||
+                  doc.id.toLowerCase().contains(docIdQuery) ||
+                  docIdQuery.contains(doc.id.toLowerCase()));
+          final nameMatches = docNameQuery.isNotEmpty &&
+              (doc.nameAr.toLowerCase().contains(docNameQuery) ||
+                  docNameQuery.contains(doc.nameAr.toLowerCase()) ||
+                  doc.nameEn.toLowerCase().contains(docNameQuery) ||
+                  docNameQuery.contains(doc.nameEn.toLowerCase()));
+          if (idMatches || nameMatches) {
+            matchedInitialDoctor = doc;
+            break;
+          }
+        }
       }
     }
+
+    String? departmentId;
+    if (_departmentId != null) {
+      for (final department in state.departments) {
+        if (department.id == _departmentId) {
+          departmentId = _departmentId;
+          break;
+        }
+      }
+    }
+
+    // Prioritize matched doctor's department if no department currently selected
+    if (departmentId == null && matchedInitialDoctor != null) {
+      departmentId = matchedInitialDoctor.departmentId;
+    }
+
     if (departmentId == null) {
       final initial = _findInitialDepartment(state.departments);
       if (initial != null) departmentId = initial.id;
@@ -174,17 +209,30 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
       }
     }
     if (doctorId == null && departmentDoctors.isNotEmpty) {
-      DoctorModel? initial;
-      if (widget.initialDoctorId != null &&
-          widget.initialDoctorId!.isNotEmpty) {
+      if (matchedInitialDoctor != null &&
+          matchedInitialDoctor.departmentId == departmentId) {
+        doctorId = matchedInitialDoctor.id;
+      } else {
+        DoctorModel? initial;
+        final docIdQuery = (widget.initialDoctorId ?? '').trim().toLowerCase();
+        final docNameQuery = (widget.initialDoctorName ?? '').trim().toLowerCase();
         for (final doctor in departmentDoctors) {
-          if (doctor.id == widget.initialDoctorId) {
+          final idMatches = docIdQuery.isNotEmpty &&
+              (doctor.id.toLowerCase() == docIdQuery ||
+                  doctor.id.toLowerCase().contains(docIdQuery) ||
+                  docIdQuery.contains(doctor.id.toLowerCase()));
+          final nameMatches = docNameQuery.isNotEmpty &&
+              (doctor.nameAr.toLowerCase().contains(docNameQuery) ||
+                  docNameQuery.contains(doctor.nameAr.toLowerCase()) ||
+                  doctor.nameEn.toLowerCase().contains(docNameQuery) ||
+                  docNameQuery.contains(doctor.nameEn.toLowerCase()));
+          if (idMatches || nameMatches) {
             initial = doctor;
             break;
           }
         }
+        doctorId = (initial ?? departmentDoctors.first).id;
       }
-      doctorId = (initial ?? departmentDoctors.first).id;
     }
 
     final changed = departmentId != _departmentId || doctorId != _doctorId;
@@ -211,12 +259,19 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
     final raw = (widget.initialDepartment ?? '').trim().toLowerCase();
     if (raw.isEmpty) return departments.first;
     for (final department in departments) {
-      if (department.id.toLowerCase() == raw ||
-          department.code.toLowerCase() == raw ||
-          department.nameEn.toLowerCase() == raw ||
-          department.nameAr.toLowerCase() == raw ||
-          department.nameEn.toLowerCase().contains(raw) ||
-          raw.contains(department.nameEn.toLowerCase())) {
+      final id = department.id.toLowerCase();
+      final code = department.code.toLowerCase();
+      final nameEn = department.nameEn.toLowerCase();
+      final nameAr = department.nameAr.toLowerCase();
+
+      if (id == raw ||
+          code == raw ||
+          nameEn == raw ||
+          nameAr == raw ||
+          nameEn.contains(raw) ||
+          raw.contains(nameEn) ||
+          nameAr.contains(raw) ||
+          raw.contains(nameAr)) {
         return department;
       }
     }

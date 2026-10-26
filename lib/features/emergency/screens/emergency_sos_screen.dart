@@ -103,9 +103,9 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final bgColor = isDark ? const Color(0xFF09090B) : const Color(0xFFF8FAFC);
-    final cardBg = isDark ? const Color(0xFF141416) : Colors.white;
-    final cardBorder = isDark ? Colors.white12 : const Color(0xFFE2E8F0);
+    final bgColor = isDark ? const Color(0xFF000000) : const Color(0xFFF8FAFC);
+    final cardBg = isDark ? const Color(0xFF0D0D0D) : Colors.white;
+    final cardBorder = isDark ? const Color(0xFF222222) : const Color(0xFFE2E8F0);
     final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
     final subtitleColor = isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B);
 
@@ -177,7 +177,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: isDark
-                        ? [const Color(0xFF3F0B0B), const Color(0xFF1A0505)]
+                        ? [const Color(0xFF220A0C), const Color(0xFF0D0203)]
                         : [const Color(0xFFFEE2E2), const Color(0xFFFFF1F2)],
                   ),
                   borderRadius: BorderRadius.circular(16),
@@ -313,10 +313,10 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 14),
                         decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF1E293B) : const Color(0xFF0F172A),
+                          color: isDark ? const Color(0xFF0D0D0D) : const Color(0xFF0F172A),
                           borderRadius: BorderRadius.circular(18),
                           border: Border.all(
-                            color: isDark ? Colors.white12 : const Color(0xFF334155),
+                            color: isDark ? const Color(0xFF222222) : const Color(0xFF334155),
                           ),
                           boxShadow: [
                             BoxShadow(
@@ -454,8 +454,8 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                     const SizedBox(height: 12),
                     Text(
                       isAr
-                          ? 'مستشفى الشفاء المركزي - مجمع العناية والطوارئ'
-                          : 'Al-Shifa Central Hospital - ER & Trauma Hub',
+                          ? 'قسم الطوارئ والاستقبال الفوري • وحدة العناية المركزة'
+                          : 'Emergency & Trauma Department • Critical Care Hub',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -475,7 +475,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                       decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                        color: isDark ? const Color(0xFF141414) : const Color(0xFFF1F5F9),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -821,6 +821,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
 void showEmergencySosSheet(BuildContext context) {
   showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     builder: (ctx) => FractionallySizedBox(

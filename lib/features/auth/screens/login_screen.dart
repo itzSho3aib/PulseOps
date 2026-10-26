@@ -273,27 +273,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             vertical: 8,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFDE8E8),
+                            color: isDark ? const Color(0xFF220A0C) : const Color(0xFFFDE8E8),
                             borderRadius: BorderRadius.circular(999),
                             border: Border.all(
-                              color: const Color(0xFFFCA5A5).withValues(alpha: 0.4),
+                              color: isDark
+                                  ? const Color(0xFFEF4444).withValues(alpha: 0.35)
+                                  : const Color(0xFFFCA5A5).withValues(alpha: 0.4),
                             ),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
+                              Icon(
                                 LucideIcons.phoneCall,
                                 size: 14,
-                                color: Color(0xFFE05353),
+                                color: isDark ? const Color(0xFFF87171) : const Color(0xFFE05353),
                               ),
                               const SizedBox(width: 6),
                               Text(
                                 isAr ? 'طوارئ 123' : 'Emergency',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFFE05353),
+                                  color: isDark ? const Color(0xFFF87171) : const Color(0xFFE05353),
                                 ),
                               ),
                             ],

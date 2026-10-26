@@ -279,17 +279,33 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/book',
             pageBuilder: (context, state) {
+              final extra = state.extra is Map ? (state.extra as Map) : const {};
               final dept =
+                  extra['department']?.toString() ??
+                  extra['dept']?.toString() ??
+                  extra['specialty']?.toString() ??
                   state.uri.queryParameters['department'] ??
                   state.uri.queryParameters['dept'] ??
                   state.uri.queryParameters['specialty'];
               final docId =
+                  extra['doctorId']?.toString() ??
+                  extra['doctor_id']?.toString() ??
                   state.uri.queryParameters['doctorId'] ??
                   state.uri.queryParameters['doctor_id'];
+              final docName =
+                  extra['doctor']?.toString() ??
+                  extra['doctorName']?.toString() ??
+                  extra['doctor_name']?.toString() ??
+                  state.uri.queryParameters['doctor'] ??
+                  state.uri.queryParameters['doctorName'];
               final hospId =
+                  extra['hospitalId']?.toString() ??
+                  extra['hospital_id']?.toString() ??
                   state.uri.queryParameters['hospitalId'] ??
                   state.uri.queryParameters['hospital_id'];
               final selfBooking =
+                  extra['self'] == true ||
+                  extra['self']?.toString() == '1' ||
                   state.uri.queryParameters['self'] == '1' ||
                   state.uri.queryParameters['self']?.toLowerCase() == 'true';
               return NoTransitionPage(
@@ -297,6 +313,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 child: BookAppointmentScreen(
                   initialDepartment: dept,
                   initialDoctorId: docId,
+                  initialDoctorName: docName,
                   initialHospitalId: hospId,
                   staffSelfBooking: selfBooking,
                 ),

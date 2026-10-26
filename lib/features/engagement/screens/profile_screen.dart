@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -22,6 +24,25 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool _notificationsEnabled = true;
+  String _bloodType = 'A+';
+  String _gender = 'ذكر';
+  String _emergencyContact = '+20 10 9876 5432';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadClinicalProfile();
+  }
+
+  Future<void> _loadClinicalProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      _bloodType = prefs.getString('pulseops_user_blood_type') ?? 'A+';
+      _gender = prefs.getString('pulseops_user_gender') ?? 'ذكر';
+      _emergencyContact = prefs.getString('pulseops_user_emergency_contact') ?? '+20 10 9876 5432';
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +68,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       backgroundColor: Colors.transparent,
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 130),
           children: [
             // Top Header: Title & Subtitle
             _buildTopHeader(context, isAr: isAr, text: text, muted: muted),
@@ -59,6 +80,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               name: name,
               email: email,
               phone: phone,
+              bloodType: _bloodType,
+              gender: _gender,
+              emergencyContact: _emergencyContact,
               role: role,
               isAr: isAr,
               isDark: isDark,
@@ -419,6 +443,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     required String name,
     required String email,
     required String phone,
+    required String bloodType,
+    required String gender,
+    required String emergencyContact,
     required String role,
     required bool isAr,
     required bool isDark,
@@ -555,6 +582,90 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                       ],
                     ),
+                    const SizedBox(height: 8),
+                    // Clinical badges (Blood type, gender, emergency)
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEF4444).withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: const Color(0xFFEF4444).withValues(alpha: 0.25),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(LucideIcons.droplet, size: 11, color: Color(0xFFEF4444)),
+                              const SizedBox(width: 4),
+                              Text(
+                                isAr ? 'فصيلة: ' : 'Blood: ',
+                                style: const TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFFEF4444),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: AppColors.cyan.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: AppColors.cyan.withValues(alpha: 0.25),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(LucideIcons.user, size: 11, color: AppColors.cyan),
+                              const SizedBox(width: 4),
+                              Text(
+                                gender,
+                                style: const TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.cyan,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (emergencyContact.isNotEmpty)
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF59E0B).withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                color: const Color(0xFFF59E0B).withValues(alpha: 0.25),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(LucideIcons.phoneCall, size: 11, color: Color(0xFFF59E0B)),
+                                const SizedBox(width: 4),
+                                Text(
+                                  isAr ? 'طوارئ: ' : 'SOS: ',
+                                  style: const TextStyle(
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: Color(0xFFD97706),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -566,7 +677,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             width: double.infinity,
             height: 38,
             child: OutlinedButton.icon(
-              onPressed: () => _showEditProfileSheet(context, name: name, isAr: isAr),
+              onPressed: () => _showEditProfileSheet(
+                context,
+                name: name,
+                phone: phone,
+                email: email,
+                bloodType: bloodType,
+                gender: gender,
+                emergencyContact: emergencyContact,
+                isAr: isAr,
+                isDark: isDark,
+              ),
               icon: const Icon(LucideIcons.pencil, size: 14, color: AppColors.cyan),
               label: Text(
                 isAr ? 'تعديل الملف الشخصي' : 'Edit profile',
@@ -973,65 +1094,374 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   void _showEditProfileSheet(
     BuildContext context, {
     required String name,
+    required String phone,
+    required String email,
+    required String bloodType,
+    required String gender,
+    required String emergencyContact,
     required bool isAr,
+    required bool isDark,
   }) {
-    final controller = TextEditingController(text: name);
+    final nameController = TextEditingController(text: name);
+    final phoneController = TextEditingController(text: phone);
+    final emailController = TextEditingController(text: email);
+    final emergencyController = TextEditingController(text: emergencyContact);
+    String selectedBloodType = bloodType;
+    String selectedGender = gender;
+
+    final bloodTypes = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
+
     showModalBottomSheet(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
-          top: 20,
-          left: 20,
-          right: 20,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              isAr ? 'تعديل الملف الشخصي' : 'Edit Profile',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          final sheetBg = isDark ? const Color(0xFF0D0D0D) : Colors.white;
+          final inputBorder = OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(
+              color: isDark ? const Color(0xFF222222) : const Color(0xFFCBD5E1),
             ),
-            const SizedBox(height: 14),
-            TextField(
-              controller: controller,
-              decoration: InputDecoration(
-                labelText: isAr ? 'الاسم الكامل' : 'Full Name',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+          );
+
+          return Container(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(ctx).size.height * 0.88,
+            ),
+            decoration: BoxDecoration(
+              color: sheetBg,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+              border: Border.all(
+                color: isDark ? const Color(0xFF222222) : Colors.transparent,
               ),
             ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.cyan,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                ),
-                onPressed: () {
-                  Navigator.of(ctx).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(isAr ? 'تم تحديث البيانات بنجاح' : 'Profile updated successfully'),
-                      backgroundColor: AppColors.emerald,
-                      behavior: SnackBarBehavior.floating,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Center(
+                  child: Container(
+                    margin: const EdgeInsets.only(top: 10, bottom: 8),
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: isDark ? Colors.white24 : Colors.black12,
+                      borderRadius: BorderRadius.circular(2),
                     ),
-                  );
-                },
-                child: Text(
-                  isAr ? 'حفظ التغييرات' : 'Save changes',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
                 ),
-              ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        isAr ? 'تعديل الملف الشخصي والبيانات الطبية' : 'Edit Profile & Health Details',
+                        style: TextStyle(
+                          fontSize: 16.5,
+                          fontWeight: FontWeight.w800,
+                          color: isDark ? Colors.white : const Color(0xFF0F172A),
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () => Navigator.of(ctx).pop(),
+                        icon: const Icon(LucideIcons.x, size: 20),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(height: 1),
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isAr ? 'الاسم الكامل' : 'Full Name',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: isDark ? Colors.white70 : const Color(0xFF475569),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        TextField(
+                          controller: nameController,
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(LucideIcons.user, size: 18),
+                            border: inputBorder,
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+
+                        Text(
+                          isAr ? 'رقم الهاتف' : 'Phone Number',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: isDark ? Colors.white70 : const Color(0xFF475569),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        TextField(
+                          controller: phoneController,
+                          keyboardType: TextInputType.phone,
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(LucideIcons.phone, size: 18),
+                            border: inputBorder,
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+
+                        Text(
+                          isAr ? 'البريد الإلكتروني' : 'Email Address',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: isDark ? Colors.white70 : const Color(0xFF475569),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        TextField(
+                          controller: emailController,
+                          keyboardType: TextInputType.emailAddress,
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(LucideIcons.mail, size: 18),
+                            border: inputBorder,
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+
+                        Text(
+                          isAr ? 'فصيلة الدم' : 'Blood Type',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: isDark ? Colors.white70 : const Color(0xFF475569),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: bloodTypes.map((type) {
+                            final isSelected = selectedBloodType == type;
+                            return ChoiceChip(
+                              label: Text(
+                                type,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  color: isSelected
+                                      ? Colors.white
+                                      : (isDark ? Colors.white70 : const Color(0xFF334155)),
+                                ),
+                              ),
+                              selected: isSelected,
+                              selectedColor: const Color(0xFFEF4444),
+                              backgroundColor: isDark ? const Color(0xFF141414) : const Color(0xFFF1F5F9),
+                              onSelected: (val) {
+                                if (val) {
+                                  HapticFeedback.selectionClick();
+                                  setSheetState(() => selectedBloodType = type);
+                                }
+                              },
+                            );
+                          }).toList(),
+                        ),
+                        const SizedBox(height: 16),
+
+                        Text(
+                          isAr ? 'النوع' : 'Gender',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: isDark ? Colors.white70 : const Color(0xFF475569),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                  backgroundColor: selectedGender == (isAr ? 'ذكر' : 'Male')
+                                      ? AppColors.teal.withOpacity(0.18)
+                                      : Colors.transparent,
+                                  side: BorderSide(
+                                    color: selectedGender == (isAr ? 'ذكر' : 'Male')
+                                        ? AppColors.teal
+                                        : (isDark ? const Color(0xFF222222) : const Color(0xFFCBD5E1)),
+                                    width: selectedGender == (isAr ? 'ذكر' : 'Male') ? 1.6 : 1.0,
+                                  ),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                  padding: const EdgeInsets.symmetric(vertical: 12),
+                                ),
+                                onPressed: () {
+                                  HapticFeedback.selectionClick();
+                                  setSheetState(() => selectedGender = isAr ? 'ذكر' : 'Male');
+                                },
+                                child: Text(
+                                  isAr ? 'ذكر' : 'Male',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    color: selectedGender == (isAr ? 'ذكر' : 'Male')
+                                        ? AppColors.teal
+                                        : (isDark ? Colors.white70 : const Color(0xFF334155)),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                  backgroundColor: selectedGender == (isAr ? 'أنثى' : 'Female')
+                                      ? AppColors.teal.withOpacity(0.18)
+                                      : Colors.transparent,
+                                  side: BorderSide(
+                                    color: selectedGender == (isAr ? 'أنثى' : 'Female')
+                                        ? AppColors.teal
+                                        : (isDark ? const Color(0xFF222222) : const Color(0xFFCBD5E1)),
+                                    width: selectedGender == (isAr ? 'أنثى' : 'Female') ? 1.6 : 1.0,
+                                  ),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                  padding: const EdgeInsets.symmetric(vertical: 12),
+                                ),
+                                onPressed: () {
+                                  HapticFeedback.selectionClick();
+                                  setSheetState(() => selectedGender = isAr ? 'أنثى' : 'Female');
+                                },
+                                child: Text(
+                                  isAr ? 'أنثى' : 'Female',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    color: selectedGender == (isAr ? 'أنثى' : 'Female')
+                                        ? AppColors.teal
+                                        : (isDark ? Colors.white70 : const Color(0xFF334155)),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+
+                        Text(
+                          isAr ? 'رقم هاتف الطوارئ (شخص موثوق)' : 'Emergency Contact Phone',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: isDark ? Colors.white70 : const Color(0xFF475569),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        TextField(
+                          controller: emergencyController,
+                          keyboardType: TextInputType.phone,
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(LucideIcons.phoneCall, size: 18),
+                            hintText: '+20 10 ...',
+                            border: inputBorder,
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    12,
+                    20,
+                    MediaQuery.of(ctx).viewInsets.bottom + MediaQuery.of(ctx).padding.bottom + 16,
+                  ),
+                  decoration: BoxDecoration(
+                    color: sheetBg,
+                    border: Border(
+                      top: BorderSide(
+                        color: isDark ? const Color(0xFF222222) : const Color(0xFFE2E8F0),
+                      ),
+                    ),
+                  ),
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.teal,
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      onPressed: () async {
+                        HapticFeedback.mediumImpact();
+                        final newName = nameController.text.trim();
+                        final newPhone = phoneController.text.trim();
+                        final newEmail = emailController.text.trim();
+                        final newEmergency = emergencyController.text.trim();
+
+                        if (newName.isEmpty) return;
+
+                        await ref.read(authProvider.notifier).updateProfile(
+                              name: newName,
+                              phone: newPhone.isNotEmpty ? newPhone : phone,
+                              email: newEmail.isNotEmpty ? newEmail : email,
+                              bloodType: selectedBloodType,
+                              gender: selectedGender,
+                              emergencyContact: newEmergency,
+                            );
+
+                        if (mounted) {
+                          setState(() {
+                            _bloodType = selectedBloodType;
+                            _gender = selectedGender;
+                            if (newEmergency.isNotEmpty) {
+                              _emergencyContact = newEmergency;
+                            }
+                          });
+                        }
+
+                        if (ctx.mounted) {
+                          Navigator.of(ctx).pop();
+                        }
+
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                isAr
+                                    ? 'تم حفظ وتحديث بيانات الملف الشخصي بنجاح'
+                                    : 'Profile and health details updated successfully',
+                              ),
+                              backgroundColor: AppColors.teal,
+                              behavior: SnackBarBehavior.floating,
+                            ),
+                          );
+                        }
+                      },
+                      icon: const Icon(LucideIcons.check, size: 18),
+                      label: Text(
+                        isAr ? 'تأكيد وحفظ التغييرات' : 'Save Changes',
+                        style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

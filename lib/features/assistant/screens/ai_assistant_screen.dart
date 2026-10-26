@@ -924,7 +924,8 @@ class _ChatBubble extends StatelessWidget {
                           FilledButton.icon(
                             onPressed: () {
                               HapticFeedback.lightImpact();
-                              context.push('/book', extra: {
+                              final deptEncoded = Uri.encodeComponent(message.recommendedDepartment!);
+                              context.push('/book?department=$deptEncoded', extra: {
                                 'department': message.recommendedDepartment,
                               });
                             },
@@ -1240,10 +1241,14 @@ class _ChatBubble extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () {
                   HapticFeedback.lightImpact();
-                  context.push('/book', extra: {
-                    'doctor': isAr ? doc.doctorNameAr : doc.doctorNameEn,
+                  final doctorName = isAr ? doc.doctorNameAr : doc.doctorNameEn;
+                  final deptName = isAr ? doc.departmentAr : doc.departmentEn;
+                  final docQuery = Uri.encodeComponent(doctorName);
+                  final deptQuery = Uri.encodeComponent(deptName);
+                  context.push('/book?department=$deptQuery&doctor=$docQuery&doctorId=${doc.doctorId}', extra: {
+                    'doctor': doctorName,
                     'doctorId': doc.doctorId,
-                    'department': isAr ? doc.departmentAr : doc.departmentEn,
+                    'department': deptName,
                   });
                 },
                 style: FilledButton.styleFrom(

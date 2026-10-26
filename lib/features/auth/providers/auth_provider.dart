@@ -718,6 +718,59 @@ class AuthNotifier extends StateNotifier<AuthState> {
     }
   }
 
+  Future<void> updateProfile({
+    required String name,
+    required String phone,
+    required String email,
+    String? bloodType,
+    String? gender,
+    String? emergencyContact,
+  }) async {
+    final currentUser = state.user;
+    final updatedUser = (currentUser ??
+            const UserModel(
+              id: 'local_user',
+              name: '',
+              email: '',
+              phone: '',
+            ))
+        .copyWith(
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email.trim(),
+    );
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('pulseops_user_name', updatedUser.name);
+    await prefs.setString('pulseops_user_phone', updatedUser.phone);
+    await prefs.setString('pulseops_user_email', updatedUser.email);
+    if (bloodType != null && bloodType.isNotEmpty) {
+      await prefs.setString('pulseops_user_blood_type', bloodType);
+    }
+    if (gender != null && gender.isNotEmpty) {
+      await prefs.setString('pulseops_user_gender', gender);
+    }
+    if (emergencyContact != null && emergencyContact.isNotEmpty) {
+      await prefs.setString('pulseops_user_emergency_contact', emergencyContact);
+    }
+
+    state = state.copyWith(user: updatedUser);
+
+    try {
+      await _apiClient.dio.patch(
+        ApiEndpoints.me,
+        data: {
+          'name': updatedUser.name,
+          'phone': updatedUser.phone,
+          'email': updatedUser.email,
+          if (bloodType != null) 'blood_type': bloodType,
+          if (gender != null) 'gender': gender,
+          if (emergencyContact != null) 'emergency_contact': emergencyContact,
+        },
+      ).timeout(const Duration(seconds: 4));
+    } catch (_) {}
+  }
+
   Future<void> logout() async {
     // 1. Capture the refresh token before clearing so the server can revoke it.
     final refreshToken = await _apiClient.getRefreshToken();
