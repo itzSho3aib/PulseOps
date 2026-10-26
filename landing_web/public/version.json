@@ -1,0 +1,30 @@
+{
+    "version":  "2.0.0",
+    "platforms":  {
+                      "web":  {
+                                  "updatable":  true,
+                                  "url":  "/app/"
+                              },
+                      "android":  {
+                                      "url":  "/PulseOps.apk",
+                                      "file_name":  "PulseOps.apk",
+                                      "updatable":  true
+                                  },
+                      "windows":  {
+                                      "portable_zip":  "/PulseOps-Windows.zip",
+                                      "url":  "/PulseOps.exe",
+                                      "file_name":  "PulseOps.exe",
+                                      "updatable":  true
+                                  }
+                  },
+    "release_name":  "PulseOps 2.0 - Real Notifications",
+    "build_number":  2,
+    "downloads":  {
+                      "web":  "/app/",
+                      "apk":  "/PulseOps.apk",
+                      "exe":  "/PulseOps.exe",
+                      "windows_zip":  "/PulseOps-Windows.zip"
+                  },
+    "updatable":  true,
+    "release_date":  "2026-10-20"
+}

@@ -1,0 +1,9 @@
+{
+  "appId": "com.pulseops.app",
+  "appName": "PulseOps",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}

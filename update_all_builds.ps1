@@ -1,5 +1,5 @@
 param(
-    [string]$LiveDistDir = "D:\pulseops\web\dist"
+    [string]$LiveDistDir = ""
 )
 
 Write-Host "========================================================" -ForegroundColor Cyan
@@ -165,3 +165,4 @@ Write-Host "========================================================" -Foregroun
 Write-Host " All releases are up to date: Windows installer + ZIP, Web, APK" -ForegroundColor Green
 Write-Host " Version: $appVersion (Build $buildNumber)" -ForegroundColor Cyan
 Write-Host "========================================================" -ForegroundColor Cyan
+

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PulseOps</string>
+    <string name="title_activity_main">PulseOps</string>
+    <string name="package_name">com.pulseops.app</string>
+    <string name="custom_url_scheme">com.pulseops.app</string>
+</resources>

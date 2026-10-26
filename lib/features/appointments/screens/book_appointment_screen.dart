@@ -1614,7 +1614,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             ],
           ),
         ),
-        if (trailing != null) trailing,
+        ?trailing,
       ],
     );
   }

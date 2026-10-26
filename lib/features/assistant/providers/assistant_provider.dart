@@ -271,7 +271,7 @@ class AssistantNotifier extends StateNotifier<AssistantState> {
     String botText,
     String? userPrompt,
   ) {
-    final combined = '${userPrompt ?? ""}' + ' ' + botText.toLowerCase();
+    final combined = '${userPrompt ?? ""} ${botText.toLowerCase()}';
 
     // 1. Headache / Dizziness / Brain / Neuro
     if (combined.contains('صداع') ||

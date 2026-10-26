@@ -1,0 +1,524 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply antialiased text-slate-800 dark:text-slate-100;
+    transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(20 184 166 / 0.28);
+    color: inherit;
+  }
+
+  /* Refined clinical SaaS background */
+  html:not(.dark) body {
+    background-color: #f4f7fb;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(13, 148, 136, 0.04) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.04) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.02) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  html.dark body {
+    background-color: #070e1b;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(15, 23, 42, 0.9) 0px, transparent 60%),
+      radial-gradient(at 100% 0%, rgba(13, 148, 136, 0.07) 0px, transparent 45%),
+      radial-gradient(at 50% 50%, rgba(14, 165, 233, 0.05) 0px, transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* Consistent visible focus for keyboard users */
+  :focus-visible {
+    outline: 2px solid theme('colors.primary.600');
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: theme('colors.primary.400');
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300/80 hover:bg-slate-400 dark:bg-slate-800 dark:hover:bg-slate-700;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Native controls (date inputs) follow dark surface */
+  .dark input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(0.85);
+  }
+
+  /* Compact visual consistency for native controls. */
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  /* Shimmering skeleton surface (pair with animate-shimmer) */
+  .skeleton-shimmer {
+    background-image: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgb(255 255 255 / 0.5) 50%,
+      transparent 80%
+    );
+    background-size: 200% 100%;
+  }
+  .dark .skeleton-shimmer {
+    background-image: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgb(148 163 184 / 0.12) 50%,
+      transparent 80%
+    );
+  }
+
+  /* Surface grid pattern for futuristic architectural depth */
+  .surface-grid {
+    background-image:
+      linear-gradient(rgb(148 163 184 / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(148 163 184 / 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .dark .surface-grid {
+    background-image:
+      linear-gradient(rgb(45 212 191 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(45 212 191 / 0.05) 1px, transparent 1px);
+  }
+
+  /* Ambient glowing brand orbs */
+  .brand-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(54px);
+    pointer-events: none;
+  }
+
+  /* =========================================================================
+     LIQUID GLASS SYSTEM (BALANCED, HIGH-LEGIBILITY FROSTED SURFACES)
+     ========================================================================= */
+
+  .liquid-glass {
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Light mode liquid glass: crisp, legible, clean frosted surface */
+  html:not(.dark) .liquid-glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.92) 100%);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow:
+      0 10px 30px -8px rgba(15, 23, 42, 0.06),
+      0 1px 3px 0 rgba(15, 23, 42, 0.03),
+      inset 0 1px 0 0 rgba(255, 255, 255, 1);
+  }
+
+  html:not(.dark) .liquid-glass:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 248, 252, 0.95) 100%);
+    border-color: rgba(20, 184, 166, 0.4);
+    box-shadow:
+      0 16px 36px -10px rgba(15, 23, 42, 0.08),
+      inset 0 1px 0 0 rgba(255, 255, 255, 1);
+  }
+
+  /* Dark mode liquid glass: deep obsidian with elegant, subtle rim */
+  html.dark .liquid-glass {
+    background: linear-gradient(135deg, rgba(13, 22, 40, 0.92) 0%, rgba(8, 14, 26, 0.95) 100%);
+    border: 1px solid rgba(45, 212, 191, 0.18);
+    box-shadow:
+      0 12px 35px -8px rgba(0, 0, 0, 0.7),
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  html.dark .liquid-glass:hover {
+    background: linear-gradient(135deg, rgba(16, 27, 49, 0.96) 0%, rgba(10, 18, 34, 0.98) 100%);
+    border-color: rgba(45, 212, 191, 0.35);
+    box-shadow:
+      0 20px 45px -10px rgba(0, 0, 0, 0.8),
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  /* =========================================================================
+     4-LEVEL PULSEOPS GLASS DESIGN SYSTEM (2026 ARCHITECTURE)
+     ========================================================================= */
+
+  /* Glass 01 - Subtle: secondary list items, nested elements, subtle backings */
+  .glass-01 {
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html:not(.dark) .glass-01 {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  }
+  html.dark .glass-01 {
+    background: rgba(7, 26, 51, 0.82);
+    border: 1px solid rgba(24, 217, 255, 0.12);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Glass 02 - Medium: primary cards, sidebars, drawer panels, modal containers */
+  .glass-02 {
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html:not(.dark) .glass-02 {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(245, 250, 255, 0.90) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+  html.dark .glass-02 {
+    background: linear-gradient(135deg, rgba(7, 26, 51, 0.90) 0%, rgba(6, 16, 31, 0.94) 100%);
+    border: 1px solid rgba(24, 217, 255, 0.18);
+    box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  /* Glass 03 - Strong: floating navigation, sticky headers, action sheets */
+  .glass-03 {
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html:not(.dark) .glass-03 {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 250, 255, 0.93) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 35px -6px rgba(15, 23, 42, 0.08), inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  }
+  html.dark .glass-03 {
+    background: linear-gradient(135deg, rgba(6, 16, 31, 0.94) 0%, rgba(7, 26, 51, 0.96) 100%);
+    border: 1px solid rgba(24, 217, 255, 0.28);
+    box-shadow: 0 16px 45px -8px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  }
+
+  /* Glass 04 - Hero Refractive: hero interfaces, floating AI workspace, command center widgets */
+  .glass-04 {
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html:not(.dark) .glass-04 {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 250, 255, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 1);
+    box-shadow: 0 20px 60px -10px rgba(22, 119, 255, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  }
+  html.dark .glass-04 {
+    background: linear-gradient(135deg, rgba(7, 26, 51, 0.96) 0%, rgba(6, 16, 31, 0.98) 100%);
+    border: 1px solid rgba(24, 217, 255, 0.35);
+    box-shadow: 0 25px 70px -12px rgba(0, 0, 0, 0.85), inset 0 1px 1.5px rgba(255, 255, 255, 0.22);
+  }
+
+  /* =========================================================================
+     INTERACTIVE SLOT PILL SYSTEM
+     ========================================================================= */
+  .slot-pill {
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .slot-pill-available {
+    backdrop-filter: blur(16px);
+  }
+  html:not(.dark) .slot-pill-available {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    color: #071a33;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  html:not(.dark) .slot-pill-available:hover {
+    border-color: #1677ff;
+    box-shadow: 0 4px 12px rgba(22, 119, 255, 0.15);
+    transform: translateY(-1px);
+  }
+  html.dark .slot-pill-available {
+    background: rgba(7, 26, 51, 0.7);
+    border: 1px solid rgba(24, 217, 255, 0.2);
+    color: #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  html.dark .slot-pill-available:hover {
+    border-color: #18d9ff;
+    box-shadow: 0 0 15px rgba(24, 217, 255, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .slot-pill-selected {
+    background: linear-gradient(135deg, #1677ff 0%, #18d9ff 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px -2px rgba(22, 119, 255, 0.45), 0 0 15px rgba(24, 217, 255, 0.4) !important;
+    transform: scale(1.04);
+  }
+
+  .slot-pill-unavailable {
+    opacity: 0.45;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    border: 1px dashed rgba(148, 163, 184, 0.4);
+  }
+
+  /* Backward compatible glass-card aliases mapped to liquid-glass */
+  .glass-card {
+    @apply glass-02;
+  }
+  .glass-card-elevated {
+    @apply glass-03;
+  }
+
+  /* Glowing accents */
+  .glow-teal {
+    box-shadow: 0 0 25px -4px rgba(20, 184, 166, 0.35);
+  }
+
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(to bottom right, rgba(20, 184, 166, 0.4), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Gradient text */
+  .gradient-text-teal {
+    @apply bg-gradient-to-r from-teal-500 via-teal-400 to-cyan-500 bg-clip-text text-transparent;
+  }
+  .gradient-text-hero {
+    @apply bg-gradient-to-r from-slate-900 via-teal-800 to-cyan-700 dark:from-white dark:via-teal-200 dark:to-cyan-300 bg-clip-text text-transparent;
+  }
+
+  /* Glowing beacon dot */
+  .beacon-dot {
+    position: relative;
+    display: inline-flex;
+    height: 8px;
+    width: 8px;
+  }
+  .beacon-dot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: currentColor;
+    opacity: 0.75;
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .beacon-dot::after {
+    content: '';
+    position: relative;
+    display: inline-flex;
+    height: 8px;
+    width: 8px;
+    border-radius: 9999px;
+    background-color: currentColor;
+  }
+
+  /* =========================================================================
+     INTERACTIVE ICON SYSTEM: MICRO-ANIMATIONS ON HOVER & CLICK
+     ========================================================================= */
+
+  .icon-interactive,
+  svg[data-icon] {
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.25s ease,
+                color 0.2s ease,
+                stroke 0.2s ease;
+    transform-origin: center;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* Hover micro-animation: buoyant bounce + soft luminous lift */
+  .icon-interactive:hover,
+  button:hover .icon-interactive,
+  a:hover .icon-interactive,
+  div[role="button"]:hover .icon-interactive,
+  .group:hover .icon-interactive {
+    transform: scale(1.16) translateY(-1.5px);
+    filter: drop-shadow(0 2px 8px rgba(20, 184, 166, 0.4));
+  }
+
+  /* Active / Click micro-animation: dynamic tactile press / pop */
+  .icon-interactive:active,
+  button:active .icon-interactive,
+  a:active .icon-interactive,
+  div[role="button"]:active .icon-interactive,
+  .group:active .icon-interactive {
+    transform: scale(0.84) rotate(-6deg);
+    filter: drop-shadow(0 1px 2px rgba(20, 184, 166, 0.25));
+    transition-duration: 0.08s;
+  }
+}
+
+/* Respect prefers-reduced-motion: kill transitions/animation loops globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Universal scrollbar-hiding utility (works across mobile, tablet, and desktop) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Dedicated Mobile UI/UX optimizations (<= 640px) */
+@media (max-width: 640px) {
+  /* Optimize touch target sizes and spacing on mobile */
+  .mobile-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Prevent text selection when rapid tapping interactive cards */
+  .mobile-card-tap {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  /* Slightly stronger glass on small screens: the blur radius reads weaker
+     on dense displays, so compensate to keep surfaces legible. */
+  .glass-02,
+  .glass-03 {
+    background-color: rgb(255 255 255 / 0.9);
+  }
+  html.dark .glass-02,
+  html.dark .glass-03 {
+    background-color: rgb(6 16 31 / 0.88);
+  }
+}
+
+/* =========================================================================
+   SAFE AREA SUPPORT (notches, dynamic island, android nav bars, PWA)
+   ========================================================================= */
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* Bottom docked UI (bottom nav, mobile composer): clear the home indicator */
+.safe-bottom-dock {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.625rem);
+}
+/* Page content that must clear a fixed bottom dock */
+.pb-above-dock {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+}
+@media (min-width: 768px) {
+  .pb-above-dock {
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* =========================================================================
+   BOTTOM SHEET (mobile-first modal surface with drag affordance)
+   ========================================================================= */
+
+.sheet-handle {
+  touch-action: none;
+}
+.sheet-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* =========================================================================
+   MOBILE KEYBOARD-AWARE CHAT COMPOSER
+   ========================================================================= */
+
+.composer-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px));
+}
+
+/* Clamp long single-word values (IDs, emails) inside narrow cards */
+.break-anywhere {
+  overflow-wrap: anywhere;
+}
+
+/* Landscape phones: reclaim vertical space for operational views */
+@media (max-height: 480px) and (orientation: landscape) {
+  .landscape-compact {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* Dedicated Tablet & Intermediate Screen optimizations (641px to 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* Fluid container scaling for tablets */
+  .tablet-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Ensure smooth touch scrolling on tablet cards and grids */
+  .tablet-touch-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  /* Compact padding for tablet headers and modals */
+  .tablet-compact-pad {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* High-DPI and Retina display enhancements */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .liquid-glass {
+    border-width: 0.75px;
+  }
+}
+
+

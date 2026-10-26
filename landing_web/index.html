@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PulseOps — AI hospital operations platform" />
+    <title>PulseOps</title>
+    <script>
+      // Apply the persisted theme before first paint to avoid a light flash.
+      try {
+        if (localStorage.getItem('pulseops.theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="h-full bg-[#f4f7fb] text-slate-800 antialiased dark:bg-[#070e1b] dark:text-slate-200">
+    <div id="root" class="h-full">
+      <div id="pulseops-app-splash" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000000;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#f8fafc;z-index:9999;">
+        <style>
+          @keyframes pulseops-luxury-glow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(13,148,136,0.3); }
+            50% { transform: scale(1.03); box-shadow: 0 0 50px rgba(13,148,136,0.55); }
+          }
+          @keyframes pulseops-bar-fill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+          }
+        </style>
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:24px;background:#0d131e;border:1px solid rgba(255,255,255,0.12);animation:pulseops-luxury-glow 2.5s infinite ease-in-out;">
+          <svg width="46" height="46" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 28 85 L 28 20 C 28 14 36 14 50 14 C 68 14 76 22 76 36 C 76 50 68 58 50 58 L 28 58" stroke="url(#splash_p_grad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 18 58 L 38 58 L 46 42 L 54 74 L 62 50 L 70 58 L 86 58" stroke="url(#splash_ecg_grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="86" cy="58" r="4.5" fill="#14B8A6"/>
+            <defs>
+              <linearGradient id="splash_p_grad" x1="28" y1="14" x2="76" y2="85" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0284C7"/>
+                <stop offset="50%" stop-color="#0D9488"/>
+                <stop offset="100%" stop-color="#14B8A6"/>
+              </linearGradient>
+              <linearGradient id="splash_ecg_grad" x1="18" y1="58" x2="86" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="60%" stop-color="#2DD4BF"/>
+                <stop offset="100%" stop-color="#34D399"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div style="margin-top:28px;text-align:center;">
+          <h1 style="margin:0;font-size:24px;font-weight:900;letter-spacing:4px;color:#ffffff;">
+            PULSEOPS
+          </h1>
+          <p style="margin:8px 0 0;font-size:11px;color:rgba(255,255,255,0.45);font-weight:600;letter-spacing:3px;">
+            CLINICAL INTELLIGENCE
+          </p>
+        </div>
+        <div style="position:fixed;bottom:45px;width:160px;height:2.5px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;">
+          <div style="height:100%;background:linear-gradient(90deg, #0284c7, #0d9488, #34d399);animation:pulseops-bar-fill 1.2s ease-out forwards;"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

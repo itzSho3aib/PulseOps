@@ -16,7 +16,13 @@ echo ========================================================
 echo.
 
 echo [1/3] Checking PostgreSQL Database on port 5433...
-"%PGBIN%\pg_isready.exe" -p 5433 >nul 2>&1
+tasklist /fi "imagename eq postgres.exe" 2>nul | findstr /i "postgres.exe" >nul
+if errorlevel 1 (
+    if exist "%PGDATA%\postmaster.pid" (
+        del /f /q "%PGDATA%\postmaster.pid" >nul 2>&1
+    )
+)
+"%PGBIN%\pg_isready.exe" -p 5433 -U postgres >nul 2>&1
 if errorlevel 1 (
     echo [INFO] Starting PostgreSQL engine...
     "%PGBIN%\pg_ctl.exe" -D "%PGDATA%" -o "-p 5433" -l "%RT%\pg.log" start

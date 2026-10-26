@@ -673,7 +673,7 @@ class _ChatBubble extends StatelessWidget {
               width: 36,
               height: 36,
               fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => Container(
+              errorBuilder: (context, error, stackTrace) => Container(
                 width: 36,
                 height: 36,
                 decoration: const BoxDecoration(

@@ -65,3 +65,9 @@ app.*.map.json
 /.runtime/
 
 push_to_github.bat
+
+# Web and Backend ignores
+/landing_web/node_modules/
+/landing_web/dist/
+**/__pycache__/
+**/.venv/

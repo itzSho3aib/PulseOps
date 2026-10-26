@@ -1,0 +1,101 @@
+{
+  "name": "PulseOps Appointment Reminders",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pulseops-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook",
+      "name": "PulseOps Events",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "pulseops-events"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body.event_type }}",
+              "value2": "appointment.created",
+              "operation": "equals"
+            }
+          ]
+        }
+      },
+      "id": "is-created",
+      "name": "Event = appointment.created",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "mode": "everyX",
+              "unit": "minutes",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "id": "cron",
+      "name": "Every 15 minutes",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [0, 220]
+    },
+    {
+      "parameters": {
+        "jsCode": "const past = $json.headers || {}; return [{ json: { trigger: 'reminder-scan' } }];"
+      },
+      "id": "scan",
+      "name": "Start reminder scan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://backend:8000/api/v1/automation/trigger/reminder",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Webhook-Secret",
+              "value": "={{ $env.PULSEOPS_WEBHOOK_SECRET }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ appointment_id: $json.body.payload.appointment_id }) }}",
+        "options": {}
+      },
+      "id": "call-reminder",
+      "name": "Ask backend to send reminder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    }
+  ],
+  "connections": {
+    "PulseOps Events": {
+      "main": [[{ "node": "Event = appointment.created", "type": "main", "index": 0 }]]
+    },
+    "Event = appointment.created": {
+      "main": [[{ "node": "Ask backend to send reminder", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "meta": { "instanceId": "pulseops" },
+  "tags": []
+}
