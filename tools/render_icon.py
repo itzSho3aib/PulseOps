@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<style>
-  body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
-  svg { display: block; }
-</style>
-</head>
-<body>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+import os
+import subprocess
+from PIL import Image
+
+svg_content = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
   <defs>
     <linearGradient id="p-grad" x1="48" y1="16" x2="108" y2="68" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#1e40af" />
@@ -60,6 +54,39 @@
     <circle cx="84" cy="54" r="4.6" fill="#ffffff" />
   </g>
 </svg>
+"""
 
+html_content = f"""<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body {{ margin: 0; padding: 0; background: transparent; overflow: hidden; }}
+  svg {{ display: block; }}
+</style>
+</head>
+<body>
+{svg_content}
 </body>
 </html>
+"""
+
+temp_html = r"d:\pulseops-flutter\temp_icon.html"
+temp_png = r"d:\pulseops-flutter\temp_icon.png"
+
+with open(temp_html, "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+edge_path = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+cmd = [
+    edge_path,
+    "--headless=new",
+    "--disable-gpu",
+    "--window-size=512,512",
+    "--default-background-color=00000000",
+    f"--screenshot={temp_png}",
+    temp_html
+]
+
+subprocess.run(cmd, check=True)
+print("Updated screenshot saved.")
