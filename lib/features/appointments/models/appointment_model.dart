@@ -656,8 +656,9 @@ class DoctorModel {
       titleAr: title,
       rating: 0,
       reviewsCount: 0,
-      fee:
-          ((json['fee'] ?? json['consultation_fee']) as num?)?.toDouble() ?? 0,
+      fee: (((json['fee'] ?? json['consultation_fee']) as num?)?.toDouble() ?? 0) > 0
+          ? ((json['fee'] ?? json['consultation_fee']) as num).toDouble()
+          : 350.0,
       availableSlots: const [],
       hospitalIds: [if (resolvedHospitalId.isNotEmpty) resolvedHospitalId],
       hospitalId: resolvedHospitalId,

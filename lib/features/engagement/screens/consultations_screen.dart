@@ -27,6 +27,14 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
   /// For doctors: 'doctor' (incoming patient consultations) or 'patient' (personal consultations as a patient).
   String _doctorMode = 'doctor';
   bool _starting = false;
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   Future<void> _startNewConsultation(
     BuildContext context, {
@@ -229,7 +237,40 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
                 ),
               ],
 
-              const SizedBox(height: 18),
+              const SizedBox(height: 14),
+              TextField(
+                controller: _searchController,
+                onChanged: (val) => setState(() => _searchQuery = val),
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  hintText: isAr
+                      ? 'ابحث باسم الطبيب، المريض، أو التخصص...'
+                      : 'Search by doctor, patient, or department...',
+                  hintStyle: TextStyle(fontSize: 12.5, color: muted),
+                  prefixIcon: const Icon(LucideIcons.search, size: 18, color: AppColors.teal),
+                  suffixIcon: _searchQuery.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(LucideIcons.x, size: 16),
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() => _searchQuery = '');
+                          },
+                        )
+                      : null,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: isDark ? Colors.white12 : const Color(0xFFE2E8F0)),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: isDark ? Colors.white12 : const Color(0xFFE2E8F0)),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
               sessions.when(
                 loading: () => const Center(
                   child: Padding(
@@ -249,7 +290,16 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
                     style: const TextStyle(color: AppColors.error),
                   ),
                 ),
-                data: (items) {
+                data: (rawItems) {
+                  final q = _searchQuery.trim().toLowerCase();
+                  final items = q.isEmpty
+                      ? rawItems
+                      : rawItems.where((s) {
+                          final dName = s.doctorName.toLowerCase();
+                          final pName = s.patientName.toLowerCase();
+                          final dept = s.doctorDepartment.toLowerCase();
+                          return dName.contains(q) || pName.contains(q) || dept.contains(q);
+                        }).toList();
                   if (items.isEmpty) {
                     final actingAsDoctor =
                         isDoctorAccount && _doctorMode == 'doctor';
@@ -408,7 +458,7 @@ class _ModeTabButton extends StatelessWidget {
   }
 }
 
-class _PickConsultationDoctorDialog extends StatelessWidget {
+class _PickConsultationDoctorDialog extends StatefulWidget {
   final List<DoctorModel> doctors;
   final bool isAr;
   final bool isStaff;
@@ -420,72 +470,223 @@ class _PickConsultationDoctorDialog extends StatelessWidget {
   });
 
   @override
+  State<_PickConsultationDoctorDialog> createState() =>
+      _PickConsultationDoctorDialogState();
+}
+
+class _PickConsultationDoctorDialogState
+    extends State<_PickConsultationDoctorDialog> {
+  String _filter = '';
+  final TextEditingController _searchCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: Text(
-        isAr
-            ? 'اختر الطبيب للاستشارة الأونلاين'
-            : 'Choose Doctor for Online Consultation',
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-      ),
-      content: SizedBox(
-        width: 440,
-        height: 360,
-        child: doctors.isEmpty
-            ? Center(
-                child: Text(
-                  isAr ? 'لا يوجد أطباء متاحون حاليًا.' : 'No doctors available.',
-                ),
-              )
-            : ListView.separated(
-                itemCount: doctors.length,
-                separatorBuilder: (context, index) => const Divider(height: 1),
-                itemBuilder: (context, index) {
-                  final d = doctors[index];
-                  return ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: AppColors.teal,
-                      child: Text(
-                        d.localizedName(isAr).characters.first,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    title: Text(
-                      d.localizedName(isAr),
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    subtitle: Text(
-                      '${d.localizedDepartment(isAr)} • ${d.hospitalName}',
-                      style: const TextStyle(fontSize: 11),
-                    ),
-                    trailing: FilledButton.tonal(
-                      onPressed: () => Navigator.of(context).pop(d),
-                      child: Text(
-                        isStaff
-                            ? (isAr ? 'اختيار (-50%)' : 'Select (-50%)')
-                            : (isAr ? 'اختيار' : 'Select'),
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(isAr ? 'إلغاء' : 'Cancel'),
+    final isAr = widget.isAr;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final text = isDark ? Colors.white : const Color(0xFF0B2848);
+    final muted = isDark ? Colors.white70 : const Color(0xFF6B7F96);
+
+    final q = _filter.trim().toLowerCase();
+    final filtered = widget.doctors.where((d) {
+      if (q.isEmpty) return true;
+      final hay = '\${d.nameAr} \${d.nameEn} \${d.departmentNameAr} \${d.departmentNameEn} \${d.hospitalName}'.toLowerCase();
+      return hay.contains(q);
+    }).toList();
+
+    final screenW = MediaQuery.of(context).size.width;
+
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      child: Container(
+        width: screenW > 540 ? 500 : double.infinity,
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.82,
         ),
-      ],
+        padding: const EdgeInsets.fromLTRB(18, 20, 18, 14),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: AppColors.teal.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(LucideIcons.stethoscope, size: 19, color: AppColors.teal),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    isAr ? 'اختر الطبيب للاستشارة الأونلاين' : 'Choose Doctor for Online Consultation',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: text,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(LucideIcons.x, size: 18),
+                  onPressed: () => Navigator.of(context).pop(),
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+
+            // Search input
+            TextField(
+              controller: _searchCtrl,
+              onChanged: (val) => setState(() => _filter = val),
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: isDark ? Colors.white.withOpacity(0.05) : const Color(0xFFF1F5F9),
+                isDense: true,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                hintText: isAr
+                    ? 'ابحث باسم الطبيب، التخصص، أو المستشفى...'
+                    : 'Search by doctor, department, or hospital...',
+                hintStyle: TextStyle(fontSize: 12, color: muted),
+                prefixIcon: const Icon(LucideIcons.search, size: 17, color: AppColors.teal),
+                suffixIcon: _filter.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(LucideIcons.x, size: 16),
+                        onPressed: () {
+                          _searchCtrl.clear();
+                          setState(() => _filter = '');
+                        },
+                      )
+                    : null,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // Doctors list
+            Flexible(
+              child: filtered.isEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 36),
+                      child: Center(
+                        child: Text(
+                          isAr ? 'لا يوجد أطباء مطابقين للبحث.' : 'No matching doctors found.',
+                          style: TextStyle(fontSize: 13, color: muted),
+                        ),
+                      ),
+                    )
+                  : ListView.separated(
+                      shrinkWrap: true,
+                      itemCount: filtered.length,
+                      separatorBuilder: (_, index) => Divider(
+                        height: 1,
+                        color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
+                      ),
+                      itemBuilder: (context, index) {
+                        final d = filtered[index];
+                        final rawFee = d.fee > 0 ? d.fee : 350.0;
+                        final payable = widget.isStaff ? (rawFee / 2) : rawFee;
+
+                        return InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () => Navigator.of(context).pop(d),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+                            child: Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 20,
+                                  backgroundColor: AppColors.teal,
+                                  child: Text(
+                                    d.localizedName(isAr).characters.first,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        d.localizedName(isAr),
+                                        style: TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w800,
+                                          color: text,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        '${d.localizedDepartment(isAr)} • ${d.hospitalName.isNotEmpty ? d.hospitalName : (isAr ? "مستشفى نبض" : "PulseOps Hospital")}',
+                                        style: TextStyle(fontSize: 11, color: muted),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        widget.isStaff
+                                            ? '${payable.toStringAsFixed(0)} ${isAr ? "ج.م (-50% خصم الكادر)" : "EGP (-50% staff)"}'
+                                            : '${payable.toStringAsFixed(0)} ${isAr ? "ج.م" : "EGP"}',
+                                        style: const TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                          color: Color(0xFF10B981),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                FilledButton.tonal(
+                                  style: FilledButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                    minimumSize: Size.zero,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                  onPressed: () => Navigator.of(context).pop(d),
+                                  child: Text(
+                                    isAr ? 'اختيار' : 'Select',
+                                    style: const TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

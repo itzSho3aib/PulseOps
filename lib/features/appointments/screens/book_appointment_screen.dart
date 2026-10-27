@@ -55,7 +55,25 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
   bool _checkingPayment = false;
   String? _pendingAppointmentId;
   final ScrollController _scrollController = ScrollController();
+  final GlobalKey _hospitalSectionKey = GlobalKey();
+  final GlobalKey _departmentSectionKey = GlobalKey();
+  final GlobalKey _doctorsSectionKey = GlobalKey();
   final GlobalKey _dateSlotSectionKey = GlobalKey();
+  final GlobalKey _summarySectionKey = GlobalKey();
+
+  void _scrollToKey(GlobalKey key) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = key.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          duration: const Duration(milliseconds: 380),
+          curve: Curves.easeInOutCubic,
+          alignment: 0.05,
+        );
+      }
+    });
+  }
   final TextEditingController _patientController = TextEditingController();
   final TextEditingController _unifiedSearchController =
       TextEditingController();
@@ -328,6 +346,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
       _lastSlotKey = '${_doctorId!}|${_dateKey(_selectedDate)}';
       _loadSlots();
     }
+    _scrollToKey(_doctorsSectionKey);
   }
 
   void _selectDate(DateTime date) {
@@ -355,6 +374,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
       _lastSlotKey = null;
     });
     await ref.read(appointmentsProvider.notifier).selectHospital(hospitalId);
+    _scrollToKey(_departmentSectionKey);
   }
 
   void _handleContinueBooking(AppointmentsState state, bool isPatient) {
@@ -933,16 +953,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
       _lastSlotKey = '${item.id}|${_dateKey(_selectedDate)}';
     });
     _loadSlots();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final ctx = _dateSlotSectionKey.currentContext;
-      if (ctx != null) {
-        Scrollable.ensureVisible(
-          ctx,
-          duration: const Duration(milliseconds: 320),
-          curve: Curves.easeOutCubic,
-        );
-      }
-    });
+    _scrollToKey(_dateSlotSectionKey);
   }
 
   Future<void> _pickMoreDate(BuildContext context, bool isAr) async {
@@ -1067,41 +1078,113 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
         ),
         const SizedBox(height: 18),
 
-        // 1. Select Hospital Card
-        _buildHospitalShowcaseCard(
-          isAr: isAr,
-          isDark: isDark,
-          state: state,
-          text: text,
-          muted: muted,
-        ),
-        const SizedBox(height: 14),
+        // Dynamic Search Prioritization (Doctor First, Department First, or Hospital First)
+        ...() {
+          final q = _unifiedQuery.trim().toLowerCase();
+          final isDoctorMatch = q.isNotEmpty && (
+            q.startsWith('د.') || q.startsWith('دكتور') || q.startsWith('dr') ||
+            doctors.any((d) =>
+              d.nameAr.toLowerCase().contains(q) ||
+              d.nameEn.toLowerCase().contains(q) ||
+              d.titleAr.toLowerCase().contains(q) ||
+              d.titleEn.toLowerCase().contains(q)
+            )
+          );
+          final isDeptMatch = q.isNotEmpty && !isDoctorMatch && (
+            q.contains('قسم') || q.contains('تخصص') || q.contains('عيادة') ||
+            departments.any((d) =>
+              d.nameAr.toLowerCase().contains(q) ||
+              d.nameEn.toLowerCase().contains(q) ||
+              d.code.toLowerCase().contains(q)
+            )
+          );
+          final isHospitalMatch = q.isNotEmpty && !isDoctorMatch && !isDeptMatch && (
+            q.contains('مستشفى') || q.contains('hospital') || q.contains('مركز') ||
+            state.hospitals.any((h) =>
+              h.nameAr.toLowerCase().contains(q) ||
+              h.nameEn.toLowerCase().contains(q) ||
+              h.cityAr.toLowerCase().contains(q) ||
+              h.cityEn.toLowerCase().contains(q)
+            )
+          );
 
-        // 2. Select Department Grid
-        _buildDepartmentGridSection(
-          isAr: isAr,
-          isDark: isDark,
-          state: state,
-          departments: matchingDepartments.isNotEmpty
-              ? matchingDepartments
-              : departments,
-          text: text,
-          muted: muted,
-        ),
-        const SizedBox(height: 14),
+          final hospWidget = Container(
+            key: _hospitalSectionKey,
+            child: _buildHospitalShowcaseCard(
+              isAr: isAr,
+              isDark: isDark,
+              state: state,
+              text: text,
+              muted: muted,
+            ),
+          );
 
-        // 3. Available Doctors Cards
-        _buildAvailableDoctorsSection(
-          isAr: isAr,
-          isDark: isDark,
-          state: state,
-          doctors: doctors,
-          selectedDoctor: doctor,
-          selfBooking: selfBooking,
-          text: text,
-          muted: muted,
-        ),
-        const SizedBox(height: 14),
+          final deptWidget = Container(
+            key: _departmentSectionKey,
+            child: _buildDepartmentGridSection(
+              isAr: isAr,
+              isDark: isDark,
+              state: state,
+              departments: matchingDepartments.isNotEmpty
+                  ? matchingDepartments
+                  : departments,
+              text: text,
+              muted: muted,
+            ),
+          );
+
+          final docWidget = Container(
+            key: _doctorsSectionKey,
+            child: _buildAvailableDoctorsSection(
+              isAr: isAr,
+              isDark: isDark,
+              state: state,
+              doctors: doctors,
+              selectedDoctor: doctor,
+              selfBooking: selfBooking,
+              text: text,
+              muted: muted,
+            ),
+          );
+
+          if (isDoctorMatch) {
+            return <Widget>[
+              docWidget,
+              const SizedBox(height: 14),
+              deptWidget,
+              const SizedBox(height: 14),
+              hospWidget,
+              const SizedBox(height: 14),
+            ];
+          } else if (isDeptMatch) {
+            return <Widget>[
+              deptWidget,
+              const SizedBox(height: 14),
+              docWidget,
+              const SizedBox(height: 14),
+              hospWidget,
+              const SizedBox(height: 14),
+            ];
+          } else if (isHospitalMatch) {
+            return <Widget>[
+              hospWidget,
+              const SizedBox(height: 14),
+              deptWidget,
+              const SizedBox(height: 14),
+              docWidget,
+              const SizedBox(height: 14),
+            ];
+          }
+
+          return <Widget>[
+            hospWidget,
+            const SizedBox(height: 14),
+            deptWidget,
+            const SizedBox(height: 14),
+            docWidget,
+            const SizedBox(height: 14),
+          ];
+        }(),
 
         // 5. Choose Date & Available Time Slots Grid
         Container(
@@ -1342,7 +1425,10 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                     final available = slot.available;
                     return InkWell(
                       onTap: available
-                          ? () => setState(() => _selectedSlot = slot.start)
+                          ? () {
+                              setState(() => _selectedSlot = slot.start);
+                              _scrollToKey(_summarySectionKey);
+                            }
                           : null,
                       borderRadius: BorderRadius.circular(11),
                       child: AnimatedContainer(
@@ -1398,10 +1484,12 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
       ],
     );
 
-    final summary = PulseLiquidGlass(
-      level: GlassLevel.medium,
-      padding: const EdgeInsets.all(18),
-      child: Column(
+    final summary = Container(
+      key: _summarySectionKey,
+      child: PulseLiquidGlass(
+        level: GlassLevel.medium,
+        padding: const EdgeInsets.all(18),
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -1516,6 +1604,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           ],
         ],
       ),
+    ),
     );
 
     if (!context.isDesktop) {
@@ -3012,7 +3101,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
         children: [
           _amountRow(
             isAr ? 'قيمة الكشف' : 'Consultation fee',
-            rawFee > 0 ? ' ' : '—',
+            rawFee > 0 ? '\ ' : (isAr ? '350 ج.م' : '350 EGP'),
             text,
             muted,
           ),
@@ -3020,7 +3109,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             const SizedBox(height: 6),
             _amountRow(
               isAr ? 'خصم الكادر 50%' : '50% staff discount',
-              '-  ',
+              '-\ ',
               const Color(0xFF10B981),
               muted,
             ),
@@ -3034,7 +3123,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           ),
           _amountRow(
             isAr ? 'المبلغ المستحق' : 'Amount due',
-            rawFee > 0 ? ' ' : '—',
+            payableFee > 0 ? '\ ' : (isAr ? '350 ج.م' : '350 EGP'),
             text,
             muted,
             emphasize: true,

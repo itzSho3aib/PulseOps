@@ -13,6 +13,7 @@ import '../../appointments/models/appointment_model.dart';
 import '../../appointments/providers/appointments_provider.dart';
 import '../../engagement/providers/engagement_providers.dart';
 import '../../engagement/widgets/cancel_refund_choice_sheet.dart';
+import '../widgets/reschedule_appointment_sheet.dart';
 import '../../patient_identity/providers/patient_identity_provider.dart';
 import '../../queue/providers/patient_queue_provider.dart';
 
@@ -443,6 +444,36 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
 
               const SizedBox(height: 26),
 
+              if (appt != null) ...[
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFF0E9AA6),
+                    side: const BorderSide(color: Color(0xFF0E9AA6)),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
+                  onPressed: () async {
+                    final ok = await showRescheduleAppointmentSheet(
+                      context,
+                      appointment: appt,
+                    );
+                    if (ok == true && context.mounted) {
+                      Navigator.of(context).pop();
+                    }
+                  },
+                  icon: const Icon(LucideIcons.calendarClock, size: 16),
+                  label: Text(
+                    isAr ? 'تعديل موعد الزيارة' : 'Reschedule visit',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
               // Dual Action Buttons: Cancel & Refund + Get Directions
               Row(
                 children: [

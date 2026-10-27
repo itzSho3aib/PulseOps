@@ -594,9 +594,14 @@ def refund_payment_for_cancellation(
             pass
         return refund_cents, refund_id
 
+    target_user_id = (
+        appointment.patient.user_id
+        if (appointment.patient and appointment.patient.user_id)
+        else appointment.created_by
+    )
     tx = credit_wallet(
         db,
-        appointment.patient.user_id,
+        target_user_id,
         refund_cents,
         category="REFUND",
         reference_type="appointment",

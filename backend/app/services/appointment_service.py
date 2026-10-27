@@ -482,6 +482,8 @@ def _check_patient_ownership(db: Session, actor, appointment: Appointment) -> No
     patient = patient_for_user(db, actor.user_id)
     if patient and appointment.patient_id == patient.id:
         return
+    if (appointment.patient and appointment.patient.user_id == actor.user_id) or appointment.created_by == actor.user_id:
+        return
     if actor.hospital_id == appointment.hospital_id and "appointments:modify" in actor.permissions:
         return
     raise PermissionDeniedError("You cannot modify this appointment.")

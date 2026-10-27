@@ -16,6 +16,7 @@ import '../../engagement/widgets/cancel_refund_choice_sheet.dart';
 import '../models/appointment_model.dart';
 import '../providers/appointments_provider.dart';
 import '../screens/checkin_pass_screen.dart';
+import '../widgets/reschedule_appointment_sheet.dart';
 import '../../doctor/screens/doctor_appointments_screen.dart';
 
 class AppointmentsListScreen extends ConsumerStatefulWidget {
@@ -1166,6 +1167,10 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
     final staffView = widget.role != 'patient';
     final patientName = (apt.patientName ?? '').trim();
     final showPatient = staffView && patientName.isNotEmpty;
+    final auth = ref.watch(authProvider);
+    final isMySelfBooking = (auth.user?.name.trim().isNotEmpty == true &&
+        apt.patientName?.trim().toLowerCase() ==
+            auth.user!.name.trim().toLowerCase());
 
     return Container(
       decoration: BoxDecoration(
@@ -1435,7 +1440,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                 // Action Buttons matching patient_3 mockup
                 if (isUpcoming && !terminal) ...[
                   const SizedBox(height: 14),
-                  if (_isPatient) ...[
+                  if (_isPatient || isMySelfBooking) ...[
                     Row(
                       children: [
                         // Button 1: [ 🔲 View QR ]
@@ -1553,6 +1558,28 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                               ),
                             ),
                           ],
+                          OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: const Color(0xFF0E9AA6),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              minimumSize: Size.zero,
+                            ),
+                            onPressed: () => showRescheduleAppointmentSheet(
+                              context,
+                              appointment: apt,
+                            ),
+                            icon: const Icon(LucideIcons.calendarClock, size: 13),
+                            label: Text(
+                              isAr ? 'تعديل الموعد' : 'Reschedule',
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
                           TextButton.icon(
                             style: TextButton.styleFrom(
                               foregroundColor: const Color(0xFFEF4444),

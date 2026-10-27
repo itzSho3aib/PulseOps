@@ -561,6 +561,39 @@ class AppointmentsNotifier extends StateNotifier<AppointmentsState> {
     }
   }
 
+  Future<AppointmentModel> rescheduleAppointment({
+    required String appointmentId,
+    required DateTime newDate,
+    required String newSlot,
+  }) async {
+    if (appointmentId.isEmpty) {
+      throw const AppointmentsException('معرّف الموعد غير صالح.');
+    }
+    try {
+      final dateStr = '\-\-';
+      String slotTime = newSlot.trim();
+      if (slotTime.split(':').length == 2) {
+        slotTime = '';
+      }
+      final response = await _api.dio.post(
+        '\/\/reschedule',
+        data: {
+          'date': dateStr,
+          'start_time': slotTime,
+        },
+      );
+      final body = response.data;
+      final data = body is Map && body['data'] != null ? body['data'] : body;
+      final updated = AppointmentModel.fromBackendJson(Map<String, dynamic>.from(data is Map ? data : {}));
+      await fetchAppointmentsFromBackend();
+      return updated;
+    } catch (error) {
+      throw AppointmentsException(
+        _errorMessage(error, 'تعذر تعديل موعد الكشف. يرجى اختيار موعد آخر.'),
+      );
+    }
+  }
+
   /// Pays an unpaid appointment directly from the user's in-app Wallet.
   Future<Map<String, dynamic>> payAppointmentWithWallet(
     String appointmentId,

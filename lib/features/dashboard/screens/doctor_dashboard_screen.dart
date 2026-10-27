@@ -12,6 +12,7 @@ import 'package:intl/intl.dart';
 import '../../appointments/models/appointment_model.dart';
 import '../../appointments/providers/appointments_provider.dart';
 import '../../appointments/screens/checkin_pass_screen.dart';
+import '../../appointments/widgets/reschedule_appointment_sheet.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../doctor/providers/doctor_queue_provider.dart';
 import '../../engagement/providers/engagement_providers.dart';
@@ -152,6 +153,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                                   context,
                                   isAr: isAr,
                                   isDark: isDark,
+                                  queueState: queueState,
                                   cardBg: cardBg,
                                   cardBorder: cardBorder,
                                 ),
@@ -200,6 +202,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                         context,
                         isAr: isAr,
                         isDark: isDark,
+                        queueState: queueState,
                         cardBg: cardBg,
                         cardBorder: cardBorder,
                       ),
@@ -408,11 +411,90 @@ class DoctorDashboardScreen extends ConsumerWidget {
     required Color cardBorder,
   }) {
     final current = queueState.currentPatient;
-    final patientName = current?.patientName.isNotEmpty == true
-        ? current!.patientName
-        : 'Sarah Mitchell';
-    final apptTime = current?.appointmentTime ?? '10:30 AM';
-    final waitMin = current?.waitMinutes ?? 2;
+    if (current == null) {
+      final hasWaiting = queueState.waitingQueue.isNotEmpty;
+      final nextPatient = hasWaiting ? queueState.waitingQueue.first : null;
+      return Container(
+        decoration: BoxDecoration(
+          color: cardBg,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(
+            color: isDark ? Colors.white12 : const Color(0xFFE2E8F0),
+            width: 1.2,
+          ),
+        ),
+        padding: const EdgeInsets.all(22),
+        child: Column(
+          children: [
+            Container(
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(
+                color: const Color(0xFF00B4D8).withValues(alpha: 0.12),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                LucideIcons.stethoscope,
+                size: 26,
+                color: Color(0xFF00B4D8),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              isAr ? 'العيادة جاهزة لاستقبال المرضى' : 'Clinic Ready for Patients',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                color: isDark ? Colors.white : const Color(0xFF0B2848),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              hasWaiting
+                  ? (isAr
+                      ? 'يوجد \${queueState.waitingQueue.length} مريض في قاعة الانتظار'
+                      : '\${queueState.waitingQueue.length} patients waiting in queue')
+                  : (isAr ? 'لا يوجد مريض قيد الكشف حالياً' : 'No patients currently in consultation'),
+              style: const TextStyle(fontSize: 12.5, color: Color(0xFF6B7F96)),
+            ),
+            const SizedBox(height: 16),
+            if (hasWaiting && nextPatient != null)
+              SizedBox(
+                width: double.infinity,
+                height: 46,
+                child: FilledButton.icon(
+                  onPressed: () {
+                    ref.read(doctorQueueProvider.notifier).performAction(nextPatient.id, 'call');
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF00B4D8),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: const Icon(LucideIcons.phoneCall, size: 17),
+                  label: Text(
+                    isAr ? 'نداء المريض: \${nextPatient.patientName}' : 'Call: \${nextPatient.patientName}',
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              )
+            else
+              OutlinedButton.icon(
+                onPressed: () => ref.read(doctorQueueProvider.notifier).refresh(),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFF00B4D8),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                ),
+                icon: const Icon(LucideIcons.refreshCw, size: 15),
+                label: Text(isAr ? 'تحديث حالة العيادة' : 'Refresh clinic status'),
+              ),
+          ],
+        ),
+      );
+    }
+
+    final patientName = current.patientName;
+    final apptTime = current.appointmentTime;
+    final waitMin = current.waitMinutes;
 
     return Container(
       decoration: BoxDecoration(
@@ -654,12 +736,10 @@ class DoctorDashboardScreen extends ConsumerWidget {
     required Color cardBg,
     required Color cardBorder,
   }) {
-    final waitingCount = queueState.waitingQueue.length > 4
-        ? queueState.waitingQueue.length
-        : 5;
-    final completedCount = queueState.completedToday.length > 9
-        ? queueState.completedToday.length
-        : 10;
+    final waitingCount = queueState.waitingQueue.length;
+    final inConsultCount = queueState.currentPatient != null ? 1 : 0;
+    final completedCount = queueState.completedToday.length;
+    final totalCount = waitingCount + inConsultCount + completedCount;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -682,10 +762,10 @@ class DoctorDashboardScreen extends ConsumerWidget {
           childAspectRatio: 1.18,
           children: [
             _buildStatCard(
-              title: isAr ? 'المواعيد' : 'Appointments',
-              value: '18',
-              trend: '+25% vs. yesterday',
-              trendAr: '+25% مقارنة بالأمس',
+              title: isAr ? 'إجمالي المواعيد' : 'Appointments',
+              value: '\$totalCount',
+              trend: 'Today total',
+              trendAr: 'إجمالي اليوم',
               icon: LucideIcons.calendar,
               accentColor: const Color(0xFF00B4D8),
               cardBg: cardBg,
@@ -695,9 +775,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
             ),
             _buildStatCard(
               title: isAr ? 'في الانتظار' : 'Waiting',
-              value: '$waitingCount',
-              trend: '4 waiting',
-              trendAr: '4 في قاعة الانتظار',
+              value: '\$waitingCount',
+              trend: '\$waitingCount waiting',
+              trendAr: '\$waitingCount في الانتظار',
               icon: LucideIcons.clock,
               accentColor: const Color(0xFFF59E0B),
               cardBg: cardBg,
@@ -707,9 +787,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
             ),
             _buildStatCard(
               title: isAr ? 'قيد الكشف' : 'In consultation',
-              value: '3',
-              trend: '+50% vs. yesterday',
-              trendAr: '+50% مقارنة بالأمس',
+              value: '\$inConsultCount',
+              trend: 'In progress',
+              trendAr: 'قيد الفحص الآن',
               icon: LucideIcons.stethoscope,
               accentColor: const Color(0xFF0FA3A3),
               cardBg: cardBg,
@@ -719,9 +799,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
             ),
             _buildStatCard(
               title: isAr ? 'المكتملة' : 'Completed',
-              value: '$completedCount',
-              trend: '+11% vs. yesterday',
-              trendAr: '+11% مقارنة بالأمس',
+              value: '\$completedCount',
+              trend: '\$completedCount completed',
+              trendAr: '\$completedCount تم فحصهم',
               icon: LucideIcons.checkCircle2,
               accentColor: const Color(0xFF10B981),
               cardBg: cardBg,
@@ -875,34 +955,49 @@ class DoctorDashboardScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
 
-          // Patient 1: Ahmed
-          _buildQueuePreviewItem(
-            context,
-            name: 'Ahmed',
-            type: isAr ? 'كشف عام' : 'General Consultation',
-            time: '09:40 AM',
-            status: isAr ? 'وصل' : 'Arrived',
-            statusColor: const Color(0xFF10B981),
-            actionLabel: isAr ? 'بدء' : 'Start',
-            isDark: isDark,
-            isAr: isAr,
-            onAction: () => _openPatientDetails(context, patientName: 'Ahmed Hassan'),
-          ),
-          const Divider(height: 20),
-
-          // Patient 2: Khaled
-          _buildQueuePreviewItem(
-            context,
-            name: 'Khaled',
-            type: isAr ? 'متابعة وفحص دوري' : 'Follow-up Visit',
-            time: '10:00 AM',
-            status: isAr ? 'انتظار' : 'Waiting',
-            statusColor: const Color(0xFFF59E0B),
-            actionLabel: isAr ? 'عرض' : 'View',
-            isDark: isDark,
-            isAr: isAr,
-            onAction: () => _openPatientDetails(context, patientName: 'Khaled Omar'),
-          ),
+          if (queueState.waitingQueue.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 18),
+              child: Center(
+                child: Column(
+                  children: [
+                    const Icon(LucideIcons.checkCircle2, size: 28, color: Color(0xFF10B981)),
+                    const SizedBox(height: 8),
+                    Text(
+                      isAr ? 'قائمة الانتظار فارغة حالياً' : 'No patients waiting in queue',
+                      style: const TextStyle(fontSize: 12.5, color: Color(0xFF6B7F96)),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else ...[
+            for (int i = 0; i < queueState.waitingQueue.take(3).length; i++) ...[
+              if (i > 0) const Divider(height: 18),
+              Builder(builder: (ctx) {
+                final item = queueState.waitingQueue[i];
+                return _buildQueuePreviewItem(
+                  context,
+                  name: item.patientName,
+                  type: isAr ? 'كشف بالعيادة' : 'Consultation',
+                  time: item.appointmentTime,
+                  status: item.status == 'CALLED'
+                      ? (isAr ? 'تم النداء' : 'Called')
+                      : (isAr ? 'انتظار' : 'Waiting'),
+                  statusColor: item.status == 'CALLED'
+                      ? const Color(0xFF0FA3A3)
+                      : const Color(0xFFF59E0B),
+                  actionLabel: isAr ? 'بدء' : 'Start',
+                  isDark: isDark,
+                  isAr: isAr,
+                  onAction: () {
+                    ref.read(doctorQueueProvider.notifier).performAction(item.id, 'start');
+                    _openPatientDetails(context, patientName: item.patientName);
+                  },
+                );
+              }),
+            ],
+          ]
         ],
       ),
     );
@@ -1008,6 +1103,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
     BuildContext context, {
     required bool isAr,
     required bool isDark,
+    required DoctorQueueState queueState,
     required Color cardBg,
     required Color cardBorder,
   }) {
@@ -1066,36 +1162,30 @@ class DoctorDashboardScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
 
-          _buildJourneyUpdateItem(
-            time: '09:12 AM',
-            title: isAr ? 'سارة ميتشل • تم الحضور' : 'Sarah Mitchell • Checked in',
-            subtitle: isAr ? 'تم تأكيد الدخول في الاستقبال' : 'Arrived at reception',
-            icon: LucideIcons.userCheck,
-            color: const Color(0xFF00B4D8),
-            isDark: isDark,
-          ),
-          const SizedBox(height: 12),
-          _buildJourneyUpdateItem(
-            time: '09:28 AM',
-            title: isAr
-                ? 'الانتقال لمنطقة الانتظار'
-                : 'Moved to waiting area',
-            subtitle: isAr ? 'مدة الانتظار 18 دقيقة' : 'Waited 18 min',
-            icon: LucideIcons.hourglass,
-            color: const Color(0xFFF59E0B),
-            isDark: isDark,
-          ),
-          const SizedBox(height: 12),
-          _buildJourneyUpdateItem(
-            time: '10:28 AM',
-            title: isAr
-                ? 'قيد الكشف الآن • غرفة A'
-                : 'Now in consultation • Room A',
-            subtitle: isAr ? 'بدء الفحص السريري' : 'Consultation in progress',
-            icon: LucideIcons.stethoscope,
-            color: const Color(0xFF10B981),
-            isDark: isDark,
-          ),
+          if (queueState.completedToday.isEmpty && queueState.waitingQueue.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Center(
+                child: Text(
+                  isAr ? 'لا توجد تحديثات سريرية جديدة اليوم' : 'No clinical journey updates today',
+                  style: const TextStyle(fontSize: 12.5, color: Color(0xFF6B7F96)),
+                ),
+              ),
+            )
+          else ...[
+            for (final item in queueState.completedToday.take(3))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: _buildJourneyUpdateItem(
+                  time: item.appointmentTime,
+                  title: isAr ? '${item.patientName} • اكتمل الكشف' : '${item.patientName} • Completed',
+                  subtitle: isAr ? 'تم إنهاء الفحص السريري' : 'Consultation finished',
+                  icon: LucideIcons.checkCircle2,
+                  color: const Color(0xFF10B981),
+                  isDark: isDark,
+                ),
+              ),
+          ]
         ],
       ),
     );
@@ -1330,6 +1420,28 @@ class DoctorDashboardScreen extends ConsumerWidget {
                 icon: const Icon(LucideIcons.navigation, size: 16),
                 label: Text(
                   isAr ? 'تتبع مسار دورك' : 'Track Queue',
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: () async {
+                  final ok = await showRescheduleAppointmentSheet(
+                    context,
+                    appointment: appt,
+                  );
+                  if (ok == true) {
+                    await ref.read(appointmentsProvider.notifier).fetchAppointmentsFromBackend();
+                  }
+                },
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFF0FA3A3),
+                  side: const BorderSide(color: Color(0xFF0FA3A3)),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                ),
+                icon: const Icon(LucideIcons.calendarClock, size: 16),
+                label: Text(
+                  isAr ? 'تعديل الموعد' : 'Reschedule',
                   style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
               ),

@@ -56,18 +56,23 @@ class _DoctorAppointmentsScreenState
     final cardBg = isDark ? Colors.white.withAlpha(10) : Colors.white;
     final cardBorder = isDark ? Colors.white12 : const Color(0xFFE2E8F0);
 
-    // Timeline appointments dataset
-    final mockDoctorAppointments = _getDoctorScheduleItems(isAr);
-    final filtered = _filterSchedule(mockDoctorAppointments, _selectedFilter);
+    final queueState = ref.watch(doctorQueueProvider);
+    // Real appointments dataset from backend & queue
+    final doctorAppointments = _getDoctorScheduleItems(
+      isAr,
+      appointmentsState.appointments,
+      queueState,
+    );
+    final filtered = _filterSchedule(doctorAppointments, _selectedFilter);
 
-    final totalCount = mockDoctorAppointments.length;
-    final waitingCount = mockDoctorAppointments
+    final totalCount = doctorAppointments.length;
+    final waitingCount = doctorAppointments
         .where((a) => a.statusKey == 'waiting' || a.statusKey == 'arrived')
         .length;
-    final inConsultCount = mockDoctorAppointments
+    final inConsultCount = doctorAppointments
         .where((a) => a.statusKey == 'in_consultation')
         .length;
-    final completedCount = mockDoctorAppointments
+    final completedCount = doctorAppointments
         .where((a) => a.statusKey == 'completed')
         .length;
 
@@ -842,93 +847,97 @@ class _DoctorAppointmentsScreenState
     return all.where((a) => a.statusKey == filter).toList();
   }
 
-  List<_DoctorScheduleItem> _getDoctorScheduleItems(bool isAr) {
-    return [
-      _DoctorScheduleItem(
-        time: '09:00',
-        period: isAr ? 'ص' : 'AM',
-        patientName: 'Amelia Robinson',
-        initials: 'AR',
-        statusKey: 'completed',
-        statusLabel: isAr ? 'مكتمل' : 'Completed',
-        badgeColor: const Color(0xFF10B981),
-        actionLabel: isAr ? 'عرض' : 'View',
-        actionBg: const Color(0xFF10B981).withValues(alpha: 0.12),
-        actionTextColor: const Color(0xFF10B981),
-      ),
-      _DoctorScheduleItem(
-        time: '09:30',
-        period: isAr ? 'ص' : 'AM',
-        patientName: 'Bryan Campbell',
-        initials: 'BC',
-        statusKey: 'completed',
-        statusLabel: isAr ? 'مكتمل' : 'Completed',
-        badgeColor: const Color(0xFF10B981),
-        actionLabel: isAr ? 'عرض' : 'View',
-        actionBg: const Color(0xFF10B981).withValues(alpha: 0.12),
-        actionTextColor: const Color(0xFF10B981),
-      ),
-      _DoctorScheduleItem(
-        time: '10:00',
-        period: isAr ? 'ص' : 'AM',
-        patientName: 'Clara Nelson',
-        initials: 'CN',
+  List<_DoctorScheduleItem> _getDoctorScheduleItems(
+    bool isAr,
+    List<AppointmentModel> appointments,
+    DoctorQueueState queueState,
+  ) {
+    final items = <_DoctorScheduleItem>[];
+
+    // 1. Current active patient in consultation
+    if (queueState.currentPatient != null) {
+      final p = queueState.currentPatient!;
+      final cleanTime = p.appointmentTime.replaceAll(RegExp(r'[^\d:]'), '').trim();
+      final isPm = p.appointmentTime.toUpperCase().contains('PM') || p.appointmentTime.contains('م');
+      items.add(_DoctorScheduleItem(
+        time: cleanTime.isNotEmpty ? cleanTime : '10:00',
+        period: isPm ? (isAr ? 'م' : 'PM') : (isAr ? 'ص' : 'AM'),
+        patientName: p.patientName,
+        initials: _getInitials(p.patientName),
         statusKey: 'in_consultation',
         statusLabel: isAr ? 'قيد الكشف' : 'In consultation',
         badgeColor: const Color(0xFF00B4D8),
-        actionLabel: isAr ? 'بدء' : 'Start',
+        actionLabel: isAr ? 'متابعة' : 'Continue',
         actionBg: const Color(0xFF00B4D8),
         actionTextColor: Colors.white,
-      ),
-      _DoctorScheduleItem(
-        time: '10:30',
-        period: isAr ? 'ص' : 'AM',
-        patientName: 'Ahmed Hassan',
-        initials: 'AH',
-        statusKey: 'arrived',
-        statusLabel: isAr ? 'وصل' : 'Arrived',
-        badgeColor: const Color(0xFF0FA3A3),
+      ));
+    }
+
+    // 2. Waiting queue patients
+    for (final p in queueState.waitingQueue) {
+      final isArrived = p.status == 'CALLED' || p.waitMinutes > 0;
+      final cleanTime = p.appointmentTime.replaceAll(RegExp(r'[^\d:]'), '').trim();
+      final isPm = p.appointmentTime.toUpperCase().contains('PM') || p.appointmentTime.contains('م');
+      items.add(_DoctorScheduleItem(
+        time: cleanTime.isNotEmpty ? cleanTime : '10:30',
+        period: isPm ? (isAr ? 'م' : 'PM') : (isAr ? 'ص' : 'AM'),
+        patientName: p.patientName,
+        initials: _getInitials(p.patientName),
+        statusKey: isArrived ? 'arrived' : 'waiting',
+        statusLabel: isArrived
+            ? (isAr ? 'تم النداء' : 'Called')
+            : (isAr ? 'انتظار' : 'Waiting'),
+        badgeColor: isArrived ? const Color(0xFF0FA3A3) : const Color(0xFFF59E0B),
         actionLabel: isAr ? 'بدء' : 'Start',
         actionBg: const Color(0xFF0FA3A3),
         actionTextColor: Colors.white,
-      ),
-      _DoctorScheduleItem(
-        time: '11:00',
-        period: isAr ? 'ص' : 'AM',
-        patientName: 'Ravi Sharma',
-        initials: 'RS',
-        statusKey: 'waiting',
-        statusLabel: isAr ? 'انتظار' : 'Waiting',
-        badgeColor: const Color(0xFFF59E0B),
-        actionLabel: isAr ? 'تسجيل' : 'Check in',
-        actionBg: const Color(0xFFF59E0B).withValues(alpha: 0.15),
-        actionTextColor: const Color(0xFFD97706),
-      ),
-      _DoctorScheduleItem(
-        time: '11:30',
-        period: isAr ? 'ص' : 'AM',
-        patientName: 'Layla Al-Sayed',
-        initials: 'LS',
-        statusKey: 'waiting',
-        statusLabel: isAr ? 'انتظار' : 'Waiting',
-        badgeColor: const Color(0xFFF59E0B),
-        actionLabel: isAr ? 'تسجيل' : 'Check in',
-        actionBg: const Color(0xFFF59E0B).withValues(alpha: 0.15),
-        actionTextColor: const Color(0xFFD97706),
-      ),
-      _DoctorScheduleItem(
-        time: '12:00',
-        period: isAr ? 'م' : 'PM',
-        patientName: 'Mohamed Tarek',
-        initials: 'MT',
-        statusKey: 'waiting',
-        statusLabel: isAr ? 'مجدول' : 'Scheduled',
-        badgeColor: const Color(0xFF6B7F96),
-        actionLabel: isAr ? 'تسجيل' : 'Check in',
-        actionBg: const Color(0xFF6B7F96).withValues(alpha: 0.12),
-        actionTextColor: const Color(0xFF475569),
-      ),
-    ];
+      ));
+    }
+
+    // 3. Real appointments from backend
+    for (final apt in appointments) {
+      if (items.any((x) => x.patientName == apt.patientName)) continue;
+      final status = apt.status.toLowerCase();
+      final isCompleted = status == 'completed';
+      final isInConsult = status == 'in_consultation';
+      final isWaiting = status == 'waiting' || status == 'arrived';
+      final statusKey = isCompleted
+          ? 'completed'
+          : (isInConsult ? 'in_consultation' : (isWaiting ? 'waiting' : 'booked'));
+      final color = isCompleted
+          ? const Color(0xFF10B981)
+          : (isInConsult
+              ? const Color(0xFF00B4D8)
+              : (isWaiting ? const Color(0xFFF59E0B) : const Color(0xFF6B7F96)));
+      final label = isCompleted
+          ? (isAr ? 'مكتمل' : 'Completed')
+          : (isInConsult
+              ? (isAr ? 'قيد الكشف' : 'In consultation')
+              : (isWaiting
+                  ? (isAr ? 'انتظار' : 'Waiting')
+                  : (isAr ? 'مجدول' : 'Scheduled')));
+      final h = apt.dateTime.hour;
+      final m = apt.dateTime.minute.toString().padLeft(2, '0');
+      final period = h >= 12 ? (isAr ? 'م' : 'PM') : (isAr ? 'ص' : 'AM');
+      final displayH = h == 0 ? 12 : (h > 12 ? h - 12 : h);
+
+      items.add(_DoctorScheduleItem(
+        time: '$displayH:$m',
+        period: period,
+        patientName: (apt.patientName ?? '').isNotEmpty ? apt.patientName! : (isAr ? 'مريض مسجل' : 'Patient'),
+        initials: _getInitials(apt.patientName ?? 'P'),
+        statusKey: statusKey,
+        statusLabel: label,
+        badgeColor: color,
+        actionLabel: isCompleted
+            ? (isAr ? 'عرض' : 'View')
+            : (isInConsult ? (isAr ? 'متابعة' : 'Continue') : (isAr ? 'بدء' : 'Start')),
+        actionBg: color.withOpacity(0.12),
+        actionTextColor: color,
+      ));
+    }
+
+    return items;
   }
 
   String _getInitials(String name) {

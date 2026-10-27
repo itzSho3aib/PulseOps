@@ -434,11 +434,69 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
     required DoctorQueueState queueState,
   }) {
     final current = queueState.currentPatient;
-    final patientName = current?.patientName.isNotEmpty == true
-        ? current!.patientName
-        : 'Sarah Mitchell';
-    final apptTime = current?.appointmentTime ?? '10:30 AM';
-    final duration = current?.waitMinutes ?? 2;
+    if (current == null) {
+      final hasWaiting = queueState.waitingQueue.isNotEmpty;
+      final nextPatient = hasWaiting ? queueState.waitingQueue.first : null;
+      return Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: cardBg,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: cardBorder),
+        ),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                const Icon(LucideIcons.stethoscope, size: 22, color: Color(0xFF00B4D8)),
+                const SizedBox(width: 8),
+                Text(
+                  isAr ? 'العيادة جاهزة لاستقبال المرضى' : 'Clinic Ready for Patients',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: textPrimary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              hasWaiting
+                  ? (isAr
+                      ? 'يوجد ${queueState.waitingQueue.length} مريض في قاعة الانتظار. يمكنك نداء المريض التالي لبدء الكشف.'
+                      : '${queueState.waitingQueue.length} patients waiting in queue. You can call next.')
+                  : (isAr ? 'لا يوجد مرضى في قاعة الانتظار حالياً.' : 'No patients waiting currently.'),
+              style: TextStyle(fontSize: 12.5, color: textMuted),
+            ),
+            if (hasWaiting && nextPatient != null) ...[
+              const SizedBox(height: 14),
+              SizedBox(
+                width: double.infinity,
+                height: 44,
+                child: FilledButton.icon(
+                  onPressed: () {
+                    ref.read(doctorQueueProvider.notifier).performAction(nextPatient.id, 'call');
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF00B4D8),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: const Icon(LucideIcons.phoneCall, size: 16),
+                  label: Text(
+                    isAr ? 'نداء: ${nextPatient.patientName}' : 'Call: ${nextPatient.patientName}',
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
+    }
+    final patientName = current.patientName;
+    final apptTime = current.appointmentTime;
+    final duration = current.waitMinutes;
 
     return Container(
       padding: const EdgeInsets.all(18),
