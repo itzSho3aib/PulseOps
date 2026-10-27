@@ -9,6 +9,7 @@ from app.core.responses import ok
 from app.core.security import password_meets_policy
 from app.core.exceptions import ValidationError
 from app.schemas.auth import (
+    UpdateProfileRequest,
     ForgotPasswordRequest, LoginRequest, LogoutRequest, MeResponse,
     RefreshRequest, RegisterRequest, ResendPhoneVerificationRequest,
     ResendVerificationRequest, ResetPasswordRequest, SwitchHospitalRequest,
@@ -134,6 +135,57 @@ def me(db=Depends(deps.db_session), actor: Actor = Depends(get_current_actor)):
         "hospitals": [hospital_brief(h) for h in result.get("hospitals", [])],
         "patient_profile": result["patient_profile"],
         "managed_department_id": result["managed_department_id"],
+    })
+
+@router.patch("/me")
+@router.put("/me")
+def update_me(
+    payload: UpdateProfileRequest,
+    db=Depends(deps.db_session),
+    actor: Actor = Depends(get_current_actor),
+):
+    from app.models.identity import User
+    from app.models.people import Patient
+    from app.core.errors import NotFoundError, ConflictError
+
+    user = db.get(User, actor.user_id)
+    if not user:
+        raise NotFoundError("المستخدم غير موجود.")
+
+    new_name = payload.name or payload.full_name
+    if new_name and new_name.strip():
+        user.full_name = new_name.strip()
+    if payload.phone and payload.phone.strip():
+        user.phone = payload.phone.strip()
+    if payload.email and payload.email.strip():
+        clean_email = payload.email.strip().lower()
+        conflict = db.query(User).filter(User.email == clean_email, User.id != user.id, User.deleted_at.is_(None)).first()
+        if conflict:
+            raise ConflictError("البريد الإلكتروني مستخدم بالفعل لحساب آخر.")
+        user.email = clean_email
+
+    patient = db.query(Patient).filter(Patient.user_id == user.id).first()
+    emergency = payload.emergency_contact or payload.emergency_contact_phone
+    if emergency:
+        if patient:
+            patient.emergency_contact_phone = emergency.strip()
+        else:
+            patient = Patient(user_id=user.id, emergency_contact_phone=emergency.strip())
+            db.add(patient)
+
+    db.commit()
+    db.refresh(user)
+
+    result = auth_service.build_me_response(db, actor)
+    from app.services.serializers import hospital_brief
+    return ok({
+        "user": UserOut.model_validate(result["user"]).model_dump(mode="json"),
+        "roles": result["roles"],
+        "permissions": sorted(result["permissions"]),
+        "active_hospital": hospital_brief(result["active_hospital"]) if result["active_hospital"] else None,
+        "doctor_profile": result["doctor_profile"],
+        "patient_profile": result["patient_profile"],
+        "message": "تم تحديث الملف الشخصي بنجاح.",
     })
 
 

@@ -12,6 +12,7 @@ class UserModel {
   final String? hospitalId;
   final String? doctorId;
   final String? patientId;
+  final String? gender;
 
   const UserModel({
     required this.id,
@@ -27,6 +28,7 @@ class UserModel {
     this.hospitalId,
     this.doctorId,
     this.patientId,
+    this.gender,
   });
 
   bool get isDoctor => role == 'doctor';
@@ -47,6 +49,7 @@ class UserModel {
     String? hospitalId,
     String? doctorId,
     String? patientId,
+    String? gender,
   }) {
     return UserModel(
       id: id ?? this.id,
@@ -62,6 +65,7 @@ class UserModel {
       hospitalId: hospitalId ?? this.hospitalId,
       doctorId: doctorId ?? this.doctorId,
       patientId: patientId ?? this.patientId,
+      gender: gender ?? this.gender,
     );
   }
 
@@ -101,6 +105,7 @@ class UserModel {
       token: json['token'] ?? json['access_token'],
       refreshToken: json['refresh_token'],
       hospitalName: json['hospital_name'],
+      gender: json['gender']?.toString(),
     );
   }
 
@@ -173,6 +178,10 @@ class UserModel {
       patientId: (data['patient_profile'] is Map)
           ? (data['patient_profile'] as Map)['id']?.toString()
           : null,
+      gender: userJson['gender']?.toString() ??
+          ((data['patient_profile'] is Map)
+              ? (data['patient_profile'] as Map)['gender']?.toString()
+              : null),
     );
   }
 
@@ -188,6 +197,7 @@ class UserModel {
       'token': token,
       'refresh_token': refreshToken,
       'hospital_name': hospitalName,
+      'gender': gender,
     };
   }
 }

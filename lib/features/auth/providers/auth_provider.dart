@@ -116,6 +116,11 @@ class AuthNotifier extends StateNotifier<AuthState> {
           await prefs.setString('pulseops_user_name', updatedUser.name);
           await prefs.setString('pulseops_user_role', updatedUser.role);
           await prefs.setString('pulseops_user_phone', updatedUser.phone);
+          await prefs.setString('pulseops_user_email', updatedUser.email);
+          if (updatedUser.gender != null && updatedUser.gender!.isNotEmpty) {
+            final gAr = (updatedUser.gender == 'female' || updatedUser.gender == 'أنثى') ? 'أنثى' : 'ذكر';
+            await prefs.setString('pulseops_user_gender', gAr);
+          }
           final hospitalName = updatedUser.hospitalName;
           if (hospitalName != null && hospitalName.isNotEmpty) {
             await prefs.setString('pulseops_user_hospital', hospitalName);
@@ -757,17 +762,23 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = state.copyWith(user: updatedUser);
 
     try {
-      await _apiClient.dio.patch(
+      final res = await _apiClient.dio.patch(
         ApiEndpoints.me,
         data: {
           'name': updatedUser.name,
           'phone': updatedUser.phone,
           'email': updatedUser.email,
-          if (bloodType != null) 'blood_type': bloodType,
-          if (gender != null) 'gender': gender,
           if (emergencyContact != null) 'emergency_contact': emergencyContact,
         },
-      ).timeout(const Duration(seconds: 4));
+      ).timeout(const Duration(seconds: 6));
+
+      if (res.data != null && res.data['success'] == true) {
+        final data = res.data['data'] as Map<String, dynamic>;
+        if (data['user'] is Map) {
+          final refreshed = UserModel.fromBackendPayload(data);
+          state = state.copyWith(user: refreshed);
+        }
+      }
     } catch (_) {}
   }
 

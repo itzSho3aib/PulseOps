@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/widgets/pulse_doctor_avatar.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/pulse_badge.dart';
@@ -2450,34 +2451,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                   ),
                   child: Row(
                     children: [
-                      Container(
-                        width: 56,
-                        height: 56,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: selected
-                                ? AppColors.aqua
-                                : const Color(0xFFBAE6FD),
-                            width: 2,
-                          ),
-                        ),
-                        child: ClipOval(
-                          child: Image.asset(
-                            item.avatarAsset,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) =>
-                                Container(
-                                  color: AppColors.aqua.withAlpha(28),
-                                  alignment: Alignment.center,
-                                  child: const Icon(
-                                    LucideIcons.stethoscope,
-                                    size: 22,
-                                    color: AppColors.aqua,
-                                  ),
-                                ),
-                          ),
-                        ),
+                      PulseDoctorAvatar(
+                        name: item.localizedName(isAr),
+                        size: 56,
+                        isDark: isDark,
+                        borderColor: selected ? AppColors.aqua : null,
                       ),
                       const SizedBox(width: 12),
                       Expanded(

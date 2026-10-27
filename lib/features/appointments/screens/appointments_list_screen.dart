@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/widgets/pulse_doctor_avatar.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/widgets/pulse_button.dart';
@@ -1231,37 +1232,11 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                       const SizedBox(width: 4),
                     ],
 
-                    // Doctor avatar image matching mockup
-                    ClipOval(
-                      child: Image.asset(
-                        apt.doctorAvatarAsset,
-                        width: 50,
-                        height: 50,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => Container(
-                          width: 50,
-                          height: 50,
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFFE0F7FA), Color(0xFFB2EBF2)],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: const Color(0xFF0FA3A3).withOpacity(0.3),
-                              width: 1.5,
-                            ),
-                          ),
-                          child: const Center(
-                            child: Icon(
-                              LucideIcons.stethoscope,
-                              color: Color(0xFF0E9AA6),
-                              size: 24,
-                            ),
-                          ),
-                        ),
-                      ),
+                    // Modern clinical doctor avatar badge
+                    PulseDoctorAvatar(
+                      name: apt.getLocalizedDoctorName(isAr),
+                      size: 50,
+                      isDark: isDark,
                     ),
                     const SizedBox(width: 12),
 

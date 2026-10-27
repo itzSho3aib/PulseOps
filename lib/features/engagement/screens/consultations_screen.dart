@@ -5,11 +5,13 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/widgets/pulse_doctor_avatar.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/utils/currency.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../../appointments/models/appointment_model.dart';
 import '../../appointments/providers/doctors_directory_provider.dart';
+import '../../appointments/providers/appointments_provider.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../models/engagement_models.dart';
 import '../providers/engagement_providers.dart';
@@ -42,12 +44,18 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
     required bool isStaff,
     required String? currentUserId,
   }) async {
-    await ref.read(doctorsDirectoryProvider.notifier).load();
-    if (!context.mounted) return;
-    final dirState = ref.read(doctorsDirectoryProvider);
-    final availableDoctors = dirState.doctors
-        .where((d) => d.id.isNotEmpty)
-        .toList();
+    // 1. Ensure hospital appointments catalog is loaded to pull exact real doctors
+    final aptNotifier = ref.read(appointmentsProvider.notifier);
+    await aptNotifier.loadHospitals();
+    final aptState = ref.read(appointmentsProvider);
+
+    List<DoctorModel> availableDoctors = aptState.doctors.where((d) => d.id.isNotEmpty).toList();
+    if (availableDoctors.isEmpty) {
+      await ref.read(doctorsDirectoryProvider.notifier).load();
+      if (!context.mounted) return;
+      final dirState = ref.read(doctorsDirectoryProvider);
+      availableDoctors = dirState.doctors.where((d) => d.id.isNotEmpty).toList();
+    }
 
     final pickedDoctor = await showDialog<DoctorModel>(
       context: context,
@@ -492,10 +500,20 @@ class _PickConsultationDoctorDialogState
     final text = isDark ? Colors.white : const Color(0xFF0B2848);
     final muted = isDark ? Colors.white70 : const Color(0xFF6B7F96);
 
-    final q = _filter.trim().toLowerCase();
+    String norm(String s) {
+      return s
+          .toLowerCase()
+          .replaceAll(RegExp(r'[أإآ]'), 'ا')
+          .replaceAll('ة', 'ه')
+          .replaceAll('ى', 'ي')
+          .replaceAll(RegExp(r'[ً-ٟ]'), '')
+          .trim();
+    }
+
+    final q = norm(_filter);
     final filtered = widget.doctors.where((d) {
       if (q.isEmpty) return true;
-      final hay = '\${d.nameAr} \${d.nameEn} \${d.departmentNameAr} \${d.departmentNameEn} \${d.hospitalName}'.toLowerCase();
+      final hay = norm('${d.nameAr} ${d.nameEn} ${d.departmentNameAr} ${d.departmentNameEn} ${d.hospitalName}');
       return hay.contains(q);
     }).toList();
 
@@ -610,17 +628,10 @@ class _PickConsultationDoctorDialogState
                             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
                             child: Row(
                               children: [
-                                CircleAvatar(
-                                  radius: 20,
-                                  backgroundColor: AppColors.teal,
-                                  child: Text(
-                                    d.localizedName(isAr).characters.first,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14,
-                                    ),
-                                  ),
+                                PulseDoctorAvatar(
+                                  name: d.localizedName(isAr),
+                                  size: 44,
+                                  isDark: isDark,
                                 ),
                                 const SizedBox(width: 10),
                                 Expanded(

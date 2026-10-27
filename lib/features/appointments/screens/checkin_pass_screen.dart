@@ -7,6 +7,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/widgets/pulse_doctor_avatar.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/widgets/pulseops_logo.dart';
 import '../../appointments/models/appointment_model.dart';
@@ -340,27 +341,10 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                       // Doctor Info Row
                       Row(
                         children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(99),
-                            child: Image.asset(
-                              appt.doctorAvatarAsset,
-                              width: 48,
-                              height: 48,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) => Container(
-                                width: 48,
-                                height: 48,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFFE0F2FE),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(
-                                  LucideIcons.stethoscope,
-                                  color: Color(0xFF0288D1),
-                                  size: 22,
-                                ),
-                              ),
-                            ),
+                          PulseDoctorAvatar(
+                            name: appt.getLocalizedDoctorName(isAr),
+                            size: 48,
+                            isDark: isDark,
                           ),
                           const SizedBox(width: 12),
                           Expanded(

@@ -11,6 +11,7 @@ import '../../appointments/models/appointment_model.dart';
 import '../../appointments/screens/checkin_pass_screen.dart';
 import '../../auth/models/user_model.dart';
 import '../../queue/providers/patient_queue_provider.dart';
+import '../../../core/widgets/pulse_doctor_avatar.dart';
 
 /// 1. Top Greeting Header with 3D Hospital Graphic matching 2 - Patient Home Dashboard.png
 class PatientRefGreetingHeader extends StatelessWidget {
@@ -701,26 +702,10 @@ class _UpcomingTicketCard extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    ClipOval(
-                      child: Image.asset(
-                        appt.doctorAvatarAsset,
-                        width: 46,
-                        height: 46,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => Container(
-                          width: 46,
-                          height: 46,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFFE0F2FE),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            LucideIcons.stethoscope,
-                            color: Color(0xFF0288D1),
-                            size: 21,
-                          ),
-                        ),
-                      ),
+                    PulseDoctorAvatar(
+                      name: appt.getLocalizedDoctorName(isAr),
+                      size: 46,
+                      isDark: isDark,
                     ),
                     const SizedBox(width: 10),
                     Expanded(

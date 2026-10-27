@@ -99,6 +99,15 @@ class SwitchHospitalRequest(BaseModel):
     hospital_id: str
 
 
+class UpdateProfileRequest(BaseModel):
+    name: Optional[str] = None
+    full_name: Optional[str] = None
+    phone: Optional[str] = None
+    email: Optional[str] = None
+    emergency_contact: Optional[str] = None
+    emergency_contact_phone: Optional[str] = None
+    blood_type: Optional[str] = None
+
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID
@@ -106,6 +115,7 @@ class UserOut(BaseModel):
     full_name: str
     phone: Optional[str] = None
     is_active: bool
+    gender: Optional[str] = None
 
 
 class HospitalBrief(BaseModel):

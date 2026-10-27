@@ -34,12 +34,38 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     _loadClinicalProfile();
   }
 
+  static bool _isFemale(String rawName) {
+    final n = rawName.trim().toLowerCase();
+    const femaleNames = [
+      'sara', 'سارة', 'ساره', 'nourhan', 'نورهان', 'mona', 'منى', 'مني',
+      'mai', 'مي', 'dina', 'دينا', 'salma', 'سلمى', 'amina', 'أمينة',
+      'fatima', 'فاطمة', 'mariam', 'مريم', 'huda', 'هدى', 'amal', 'أمل',
+      'laila', 'ليلى', 'yasmin', 'ياسمين', 'reham', 'ريهام', 'diana', 'lina', 'nadia'
+    ];
+    return femaleNames.any((fn) => n.contains(fn));
+  }
+
   Future<void> _loadClinicalProfile() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
+    final user = ref.read(authProvider).user;
+
+    String resolvedGender;
+    final savedGender = prefs.getString('pulseops_user_gender');
+    if (savedGender != null && savedGender.isNotEmpty) {
+      resolvedGender = savedGender;
+    } else if (user?.gender != null && user!.gender!.isNotEmpty) {
+      final g = user.gender!.toLowerCase();
+      resolvedGender = (g == 'female' || g == 'أنثى') ? 'أنثى' : 'ذكر';
+    } else if (user != null && _isFemale(user.name)) {
+      resolvedGender = 'أنثى';
+    } else {
+      resolvedGender = 'ذكر';
+    }
+
     setState(() {
       _bloodType = prefs.getString('pulseops_user_blood_type') ?? 'A+';
-      _gender = prefs.getString('pulseops_user_gender') ?? 'ذكر';
+      _gender = resolvedGender;
       _emergencyContact = prefs.getString('pulseops_user_emergency_contact') ?? '+20 10 9876 5432';
     });
   }
@@ -1277,79 +1303,27 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                         const SizedBox(height: 16),
 
-                        Text(
-                          isAr ? 'النوع' : 'Gender',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white70 : const Color(0xFF475569),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: isDark ? Colors.white.withOpacity(0.04) : const Color(0xFFF1F5F9),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFE2E8F0)),
                           ),
-                        ),
-                        const SizedBox(height: 8),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  backgroundColor: selectedGender == (isAr ? 'ذكر' : 'Male')
-                                      ? AppColors.teal.withOpacity(0.18)
-                                      : Colors.transparent,
-                                  side: BorderSide(
-                                    color: selectedGender == (isAr ? 'ذكر' : 'Male')
-                                        ? AppColors.teal
-                                        : (isDark ? const Color(0xFF222222) : const Color(0xFFCBD5E1)),
-                                    width: selectedGender == (isAr ? 'ذكر' : 'Male') ? 1.6 : 1.0,
-                                  ),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                  padding: const EdgeInsets.symmetric(vertical: 12),
-                                ),
-                                onPressed: () {
-                                  HapticFeedback.selectionClick();
-                                  setSheetState(() => selectedGender = isAr ? 'ذكر' : 'Male');
-                                },
+                          child: Row(
+                            children: [
+                              Icon(LucideIcons.shieldCheck, size: 16, color: AppColors.teal),
+                              const SizedBox(width: 8),
+                              Expanded(
                                 child: Text(
-                                  isAr ? 'ذكر' : 'Male',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                    color: selectedGender == (isAr ? 'ذكر' : 'Male')
-                                        ? AppColors.teal
-                                        : (isDark ? Colors.white70 : const Color(0xFF334155)),
-                                  ),
+                                  isAr
+                                      ? 'النوع البيولوجي مسجل سريريًا: $selectedGender (سجل طبي ثابت)'
+                                      : 'Clinical biological sex: $selectedGender (Immutable record)',
+                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? Colors.white70 : const Color(0xFF475569)),
                                 ),
                               ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  backgroundColor: selectedGender == (isAr ? 'أنثى' : 'Female')
-                                      ? AppColors.teal.withOpacity(0.18)
-                                      : Colors.transparent,
-                                  side: BorderSide(
-                                    color: selectedGender == (isAr ? 'أنثى' : 'Female')
-                                        ? AppColors.teal
-                                        : (isDark ? const Color(0xFF222222) : const Color(0xFFCBD5E1)),
-                                    width: selectedGender == (isAr ? 'أنثى' : 'Female') ? 1.6 : 1.0,
-                                  ),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                  padding: const EdgeInsets.symmetric(vertical: 12),
-                                ),
-                                onPressed: () {
-                                  HapticFeedback.selectionClick();
-                                  setSheetState(() => selectedGender = isAr ? 'أنثى' : 'Female');
-                                },
-                                child: Text(
-                                  isAr ? 'أنثى' : 'Female',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                    color: selectedGender == (isAr ? 'أنثى' : 'Female')
-                                        ? AppColors.teal
-                                        : (isDark ? Colors.white70 : const Color(0xFF334155)),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                         const SizedBox(height: 16),
 

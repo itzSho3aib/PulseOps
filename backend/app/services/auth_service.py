@@ -242,8 +242,18 @@ def build_me_response(db: Session, actor: Actor) -> dict:
     if doctor:
         result["doctor_profile"] = {"id": str(doctor.id), "department_id": str(doctor.department_id)}
     patient = db.query(Patient).filter(Patient.user_id == user.id).first()
+    gender = patient.gender if patient and patient.gender else None
+    if not gender:
+        name_lower = (user.full_name or "").lower()
+        female_names = ('sara', 'سارة', 'ساره', 'nourhan', 'نورهان', 'mona', 'منى', 'مني', 'mai', 'مي', 'dina', 'دينا', 'salma', 'سلمى', 'amina', 'أمينة', 'fatima', 'فاطمة', 'mariam', 'مريم', 'huda', 'هدى', 'amal', 'أمل', 'laila', 'ليلى', 'yasmin', 'ياسمين', 'reham', 'ريهام', 'diana', 'lina', 'nadia')
+        gender = "female" if any(fn in name_lower for fn in female_names) else "male"
+    setattr(user, "gender", gender)
     if patient:
-        result["patient_profile"] = {"id": str(patient.id)}
+        result["patient_profile"] = {
+            "id": str(patient.id),
+            "gender": gender,
+            "emergency_contact_phone": patient.emergency_contact_phone,
+        }
     result["hospitals"] = [m.hospital for m in user.hospital_memberships]
     return result
 
