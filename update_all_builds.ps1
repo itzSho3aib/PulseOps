@@ -117,7 +117,7 @@ $versionInfo = @{
     # throws a type error and silently leaves the update card on its fallback
     # version (2.1.0 / build 3), so always emit a string here.
     build_number = [string]$buildNumber
-    release_name = "PulseOps $appVersion - Navy Identity, Paymob Egypt Demo, 50% Staff Discount & Dual Consultations"
+    release_name = "PulseOps $appVersion - Emergency SOS, Doctor Direct Routing, Full Profile & OLED Black"
     release_date = (Get-Date).ToString("yyyy-MM-dd")
     downloads = @{
         apk = "/PulseOps.apk"

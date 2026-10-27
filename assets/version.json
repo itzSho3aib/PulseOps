@@ -6,10 +6,10 @@
                       "windows_zip":  "/PulseOps-Windows.zip"
                   },
     "updatable":  true,
-    "build_number":  "27",
+    "build_number":  "28",
     "app_name":  "PulseOps",
-    "version":  "2.3.11",
-    "release_date":  "2026-10-26",
+    "version":  "2.3.12",
+    "release_date":  "2026-10-27",
     "package_name":  "pulseops_flutter",
     "platforms":  {
                       "web":  {
@@ -28,5 +28,5 @@
                                       "updatable":  true
                                   }
                   },
-    "release_name":  "PulseOps 2.3.11 - Navy Identity, Paymob Egypt Demo, 50% Staff Discount \u0026 Dual Consultations"
+    "release_name":  "PulseOps 2.3.12 - Emergency SOS, Doctor Direct Routing, Full Profile \u0026 OLED Black"
 }
