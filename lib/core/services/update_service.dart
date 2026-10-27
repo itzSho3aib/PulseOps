@@ -271,7 +271,7 @@ class UpdateNotifier extends StateNotifier<UpdateState> {
             },
           );
         }
-        return launchUrl(target, webOnlyWindowName: '_blank');
+        return launchUrl(target, webOnlyWindowName: '_self');
       }
 
       // Android (APK), Windows (EXE) and desktop browsers: let the platform

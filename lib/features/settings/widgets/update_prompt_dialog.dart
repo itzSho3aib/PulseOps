@@ -13,9 +13,6 @@ bool _promptIsOpen = false;
 /// Called after the launch-time version check (and from the landing/login
 /// screens). It only shows one dialog per build per app session.
 Future<void> maybeShowUpdatePrompt(BuildContext context, WidgetRef ref) async {
-  // The web build refreshes itself from web/index.html, so a manual update
-  // dialog would be a second, conflicting update surface.
-  if (kIsWeb) return;
   if (_promptIsOpen) return;
   final state = ref.read(updateProvider);
   final info = state.info;

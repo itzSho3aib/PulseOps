@@ -130,7 +130,7 @@ def get_version_info():
         "app_name": "PulseOps",
         "package_name": "pulseops_flutter",
         "version": settings.version,
-        "build_number": "12",
+        "build_number": "29",
         "release_name": "PulseOps 2.3.2 - Reference UI, Noto Arabic Typography, System Admin Tools & 50% Staff Check-up",
         "release_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "downloads": {
