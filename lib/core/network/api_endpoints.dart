@@ -19,6 +19,20 @@ class ApiEndpoints {
   /// - A saved server address from Settings always wins
   /// - Build-time override via --dart-define=PULSEOPS_API_BASE_URL=...
   static String get baseUrl {
+    if (kIsWeb) {
+      final base = Uri.base;
+      if (base.host.isNotEmpty && base.scheme.startsWith('http')) {
+        final isLocalHost =
+            base.host == 'localhost' || base.host == '127.0.0.1';
+        // When hosted on a non-localhost domain (like Cloudflare Tunnel or production),
+        // always stay co-located with the serving origin so stale local storage overrides
+        // from previous tunnels cannot break the app.
+        if (!isLocalHost || (base.hasPort && base.port == 8001)) {
+          return '${base.origin}/api/v1';
+        }
+      }
+    }
+
     final saved = _serverOverride?.trim();
     if (saved != null && saved.isNotEmpty) {
       final normalized = normalizeServerUrl(saved);
@@ -32,14 +46,6 @@ class ApiEndpoints {
     }
 
     if (kIsWeb) {
-      final base = Uri.base;
-      if (base.host.isNotEmpty && base.scheme.startsWith('http')) {
-        final isLocalHost =
-            base.host == 'localhost' || base.host == '127.0.0.1';
-        if (!isLocalHost || (base.hasPort && base.port == 8001)) {
-          return '${base.origin}/api/v1';
-        }
-      }
       return 'http://localhost:8001/api/v1';
     }
 

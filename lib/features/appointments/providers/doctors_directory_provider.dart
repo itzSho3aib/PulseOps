@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -80,7 +81,13 @@ class DoctorsDirectoryNotifier extends StateNotifier<DoctorsDirectoryState> {
     }
   }
 
-  List<Map> _items(dynamic body) {
+  List<Map> _items(dynamic rawBody) {
+    dynamic body = rawBody;
+    if (body is String && body.trim().startsWith('{')) {
+      try {
+        body = jsonDecode(body);
+      } catch (_) {}
+    }
     final data = body is Map && body['data'] != null ? body['data'] : body;
     final raw = data is Map ? data['items'] : data;
     return raw is List ? raw.whereType<Map>().toList() : const [];

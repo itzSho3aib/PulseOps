@@ -24,7 +24,7 @@ if errorlevel 1 (
     )
 )
 
-"%PGBIN%\pg_isready.exe" -p 5433 >nul 2>&1
+"%PGBIN%\pg_isready.exe" -p 5433 -U postgres >nul 2>&1
 if errorlevel 1 (
     echo [INFO] Starting PostgreSQL engine...
     "%PGBIN%\pg_ctl.exe" -D "%PGDATA%" -o "-p 5433" -l "%RT%\pg.log" start
@@ -32,7 +32,7 @@ if errorlevel 1 (
     set /a DB_RETRIES=0
     :wait_db
     ping -n 2 127.0.0.1 >nul
-    "%PGBIN%\pg_isready.exe" -p 5433 >nul 2>&1
+    "%PGBIN%\pg_isready.exe" -p 5433 -U postgres >nul 2>&1
     if errorlevel 1 (
         set /a DB_RETRIES+=1
         if !DB_RETRIES! lss 15 goto wait_db

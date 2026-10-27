@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -182,7 +184,17 @@ class AppointmentsNotifier extends StateNotifier<AppointmentsState> {
     state = state.copyWith(isCatalogLoading: true, clearError: true);
     try {
       final response = await _api.dio.get(ApiEndpoints.hospitals);
-      final body = response.data;
+      dynamic body = response.data;
+      if (body is String && body.trim().startsWith('{')) {
+        try {
+          body = jsonDecode(body);
+        } catch (_) {}
+      }
+      if (body is Map && body['success'] == false) {
+        final msg = body['error']?['message']?.toString() ??
+            'تعذر تحميل المستشفيات من الخادم.';
+        throw AppointmentsException(msg);
+      }
       final data = body is Map && body['data'] != null ? body['data'] : body;
       final rawItems = data is Map ? data['items'] : data;
       final hospitals = rawItems is List
@@ -252,7 +264,12 @@ class AppointmentsNotifier extends StateNotifier<AppointmentsState> {
         ),
       ]);
 
-      final departmentBody = results[0].data;
+      dynamic departmentBody = results[0].data;
+      if (departmentBody is String && departmentBody.trim().startsWith('{')) {
+        try {
+          departmentBody = jsonDecode(departmentBody);
+        } catch (_) {}
+      }
       final departmentData =
           departmentBody is Map && departmentBody['data'] != null
           ? departmentBody['data']
@@ -271,7 +288,12 @@ class AppointmentsNotifier extends StateNotifier<AppointmentsState> {
                 .toList()
           : <DepartmentModel>[];
 
-      final doctorBody = results[1].data;
+      dynamic doctorBody = results[1].data;
+      if (doctorBody is String && doctorBody.trim().startsWith('{')) {
+        try {
+          doctorBody = jsonDecode(doctorBody);
+        } catch (_) {}
+      }
       final doctorData = doctorBody is Map && doctorBody['data'] != null
           ? doctorBody['data']
           : doctorBody;
