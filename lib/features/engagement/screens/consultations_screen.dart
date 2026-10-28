@@ -69,89 +69,13 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
     final baseChatFee = 200.0;
     final payableFee = isStaff ? baseChatFee * 0.5 : baseChatFee;
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: isDark ? const Color(0xFF0C182C) : Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Row(
-          children: [
-            const Icon(LucideIcons.messageSquare, color: AppColors.teal),
-            const SizedBox(width: 8),
-            Text(isAr ? 'تأكيد الاستشارة الطبية' : 'Confirm Consultation'),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              isAr
-                  ? 'بدء استشارة أونلاين فورية مع ${pickedDoctor.localizedName(isAr)} (${pickedDoctor.localizedDepartment(isAr)})'
-                  : 'Start instant online consultation with ${pickedDoctor.localizedName(isAr)} (${pickedDoctor.localizedDepartment(isAr)})',
-              style: const TextStyle(fontSize: 14),
-            ),
-            const SizedBox(height: 14),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                color: AppColors.teal.withOpacity(0.08),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.teal.withOpacity(0.2)),
-              ),
-              child: Row(
-                children: [
-                  Text(
-                    isAr ? 'قيمة الاستشارة:' : 'Consultation Fee:',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                  ),
-                  const Spacer(),
-                  Text(
-                    '${payableFee.toStringAsFixed(0)} ${isAr ? 'ج.م' : 'EGP'}',
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: AppColors.teal),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(isAr ? 'إلغاء' : 'Cancel'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: AppColors.teal),
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(isAr ? 'متابعة وبدء المحادثة' : 'Continue & Chat'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !context.mounted) return;
-
-    setState(() => _starting = true);
-    try {
-      final session = await ref
-          .read(engagementApiProvider)
-          .startConsultation(doctorId: pickedDoctor.id);
-      ref.invalidate(consultationsProvider);
-      ref.invalidate(consultationsByModeProvider('doctor'));
-      ref.invalidate(consultationsByModeProvider('patient'));
-      if (!context.mounted) return;
-      setState(() => _starting = false);
-      context.push('/consultations/${session.id}');
-    } on EngagementException catch (error) {
-      if (!context.mounted) return;
-      setState(() => _starting = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(error.message)));
-    } catch (_) {
-      if (!context.mounted) return;
-      setState(() => _starting = false);
-    }
+    context.push('/payment', extra: {
+      'amount': payableFee,
+      'consultationDoctorId': pickedDoctor.id,
+      'consultationDoctorName': pickedDoctor.localizedName(isAr),
+      'consultationDepartment': pickedDoctor.localizedDepartment(isAr),
+      'isConsultation': true,
+    });
   }
 
   @override

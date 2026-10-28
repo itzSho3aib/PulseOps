@@ -50,7 +50,10 @@ class ApiEndpoints {
     }
 
     if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:8001/api/v1';
+      if (kDebugMode) {
+        return 'http://10.0.2.2:8001/api/v1';
+      }
+      return 'https://fine-retention-org-heritage.trycloudflare.com/api/v1';
     }
     return 'http://127.0.0.1:8001/api/v1';
   }

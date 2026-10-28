@@ -39,12 +39,20 @@ class WalletScreen extends ConsumerStatefulWidget {
   final AppointmentModel? appointment;
   final double? initialAmount;
   final int? initialMethodKey;
+  final String? consultationDoctorId;
+  final String? consultationDoctorName;
+  final String? consultationDepartment;
+  final bool isConsultation;
 
   const WalletScreen({
     super.key,
     this.appointment,
     this.initialAmount,
     this.initialMethodKey,
+    this.consultationDoctorId,
+    this.consultationDoctorName,
+    this.consultationDepartment,
+    this.isConsultation = false,
   });
 
   @override
@@ -82,6 +90,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           widget.appointment!.fee;
       if (_amount <= 0) _amount = 250.0;
       _selectedMethodKey = widget.initialMethodKey ?? 1;
+    } else if (widget.isConsultation) {
+      _amount = widget.initialAmount ?? 200.0;
+      _selectedMethodKey = widget.initialMethodKey ?? 1;
     } else {
       _amount = widget.initialAmount ?? 250.0;
       _selectedMethodKey = widget.initialMethodKey ?? 1; // Card by default
@@ -98,7 +109,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
     super.dispose();
   }
 
-  bool get _isTopUpMode => widget.appointment == null;
+  bool get _isTopUpMode => widget.appointment == null && !widget.isConsultation;
 
   void _showCustomAmountDialog(bool isAr) {
     final controller = TextEditingController(text: _amount.toStringAsFixed(0));
@@ -188,9 +199,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
       return;
     }
 
-    // Handle Wallet Balance Payment (for appointments only)
+    // Handle Wallet Balance Payment (for appointments and consultations)
     if (_selectedMethodKey == 0) {
-      if (widget.appointment == null) {
+      if (_isTopUpMode) {
         return; // Guard: Cannot self top-up wallet using wallet
       }
       final wallet = ref.read(walletProvider).valueOrNull;
@@ -212,6 +223,33 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
 
       setState(() => _isProcessing = true);
       try {
+        if (widget.isConsultation) {
+          final docId = widget.consultationDoctorId ?? widget.appointment?.doctorId ?? '';
+          final session = await ref.read(engagementApiProvider).startConsultation(
+                doctorId: docId,
+                appointmentId: widget.appointment?.id,
+                paymentMethod: 'WALLET',
+              );
+          ref.invalidate(walletProvider);
+          ref.invalidate(consultationsProvider);
+          ref.invalidate(consultationsByModeProvider('doctor'));
+          ref.invalidate(consultationsByModeProvider('patient'));
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                isAr
+                    ? 'تم سداد الاستشارة (${_amount.toStringAsFixed(0)} ج.م) بنجاح من المحفظة وبدء الجلسة!'
+                    : 'Consultation fee (${_amount.toStringAsFixed(0)} EGP) paid from wallet and session started!',
+              ),
+              backgroundColor: AppColors.emerald,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+          context.pushReplacement('/consultations/${session.id}');
+          return;
+        }
+
         await ref
             .read(appointmentsProvider.notifier)
             .payAppointmentWithWallet(widget.appointment!.id);
@@ -305,7 +343,32 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
         );
         Navigator.of(context).maybePop();
       } else {
-        if (widget.appointment != null) {
+        if (widget.isConsultation) {
+          final docId = widget.consultationDoctorId ?? widget.appointment?.doctorId ?? '';
+          final methodStr = _selectedMethodKey == 1 ? 'CARD' : 'E_WALLET';
+          final session = await ref.read(engagementApiProvider).startConsultation(
+                doctorId: docId,
+                appointmentId: widget.appointment?.id,
+                paymentMethod: methodStr,
+              );
+          ref.invalidate(walletProvider);
+          ref.invalidate(consultationsProvider);
+          ref.invalidate(consultationsByModeProvider('doctor'));
+          ref.invalidate(consultationsByModeProvider('patient'));
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                isAr
+                    ? 'تم تأكيد سداد ${_amount.toStringAsFixed(0)} ج.م عبر $channelName وبدء الاستشارة بنجاح!'
+                    : 'Payment of ${_amount.toStringAsFixed(0)} EGP via $channelName confirmed and session started!',
+              ),
+              backgroundColor: AppColors.emerald,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+          context.pushReplacement('/consultations/${session.id}');
+        } else if (widget.appointment != null) {
           final sessionData = await ref
               .read(appointmentsProvider.notifier)
               .startOnlinePayment(widget.appointment!.id);
@@ -536,13 +599,17 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          _isTopUpMode
+          widget.isConsultation
               ? (isAr
-                  ? 'اشحن محفظة تطبيق PulseOps بأمان لتسريع حجوزاتك واستشاراتك الطبية.'
-                  : 'Top up your PulseOps wallet securely to streamline appointments & consultations.')
-              : (isAr
-                  ? 'سدد رسوم الكشف الطبي بأمان عبر قنوات الدفع المتنوعة.'
-                  : 'Securely pay for your doctor appointment and medical services.'),
+                  ? 'سدد رسوم الاستشارة الطبية أونلاين (${_amount.toStringAsFixed(0)} ج.م) بأمان مع د. ${(widget.consultationDoctorName ?? widget.appointment?.doctorName ?? "").trim()}'
+                  : 'Securely pay for your online consultation (${_amount.toStringAsFixed(0)} EGP) with ${(widget.consultationDoctorName ?? widget.appointment?.doctorName ?? "").trim()}')
+              : _isTopUpMode
+                  ? (isAr
+                      ? 'اشحن محفظة تطبيق PulseOps بأمان لتسريع حجوزاتك واستشاراتك الطبية.'
+                      : 'Top up your PulseOps wallet securely to streamline appointments & consultations.')
+                  : (isAr
+                      ? 'سدد رسوم الكشف الطبي بأمان عبر قنوات الدفع المتنوعة.'
+                      : 'Securely pay for your doctor appointment and medical services.'),
           style: TextStyle(
             fontSize: 12,
             color: textSecondary,
@@ -644,7 +711,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                         ),
                       ),
                       Text(
-                        ' ',
+                        '${_amount.toStringAsFixed(0)} ${isAr ? "ج.م" : "EGP"}',
                         style: const TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
@@ -735,12 +802,14 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
       icon: LucideIcons.smartphone,
     ));
 
-    items.add((
-      key: 3,
-      title: isAr ? 'الدفع بالمستشفى' : 'Pay at hospital',
-      subtitle: isAr ? 'نقداً أو بالفيزا' : 'Cash or desk POS',
-      icon: LucideIcons.building2,
-    ));
+    if (!widget.isConsultation) {
+      items.add((
+        key: 3,
+        title: isAr ? 'الدفع بالمستشفى' : 'Pay at hospital',
+        subtitle: isAr ? 'نقداً أو بالفيزا' : 'Cash or desk POS',
+        icon: LucideIcons.building2,
+      ));
+    }
 
     return SizedBox(
       height: 120,

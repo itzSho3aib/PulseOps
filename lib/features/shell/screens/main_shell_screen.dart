@@ -63,10 +63,12 @@ class MainShellScreen extends ConsumerStatefulWidget {
   ConsumerState<MainShellScreen> createState() => _MainShellScreenState();
 }
 
-class _MainShellScreenState extends ConsumerState<MainShellScreen> {
+class _MainShellScreenState extends ConsumerState<MainShellScreen>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       await ref.read(updateProvider.notifier).checkForUpdates(force: true);
@@ -76,6 +78,23 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
       if (!mounted || !ref.read(authProvider).isAuthenticated) return;
       await maybeShowPermissionSetupPrompt(context, ref);
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      ref.read(updateProvider.notifier).checkForUpdates(force: true).then((_) {
+        if (mounted) {
+          maybeShowUpdatePrompt(context, ref);
+        }
+      });
+    }
   }
 
   List<_ShellNavDestination> _getDestinations(String role, bool isAr) {

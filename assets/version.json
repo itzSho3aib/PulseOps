@@ -6,9 +6,9 @@
                       "windows_zip":  "/PulseOps-Windows.zip"
                   },
     "updatable":  true,
-    "build_number":  "30",
+    "build_number":  "31",
     "app_name":  "PulseOps",
-    "version":  "2.3.14",
+    "version":  "2.3.15",
     "release_date":  "2026-10-28",
     "package_name":  "pulseops_flutter",
     "platforms":  {
@@ -28,5 +28,5 @@
                                       "updatable":  true
                                   }
                   },
-    "release_name":  "PulseOps 2.3.14 - Emergency SOS, Doctor Direct Routing, Full Profile \u0026 OLED Black"
+    "release_name":  "PulseOps 2.3.15 - Emergency SOS, Doctor Direct Routing, Full Profile \u0026 OLED Black"
 }

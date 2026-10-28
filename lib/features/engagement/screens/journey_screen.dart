@@ -1215,91 +1215,18 @@ class _JourneyBody extends ConsumerWidget {
     );
   }
 
-  Future<void> _startConsultation(BuildContext context, WidgetRef ref) async {
+    Future<void> _startConsultation(BuildContext context, WidgetRef ref) async {
     final hasDiscount = appointment.paymentDiscountPercent >= 50;
     final payableFee = hasDiscount ? 100.0 : 200.0;
 
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: isDark ? const Color(0xFF0C182C) : Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Row(
-          children: [
-            const Icon(LucideIcons.messageSquare, color: AppColors.teal),
-            const SizedBox(width: 8),
-            Text(isAr ? 'بدء استشارة أونلاين' : 'Start Consultation'),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              isAr
-                  ? 'هل تود بدء استشارة طبية مباشرة مع ${appointment.doctorName}؟'
-                  : 'Start an online consultation session with ${appointment.doctorName}?',
-              style: const TextStyle(fontSize: 14),
-            ),
-            const SizedBox(height: 14),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                color: AppColors.teal.withOpacity(0.08),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.teal.withOpacity(0.2)),
-              ),
-              child: Row(
-                children: [
-                  Text(
-                    isAr ? 'قيمة الاستشارة:' : 'Fee:',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                  ),
-                  const Spacer(),
-                  Text(
-                    '${payableFee.toStringAsFixed(0)} ${isAr ? 'ج.م' : 'EGP'}',
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: AppColors.teal),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(isAr ? 'إلغاء' : 'Cancel'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: AppColors.teal),
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(isAr ? 'بدء الاستشارة' : 'Start Now'),
-          ),
-        ],
-      ),
-    );
-
-    if (confirmed != true || !context.mounted) return;
-
-    try {
-      final session = await ref
-          .read(engagementApiProvider)
-          .startConsultation(
-            doctorId: appointment.doctorId!,
-            appointmentId: appointment.id,
-          );
-      ref.invalidate(consultationsProvider);
-      if (!context.mounted) return;
-      context.push('/consultations/${session.id}');
-    } on EngagementException catch (error) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(error.message),
-          backgroundColor: AppColors.error,
-        ),
-      );
-    }
+    context.push('/payment', extra: {
+      'appointment': appointment,
+      'amount': payableFee,
+      'consultationDoctorId': appointment.doctorId,
+      'consultationDoctorName': appointment.doctorName,
+      'consultationDepartment': appointment.department,
+      'isConsultation': true,
+    });
   }
 
   Future<void> _rate(BuildContext context, WidgetRef ref) async {

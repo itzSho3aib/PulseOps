@@ -438,12 +438,20 @@ final routerProvider = Provider<GoRouter>((ref) {
               AppointmentModel? appt;
               double? amount;
               int? method;
+              String? consultationDoctorId;
+              String? consultationDoctorName;
+              String? consultationDepartment;
+              bool isConsultation = false;
               if (extra is AppointmentModel) {
                 appt = extra;
               } else if (extra is Map<String, dynamic>) {
                 appt = extra['appointment'] as AppointmentModel?;
                 amount = (extra['amount'] as num?)?.toDouble();
                 method = extra['method'] as int?;
+                consultationDoctorId = extra['consultationDoctorId'] as String?;
+                consultationDoctorName = extra['consultationDoctorName'] as String?;
+                consultationDepartment = extra['consultationDepartment'] as String?;
+                isConsultation = (extra['isConsultation'] as bool?) ?? (consultationDoctorId != null);
               }
               return NoTransitionPage(
                 key: state.pageKey,
@@ -451,6 +459,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   appointment: appt,
                   initialAmount: amount,
                   initialMethodKey: method,
+                  consultationDoctorId: consultationDoctorId,
+                  consultationDoctorName: consultationDoctorName,
+                  consultationDepartment: consultationDepartment,
+                  isConsultation: isConsultation,
                 ),
               );
             },
