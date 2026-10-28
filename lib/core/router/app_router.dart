@@ -332,6 +332,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             redirect: (context, state) => '/ai-assistant',
           ),
           GoRoute(
+            path: '/ask-pulseops',
+            redirect: (context, state) => '/ai-assistant',
+          ),
+          GoRoute(
             path: '/ai-telemetry',
             pageBuilder: (context, state) => NoTransitionPage(
               key: state.pageKey,

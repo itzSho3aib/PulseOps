@@ -763,7 +763,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
           children: [
             _buildStatCard(
               title: isAr ? 'إجمالي المواعيد' : 'Appointments',
-              value: '\$totalCount',
+              value: '$totalCount',
               trend: 'Today total',
               trendAr: 'إجمالي اليوم',
               icon: LucideIcons.calendar,
@@ -775,9 +775,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
             ),
             _buildStatCard(
               title: isAr ? 'في الانتظار' : 'Waiting',
-              value: '\$waitingCount',
-              trend: '\$waitingCount waiting',
-              trendAr: '\$waitingCount في الانتظار',
+              value: '$waitingCount',
+              trend: '$waitingCount waiting',
+              trendAr: '$waitingCount في الانتظار',
               icon: LucideIcons.clock,
               accentColor: const Color(0xFFF59E0B),
               cardBg: cardBg,
@@ -787,7 +787,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
             ),
             _buildStatCard(
               title: isAr ? 'قيد الكشف' : 'In consultation',
-              value: '\$inConsultCount',
+              value: '$inConsultCount',
               trend: 'In progress',
               trendAr: 'قيد الفحص الآن',
               icon: LucideIcons.stethoscope,
@@ -799,9 +799,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
             ),
             _buildStatCard(
               title: isAr ? 'المكتملة' : 'Completed',
-              value: '\$completedCount',
-              trend: '\$completedCount completed',
-              trendAr: '\$completedCount تم فحصهم',
+              value: '$completedCount',
+              trend: '$completedCount completed',
+              trendAr: '$completedCount تم فحصهم',
               icon: LucideIcons.checkCircle2,
               accentColor: const Color(0xFF10B981),
               cardBg: cardBg,
@@ -1560,7 +1560,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
           InkWell(
-            onTap: () => context.push('/ask-pulseops'),
+            onTap: () => context.push('/ai-assistant'),
             borderRadius: BorderRadius.circular(14),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

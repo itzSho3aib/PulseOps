@@ -15,7 +15,6 @@ import '../../queue/providers/patient_queue_provider.dart';
 import '../models/engagement_models.dart';
 import '../providers/engagement_providers.dart';
 import '../widgets/cancel_refund_choice_sheet.dart';
-import '../widgets/paymob_demo_sheet.dart';
 import '../widgets/rating_sheet.dart';
 
 class JourneyScreen extends ConsumerStatefulWidget {
@@ -361,37 +360,11 @@ class _JourneyBody extends ConsumerWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Doctor photo avatar
-              ClipOval(
-                child: Image.asset(
-                  appointment.doctorAvatarAsset,
-                  width: 52,
-                  height: 52,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    width: 52,
-                    height: 52,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFFE0F7FA), Color(0xFFB2EBF2)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: const Color(0xFF00B4D8).withOpacity(0.3),
-                        width: 1.5,
-                      ),
-                    ),
-                    child: const Center(
-                      child: Icon(
-                        LucideIcons.stethoscope,
-                        color: Color(0xFF0096C7),
-                        size: 26,
-                      ),
-                    ),
-                  ),
-                ),
+              // Doctor clinical badge avatar
+              PulseDoctorAvatar(
+                name: appointment.getLocalizedDoctorName(isAr),
+                size: 52,
+                isDark: isDark,
               ),
               const SizedBox(width: 14),
 
@@ -1245,17 +1218,69 @@ class _JourneyBody extends ConsumerWidget {
   Future<void> _startConsultation(BuildContext context, WidgetRef ref) async {
     final hasDiscount = appointment.paymentDiscountPercent >= 50;
     final payableFee = hasDiscount ? 100.0 : 200.0;
-    final demoRes = await showPaymobDemoSheet(
-      context,
-      isAr: isAr,
-      amountEgp: payableFee,
-      title: isAr
-          ? 'استشارة أونلاين • ${appointment.doctorName}'
-          : 'Online Consultation • ${appointment.doctorName}',
-      subtitle: appointment.getLocalizedDepartment(isAr),
-      hasStaffDiscount: hasDiscount,
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: isDark ? const Color(0xFF0C182C) : Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Row(
+          children: [
+            const Icon(LucideIcons.messageSquare, color: AppColors.teal),
+            const SizedBox(width: 8),
+            Text(isAr ? 'بدء استشارة أونلاين' : 'Start Consultation'),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              isAr
+                  ? 'هل تود بدء استشارة طبية مباشرة مع ${appointment.doctorName}؟'
+                  : 'Start an online consultation session with ${appointment.doctorName}?',
+              style: const TextStyle(fontSize: 14),
+            ),
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: AppColors.teal.withOpacity(0.08),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.teal.withOpacity(0.2)),
+              ),
+              child: Row(
+                children: [
+                  Text(
+                    isAr ? 'قيمة الاستشارة:' : 'Fee:',
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  ),
+                  const Spacer(),
+                  Text(
+                    '${payableFee.toStringAsFixed(0)} ${isAr ? 'ج.م' : 'EGP'}',
+                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: AppColors.teal),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(isAr ? 'إلغاء' : 'Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.teal),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(isAr ? 'بدء الاستشارة' : 'Start Now'),
+          ),
+        ],
+      ),
     );
-    if (demoRes == null || !demoRes.paid || !context.mounted) return;
+
+    if (confirmed != true || !context.mounted) return;
+
     try {
       final session = await ref
           .read(engagementApiProvider)
