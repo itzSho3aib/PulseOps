@@ -31,6 +31,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   void initState() {
     super.initState();
+    final user = ref.read(authProvider).user;
+    if (user != null && (_isFemale(user.name) || user.gender == 'female' || user.gender == 'أنثى')) {
+      _gender = 'أنثى';
+    } else {
+      _gender = 'ذكر';
+    }
     _loadClinicalProfile();
   }
 
@@ -51,16 +57,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final user = ref.read(authProvider).user;
 
     String resolvedGender;
-    final savedGender = prefs.getString('pulseops_user_gender');
-    if (savedGender != null && savedGender.isNotEmpty) {
-      resolvedGender = savedGender;
-    } else if (user?.gender != null && user!.gender!.isNotEmpty) {
-      final g = user.gender!.toLowerCase();
-      resolvedGender = (g == 'female' || g == 'أنثى') ? 'أنثى' : 'ذكر';
-    } else if (user != null && _isFemale(user.name)) {
+    if (user != null && (_isFemale(user.name) || user.gender == 'female' || user.gender == 'أنثى')) {
       resolvedGender = 'أنثى';
+      await prefs.setString('pulseops_user_gender', 'أنثى');
     } else {
-      resolvedGender = 'ذكر';
+      final savedGender = prefs.getString('pulseops_user_gender');
+      if (savedGender != null && savedGender.isNotEmpty) {
+        resolvedGender = savedGender;
+      } else if (user?.gender != null && user!.gender!.isNotEmpty) {
+        final g = user.gender!.toLowerCase();
+        resolvedGender = (g == 'female' || g == 'أنثى') ? 'أنثى' : 'ذكر';
+      } else {
+        resolvedGender = 'ذكر';
+      }
     }
 
     setState(() {
@@ -107,7 +116,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               email: email,
               phone: phone,
               bloodType: _bloodType,
-              gender: _gender,
+              gender: (user != null && (_isFemale(user.name) || user.gender == 'female' || user.gender == 'أنثى')) ? 'أنثى' : _gender,
               emergencyContact: _emergencyContact,
               role: role,
               isAr: isAr,

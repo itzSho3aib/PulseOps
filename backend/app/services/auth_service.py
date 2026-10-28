@@ -173,6 +173,14 @@ def authenticate(db: Session, email: str, password: str,
     elif memberships:
         target_hospital = memberships[0].hospital
 
+    patient = db.query(Patient).filter(Patient.user_id == user.id).first()
+    gender = patient.gender if patient and patient.gender else None
+    if not gender:
+        name_lower = (user.full_name or "").lower()
+        female_names = ('sara', 'سارة', 'ساره', 'nourhan', 'نورهان', 'mona', 'منى', 'مني', 'mai', 'مي', 'dina', 'دينا', 'salma', 'سلمى', 'amina', 'أمينة', 'fatima', 'فاطمة', 'mariam', 'مريم', 'huda', 'هدى', 'amal', 'أمل', 'laila', 'ليلى', 'yasmin', 'ياسمين', 'reham', 'ريهام', 'diana', 'lina', 'nadia')
+        gender = "female" if any(fn in name_lower for fn in female_names) else "male"
+    setattr(user, "gender", gender)
+
     user.last_login_at = datetime.now(timezone.utc)
     roles = _effective_roles(user, target_hospital.id if target_hospital else None)
     tokens = _issue_tokens(db, user, target_hospital.id if target_hospital else None, roles)
@@ -198,6 +206,14 @@ def rotate_refresh_token(db: Session, refresh_token: str) -> dict:
         raise UnauthenticatedError("Invalid refresh token.")
     if stored.is_revoked or stored.expires_at < datetime.now(timezone.utc):
         raise UnauthenticatedError("Refresh token has been revoked or expired.")
+
+    patient = db.query(Patient).filter(Patient.user_id == user.id).first()
+    gender = patient.gender if patient and patient.gender else None
+    if not gender:
+        name_lower = (user.full_name or "").lower()
+        female_names = ('sara', 'سارة', 'ساره', 'nourhan', 'نورهان', 'mona', 'منى', 'مني', 'mai', 'مي', 'dina', 'دينا', 'salma', 'سلمى', 'amina', 'أمينة', 'fatima', 'فاطمة', 'mariam', 'مريم', 'huda', 'هدى', 'amal', 'أمل', 'laila', 'ليلى', 'yasmin', 'ياسمين', 'reham', 'ريهام', 'diana', 'lina', 'nadia')
+        gender = "female" if any(fn in name_lower for fn in female_names) else "male"
+    setattr(user, "gender", gender)
 
     membership_hospitals = {m.hospital_id for m in user.hospital_memberships}
     hospital_id = next((h for h in membership_hospitals), None)
