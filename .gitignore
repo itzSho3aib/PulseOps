@@ -71,3 +71,5 @@ push_to_github.bat
 /landing_web/dist/
 **/__pycache__/
 **/.venv/
+
+.firebase/

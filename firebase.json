@@ -1,0 +1,70 @@
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "app_backup_211/**",
+      "*.exe",
+      "*.apk",
+      "*.zip",
+      "**/*.exe",
+      "**/*.apk",
+      "**/*.zip"
+    ],
+    "redirects": [
+      {
+        "source": "/PulseOps.apk",
+        "destination": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.15/PulseOps.apk",
+        "type": 302
+      },
+      {
+        "source": "/app/PulseOps.apk",
+        "destination": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.15/PulseOps.apk",
+        "type": 302
+      },
+      {
+        "source": "/PulseOps.exe",
+        "destination": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.15/PulseOps.exe",
+        "type": 302
+      },
+      {
+        "source": "/app/PulseOps.exe",
+        "destination": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.15/PulseOps.exe",
+        "type": 302
+      },
+      {
+        "source": "/PulseOps-Windows.zip",
+        "destination": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.15/PulseOps-Windows.zip",
+        "type": 302
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/app/**",
+        "destination": "/app/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "/version.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/app/version.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      }
+    ]
+  }
+}

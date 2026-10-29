@@ -24,9 +24,14 @@ class ApiEndpoints {
       if (base.host.isNotEmpty && base.scheme.startsWith('http')) {
         final isLocalHost =
             base.host == 'localhost' || base.host == '127.0.0.1';
-        // When hosted on a non-localhost domain (like Cloudflare Tunnel or production),
-        // always stay co-located with the serving origin so stale local storage overrides
-        // from previous tunnels cannot break the app.
+        // When hosted on Firebase Hosting without a co-located backend, route to the live API
+        if (base.host.contains('web.app') || base.host.contains('firebaseapp.com')) {
+          final configured = _configuredBaseUrl.trim();
+          if (configured.isNotEmpty) return normalizeServerUrl(configured);
+          final saved = _serverOverride?.trim();
+          if (saved != null && saved.isNotEmpty) return normalizeServerUrl(saved);
+          return 'https://cylinder-pants-plugins-burton.trycloudflare.com/api/v1';
+        }
         if (!isLocalHost || (base.hasPort && base.port == 8001)) {
           return '${base.origin}/api/v1';
         }
@@ -53,7 +58,7 @@ class ApiEndpoints {
       if (kDebugMode) {
         return 'http://10.0.2.2:8001/api/v1';
       }
-      return 'https://fine-retention-org-heritage.trycloudflare.com/api/v1';
+      return 'https://cylinder-pants-plugins-burton.trycloudflare.com/api/v1';
     }
     return 'http://127.0.0.1:8001/api/v1';
   }

@@ -1,6 +1,7 @@
 # PulseOps Flutter — Ultra Healthcare Ecosystem (2026)
 
-[![Version](https://img.shields.io/badge/version-2.3.10--build.26-0FA3A3.svg?style=flat-square)](https://github.com/itzSho3aib/PulseOps)
+[![Version](https://img.shields.io/badge/version-2.3.15--build.31-0FA3A3.svg?style=flat-square)](https://github.com/itzSho3aib/PulseOps)
+[![Firebase](https://img.shields.io/badge/Firebase-Hosting%20Live-FFCA28.svg?style=flat-square&logo=firebase)](https://pulseops-4ed60.web.app)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x%20%7C%20Dart%203-02569B.svg?style=flat-square&logo=flutter)](https://flutter.dev)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791.svg?style=flat-square&logo=postgresql)](https://www.postgresql.org)
@@ -11,7 +12,22 @@
 
 ---
 
-## 🌟 الجديد في الإصدار 2.3.8 (Build 21)
+## 🌐 روابط السيرفر والتشغيل السحابي المباشر (Live Production Access)
+
+المنظومة منشورة سحابياً وتعمل على مدار الساعة:
+
+| المنصة / الخدمة | الرابط المباشر | الوصف |
+| :--- | :--- | :--- |
+| 🌐 **تطبيق الويب (Firebase Web)** | [https://pulseops-4ed60.web.app/app/](https://pulseops-4ed60.web.app/app/) | واجهة الويب السحابية الرسمية لجميع المستخدمين والكوادر |
+| 📲 **تحميل تطبيق الأندرويد (APK)** | [https://pulseops-4ed60.web.app/PulseOps.apk](https://pulseops-4ed60.web.app/PulseOps.apk) | حزمة تثبيت الموبايل الرسمية المحدثة |
+| 💻 **مثبت الويندوز (Installer)** | [https://pulseops-4ed60.web.app/PulseOps.exe](https://pulseops-4ed60.web.app/PulseOps.exe) | تطبيق سطح المكتب ذاتي التثبيت لويندوز |
+| 🗜️ **حزمة الويندوز المحمولة (ZIP)** | [https://pulseops-4ed60.web.app/PulseOps-Windows.zip](https://pulseops-4ed60.web.app/PulseOps-Windows.zip) | تشغيل ديسكتوب فوري بدون تثبيت |
+| 📡 **فحص التحديثات التلقائي** | [https://pulseops-4ed60.web.app/version.json](https://pulseops-4ed60.web.app/version.json) | مانيفست استعلام الإصدارات والتحديثات اللحظية |
+| 📖 **دليل السيرفر السحابي للفريق** | [SERVER_AND_CLOUD_GUIDE.md](SERVER_AND_CLOUD_GUIDE.md) | شرح كامل لتشغيل الباك إند ونشر قواعد البيانات سحابياً |
+
+---
+
+## 🌟 الجديد في الإصدار
 
 ### 💳 1. منظومة الدفع المحلية المتكاملة بالجنيه المصري (Paymob EGP Engine)
 الاعتماد الكامل على العملة الوطنية المصرية (EGP) عبر بوابة **Paymob Egypt** المرخصة رسمياً من البنك المركزي المصري، مع حصر وسائل السداد في 4 قنوات معتمدة وواضحة:
