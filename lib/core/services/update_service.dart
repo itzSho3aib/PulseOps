@@ -156,14 +156,13 @@ class UpdateNotifier extends StateNotifier<UpdateState> {
     try {
       final dio = Dio(
         BaseOptions(
-          baseUrl: ApiEndpoints.baseUrl,
           connectTimeout: const Duration(seconds: 8),
           receiveTimeout: const Duration(seconds: 8),
         ),
       );
 
       final response = await dio.get(
-        ApiEndpoints.version,
+        'https://pulseops-4ed60.web.app/version.json',
         cancelToken: _cancelToken,
       );
       if (_disposed) return;

@@ -16,6 +16,10 @@ import 'core/services/notification_service.dart';
 import 'core/services/notification_web_registrant.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_provider.dart';
+import 'core/constants/app_colors.dart';
+import 'core/services/update_service.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'features/notifications/providers/notification_realtime_provider.dart';
 
 Future<void> _preloadBundledFonts() async {
@@ -45,9 +49,9 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await _preloadBundledFonts();
   final prefs = await SharedPreferences.getInstance();
-  ApiEndpoints.setServerOverride(
-    prefs.getString(ApiEndpoints.serverUrlPreferenceKey),
-  );
+  // Clear any legacy server overrides so the app is permanently locked to Cloud Firebase
+  await prefs.remove(ApiEndpoints.serverUrlPreferenceKey);
+  ApiEndpoints.setServerOverride(null);
   ApiClient().applyBaseUrl();
   registerWebNotificationPlugin();
   // Keep the semantics tree available for screen readers (TalkBack, NVDA,
@@ -83,6 +87,10 @@ class _PulseOpsAppState extends ConsumerState<PulseOpsApp> {
         if (mounted) setState(() => _fontWarmupReady = true);
       });
     }
+    // Automatically check for updates on startup without manual navigation
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(updateProvider.notifier).checkForUpdates(force: true);
+    });
   }
 
   @override
@@ -99,6 +107,64 @@ class _PulseOpsAppState extends ConsumerState<PulseOpsApp> {
     final router = ref.watch(routerProvider);
     // Keeps the authenticated realtime notification channel alive app-wide.
     ref.watch(notificationRealtimeProvider);
+
+    // Prompt user automatically when a new update is published on Firebase
+    ref.listen<UpdateState>(updateProvider, (previous, next) {
+      if (next.info?.hasUpdate == true && previous?.info?.hasUpdate != true) {
+        final info = next.info!;
+        final ctx = router.routerDelegate.navigatorKey.currentContext;
+        if (ctx != null) {
+          showDialog(
+            context: ctx,
+            barrierDismissible: false,
+            builder: (dialogCtx) => AlertDialog(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              title: Row(
+                children: [
+                  const Icon(LucideIcons.sparkles, color: AppColors.electricCyan),
+                  const SizedBox(width: 8),
+                  Text(
+                    isAr ? 'تحديث جديد متوفر' : 'New Update Available',
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+              content: Text(
+                isAr
+                    ? 'يتوفر إصدار جديد من تطبيق PulseOps (${info.version} بناء ${info.buildNumber}). هل ترغب في التحديث الآن؟'
+                    : 'A new version of PulseOps is available (v${info.version} build ${info.buildNumber}). Would you like to update now?',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogCtx),
+                  child: Text(isAr ? 'لاحقاً' : 'Later'),
+                ),
+                ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.electricCyan,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  onPressed: () async {
+                    final rawUrl = ref.read(updateProvider.notifier).downloadUrlForCurrentPlatform();
+                    if (rawUrl != null) {
+                      final target = rawUrl.startsWith('http') ? rawUrl : 'https://pulseops-4ed60.web.app$rawUrl';
+                      final uri = Uri.tryParse(target);
+                      if (uri != null) {
+                        await launchUrl(uri, mode: LaunchMode.externalApplication);
+                      }
+                    }
+                    if (dialogCtx.mounted) Navigator.pop(dialogCtx);
+                  },
+                  icon: const Icon(LucideIcons.download, size: 18),
+                  label: Text(isAr ? 'تحديث الآن' : 'Update Now'),
+                ),
+              ],
+            ),
+          );
+        }
+      }
+    });
 
     return MaterialApp.router(
       title: 'PulseOps Smart Healthcare OS',

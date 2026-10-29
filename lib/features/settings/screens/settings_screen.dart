@@ -544,46 +544,7 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
-                  if (!kIsWeb)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      onTap: () => _editServerAddress(context, ref, isAr),
-                      leading: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: AppColors.electricCyan.withAlpha(25),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Icon(
-                          LucideIcons.server,
-                          size: 20,
-                          color: AppColors.electricCyan,
-                        ),
-                      ),
-                      title: Text(
-                        isAr
-                            ? 'عنوان خادم PulseOps'
-                            : 'PulseOps server address',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      subtitle: Text(
-                        ApiEndpoints.baseUrl,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textDirection: TextDirection.ltr,
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: isDark
-                              ? AppColors.slate400
-                              : AppColors.slate600,
-                        ),
-                      ),
-                      trailing: const Icon(LucideIcons.pencil, size: 16),
-                    ),
+
                 ],
               ),
             ),

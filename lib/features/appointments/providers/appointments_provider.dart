@@ -277,7 +277,7 @@ class AppointmentsNotifier extends StateNotifier<AppointmentsState> {
       final rawDepartments = departmentData is Map
           ? departmentData['items']
           : departmentData;
-      final departments = rawDepartments is List
+      final rawDeptList = rawDepartments is List
           ? rawDepartments
                 .whereType<Map>()
                 .map(
@@ -287,6 +287,14 @@ class AppointmentsNotifier extends StateNotifier<AppointmentsState> {
                 .where((department) => department.id.isNotEmpty)
                 .toList()
           : <DepartmentModel>[];
+
+      // Strictly deduplicate departments by code/name so each specialty appears once
+      final uniqueDeptMap = <String, DepartmentModel>{};
+      for (final d in rawDeptList) {
+        final key = (d.code.isNotEmpty ? d.code : d.nameEn.isNotEmpty ? d.nameEn : d.nameAr).trim().toLowerCase();
+        uniqueDeptMap.putIfAbsent(key, () => d);
+      }
+      final departments = uniqueDeptMap.values.toList();
 
       dynamic doctorBody = results[1].data;
       if (doctorBody is String && doctorBody.trim().startsWith('{')) {
@@ -298,18 +306,32 @@ class AppointmentsNotifier extends StateNotifier<AppointmentsState> {
           ? doctorBody['data']
           : doctorBody;
       final rawDoctors = doctorData is Map ? doctorData['items'] : doctorData;
-      final doctors = rawDoctors is List
+      final rawDocList = rawDoctors is List
           ? rawDoctors
                 .whereType<Map>()
                 .map(
-                  (item) => DoctorModel.fromJson(
-                    Map<String, dynamic>.from(item),
-                    hospitalId: hospitalId,
-                  ),
+                  (item) {
+                    final map = Map<String, dynamic>.from(item);
+                    // Ensure doctor always has a valid display name
+                    final rawName = (map['name'] ?? map['full_name'] ?? '').toString().trim();
+                    if (rawName.isEmpty || rawName == 'null') {
+                      final t = (map['title'] ?? '').toString().trim();
+                      map['name'] = t.isNotEmpty ? 'Dr. ' + t : 'Dr. Specialist';
+                      map['full_name'] = map['name'];
+                    }
+                    return DoctorModel.fromJson(map, hospitalId: hospitalId);
+                  },
                 )
                 .where((doctor) => doctor.id.isNotEmpty)
                 .toList()
           : <DoctorModel>[];
+
+      // Deduplicate doctors
+      final uniqueDocMap = <String, DoctorModel>{};
+      for (final d in rawDocList) {
+        uniqueDocMap.putIfAbsent(d.id, () => d);
+      }
+      final doctors = uniqueDocMap.values.toList();
 
       if (!mounted) return;
       state = state.copyWith(

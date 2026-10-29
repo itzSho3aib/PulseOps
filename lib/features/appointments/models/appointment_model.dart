@@ -638,8 +638,11 @@ class DoctorModel {
     final resolvedHospitalName = hospital is Map
         ? hospital['name']?.toString() ?? ''
         : json['hospital_name']?.toString() ?? '';
-    final name = json['name']?.toString() ?? '';
-    final title = json['title']?.toString() ?? '';
+    final rawName = (json['name'] ?? json['full_name'] ?? json['name_ar'] ?? json['name_en'] ?? '').toString().trim();
+    final title = (json['title'] ?? json['title_ar'] ?? json['title_en'] ?? '').toString().trim();
+    final name = (rawName.isNotEmpty && rawName != 'null')
+        ? rawName
+        : (title.isNotEmpty ? 'Dr. ' + title : 'Dr. Specialist');
     return DoctorModel(
       id: json['id']?.toString() ?? '',
       nameEn: name,
@@ -666,7 +669,13 @@ class DoctorModel {
     );
   }
 
-  String localizedName(bool isAr) => isAr ? nameAr : nameEn;
+  String localizedName(bool isAr) {
+    final candidate = (isAr ? (nameAr.isNotEmpty ? nameAr : nameEn) : (nameEn.isNotEmpty ? nameEn : nameAr)).trim();
+    if (candidate.isNotEmpty && candidate != 'null') return candidate;
+    final t = localizedTitle(isAr).trim();
+    if (t.isNotEmpty && t != 'null') return isAr ? 'د. ' + t : 'Dr. ' + t;
+    return isAr ? 'د. طبيب متخصص' : 'Dr. Specialist';
+  }
   String localizedTitle(bool isAr) => isAr ? titleAr : titleEn;
   String localizedDepartment(bool isAr) => isAr
       ? (departmentNameAr.isNotEmpty ? departmentNameAr : departmentNameEn)
