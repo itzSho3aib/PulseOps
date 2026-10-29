@@ -1,10 +1,10 @@
 {
   "app_name": "PulseOps",
-  "version": "2.3.18",
-  "build_number": 34,
+  "version": "2.3.19",
+  "build_number": 35,
   "release_date": "2026-10-30",
   "package_name": "pulseops_flutter",
-  "release_name": "PulseOps 2.3.18 - Complete Doctors Coverage across All Hospitals",
+  "release_name": "PulseOps 2.3.19 - Fee Display, Instant Booking & AI Assistant Fixes",
   "updatable": true,
   "downloads": {
     "web": "https://pulseops-4ed60.web.app/app/",

@@ -3079,7 +3079,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
         children: [
           _amountRow(
             isAr ? 'قيمة الكشف' : 'Consultation fee',
-            rawFee > 0 ? '\ ' : (isAr ? '350 ج.م' : '350 EGP'),
+            '${_money(rawFee > 0 ? rawFee : 350.0)} ${isAr ? 'ج.م' : 'EGP'}',
             text,
             muted,
           ),
@@ -3087,7 +3087,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             const SizedBox(height: 6),
             _amountRow(
               isAr ? 'خصم الكادر 50%' : '50% staff discount',
-              '-\ ',
+              '-${_money(discount)} ${isAr ? 'ج.م' : 'EGP'}',
               const Color(0xFF10B981),
               muted,
             ),
@@ -3101,7 +3101,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           ),
           _amountRow(
             isAr ? 'المبلغ المستحق' : 'Amount due',
-            payableFee > 0 ? '\ ' : (isAr ? '350 ج.م' : '350 EGP'),
+            '${_money(payableFee > 0 ? payableFee : (rawFee > 0 ? rawFee : 350.0))} ${isAr ? 'ج.م' : 'EGP'}',
             text,
             muted,
             emphasize: true,

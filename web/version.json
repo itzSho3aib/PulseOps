@@ -1,0 +1,32 @@
+{
+  "app_name": "PulseOps",
+  "version": "2.3.19",
+  "build_number": 35,
+  "release_date": "2026-10-30",
+  "package_name": "pulseops_flutter",
+  "release_name": "PulseOps 2.3.19 - Fee Display, Instant Booking & AI Assistant Fixes",
+  "updatable": true,
+  "downloads": {
+    "web": "https://pulseops-4ed60.web.app/app/",
+    "apk": "https://pulseops-4ed60.web.app/PulseOps.apk",
+    "exe": "https://pulseops-4ed60.web.app/PulseOps.exe",
+    "windows_zip": "https://pulseops-4ed60.web.app/PulseOps-Windows.zip"
+  },
+  "platforms": {
+    "web": {
+      "updatable": true,
+      "url": "https://pulseops-4ed60.web.app/app/"
+    },
+    "android": {
+      "updatable": true,
+      "url": "https://pulseops-4ed60.web.app/PulseOps.apk",
+      "file_name": "PulseOps.apk"
+    },
+    "windows": {
+      "updatable": true,
+      "url": "https://pulseops-4ed60.web.app/PulseOps.exe",
+      "file_name": "PulseOps.exe",
+      "portable_zip": "https://pulseops-4ed60.web.app/PulseOps-Windows.zip"
+    }
+  }
+}
