@@ -50,10 +50,10 @@ class DoctorsDirectoryNotifier extends StateNotifier<DoctorsDirectoryState> {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
       final responses = await Future.wait([
-        _api.dio.get(ApiEndpoints.doctors, queryParameters: {'page_size': 100}),
+        _api.dio.get(ApiEndpoints.doctors, queryParameters: {'page_size': 200}),
         _api.dio.get(
           ApiEndpoints.hospitals,
-          queryParameters: {'page_size': 100},
+          queryParameters: {'page_size': 200},
         ),
       ]);
 

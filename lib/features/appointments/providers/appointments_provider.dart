@@ -260,7 +260,7 @@ class AppointmentsNotifier extends StateNotifier<AppointmentsState> {
         ),
         _api.dio.get(
           ApiEndpoints.doctors,
-          queryParameters: {'hospital_id': hospitalId, 'page_size': 100},
+          queryParameters: {'hospital_id': hospitalId, 'page_size': 200},
         ),
       ]);
 

@@ -19,27 +19,27 @@
     "redirects": [
       {
         "source": "/PulseOps.apk",
-        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.17/PulseOps.apk",
+        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.18/PulseOps.apk",
         "type": 302
       },
       {
         "source": "/app/PulseOps.apk",
-        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.17/PulseOps.apk",
+        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.18/PulseOps.apk",
         "type": 302
       },
       {
         "source": "/PulseOps.exe",
-        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.17/PulseOps.exe",
+        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.18/PulseOps.exe",
         "type": 302
       },
       {
         "source": "/app/PulseOps.exe",
-        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.17/PulseOps.exe",
+        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.18/PulseOps.exe",
         "type": 302
       },
       {
         "source": "/PulseOps-Windows.zip",
-        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.17/PulseOps-Windows.zip",
+        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.18/PulseOps-Windows.zip",
         "type": 302
       }
     ],
