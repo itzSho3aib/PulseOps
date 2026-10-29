@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'api_endpoints.dart';
+import 'firestore_interceptor.dart';
 
 class ApiClient {
   static final ApiClient _instance = ApiClient._internal();
@@ -27,6 +28,8 @@ class ApiClient {
         },
       ),
     );
+
+    dio.interceptors.add(FirestoreInterceptor());
 
     dio.interceptors.add(
       InterceptorsWrapper(

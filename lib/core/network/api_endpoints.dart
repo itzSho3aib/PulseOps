@@ -24,13 +24,13 @@ class ApiEndpoints {
       if (base.host.isNotEmpty && base.scheme.startsWith('http')) {
         final isLocalHost =
             base.host == 'localhost' || base.host == '127.0.0.1';
-        // When hosted on Firebase Hosting without a co-located backend, route to the live API
+        // When hosted on Firebase Hosting without a co-located backend, route to the live Firebase API
         if (base.host.contains('web.app') || base.host.contains('firebaseapp.com')) {
           final configured = _configuredBaseUrl.trim();
           if (configured.isNotEmpty) return normalizeServerUrl(configured);
           final saved = _serverOverride?.trim();
           if (saved != null && saved.isNotEmpty) return normalizeServerUrl(saved);
-          return 'https://cylinder-pants-plugins-burton.trycloudflare.com/api/v1';
+          return 'https://pulseops-4ed60.web.app/api/v1';
         }
         if (!isLocalHost || (base.hasPort && base.port == 8001)) {
           return '${base.origin}/api/v1';
@@ -50,17 +50,8 @@ class ApiEndpoints {
       if (normalized.isNotEmpty) return normalized;
     }
 
-    if (kIsWeb) {
-      return 'http://localhost:8001/api/v1';
-    }
-
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      if (kDebugMode) {
-        return 'http://10.0.2.2:8001/api/v1';
-      }
-      return 'https://cylinder-pants-plugins-burton.trycloudflare.com/api/v1';
-    }
-    return 'http://127.0.0.1:8001/api/v1';
+    // Default cloud endpoint is Firebase
+    return 'https://pulseops-4ed60.web.app/api/v1';
   }
 
   /// Accepts `https://host`, `https://host/api/v1` or a bare host and returns
