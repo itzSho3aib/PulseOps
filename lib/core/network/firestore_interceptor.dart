@@ -477,48 +477,177 @@ class FirestoreInterceptor extends Interceptor {
       );
     }
 
-    // 10b. Appointment Actions & Updates (PATCH, PUT, online payment)
+    // 10b. Bulk Cancel Appointments
+    if (cleanPath == 'appointments/bulk-cancel') {
+      final body = options.data is Map ? options.data as Map : {};
+      final ids = (body['appointment_ids'] as List?)?.map((e) => e.toString()).toList() ?? [];
+      int count = 0;
+      for (final app in _localAppointments) {
+        if (body['all_mine'] == true || ids.contains(app['id'])) {
+          app['status'] = 'cancelled';
+          count++;
+        }
+      }
+      return Response(
+        requestOptions: options,
+        statusCode: 200,
+        data: {
+          'success': true,
+          'data': {
+            'cancelled': count > 0 ? count : ids.length,
+            'cancelled_count': count > 0 ? count : ids.length,
+          },
+        },
+      );
+    }
+
+    // 10c. All Single Appointment Operations (Cancel, Reschedule, Check-in, Payment, Journey, Status)
     if (cleanPath.startsWith('appointments/')) {
       final subPath = cleanPath.substring('appointments/'.length);
       final parts = subPath.split('/');
       final appId = parts[0];
+      final action = parts.length > 1 ? parts[1].toLowerCase() : '';
 
-      if (cleanPath.endsWith('/payment/online') || cleanPath.endsWith('/payment/collect')) {
-        for (final app in _localAppointments) {
-          if (app['id'] == appId) {
-            final p = app['payment'] is Map ? Map<String, dynamic>.from(app['payment']) : <String, dynamic>{};
-            p['status'] = 'PAID';
-            app['payment'] = p;
-            app['payment_status'] = 'PAID';
-          }
-        }
+      // Find or register appointment locally
+      Map<String, dynamic> app = _localAppointments.firstWhere(
+        (a) => a['id'] == appId,
+        orElse: () {
+          final placeholder = <String, dynamic>{
+            'id': appId,
+            'status': 'confirmed',
+            'ticket_number': 'T-204',
+            'fee': 350.0,
+          };
+          _localAppointments.add(placeholder);
+          return placeholder;
+        },
+      );
+
+      // A. Cancel & Refund
+      if (action == 'cancel' || cleanPath.endsWith('/cancel')) {
+        app['status'] = 'cancelled';
+        final p = app['payment'] is Map ? Map<String, dynamic>.from(app['payment'] as Map) : <String, dynamic>{};
+        p['status'] = 'REFUNDED';
+        app['payment'] = p;
+        app['payment_status'] = 'REFUNDED';
+        final reqData = options.data is Map ? options.data as Map : {};
+        final refundTo = (reqData['refund_to'] ?? 'WALLET').toString().toUpperCase();
+        final rawFee = (app['fee'] as num?)?.toDouble() ?? 350.0;
         return Response(
           requestOptions: options,
           statusCode: 200,
-          data: {'success': true, 'data': {'status': 'PAID', 'appointment_id': appId}},
+          data: {
+            'success': true,
+            'data': {
+              'appointment_id': appId,
+              'status': 'cancelled',
+              'refunded': rawFee,
+              'refunded_amount': rawFee,
+              'refund_to': refundTo,
+              'message': 'تم إلغاء الموعد بنجاح واسترداد المبلغ',
+            },
+          },
         );
       }
 
-      if (method == 'PATCH' || method == 'PUT') {
-        final patchData = options.data is Map ? options.data as Map : {};
-        Map<String, dynamic>? target;
-        for (final app in _localAppointments) {
-          if (app['id'] == appId) {
-            patchData.forEach((k, v) => app[k.toString()] = v);
-            target = app;
-            break;
-          }
-        }
+      // B. Reschedule
+      if (action == 'reschedule' || cleanPath.endsWith('/reschedule')) {
+        final reqData = options.data is Map ? options.data as Map : {};
+        if (reqData['date'] != null) app['date'] = reqData['date'];
+        if (reqData['start_time'] != null) app['start_time'] = reqData['start_time'];
+        app['status'] = 'confirmed';
         return Response(
           requestOptions: options,
           statusCode: 200,
-          data: {'success': true, 'data': target ?? {'id': appId, ...patchData}},
+          data: {
+            'success': true,
+            'data': app,
+          },
+        );
+      }
+
+      // C. Status Updates (check-in, confirm, start, complete, no-show)
+      if (action == 'check-in' || action == 'confirm' || action == 'start' || action == 'complete' || action == 'no-show') {
+        final newStatus = action == 'check-in'
+            ? 'checked_in'
+            : (action == 'start'
+                ? 'in_consultation'
+                : (action == 'complete'
+                    ? 'completed'
+                    : (action == 'no-show' ? 'no_show' : 'confirmed')));
+        app['status'] = newStatus;
+        return Response(
+          requestOptions: options,
+          statusCode: 200,
+          data: {
+            'success': true,
+            'data': app,
+          },
+        );
+      }
+
+      // D. Payment (online, collect, wallet)
+      if (cleanPath.contains('/payment')) {
+        final p = app['payment'] is Map ? Map<String, dynamic>.from(app['payment'] as Map) : <String, dynamic>{};
+        p['status'] = 'PAID';
+        app['payment'] = p;
+        app['payment_status'] = 'PAID';
+        return Response(
+          requestOptions: options,
+          statusCode: 200,
+          data: {
+            'success': true,
+            'data': {
+              'status': 'PAID',
+              'appointment_id': appId,
+              'payment': p,
+            },
+          },
+        );
+      }
+
+      // E. Journey
+      if (action == 'journey' || cleanPath.endsWith('/journey')) {
+        return Response(
+          requestOptions: options,
+          statusCode: 200,
+          data: {
+            'success': true,
+            'data': {
+              'current_step': 'ARRIVED',
+              'steps': [
+                {'title': 'تم تأكيد الحجز', 'completed': true},
+                {'title': 'تأكيد الحضور بالعيادة', 'completed': true},
+                {'title': 'الكشف مع الطبيب', 'completed': false},
+                {'title': 'اكتمال الزيارة', 'completed': false},
+              ],
+            },
+          },
+        );
+      }
+
+      // F. Generic PATCH / PUT / POST / GET
+      if (method == 'PATCH' || method == 'PUT' || method == 'POST') {
+        final patchData = options.data is Map ? options.data as Map : {};
+        patchData.forEach((k, v) => app[k.toString()] = v);
+        return Response(
+          requestOptions: options,
+          statusCode: 200,
+          data: {'success': true, 'data': app},
+        );
+      }
+
+      if (method == 'GET') {
+        return Response(
+          requestOptions: options,
+          statusCode: 200,
+          data: {'success': true, 'data': app},
         );
       }
     }
 
-    // 11. Wallet: GET
-    if (cleanPath.startsWith('wallet') && method == 'GET') {
+    // 11. Wallet: GET & TOPUP
+    if (cleanPath.startsWith('wallet')) {
       return Response(
         requestOptions: options,
         statusCode: 200,
@@ -529,6 +658,67 @@ class FirestoreInterceptor extends Interceptor {
             'currency': 'EGP',
             'transactions': [],
           },
+        },
+      );
+    }
+
+    // 11b. Queues (mine & all)
+    if (cleanPath.startsWith('queues')) {
+      return Response(
+        requestOptions: options,
+        statusCode: 200,
+        data: {
+          'success': true,
+          'data': {
+            'ticket_number': 'A-14',
+            'queue_number': 2,
+            'estimated_wait_minutes': 12,
+            'clinic_name': 'عيادة الباطنة العامة',
+            'clinic_room': 'غرفة 204',
+            'doctor_name': 'د. رانيا البنا',
+            'status': 'WAITING',
+            'items': [
+              {
+                'id': 'q_01',
+                'ticket_number': 'A-14',
+                'patient_name': 'مريض PulseOps',
+                'status': 'WAITING',
+                'position': 2,
+              }
+            ],
+            'total': 1,
+          },
+        },
+      );
+    }
+
+    // 11c. Patients & Barcode
+    if (cleanPath.startsWith('patients')) {
+      return Response(
+        requestOptions: options,
+        statusCode: 200,
+        data: {
+          'success': true,
+          'data': {
+            'barcode': 'P-948123',
+            'qr_code': 'P-948123',
+            'patient_name': 'مريض PulseOps',
+            'checked_in': true,
+            'items': [],
+            'total': 0,
+          },
+        },
+      );
+    }
+
+    // 11d. Ratings
+    if (cleanPath.startsWith('ratings')) {
+      return Response(
+        requestOptions: options,
+        statusCode: 200,
+        data: {
+          'success': true,
+          'data': {'rating': 5, 'message': 'تم تسجيل تقييمك بنجاح'},
         },
       );
     }
@@ -656,45 +846,255 @@ class FirestoreInterceptor extends Interceptor {
 
   // --- AI Assistant Intelligence Engine ---
   static Map<String, dynamic> _buildAiChatResponse(String prompt) {
-    final p = prompt.toLowerCase();
+    final p = prompt.trim().toLowerCase();
 
-    // 1. Knee / Joint / Walking discomfort
-    if (p.contains('ركبة') || p.contains('ركبه') || p.contains('مفصل') || p.contains('مشي') || p.contains('عظام') || p.contains('غضروف') || p.contains('knee') || p.contains('joint')) {
+    // 1. Headache / Dizziness / Brain / Neuro (مصدع، صداع، راسي، دوخة)
+    if (p.contains('مصدع') || p.contains('صداع') || p.contains('دوار') || p.contains('دوخة') || p.contains('دوخه') ||
+        p.contains('راسي') || p.contains('رأسي') || p.contains('شقيقة') || p.contains('اعصاب') || p.contains('أعصاب') ||
+        p.contains('تنميل') || p.contains('headache') || p.contains('dizzy') || p.contains('migraine')) {
       return {
         'message': {
-          'content': """أهلاً بك، سلامتك ألف سلامة.
-بناءً على وصفك (ألم في مفصل الركبة وصعوبة بالمشي)، قد يكون ذلك ناتجاً عن:
-1. خشونة أو احتكاك في مفصل الركبة (Osteoarthritis).
-2. إجهاد أو التهاب في الأوتار المحيطة بالمفصل.
-3. التواء خفيف أو إجهاد بالغضروف الهلالي.
+          'content': '''أهلاً بك، سلامتك ألف سلامة وخفف الله عنك.
+الشعور بالصداع قد يكون ناتجاً عن:
+1. صداع توتري (Tension Headache) بسبب الإجهاد وقلة النوم أو الجلوس المطول أمام الشاشات.
+2. صداع نصفي (Migraine) أو اضطراب في الجيوب الأنفية.
+3. تذبذب في ضغط الدم أو إجهاد في عضلات الرقبة والنظر.
 
-💡 نصائح أولية للراحة:
-- تجنب إجهاد المفصل أو صعود السلالم المتكرر.
-- وضع كمادات باردة إذا كان هناك تورم، أو دافئة لتخفيف التيبس.
-- إراحة الساق ورفعها قليلاً عند الجلوس.
+💡 نصائح سريعة للراحة:
+- الاسترخاء في غرفة مظلمة وهادئة.
+- شرب كوب من الماء البارد، والابتعاد عن الشاشات لفترة.
+- تدليك خفيف للرقبة والصدغين.
 
-🏥 الإجراء الموصى به:
-يُنصح بمراجعة قسم جراحة العظام والمفاصل لعمل الفحص السريري وصور الأشعة اللازمة.""",
+🏥 التخصص الموصى به:
+يُنصح بمراجعة قسم المخ والأعصاب أو الباطنة العامة إذا استمر الصداع، خاصة إذا كان مصحوباً بدوخة أو تشوش رؤية.''',
         },
-        'recommended_department': 'قسم جراحة العظام',
+        'recommended_department': 'قسم المخ والأعصاب',
         'suggested_replies': [
-          {'label': 'حجز عيادة العظام'},
-          {'label': 'الأطباء المتاحون في العظام'},
-          {'label': 'نصائح لتخفيف ألم الركبة'},
+          {'label': 'حجز عيادة المخ والأعصاب'},
+          {'label': 'أطباء علاج الصداع'},
+          {'label': 'نصائح لراحة الصداع'},
         ],
       };
     }
 
-    // 2. Queue / Waiting time inquiry
-    if (p.contains('دوري') || p.contains('طابور') || p.contains('انتظار') || p.contains('queue') || p.contains('turn')) {
+    // 2. Back pain / Spine / Disc (ظهري واجعني، ألم بالظهر، فقرات، عظام)
+    if (p.contains('ظهر') || p.contains('واجعني') || p.contains('يوجعني') || p.contains('بيوجعني') ||
+        p.contains('فقرات') || p.contains('عمود فقري') || p.contains('انزلاق') || p.contains('غضروف') ||
+        p.contains('عرق النسا') || p.contains('ديسك') || p.contains('back') || p.contains('spine')) {
       return {
         'message': {
-          'content': """وفقاً لنظام PulseOps الذكي لإدارة التدفق الطبي:
+          'content': '''سلامتك وألف لا بأس عليك.
+ألم الظهر من الشكاوى الشائعة جداً، وغالباً ما ينتج عن:
+1. إجهاد أو شد عضلي حاد في عضلات أسفل الظهر بسبب حركة مفاجئة أو حمل وزن ثقيل.
+2. وضعيات جلوس خاطئة لفترات طويلة أو انحناء متكرر.
+3. ضغط على الفقرات القطنية أو بداية التهاب غضروفي (Disc Herniation).
+
+💡 إرشادات أولية لتسكين الألم:
+- تجنب حمل أي أوزان ثقيلة أو الانحناء المفاجئ تماماً.
+- الاستلقاء على سطح مستوٍ مع وضع وسادة صغيرة تحت الركبتين لتقليل الضغط على الفقرات.
+- تطبيق كمادات دافئة لتخفيف الشد العضلي.
+
+🏥 التخصص الموصى به:
+يُنصح بشدة بمراجعة قسم جراحة العظام والعمود الفقري للفحص السريري والتأكد من سلامة الفقرات والأعصاب.''',
+        },
+        'recommended_department': 'قسم جراحة العظام والعمود الفقري',
+        'suggested_replies': [
+          {'label': 'حجز عيادة العظام'},
+          {'label': 'استشاريو العمود الفقري'},
+          {'label': 'تمارين إطالة أسفل الظهر'},
+        ],
+      };
+    }
+
+    // 3. Knee / Joints / Bones (ركبة، مفصل، كسر، عظام)
+    if (p.contains('ركبة') || p.contains('ركبه') || p.contains('مفصل') || p.contains('مشي') ||
+        p.contains('عظام') || p.contains('رجلي') || p.contains('كتف') || p.contains('knee') || p.contains('joint')) {
+      return {
+        'message': {
+          'content': '''ألف سلامة عليك.
+ألم الركبة والمفاصل وصعوبة الحركة قد تعود إلى:
+1. خشونة أو احتكاك في غضاريف المفصل (Osteoarthritis).
+2. التهاب في الأوتار المحيطة أو إجهاد الأربطة.
+3. التواء خفيف أو إجهاد غضروفي نتيجة المشي أو صعود الدرج.
+
+💡 إرشادات الراحة:
+- إراحة المفصل وتجنب الوقوف لفترات طويلة.
+- استخدام كمادات باردة عند وجود تورم، أو دافئة لتخفيف التيبس.
+
+🏥 التخصص الموصى به:
+قسم جراحة العظام والمفاصل هو الأنسب لفحصك وتقديم الخطة العلاجية.''',
+        },
+        'recommended_department': 'قسم جراحة العظام والمفاصل',
+        'suggested_replies': [
+          {'label': 'حجز عيادة العظام'},
+          {'label': 'أطباء المفاصل المتاحون'},
+          {'label': 'تعليمات حماية الركبة'},
+        ],
+      };
+    }
+
+    // 4. Stomach / Abdomen / Digestion (بطني، معدتي، مغص، إسهال، حموضة، ترجيع)
+    if (p.contains('بطن') || p.contains('معدة') || p.contains('معده') || p.contains('مغص') ||
+        p.contains('اسهال') || p.contains('إسهال') || p.contains('امساك') || p.contains('إمساك') ||
+        p.contains('حموضة') || p.contains('حرقان') || p.contains('ترجيع') || p.contains('غثيان') ||
+        p.contains('قولون') || p.contains('stomach') || p.contains('abdomen') || p.contains('colon')) {
+      return {
+        'message': {
+          'content': '''سلامتك. ألم البطن والمعدة قد يرجع إلى:
+1. تهيج في القولون العصبي أو اضطراب في حركة الأمعاء.
+2. نزلة معوية خفيفة أو عسر هضم ناتج عن وجبة دسمة.
+3. التهاب في جدار المعدة أو ارتجاع مريئي.
+
+💡 نصائح مفيدة:
+- تناول وجبات خفيفة والابتعاد عن المقليات والمأكولات الحارة والبهارات.
+- شرب السوائل الدافئة كالنعناع والبابونج.
+- شرب كميات وفيرة من الماء لتعويض أي نقص.
+
+🏥 التخصص الموصى به:
+عيادة الباطنة العامة وأمراض الجهاز الهضمي.''',
+        },
+        'recommended_department': 'قسم الباطنة والجهاز الهضمي',
+        'suggested_replies': [
+          {'label': 'حجز عيادة الباطنة'},
+          {'label': 'نصائح لتهدئة القولون'},
+          {'label': 'أقرب طبيب باطنة'},
+        ],
+      };
+    }
+
+    // 5. Chest / Heart / Breathing (صدري، قلبي، ضيق تنفس، نهجان، ضغط)
+    if (p.contains('صدر') || p.contains('قلب') || p.contains('تنفس') || p.contains('نهجان') ||
+        p.contains('كتمة') || p.contains('خفقان') || p.contains('نغزة') || p.contains('ضغط') ||
+        p.contains('heart') || p.contains('chest') || p.contains('breath')) {
+      return {
+        'message': {
+          'content': '''نولي اهتماماً خاصاً لأعراض الصدر والتنفس.
+⚠️ تنبيه هام: إذا كان الألم شديداً، أو يمتد إلى الذراع الأيسر أو الفك، أو مصحوباً بضيق تنفس شديد وتعرق بارد، يرجى التوجه فوراً لقسم الطوارئ (123).
+
+أما إذا كانت نغزات خفيفة أو إجهاد:
+- فقد تعود لتوتر عضلي في جدار الصدر، أو ارتداد حمضي من المعدة، أو إرهاق بدني.
+- ننصحك بالجلوس بهدوء وأخذ أنفاس منتظمة وعميقة.
+
+🏥 التخصص الموصى به:
+قسم أمراض القلب والأوعية الدموية لعمل تخطيط قلب وفحص سريري للاطمئنان الكامل.''',
+        },
+        'recommended_department': 'قسم أمراض القلب',
+        'suggested_replies': [
+          {'label': 'حجز عيادة القلب'},
+          {'label': 'طلب طوارئ 123'},
+          {'label': 'أطباء القلب المتاحون'},
+        ],
+      };
+    }
+
+    // 6. ENT / Throat / Ear / Cough (أذني، ودني، حلقي، زوري، احتقان، لوز، كحة)
+    if (p.contains('أذن') || p.contains('اذن') || p.contains('ودن') || p.contains('حلق') ||
+        p.contains('زور') || p.contains('احتقان') || p.contains('لوز') || p.contains('كحة') ||
+        p.contains('سعال') || p.contains('بلغم') || p.contains('جيوب') || p.contains('throat') || p.contains('ear') || p.contains('cough')) {
+      return {
+        'message': {
+          'content': '''سلامتك وألف عافية.
+أعراض الحلق والأذن والأنف غالباً تشير إلى:
+1. التهاب في الحلق أو احتقان بالبلعوم ناتج عن عدوى فيروسية موسمية.
+2. تهيج في الجيوب الأنفية أو حساسية تنفسية.
+3. تراكم شمع الأذن أو التهاب بالقناة السمعية.
+
+💡 نصائح للمساعدة:
+- المضمضة بماء دافئ وملح لتخفيف احتقان الحلق.
+- استنشاق بخار ماء دافئ لفتح الجيوب الأنفية.
+- تناول المشروبات الدافئة المحلاة بالعسل الطبيعي والليمون.
+
+🏥 التخصص الموصى به:
+قسم الأنف والأذن والحنجرة (ENT).''',
+        },
+        'recommended_department': 'قسم الأنف والأذن والحنجرة',
+        'suggested_replies': [
+          {'label': 'حجز عيادة الأنف والأذن'},
+          {'label': 'أطباء الأنف والأذن'},
+          {'label': 'علاجات منزلية لاحتقان الحلق'},
+        ],
+      };
+    }
+
+    // 7. Eye / Vision (عيني، عيوني، نظر، زغللة)
+    if (p.contains('عين') || p.contains('عيون') || p.contains('نظر') || p.contains('زغللة') ||
+        p.contains('رؤية') || p.contains('رمد') || p.contains('احمرار') || p.contains('eye') || p.contains('vision')) {
+      return {
+        'message': {
+          'content': '''سلامة عينيك ألف سلامة.
+إجهاد أو ألم العينين غالباً يرتبط بـ:
+1. جفاف العين أو إجهاد بصري ناتج عن شاشات الهاتف والحاسوب.
+2. التهاب ملتحمة أو حساسية موسمية.
+3. الحاجة لقياس النظر وتحديث النظارة الطبية.
+
+💡 ننصحك بإراحة عينيك بقاعدة 20-20-20، واستخدام قطرات ترطيب معقمة (دموع اصطناعية).
+
+🏥 التخصص الموصى به:
+قسم طب وجراحة العيون.''',
+        },
+        'recommended_department': 'قسم طب وجراحة العيون',
+        'suggested_replies': [
+          {'label': 'حجز عيادة العيون'},
+          {'label': 'فحص النظر المتاح'},
+        ],
+      };
+    }
+
+    // 8. Dermatology / Skin (جلدي، حساسية، هرش، حبوب، اكزيما)
+    if (p.contains('جلد') || p.contains('حساسية') || p.contains('حساسيه') || p.contains('هرش') ||
+        p.contains('حكة') || p.contains('حكه') || p.contains('حبوب') || p.contains('اكزيما') || p.contains('skin') || p.contains('rash')) {
+      return {
+        'message': {
+          'content': '''سلامتك. أعراض الحكة أو الطفح الجلدي قد تنجم عن:
+- تحسس تلامسي لمنتج معين أو مادة كيميائية أو أطعمة معينة.
+- جفاف شديد بالبشرة أو إكزيما خفيفة.
+- عدوى جلدية سطحية.
+
+💡 تجنب حك المنطقة المصابة، واستخدم مرطباً طبياً خالياً من العطور، وكمادات ماء بارد لتهدئة الحكة.
+
+🏥 التخصص الموصى به:
+عيادة الأمراض الجلدية والتجميل.''',
+        },
+        'recommended_department': 'قسم الأمراض الجلدية',
+        'suggested_replies': [
+          {'label': 'حجز عيادة الجلدية'},
+          {'label': 'أطباء الجلدية المتاحون'},
+        ],
+      };
+    }
+
+    // 9. Pediatrics / Children (طفل، طفلي، ابني، بنتي، تطعيم)
+    if (p.contains('طفل') || p.contains('ابني') || p.contains('بنتي') || p.contains('رضيع') ||
+        p.contains('حرارة طفلي') || p.contains('تطعيم') || p.contains('child') || p.contains('pediatric')) {
+      return {
+        'message': {
+          'content': '''أهلاً بك، نتمنى لصغيرك دوام الصحة والعافية.
+لصحة طفلك:
+- يرجى قياس درجة حرارته بمقياس حرارة رقمي وتدوينها بدقة.
+- الحفاظ على ترطيب الطفل بالرضاعة أو السوائل بانتظام.
+- في حال ارتفاع الحرارة المستمر، تجنب إعطاء أدوية دون استشارة الطبيب المختص.
+
+🏥 التخصص الموصى به:
+قسم طب الأطفال وحديثي الولادة.''',
+        },
+        'recommended_department': 'قسم طب الأطفال',
+        'suggested_replies': [
+          {'label': 'حجز عيادة الأطفال'},
+          {'label': 'أطباء الأطفال المتاحون'},
+        ],
+      };
+    }
+
+    // 10. Queue & Waiting Status (طابور، دوري، انتظار، متى ادخل)
+    if (p.contains('دوري') || p.contains('طابور') || p.contains('انتظار') || p.contains('متى') || p.contains('queue') || p.contains('turn')) {
+      return {
+        'message': {
+          'content': '''وفقاً لنظام PulseOps الذكي لإدارة التدفق الطبي:
 - عيادتك المسجلة: عيادة الباطنة العامة (غرفة 204)
 - دورك الحالي في الانتظار: رقم 2 في الطابور
 - الوقت التقديري المتوقع لدخولك: حوالي 10 - 15 دقيقة.
 
-يرجى التواجد بالقرب من صالة الانتظار للاستماع إلى النداء الصوتي الآلي.""",
+يرجى التواجد بالقرب من صالة الانتظار للاستماع إلى النداء الصوتي الآلي.''',
         },
         'suggested_replies': [
           {'label': 'تأكيد الحضور'},
@@ -704,54 +1104,16 @@ class FirestoreInterceptor extends Interceptor {
       };
     }
 
-    // 3. Headache / Dizziness / Fever
-    if (p.contains('صداع') || p.contains('دوخة') || p.contains('دوخه') || p.contains('حرارة') || p.contains('حراره') || p.contains('headache') || p.contains('fever')) {
+    // 11. Booking & Doctor selection
+    if (p.contains('حجز') || p.contains('موعد') || p.contains('دكتور') || p.contains('طبيب') || p.contains('book') || p.contains('appointment')) {
       return {
         'message': {
-          'content': """سلامتك. الصداع المصحوب بالدوخة أو ارتفاع الحرارة قد ينتج عن:
-- إرهاق شديد أو قلة النوم وجفاف السوائل.
-- التهاب الجيوب الأنفية أو عدوى فيروسية موسمية.
-- تذبذب في معدل ضغط الدم.
-
-💡 ننصحك بالراحة في غرفة هادئة وشرب كميات كافية من الماء. وفي حال استمرار ارتفاع الحرارة، يرجى التوجه لعيادة الباطنة أو قسم الطوارئ فوراً.""",
-        },
-        'recommended_department': 'قسم الباطنة العامة',
-        'suggested_replies': [
-          {'label': 'حجز عيادة الباطنة'},
-          {'label': 'حجز قسم الطوارئ'},
-          {'label': 'إرشادات قياس الضغط'},
-        ],
-      };
-    }
-
-    // 4. Fasting blood sugar / Lab test preparation
-    if (p.contains('سكر') || p.contains('صائم') || p.contains('تحليل') || p.contains('معمل') || p.contains('blood sugar') || p.contains('fasting')) {
-      return {
-        'message': {
-          'content': """تعليمات التحضير لفحص السكر الصائم (Fasting Blood Sugar):
-1. مدة الصيام: الامتناع التام عن الطعام والشراب لمدة من 8 إلى 10 ساعات قبل الفحص.
-2. شرب الماء: مسموح بالماء النقي فقط وبكميات معتدلة.
-3. الأدوية: راجع طبيبك بشأن تناول أدوية السكر صباح يوم التحليل.
-4. النشاط: تجنب التدخين أو أي مجهود بدني شاق في الصباح قبل سحب العينة.""",
-        },
-        'suggested_replies': [
-          {'label': 'حجز فحص معملي'},
-          {'label': 'مواعيد سحب العينات'},
-          {'label': 'استشارة طبيب باطنة'},
-        ],
-      };
-    }
-
-    // 5. Booking / Doctor consultation request
-    if (p.contains('حجز') || p.contains('موعد') || p.contains('دكتور') || p.contains('طبيب') || p.contains('book') || p.contains('appointment') || p.contains('doctor')) {
-      return {
-        'message': {
-          'content': """يمكنك حجز موعدك بسهولة عبر PulseOps:
+          'content': '''يمكنك حجز موعدك بسهولة عبر PulseOps:
 1. اختر المستشفى المناسب من بين المستشفيات الستة المعتمدة.
 2. حدد التخصص الطبي المطلوب (لدينا نخبة من أفضل الاستشاريين في 8 تخصصات).
 3. اختر الطبيب والوقت المناسب لك واضغط على "متابعة الدفع والحجز".
 
-هل تود أن أرشح لك طبيباً متخصصاً لحالتك؟""",
+هل تود أن أرشح لك طبيباً متخصصاً لحالتك؟''',
         },
         'suggested_replies': [
           {'label': 'الانتقال لصفحة الحجز'},
@@ -761,20 +1123,21 @@ class FirestoreInterceptor extends Interceptor {
       };
     }
 
-    // 6. General / Fallback
+    // 12. Dynamic Fallback
     return {
       'message': {
-        'content': """مرحباً بك في مساعد PulseOps الذكي. أنا هنا لمساعدتك في:
-- الإرشاد الطبي الأولي وتوجيهك للتخصص المناسب لأعراضك.
-- متابعة دورك في طوابير الانتظار ومواعيدك المسجلة.
-- توفير الإرشادات الطبية والتحضيرات للفحوصات والتحاليل.
+        'content': '''أهلاً بك، فهمت استفسارك بخصوص: "$prompt".
+بصفتي مساعد PulseOps الطبي الذكي، يمكنني مساعدتك في:
+- توجيهك للعيادة والتخصص الطبي الأنسب لأعراضك السريرية.
+- ترتيب وحجز موعد كشف مع نخبة أطباء واستشاريي PulseOps في 6 مستشفيات.
+- متابعة رقمك في طابور الانتظار وتأكيد وصولك عبر الباركود.
 
-تفضل بكتابة استفسارك أو الأعراض التي تشعر بها وسأقوم بمساعدتك فوراً!""",
+يرجى إخباري بتفاصيل أكثر عن ما تشعر به وسأوجهك فوراً لأفضل رعاية طبية!''',
       },
       'suggested_replies': [
-        {'label': 'ألم في مفصل الركبة وصعوبة بالمشي'},
-        {'label': 'كم متبقي على دوري في عيادة الباطنة؟'},
-        {'label': 'حجز موعد جديد'},
+        {'label': 'حجز كشف عاجل'},
+        {'label': 'الأطباء المتاحون الآن'},
+        {'label': 'الاستفسار عن دوري بالطابور'},
       ],
     };
   }

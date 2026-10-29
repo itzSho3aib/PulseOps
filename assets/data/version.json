@@ -1,10 +1,10 @@
 {
   "app_name": "PulseOps",
-  "version": "2.3.19",
-  "build_number": 35,
+  "version": "2.3.20",
+  "build_number": 36,
   "release_date": "2026-10-30",
   "package_name": "pulseops_flutter",
-  "release_name": "PulseOps 2.3.19 - Fee Display, Instant Booking & AI Assistant Fixes",
+  "release_name": "PulseOps 2.3.20 - Instant Appointment Cancellation & Intelligent Medical AI Engine",
   "updatable": true,
   "downloads": {
     "web": "https://pulseops-4ed60.web.app/app/",
