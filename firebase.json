@@ -18,6 +18,16 @@
     ],
     "redirects": [
       {
+        "source": "/api/v1/version.json",
+        "destination": "/version.json",
+        "type": 302
+      },
+      {
+        "source": "/api/:path*",
+        "destination": "https://cylinder-pants-plugins-burton.trycloudflare.com/api/:path*",
+        "type": 307
+      },
+      {
         "source": "/PulseOps.apk",
         "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.15/PulseOps.apk",
         "type": 302
