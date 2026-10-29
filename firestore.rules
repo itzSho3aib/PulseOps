@@ -1,0 +1,873 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // PulseOps Healthcare Operations & Telemedicine Data Model:
+    //
+    // Collection: hospitals
+    // Document ID: {hospitalId} (e.g., 'hosp_cairo_general')
+    // Fields:
+    //   - id: string (required, 1-64 chars, immutable)
+    //   - name / nameEn / nameAr: string (1-150 chars)
+    //   - code: string (required, 1-30 chars)
+    //   - city / cityEn / cityAr: string (1-100 chars)
+    //   - address / addressEn / addressAr: string (optional, 1-300 chars)
+    //   - phone: string (required, 5-30 chars)
+    //   - isAvailable / is_active: bool (optional)
+    //   - activeClinics / active_clinics: int (optional, >= 0)
+    //   - createdAt: timestamp (optional, immutable)
+    //   - updatedAt: timestamp (optional)
+    //
+    // Collection: departments
+    // Document ID: {departmentId}
+    // Fields:
+    //   - id: string (required, 1-64 chars, immutable)
+    //   - hospitalId: string (required, 1-64 chars, immutable)
+    //   - name: string (required, 1-120 chars)
+    //   - code: string (required, 1-30 chars)
+    //   - description: string (optional, max 500 chars)
+    //   - isActive: bool (optional)
+    //   - createdAt: timestamp (optional, immutable)
+    //   - updatedAt: timestamp (optional)
+    //
+    // Collection: doctors
+    // Document ID: {doctorId}
+    // Fields:
+    //   - id: string (required, 1-64 chars, immutable)
+    //   - userId: string (required, 1-64 chars, immutable)
+    //   - name: string (required, 1-120 chars)
+    //   - specialty: string (required, 1-120 chars)
+    //   - hospitalId: string (required, 1-64 chars, immutable by doctor)
+    //   - departmentId / department: string (optional, max 100 chars)
+    //   - email: string (optional, valid email format)
+    //   - phone: string (optional, 5-30 chars)
+    //   - bio: string (optional, max 1500 chars)
+    //   - consultationFee / chatFee: number (optional, >= 0)
+    //   - currency: string (optional, max 10 chars)
+    //   - chatEnabled / isAvailable / isActive: bool (optional)
+    //   - rating: number (optional, 0.0 - 5.0)
+    //   - reviewsCount: int (optional, >= 0)
+    //   - createdAt: timestamp (optional, immutable)
+    //   - updatedAt: timestamp (optional)
+    //
+    // Collection: patients
+    // Document ID: {patientId}
+    // Fields:
+    //   - id: string (required, 1-64 chars, immutable)
+    //   - userId: string (required, 1-64 chars, immutable)
+    //   - name: string (required, 1-120 chars)
+    //   - phone: string (required, 5-30 chars)
+    //   - email: string (optional, valid email)
+    //   - gender: string (optional, max 20 chars)
+    //   - dob: string (optional, max 30 chars)
+    //   - bloodGroup: string (optional, max 10 chars)
+    //   - emergencyContact: string (optional, max 100 chars)
+    //   - allergies: list (optional, max 30 items)
+    //   - medicalHistory: string (optional, max 3000 chars)
+    //   - createdAt: timestamp (optional, immutable)
+    //   - updatedAt: timestamp (optional)
+    //
+    // Collection: appointments
+    // Document ID: {appointmentId}
+    // Fields:
+    //   - id: string (required, 1-64 chars, immutable)
+    //   - hospitalId: string (required, 1-64 chars)
+    //   - doctorId: string (required, 1-64 chars)
+    //   - patientId: string (required, 1-64 chars)
+    //   - patientUserId: string (optional, 1-64 chars)
+    //   - doctorUserId: string (optional, 1-64 chars)
+    //   - doctorName: string (required, 1-120 chars)
+    //   - doctorSpecialty: string (optional, max 120 chars)
+    //   - department: string (optional, max 100 chars)
+    //   - patientName: string (optional, max 120 chars)
+    //   - patientPhone: string (optional, max 30 chars)
+    //   - dateTime: timestamp or string (required)
+    //   - endTime: timestamp or string (optional)
+    //   - status: string (required, enum)
+    //   - clinicRoom: string (optional, max 60 chars)
+    //   - fee: number (optional, >= 0)
+    //   - ticketNumber: string (optional, max 30 chars)
+    //   - notes: string (optional, max 1000 chars)
+    //   - paymentStatus: string (optional, enum)
+    //   - paymentAmount / paymentDiscount: number (optional, >= 0)
+    //   - paymentMethod: string (optional, max 50 chars)
+    //   - createdAt: timestamp (optional, immutable)
+    //   - updatedAt: timestamp (optional)
+    //
+    // Collection: consultations
+    // Document ID: {consultationId}
+    // Subcollection: messages/{messageId}
+    // Fields:
+    //   - id: string (required, 1-64 chars, immutable)
+    //   - doctorId: string (required, 1-64 chars, immutable)
+    //   - patientId: string (required, 1-64 chars, immutable)
+    //   - doctorUserId / patientUserId: string (optional, 1-64 chars)
+    //   - doctorName / patientName: string (optional, max 120 chars)
+    //   - appointmentId: string (optional, max 64 chars)
+    //   - status: string (required, enum)
+    //   - fee: number (optional, >= 0)
+    //   - currency: string (optional, max 10 chars)
+    //   - startedAt / endedAt / lastMessageAt: timestamp (optional)
+    //   - createdAt: timestamp (optional, immutable)
+    //   - updatedAt: timestamp (optional)
+    //
+    // Subcollection: consultations/{consultationId}/messages
+    // Fields:
+    //   - id: string (required, 1-64 chars, immutable)
+    //   - senderId: string (required, 1-64 chars, must match auth.uid, immutable)
+    //   - body: string (required, 1-4000 chars)
+    //   - type: string (optional, max 20 chars)
+    //   - attachmentUrl: string (optional, max 1000 chars)
+    //   - createdAt: timestamp (required)
+    //
+    // Collection: wallets
+    // Document ID: {userId}
+    // Subcollection: transactions/{transactionId}
+    // Fields:
+    //   - userId: string (required, 1-64 chars, immutable)
+    //   - balance: number (required, >= 0)
+    //   - currency: string (required, max 10 chars)
+    //   - updatedAt: timestamp (optional)
+    //
+    // Collection: transactions (and wallets/{userId}/transactions)
+    // Fields:
+    //   - id: string (required, 1-64 chars, immutable)
+    //   - userId: string (required, 1-64 chars, immutable)
+    //   - direction: string (required, 'CREDIT' or 'DEBIT')
+    //   - amount: number (required, >= 0)
+    //   - balanceAfter: number (required, >= 0)
+    //   - category: string (required, max 50 chars)
+    //   - description: string (optional, max 300 chars)
+    //   - createdAt: timestamp (optional)
+    //
+    // Collection: vitals
+    // Document ID: {vitalId}
+    // Fields:
+    //   - id: string (required, 1-64 chars, immutable)
+    //   - appointmentId: string (optional, max 64 chars)
+    //   - patientId: string (optional, max 64 chars)
+    //   - patientUserId: string (optional, max 64 chars)
+    //   - recordedBy: string (optional, max 64 chars)
+    //   - systolic / diastolic / pulse / spo2 / heightCm: int
+    //   - temperatureC / weightKg: number
+    //   - notes: string (optional, max 1000 chars)
+    //   - recordedAt: timestamp or string (optional)
+    //   - createdAt: timestamp (optional, immutable)
+    //
+    // Collection: queue_tickets
+    // Document ID: {ticketId}
+    // Fields:
+    //   - id: string (required, 1-64 chars, immutable)
+    //   - hospitalId: string (required, 1-64 chars)
+    //   - appointmentId: string (optional, max 64 chars)
+    //   - patientId: string (required, 1-64 chars)
+    //   - patientUserId: string (optional, max 64 chars)
+    //   - patientName: string (optional, max 120 chars)
+    //   - ticketNumber: string (required, 1-30 chars)
+    //   - status: string (required, enum)
+    //   - position: int (optional, >= 0)
+    //   - estimatedWaitMinutes: int (optional, >= 0)
+    //   - issuedAt: timestamp (optional)
+    //   - createdAt: timestamp (optional, immutable)
+    //   - updatedAt: timestamp (optional)
+    //
+    // Collection: audit_logs
+    // Document ID: {logId}
+    // Fields:
+    //   - id: string (required, 1-64 chars, immutable)
+    //   - userId: string (required, 1-64 chars, immutable)
+    //   - action: string (required, 1-100 chars, immutable)
+    //   - resource: string (optional, max 100 chars)
+    //   - resourceId: string (optional, max 100 chars)
+    //   - details: string or map (optional)
+    //   - timestamp: timestamp (required, immutable)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.get('admin', false) == true ||
+        request.auth.token.get('role', '') == 'admin' ||
+        request.auth.token.get('role', '') == 'system_admin'
+      );
+    }
+
+    function isStaff() {
+      return isAuthenticated() && (
+        isAdmin() ||
+        request.auth.token.get('staff', false) == true ||
+        request.auth.token.get('role', '') in [
+          'manager', 'doctor', 'nurse', 'receptionist', 'admin', 'system_admin',
+          'MANAGER', 'DOCTOR', 'NURSE', 'RECEPTIONIST', 'ADMIN', 'SYSTEM_ADMIN'
+        ]
+      );
+    }
+
+    function isDoctor() {
+      return isAuthenticated() && (
+        isAdmin() ||
+        request.auth.token.get('role', '') == 'doctor' ||
+        request.auth.token.get('role', '') == 'DOCTOR'
+      );
+    }
+
+    function isDoctorSelf(doctorId) {
+      return isAuthenticated() && (
+        request.auth.uid == doctorId ||
+        request.auth.token.get('doctorId', '') == doctorId ||
+        (resource != null && resource.data.get('userId', '') == request.auth.uid) ||
+        (request.resource != null && request.resource.data.get('userId', '') == request.auth.uid)
+      );
+    }
+
+    function isPatientSelf(patientId) {
+      return isAuthenticated() && (
+        request.auth.uid == patientId ||
+        request.auth.token.get('patientId', '') == patientId ||
+        (resource != null && resource.data.get('userId', '') == request.auth.uid) ||
+        (request.resource != null && request.resource.data.get('userId', '') == request.auth.uid)
+      );
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || (
+        data[field] is string &&
+        data[field].size() >= minLen &&
+        data[field].size() <= maxLen
+      );
+    }
+
+    function isValidOptionalNumber(data, field, minVal, maxVal) {
+      return !(field in data) || (
+        (data[field] is int || data[field] is float) &&
+        data[field] >= minVal &&
+        data[field] <= maxVal
+      );
+    }
+
+    function isValidOptionalInt(data, field, minVal, maxVal) {
+      return !(field in data) || (
+        data[field] is int &&
+        data[field] >= minVal &&
+        data[field] <= maxVal
+      );
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 150 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidOptionalEmail(data, field) {
+      return !(field in data) || isValidEmail(data[field]);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // --- Hospitals Validator ---
+    function isValidHospital(data) {
+      return hasRequiredFields(data, ['id', 'code', 'phone']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'name', 'nameEn', 'nameAr', 'name_en', 'name_ar',
+        'code', 'city', 'cityEn', 'cityAr', 'city_en', 'city_ar',
+        'address', 'addressEn', 'addressAr', 'address_en', 'address_ar',
+        'phone', 'activeClinics', 'active_clinics', 'isAvailable', 'is_active',
+        'settings', 'createdAt', 'updatedAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      data.code is string && data.code.size() >= 1 && data.code.size() <= 30 &&
+      data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 30 &&
+      isValidOptionalString(data, 'name', 1, 150) &&
+      isValidOptionalString(data, 'nameEn', 1, 150) &&
+      isValidOptionalString(data, 'nameAr', 1, 150) &&
+      isValidOptionalString(data, 'name_en', 1, 150) &&
+      isValidOptionalString(data, 'name_ar', 1, 150) &&
+      isValidOptionalString(data, 'city', 1, 100) &&
+      isValidOptionalString(data, 'cityEn', 1, 100) &&
+      isValidOptionalString(data, 'cityAr', 1, 100) &&
+      isValidOptionalString(data, 'city_en', 1, 100) &&
+      isValidOptionalString(data, 'city_ar', 1, 100) &&
+      isValidOptionalString(data, 'address', 1, 300) &&
+      isValidOptionalString(data, 'addressEn', 1, 300) &&
+      isValidOptionalString(data, 'addressAr', 1, 300) &&
+      isValidOptionalString(data, 'address_en', 1, 300) &&
+      isValidOptionalString(data, 'address_ar', 1, 300) &&
+      isValidOptionalInt(data, 'activeClinics', 0, 1000) &&
+      isValidOptionalInt(data, 'active_clinics', 0, 1000) &&
+      isValidOptionalBool(data, 'isAvailable') &&
+      isValidOptionalBool(data, 'is_active');
+    }
+
+    // --- Departments Validator ---
+    function isValidDepartment(data) {
+      return hasRequiredFields(data, ['id', 'hospitalId', 'name', 'code']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'hospitalId', 'name', 'code', 'description', 'isActive', 'is_active',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      data.hospitalId is string && data.hospitalId.size() >= 1 && data.hospitalId.size() <= 64 &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+      data.code is string && data.code.size() >= 1 && data.code.size() <= 30 &&
+      isValidOptionalString(data, 'description', 0, 500) &&
+      isValidOptionalBool(data, 'isActive') &&
+      isValidOptionalBool(data, 'is_active');
+    }
+
+    // --- Doctors Validator ---
+    function isValidDoctor(data) {
+      return hasRequiredFields(data, ['id', 'userId', 'name', 'specialty', 'hospitalId']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'userId', 'name', 'specialty', 'hospitalId', 'hospitalName',
+        'departmentId', 'department', 'email', 'phone', 'bio',
+        'consultationFee', 'chatFee', 'currency', 'chatEnabled',
+        'rating', 'reviewsCount', 'isAvailable', 'isActive', 'is_active',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 64 &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+      data.specialty is string && data.specialty.size() >= 1 && data.specialty.size() <= 120 &&
+      data.hospitalId is string && data.hospitalId.size() >= 1 && data.hospitalId.size() <= 64 &&
+      isValidOptionalString(data, 'hospitalName', 1, 150) &&
+      isValidOptionalString(data, 'departmentId', 1, 64) &&
+      isValidOptionalString(data, 'department', 1, 100) &&
+      isValidOptionalString(data, 'phone', 5, 30) &&
+      isValidOptionalString(data, 'bio', 0, 1500) &&
+      isValidOptionalString(data, 'currency', 1, 10) &&
+      isValidOptionalEmail(data, 'email') &&
+      isValidOptionalNumber(data, 'consultationFee', 0, 100000) &&
+      isValidOptionalNumber(data, 'chatFee', 0, 100000) &&
+      isValidOptionalNumber(data, 'rating', 0, 5) &&
+      isValidOptionalInt(data, 'reviewsCount', 0, 1000000) &&
+      isValidOptionalBool(data, 'chatEnabled') &&
+      isValidOptionalBool(data, 'isAvailable') &&
+      isValidOptionalBool(data, 'isActive') &&
+      isValidOptionalBool(data, 'is_active');
+    }
+
+    // --- Patients Validator ---
+    function isValidPatient(data) {
+      return hasRequiredFields(data, ['id', 'userId', 'name', 'phone']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'userId', 'name', 'phone', 'email', 'gender', 'dob',
+        'bloodGroup', 'emergencyContact', 'allergies', 'medicalHistory',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 64 &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+      data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 30 &&
+      isValidOptionalEmail(data, 'email') &&
+      isValidOptionalString(data, 'gender', 1, 20) &&
+      isValidOptionalString(data, 'dob', 4, 30) &&
+      isValidOptionalString(data, 'bloodGroup', 1, 10) &&
+      isValidOptionalString(data, 'emergencyContact', 3, 100) &&
+      isValidOptionalString(data, 'medicalHistory', 0, 3000) &&
+      (!( 'allergies' in data ) || (data.allergies is list && data.allergies.size() <= 30));
+    }
+
+    // --- Appointments Validator ---
+    function isValidAppointment(data) {
+      return hasRequiredFields(data, ['id', 'hospitalId', 'doctorId', 'patientId', 'doctorName', 'status']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'hospitalId', 'hospitalName', 'doctorId', 'doctorUserId',
+        'doctorName', 'doctorSpecialty', 'department', 'patientId', 'patientUserId',
+        'patientName', 'patientPhone', 'dateTime', 'endTime', 'status',
+        'clinicRoom', 'fee', 'ticketNumber', 'notes', 'paymentStatus',
+        'paymentAmount', 'paymentOriginalAmount', 'paymentDiscount',
+        'paymentDiscountPercent', 'paymentMethod', 'paymentRefundPending',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      data.hospitalId is string && data.hospitalId.size() >= 1 && data.hospitalId.size() <= 64 &&
+      data.doctorId is string && data.doctorId.size() >= 1 && data.doctorId.size() <= 64 &&
+      data.patientId is string && data.patientId.size() >= 1 && data.patientId.size() <= 64 &&
+      data.doctorName is string && data.doctorName.size() >= 1 && data.doctorName.size() <= 120 &&
+      data.status is string && data.status in [
+        'booked', 'confirmed', 'arrived', 'waiting', 'serving',
+        'in_consultation', 'in_progress', 'completed', 'cancelled', 'no_show',
+        'BOOKED', 'CONFIRMED', 'ARRIVED', 'WAITING', 'SERVING',
+        'IN_CONSULTATION', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED', 'NO_SHOW'
+      ] &&
+      isValidOptionalString(data, 'hospitalName', 1, 150) &&
+      isValidOptionalString(data, 'patientUserId', 1, 64) &&
+      isValidOptionalString(data, 'doctorUserId', 1, 64) &&
+      isValidOptionalString(data, 'doctorSpecialty', 1, 120) &&
+      isValidOptionalString(data, 'department', 1, 100) &&
+      isValidOptionalString(data, 'patientName', 1, 120) &&
+      isValidOptionalString(data, 'patientPhone', 5, 30) &&
+      isValidOptionalString(data, 'clinicRoom', 0, 80) &&
+      isValidOptionalString(data, 'ticketNumber', 0, 30) &&
+      isValidOptionalString(data, 'notes', 0, 1000) &&
+      isValidOptionalNumber(data, 'fee', 0, 100000) &&
+      isValidOptionalNumber(data, 'paymentAmount', 0, 100000) &&
+      isValidOptionalNumber(data, 'paymentOriginalAmount', 0, 100000) &&
+      isValidOptionalNumber(data, 'paymentDiscount', 0, 100000) &&
+      isValidOptionalInt(data, 'paymentDiscountPercent', 0, 100) &&
+      isValidOptionalString(data, 'paymentMethod', 0, 50) &&
+      isValidOptionalBool(data, 'paymentRefundPending') &&
+      (!( 'paymentStatus' in data ) || data.paymentStatus in [
+        'PENDING', 'PAID', 'REFUNDED', 'REFUND_PENDING', 'FAILED',
+        'pending', 'paid', 'refunded', 'refund_pending', 'failed'
+      ]);
+    }
+
+    // --- Consultations Validator ---
+    function isValidConsultation(data) {
+      return hasRequiredFields(data, ['id', 'doctorId', 'patientId', 'status']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'doctorId', 'doctorUserId', 'doctorName', 'doctorDepartment',
+        'patientId', 'patientUserId', 'patientName', 'appointmentId',
+        'status', 'fee', 'currency', 'startedAt', 'endedAt', 'lastMessageAt',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      data.doctorId is string && data.doctorId.size() >= 1 && data.doctorId.size() <= 64 &&
+      data.patientId is string && data.patientId.size() >= 1 && data.patientId.size() <= 64 &&
+      data.status is string && data.status in [
+        'ACTIVE', 'COMPLETED', 'CANCELLED', 'active', 'completed', 'cancelled'
+      ] &&
+      isValidOptionalString(data, 'doctorUserId', 1, 64) &&
+      isValidOptionalString(data, 'patientUserId', 1, 64) &&
+      isValidOptionalString(data, 'doctorName', 1, 120) &&
+      isValidOptionalString(data, 'doctorDepartment', 1, 100) &&
+      isValidOptionalString(data, 'patientName', 1, 120) &&
+      isValidOptionalString(data, 'appointmentId', 1, 64) &&
+      isValidOptionalString(data, 'currency', 1, 10) &&
+      isValidOptionalNumber(data, 'fee', 0, 100000);
+    }
+
+    function isConsultationParticipant(data) {
+      return isAuthenticated() && (
+        request.auth.uid == data.get('patientUserId', '') ||
+        request.auth.uid == data.get('patientId', '') ||
+        request.auth.uid == data.get('doctorUserId', '') ||
+        request.auth.uid == data.get('doctorId', '') ||
+        request.auth.token.get('doctorId', '') == data.get('doctorId', '') ||
+        request.auth.token.get('patientId', '') == data.get('patientId', '')
+      );
+    }
+
+    // --- Consultation Messages Validator ---
+    function isValidConsultationMessage(data) {
+      return hasRequiredFields(data, ['id', 'senderId', 'body']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'senderId', 'body', 'type', 'attachmentUrl', 'createdAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      data.senderId is string && data.senderId == request.auth.uid &&
+      data.body is string && data.body.size() >= 1 && data.body.size() <= 4000 &&
+      isValidOptionalString(data, 'type', 1, 20) &&
+      isValidOptionalString(data, 'attachmentUrl', 5, 1000);
+    }
+
+    // --- Wallets Validator ---
+    function isValidWallet(data) {
+      return hasRequiredFields(data, ['userId', 'balance', 'currency']) &&
+      hasOnlyAllowedFields(data, [
+        'userId', 'balance', 'currency', 'createdAt', 'updatedAt'
+      ]) &&
+      data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 64 &&
+      (data.balance is int || data.balance is float) && data.balance >= 0 &&
+      data.currency is string && data.currency.size() >= 1 && data.currency.size() <= 10;
+    }
+
+    // --- Transactions Validator ---
+    function isValidTransaction(data) {
+      return hasRequiredFields(data, ['id', 'userId', 'direction', 'amount', 'balanceAfter', 'category']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'userId', 'direction', 'amount', 'balanceAfter',
+        'category', 'description', 'referenceId', 'createdAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 64 &&
+      data.direction is string && data.direction in ['CREDIT', 'DEBIT', 'credit', 'debit'] &&
+      (data.amount is int || data.amount is float) && data.amount >= 0 &&
+      (data.balanceAfter is int || data.balanceAfter is float) && data.balanceAfter >= 0 &&
+      data.category is string && data.category.size() >= 1 && data.category.size() <= 50 &&
+      isValidOptionalString(data, 'description', 0, 300) &&
+      isValidOptionalString(data, 'referenceId', 0, 100);
+    }
+
+    // --- Vitals Validator ---
+    function isValidVitalSign(data) {
+      return hasRequiredFields(data, ['id']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'appointmentId', 'patientId', 'patientUserId', 'recordedBy',
+        'systolic', 'diastolic', 'pulse', 'temperatureC', 'spo2',
+        'weightKg', 'heightCm', 'notes', 'recordedAt', 'createdAt', 'updatedAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      isValidOptionalString(data, 'appointmentId', 1, 64) &&
+      isValidOptionalString(data, 'patientId', 1, 64) &&
+      isValidOptionalString(data, 'patientUserId', 1, 64) &&
+      isValidOptionalString(data, 'recordedBy', 1, 64) &&
+      isValidOptionalInt(data, 'systolic', 40, 300) &&
+      isValidOptionalInt(data, 'diastolic', 20, 200) &&
+      isValidOptionalNumber(data, 'pulse', 20, 260) &&
+      isValidOptionalNumber(data, 'temperatureC', 30, 45) &&
+      isValidOptionalInt(data, 'spo2', 50, 100) &&
+      isValidOptionalNumber(data, 'weightKg', 0.5, 500) &&
+      isValidOptionalInt(data, 'heightCm', 20, 300) &&
+      isValidOptionalString(data, 'notes', 0, 1000);
+    }
+
+    // --- Queue Tickets Validator ---
+    function isValidQueueTicket(data) {
+      return hasRequiredFields(data, ['id', 'hospitalId', 'patientId', 'ticketNumber', 'status']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'hospitalId', 'departmentId', 'clinicId', 'appointmentId',
+        'patientId', 'patientUserId', 'patientName', 'ticketNumber',
+        'status', 'position', 'estimatedWaitMinutes', 'issuedAt',
+        'calledAt', 'servedAt', 'completedAt', 'createdAt', 'updatedAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      data.hospitalId is string && data.hospitalId.size() >= 1 && data.hospitalId.size() <= 64 &&
+      data.patientId is string && data.patientId.size() >= 1 && data.patientId.size() <= 64 &&
+      data.ticketNumber is string && data.ticketNumber.size() >= 1 && data.ticketNumber.size() <= 30 &&
+      data.status is string && data.status in [
+        'waiting', 'called', 'serving', 'completed', 'missed', 'cancelled',
+        'WAITING', 'CALLED', 'SERVING', 'COMPLETED', 'MISSED', 'CANCELLED'
+      ] &&
+      isValidOptionalString(data, 'departmentId', 1, 64) &&
+      isValidOptionalString(data, 'clinicId', 1, 64) &&
+      isValidOptionalString(data, 'appointmentId', 1, 64) &&
+      isValidOptionalString(data, 'patientUserId', 1, 64) &&
+      isValidOptionalString(data, 'patientName', 1, 120) &&
+      isValidOptionalInt(data, 'position', 0, 10000) &&
+      isValidOptionalInt(data, 'estimatedWaitMinutes', 0, 1440);
+    }
+
+    // --- Audit Logs Validator ---
+    function isValidAuditLog(data) {
+      return hasRequiredFields(data, ['id', 'userId', 'action']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'userId', 'action', 'resource', 'resourceId',
+        'details', 'ipAddress', 'timestamp', 'createdAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 64 &&
+      data.action is string && data.action.size() >= 1 && data.action.size() <= 100 &&
+      isValidOptionalString(data, 'resource', 0, 100) &&
+      isValidOptionalString(data, 'resourceId', 0, 100) &&
+      isValidOptionalString(data, 'ipAddress', 0, 45) &&
+      (!( 'details' in data ) || (data.details is string && data.details.size() <= 2000) || data.details is map);
+    }
+
+    // --- Users Validator (Lock down user profiles) ---
+    function isValidUser(data) {
+      return hasRequiredFields(data, ['id', 'name', 'email', 'phone']) &&
+      hasOnlyAllowedFields(data, [
+        'id', 'name', 'email', 'phone', 'role', 'isEmailVerified', 'isPhoneVerified',
+        'hospitalName', 'hospitalId', 'doctorId', 'patientId', 'gender',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+      data.email is string && isValidEmail(data.email) &&
+      data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 30 &&
+      isValidOptionalString(data, 'gender', 1, 20) &&
+      isValidOptionalString(data, 'hospitalName', 1, 150) &&
+      isValidOptionalString(data, 'hospitalId', 1, 64) &&
+      isValidOptionalString(data, 'doctorId', 1, 64) &&
+      isValidOptionalString(data, 'patientId', 1, 64) &&
+      isValidOptionalBool(data, 'isEmailVerified') &&
+      isValidOptionalBool(data, 'isPhoneVerified');
+    }
+
+    // ===============================================================
+    // Collection Security Rules
+    // ===============================================================
+
+    // Root default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. Users collection
+    match /users/{userId} {
+      // PII protected: owner or admin only
+      allow read: if isOwner(userId) || isAdmin();
+
+      // Create: Owner can register as 'patient'; privileged roles require admin
+      allow create: if isAuthenticated() &&
+        isValidUser(request.resource.data) &&
+        (
+          (isOwner(userId) && request.resource.data.get('role', 'patient') == 'patient') ||
+          isAdmin()
+        );
+
+      // Update: Owner can update profile without escalating role; admin can update any field
+      allow update: if isAuthenticated() &&
+        isValidUser(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']) &&
+        (
+          (isOwner(userId) && areImmutableFieldsUnchanged(['role', 'doctorId', 'hospitalId'])) ||
+          isAdmin()
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // 2. Hospitals (Read: public / authenticated, Write: admin)
+    match /hospitals/{hospitalId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidHospital(request.resource.data);
+      allow update: if isAdmin() && isValidHospital(request.resource.data) && areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // 3. Departments (Read: authenticated, Write: admin)
+    match /departments/{departmentId} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin() && isValidDepartment(request.resource.data);
+      allow update: if isAdmin() && isValidDepartment(request.resource.data) && areImmutableFieldsUnchanged(['id', 'hospitalId', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // 4. Doctors (Read: authenticated, Write: doctor self or admin)
+    match /doctors/{doctorId} {
+      allow read: if isAuthenticated();
+
+      allow create: if (isDoctorSelf(doctorId) || isAdmin()) &&
+        isValidDoctor(request.resource.data);
+
+      allow update: if isValidDoctor(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'userId', 'createdAt']) &&
+        (
+          isAdmin() ||
+          (isDoctorSelf(doctorId) && areImmutableFieldsUnchanged(['hospitalId', 'rating', 'reviewsCount']))
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // 5. Patients (Read: patient self or staff/admin, Write: patient self or staff)
+    match /patients/{patientId} {
+      allow read: if isPatientSelf(patientId) || isStaff();
+
+      allow create: if (isPatientSelf(patientId) || isStaff()) &&
+        isValidPatient(request.resource.data);
+
+      allow update: if (isPatientSelf(patientId) || isStaff()) &&
+        isValidPatient(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'userId', 'createdAt']);
+
+      allow delete: if isAdmin();
+    }
+
+    // 6. Appointments (Read: patient self, doctor, or staff, Write: authenticated patients and staff)
+    match /appointments/{appointmentId} {
+      allow read: if isStaff() || (
+        isAuthenticated() && (
+          request.auth.uid == resource.data.get('patientUserId', '') ||
+          request.auth.uid == resource.data.get('patientId', '') ||
+          request.auth.uid == resource.data.get('doctorUserId', '') ||
+          request.auth.uid == resource.data.get('doctorId', '') ||
+          request.auth.token.get('doctorId', '') == resource.data.get('doctorId', '') ||
+          request.auth.token.get('patientId', '') == resource.data.get('patientId', '')
+        )
+      );
+
+      // Create: Authenticated patient for self, or staff for any patient
+      allow create: if isAuthenticated() &&
+        isValidAppointment(request.resource.data) &&
+        (
+          isStaff() ||
+          (
+            (request.resource.data.get('patientUserId', '') == request.auth.uid ||
+             request.resource.data.get('patientId', '') == request.auth.uid) &&
+            request.resource.data.status in ['booked', 'confirmed', 'BOOKED', 'CONFIRMED'] &&
+            request.resource.data.get('paymentStatus', 'PENDING') in ['PENDING', 'pending']
+          )
+        );
+
+      // Update: Staff can manage all; Doctor can update status/notes; Patient can cancel/update notes
+      allow update: if isAuthenticated() &&
+        isValidAppointment(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']) &&
+        (
+          isStaff() ||
+          // Doctor assigned updating status/notes
+          (
+            (resource.data.get('doctorId', '') == request.auth.uid ||
+             resource.data.get('doctorUserId', '') == request.auth.uid ||
+             request.auth.token.get('doctorId', '') == resource.data.get('doctorId', '')) &&
+            areImmutableFieldsUnchanged(['hospitalId', 'patientId', 'patientUserId', 'fee', 'paymentStatus', 'paymentAmount'])
+          ) ||
+          // Patient self cancelling or modifying notes
+          (
+            (resource.data.get('patientUserId', '') == request.auth.uid ||
+             resource.data.get('patientId', '') == request.auth.uid) &&
+            areImmutableFieldsUnchanged([
+              'hospitalId', 'doctorId', 'patientId', 'patientUserId',
+              'fee', 'paymentStatus', 'paymentAmount', 'clinicRoom', 'ticketNumber'
+            ]) &&
+            (request.resource.data.status == resource.data.status || request.resource.data.status in ['cancelled', 'CANCELLED'])
+          )
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // 7. Consultations (Read & Write: participants)
+    match /consultations/{consultationId} {
+      allow read: if isStaff() || isConsultationParticipant(resource.data);
+
+      allow create: if isAuthenticated() &&
+        isConsultationParticipant(request.resource.data) &&
+        isValidConsultation(request.resource.data);
+
+      allow update: if (isStaff() || isConsultationParticipant(resource.data)) &&
+        isValidConsultation(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'doctorId', 'patientId', 'createdAt']);
+
+      allow delete: if isAdmin();
+
+      // Consultations Messages subcollection (read/write: participants)
+      match /messages/{messageId} {
+        allow read: if isStaff() ||
+          isConsultationParticipant(get(/databases/$(database)/documents/consultations/$(consultationId)).data);
+
+        allow create: if isConsultationParticipant(get(/databases/$(database)/documents/consultations/$(consultationId)).data) &&
+          isValidConsultationMessage(request.resource.data);
+
+        allow update: if isOwner(resource.data.senderId) &&
+          isValidConsultationMessage(request.resource.data) &&
+          areImmutableFieldsUnchanged(['id', 'senderId', 'createdAt']);
+
+        allow delete: if isOwner(resource.data.senderId) || isAdmin();
+      }
+    }
+
+    // 8. Wallets (Read: owner, Write: admin/cloud)
+    match /wallets/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isAdmin() && isValidWallet(request.resource.data);
+      allow update: if isAdmin() && isValidWallet(request.resource.data) && areImmutableFieldsUnchanged(['userId']);
+      allow delete: if isAdmin();
+
+      // Wallet Transactions subcollection (read: owner, write: admin/cloud)
+      match /transactions/{transactionId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow create: if isAdmin() && isValidTransaction(request.resource.data);
+        allow update: if false; // Financial ledger is strictly immutable
+        allow delete: if false; // Financial ledger cannot be deleted
+      }
+    }
+
+    // Top-level transactions collection (read: owner, write: admin/cloud)
+    match /transactions/{transactionId} {
+      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isAdmin() && isValidTransaction(request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // 9. Vitals (Read: patient self, staff, or doctor; Write: staff or doctor)
+    match /vitals/{vitalId} {
+      allow read: if isStaff() || isDoctor() || (
+        isAuthenticated() && (
+          resource.data.get('patientUserId', '') == request.auth.uid ||
+          resource.data.get('patientId', '') == request.auth.uid
+        )
+      );
+
+      allow create: if (isStaff() || isDoctor()) &&
+        isValidVitalSign(request.resource.data);
+
+      allow update: if (isStaff() || isDoctor()) &&
+        isValidVitalSign(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'patientId', 'patientUserId', 'appointmentId', 'createdAt']);
+
+      allow delete: if isAdmin();
+    }
+
+    // 10. Queue Tickets (Read: patient self or staff; Write: patient self or staff)
+    match /queue_tickets/{ticketId} {
+      allow read: if isStaff() || (
+        isAuthenticated() && (
+          resource.data.get('patientUserId', '') == request.auth.uid ||
+          resource.data.get('patientId', '') == request.auth.uid
+        )
+      );
+
+      // Create: Staff or patient self checking in
+      allow create: if isAuthenticated() &&
+        isValidQueueTicket(request.resource.data) &&
+        (
+          isStaff() ||
+          (request.resource.data.get('patientUserId', '') == request.auth.uid ||
+           request.resource.data.get('patientId', '') == request.auth.uid)
+        );
+
+      // Update: Staff can update queue states; patient can only cancel ticket
+      allow update: if isAuthenticated() &&
+        isValidQueueTicket(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'hospitalId', 'patientId', 'patientUserId', 'ticketNumber', 'createdAt']) &&
+        (
+          isStaff() ||
+          (
+            (resource.data.get('patientUserId', '') == request.auth.uid ||
+             resource.data.get('patientId', '') == request.auth.uid) &&
+            areImmutableFieldsUnchanged(['position', 'estimatedWaitMinutes']) &&
+            (request.resource.data.status in ['cancelled', 'CANCELLED'])
+          )
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // 11. Audit Logs (Read: admin, Write: authenticated append-only)
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+
+      // Append-only audit trail
+      allow create: if isAuthenticated() &&
+        isValidAuditLog(request.resource.data) &&
+        (request.resource.data.userId == request.auth.uid || isAdmin());
+
+      allow update: if false; // Strictly immutable
+      allow delete: if false; // Strictly immutable
+    }
+
+  }
+}
