@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -89,40 +90,70 @@ class FirestoreInterceptor extends Interceptor {
 
     // 3. Hospitals Catalog
     if (cleanPath == 'hospitals' && method == 'GET') {
+      List<Map<String, dynamic>> items = [];
       try {
-        final res = await _rawDio.get('https://pulseops-4ed60.web.app/api/v1/hospitals.json');
-        return Response(requestOptions: options, statusCode: 200, data: res.data);
+        final raw = await rootBundle.loadString('assets/data/hospitals.json');
+        final decoded = jsonDecode(raw);
+        if (decoded is Map && decoded['data'] is Map && decoded['data']['items'] is List) {
+          items = List<Map<String, dynamic>>.from(decoded['data']['items']);
+        }
       } catch (_) {
-        final res = await _rawDio.get('$firestoreBase/hospitals?pageSize=100');
-        final docs = res.data['documents'] as List? ?? [];
-        final items = docs.map((d) => decodeFirestoreDocument(d as Map<String, dynamic>)).toList();
-        return Response(
-          requestOptions: options,
-          statusCode: 200,
-          data: {
-            'success': true,
-            'data': {
-              'items': items,
-              'total': items.length,
-            },
-          },
-        );
+        try {
+          final res = await _rawDio.get('https://pulseops-4ed60.web.app/api/v1/hospitals.json');
+          final decoded = res.data is String ? jsonDecode(res.data) : res.data;
+          if (decoded is Map && decoded['data'] is Map && decoded['data']['items'] is List) {
+            items = List<Map<String, dynamic>>.from(decoded['data']['items']);
+          }
+        } catch (_) {}
       }
+
+      if (items.isEmpty) {
+        final res = await _rawDio.get('/hospitals?pageSize=100');
+        final docs = res.data['documents'] as List? ?? [];
+        items = docs.map((d) => decodeFirestoreDocument(d as Map<String, dynamic>)).toList();
+      }
+
+      return Response(
+        requestOptions: options,
+        statusCode: 200,
+        data: {
+          'success': true,
+          'data': {'items': items, 'total': items.length},
+        },
+      );
     }
 
     // 4. Departments Catalog (Deduplicated across hospitals)
     if (cleanPath == 'departments' && method == 'GET') {
-      final res = await _rawDio.get('$firestoreBase/departments?pageSize=100');
-      final docs = res.data['documents'] as List? ?? [];
-      var items = docs.map((d) => decodeFirestoreDocument(d as Map<String, dynamic>)).toList();
-      
+      List<Map<String, dynamic>> items = [];
+      try {
+        final raw = await rootBundle.loadString('assets/data/departments.json');
+        final decoded = jsonDecode(raw);
+        if (decoded is Map && decoded['data'] is Map && decoded['data']['items'] is List) {
+          items = List<Map<String, dynamic>>.from(decoded['data']['items']);
+        }
+      } catch (_) {
+        try {
+          final res = await _rawDio.get('https://pulseops-4ed60.web.app/api/v1/departments.json');
+          final decoded = res.data is String ? jsonDecode(res.data) : res.data;
+          if (decoded is Map && decoded['data'] is Map && decoded['data']['items'] is List) {
+            items = List<Map<String, dynamic>>.from(decoded['data']['items']);
+          }
+        } catch (_) {}
+      }
+
+      if (items.isEmpty) {
+        final res = await _rawDio.get('/departments?pageSize=100');
+        final docs = res.data['documents'] as List? ?? [];
+        items = docs.map((d) => decodeFirestoreDocument(d as Map<String, dynamic>)).toList();
+      }
+
       final hospId = options.queryParameters['hospital_id']?.toString();
       if (hospId != null && hospId.isNotEmpty) {
         final filtered = items.where((d) => d['hospital_id'] == hospId).toList();
         if (filtered.isNotEmpty) items = filtered;
       }
 
-      // Deduplicate departments so each specialty name appears strictly once
       final uniqueDepts = <String, Map<String, dynamic>>{};
       for (final d in items) {
         final key = (d['name'] ?? d['code'] ?? d['id']).toString().trim().toLowerCase();
@@ -135,19 +166,35 @@ class FirestoreInterceptor extends Interceptor {
         statusCode: 200,
         data: {
           'success': true,
-          'data': {
-            'items': items,
-            'total': items.length,
-          },
+          'data': {'items': items, 'total': items.length},
         },
       );
     }
 
-    // 5. Doctors Catalog (Enriched with real names and deduplicated)
+    // 5. Doctors Catalog (Enriched with real human names and deduplicated)
     if (cleanPath == 'doctors' && method == 'GET') {
-      final res = await _rawDio.get('$firestoreBase/doctors?pageSize=100');
-      final docs = res.data['documents'] as List? ?? [];
-      var items = docs.map((d) => decodeFirestoreDocument(d as Map<String, dynamic>)).toList();
+      List<Map<String, dynamic>> items = [];
+      try {
+        final raw = await rootBundle.loadString('assets/data/doctors.json');
+        final decoded = jsonDecode(raw);
+        if (decoded is Map && decoded['data'] is Map && decoded['data']['items'] is List) {
+          items = List<Map<String, dynamic>>.from(decoded['data']['items']);
+        }
+      } catch (_) {
+        try {
+          final res = await _rawDio.get('https://pulseops-4ed60.web.app/api/v1/doctors.json');
+          final decoded = res.data is String ? jsonDecode(res.data) : res.data;
+          if (decoded is Map && decoded['data'] is Map && decoded['data']['items'] is List) {
+            items = List<Map<String, dynamic>>.from(decoded['data']['items']);
+          }
+        } catch (_) {}
+      }
+
+      if (items.isEmpty) {
+        final res = await _rawDio.get('/doctors?pageSize=100');
+        final docs = res.data['documents'] as List? ?? [];
+        items = docs.map((d) => decodeFirestoreDocument(d as Map<String, dynamic>)).toList();
+      }
 
       final deptId = options.queryParameters['department_id']?.toString();
       if (deptId != null && deptId.isNotEmpty) {
@@ -160,17 +207,6 @@ class FirestoreInterceptor extends Interceptor {
         if (filtered.isNotEmpty) items = filtered;
       }
 
-      // Ensure every doctor has a valid, beautiful non-empty name
-      for (final d in items) {
-        final rawName = (d['name'] ?? d['full_name'] ?? '').toString().trim();
-        if (rawName.isEmpty || rawName == 'null') {
-          final title = (d['title'] ?? '').toString().trim();
-          d['name'] = title.isNotEmpty ? 'Dr. $title' : 'Dr. Specialist';
-          d['full_name'] = d['name'];
-        }
-      }
-
-      // Deduplicate doctors
       final uniqueDocs = <String, Map<String, dynamic>>{};
       for (final d in items) {
         final key = (d['id'] ?? d['name']).toString();
@@ -183,9 +219,41 @@ class FirestoreInterceptor extends Interceptor {
         statusCode: 200,
         data: {
           'success': true,
+          'data': {'items': items, 'total': items.length},
+        },
+      );
+    }
+
+    // Available Slots for Doctor
+    if (segments.length >= 3 && segments[0] == 'doctors' && segments[2] == 'available-slots') {
+      final docId = segments[1];
+      final dateStr = options.queryParameters['date']?.toString() ?? '';
+      const defaultTimes = [
+        '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+        '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
+        '15:00', '15:30', '16:00', '16:30'
+      ];
+      final slots = defaultTimes.map((t) {
+        final h = int.parse(t.split(':')[0]);
+        final m = int.parse(t.split(':')[1]);
+        final endM = (m + 30) % 60;
+        final endH = m + 30 >= 60 ? h + 1 : h;
+        return {
+          'start': t,
+          'end': ':',
+          'available': true,
+        };
+      }).toList();
+
+      return Response(
+        requestOptions: options,
+        statusCode: 200,
+        data: {
+          'success': true,
           'data': {
-            'items': items,
-            'total': items.length,
+            'doctor_id': docId,
+            'date': dateStr,
+            'slots': slots,
           },
         },
       );

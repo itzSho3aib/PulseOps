@@ -312,13 +312,6 @@ class AppointmentsNotifier extends StateNotifier<AppointmentsState> {
                 .map(
                   (item) {
                     final map = Map<String, dynamic>.from(item);
-                    // Ensure doctor always has a valid display name
-                    final rawName = (map['name'] ?? map['full_name'] ?? '').toString().trim();
-                    if (rawName.isEmpty || rawName == 'null') {
-                      final t = (map['title'] ?? '').toString().trim();
-                      map['name'] = t.isNotEmpty ? 'Dr. ' + t : 'Dr. Specialist';
-                      map['full_name'] = map['name'];
-                    }
                     return DoctorModel.fromJson(map, hospitalId: hospitalId);
                   },
                 )

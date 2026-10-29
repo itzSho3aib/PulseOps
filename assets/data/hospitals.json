@@ -1,0 +1,130 @@
+{
+  "success": true,
+  "data": {
+    "items": [
+      {
+        "settings": {
+          "reminder_hours": "2",
+          "emergency_contact_phone": "123",
+          "walkin_enabled": true,
+          "checkin_window_minutes": "120"
+        },
+        "updated_at": "2026-10-21T12:13:54.076333+03:00",
+        "country": "Egypt",
+        "id": "04b71790-9cbb-4698-b8ba-e4f88a54e0ed",
+        "email": "info@giza.pulseops.dev",
+        "address": "Pyramids Road, Giza",
+        "timezone": "Africa/Cairo",
+        "name": "Giza Specialist Hospital",
+        "phone": "+20-2-3387-0000",
+        "city": "Giza",
+        "is_active": true,
+        "code": "GIZA",
+        "created_at": "2026-10-21T12:13:54.076330+03:00"
+      },
+      {
+        "address": "El-Gaish Street, Mansoura",
+        "updated_at": "2026-10-21T12:13:54.078565+03:00",
+        "country": "Egypt",
+        "phone": "+20-50-230-0000",
+        "id": "7f1b307e-b08e-4286-b196-e3b775babe26",
+        "timezone": "Africa/Cairo",
+        "created_at": "2026-10-21T12:13:54.078563+03:00",
+        "code": "DELTA",
+        "city": "Mansoura",
+        "is_active": true,
+        "email": "info@delta.pulseops.dev",
+        "name": "Delta Medical Center",
+        "settings": {
+          "checkin_window_minutes": "120",
+          "walkin_enabled": true,
+          "reminder_hours": "2",
+          "emergency_contact_phone": "123"
+        }
+      },
+      {
+        "id": "8048011a-e463-4c29-98aa-ecccf63e75b8",
+        "is_active": true,
+        "email": "info@cairo.pulseops.dev",
+        "settings": {
+          "walkin_enabled": true,
+          "checkin_window_minutes": "120",
+          "reminder_hours": "2",
+          "emergency_contact_phone": "123"
+        },
+        "updated_at": "2026-10-01T12:13:36.024518+03:00",
+        "created_at": "2026-10-01T12:13:36.024515+03:00",
+        "country": "Egypt",
+        "name": "Cairo General Hospital",
+        "phone": "+20-2-2578-0000",
+        "city": "Cairo",
+        "code": "CAIRO",
+        "timezone": "Africa/Cairo",
+        "address": "Ramses Street, Downtown"
+      },
+      {
+        "code": "ALEX",
+        "phone": "+20-3-420-0000",
+        "updated_at": "2026-10-01T12:13:36.055991+03:00",
+        "id": "a36d7ab1-4406-4aa9-896b-2e09af620c9d",
+        "country": "Egypt",
+        "is_active": true,
+        "name": "Alexandria Medical Group",
+        "settings": {
+          "reminder_hours": "2",
+          "walkin_enabled": true,
+          "emergency_contact_phone": "123",
+          "checkin_window_minutes": "120"
+        },
+        "address": "Tariq El Horreya, Smouha",
+        "city": "Alexandria",
+        "email": "info@alex.pulseops.dev",
+        "timezone": "Africa/Cairo",
+        "created_at": "2026-10-01T12:13:36.055988+03:00"
+      },
+      {
+        "country": "Egypt",
+        "code": "SHIFA",
+        "updated_at": "2026-10-01T12:13:36.039295+03:00",
+        "name": "Al-Shifa International Hospital",
+        "id": "c8764ef1-ea3e-4047-a4fb-86b11ba7a619",
+        "phone": "+20-2-2810-0000",
+        "timezone": "Africa/Cairo",
+        "city": "Cairo",
+        "address": "90th Street North, 5th Settlement",
+        "settings": {
+          "walkin_enabled": true,
+          "reminder_hours": "2",
+          "checkin_window_minutes": "120",
+          "emergency_contact_phone": "123"
+        },
+        "email": "info@shifa.pulseops.dev",
+        "is_active": true,
+        "created_at": "2026-10-01T12:13:36.039294+03:00"
+      },
+      {
+        "updated_at": "2026-10-01T12:13:36.046929+03:00",
+        "settings": {
+          "emergency_contact_phone": "123",
+          "checkin_window_minutes": "120",
+          "reminder_hours": "2",
+          "walkin_enabled": true
+        },
+        "phone": "+20-2-2358-0000",
+        "city": "Cairo",
+        "address": "Corniche El Nile, Maadi",
+        "name": "Nile Medical Center",
+        "country": "Egypt",
+        "is_active": true,
+        "created_at": "2026-10-01T12:13:36.046928+03:00",
+        "id": "f0386388-2a23-4d04-9ec8-5164967b29f9",
+        "code": "NILE",
+        "timezone": "Africa/Cairo",
+        "email": "info@nile.pulseops.dev"
+      }
+    ],
+    "total": 6,
+    "page": 1,
+    "page_size": 20
+  }
+}

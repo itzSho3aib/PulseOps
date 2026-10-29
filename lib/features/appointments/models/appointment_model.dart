@@ -638,15 +638,14 @@ class DoctorModel {
     final resolvedHospitalName = hospital is Map
         ? hospital['name']?.toString() ?? ''
         : json['hospital_name']?.toString() ?? '';
-    final rawName = (json['name'] ?? json['full_name'] ?? json['name_ar'] ?? json['name_en'] ?? '').toString().trim();
-    final title = (json['title'] ?? json['title_ar'] ?? json['title_en'] ?? '').toString().trim();
-    final name = (rawName.isNotEmpty && rawName != 'null')
-        ? rawName
-        : (title.isNotEmpty ? 'Dr. ' + title : 'Dr. Specialist');
+    final nameAr = (json['name_ar'] ?? json['name'] ?? json['full_name'] ?? '').toString().trim();
+    final nameEn = (json['name_en'] ?? json['name'] ?? json['full_name'] ?? '').toString().trim();
+    final titleEn = (json['title_en'] ?? json['title'] ?? '').toString().trim();
+    final titleAr = (json['title_ar'] ?? json['title'] ?? '').toString().trim();
     return DoctorModel(
       id: json['id']?.toString() ?? '',
-      nameEn: name,
-      nameAr: name,
+      nameEn: nameEn.isNotEmpty && nameEn != 'null' ? nameEn : 'Dr. Specialist',
+      nameAr: nameAr.isNotEmpty && nameAr != 'null' ? nameAr : 'د. طبيب متخصص',
       departmentId: departmentId,
       departmentCode: departmentCode.toUpperCase(),
       departmentNameEn: departmentName,
@@ -655,8 +654,8 @@ class DoctorModel {
         departmentName,
         true,
       ),
-      titleEn: title,
-      titleAr: title,
+      titleEn: titleEn,
+      titleAr: titleAr,
       rating: 0,
       reviewsCount: 0,
       fee: (((json['fee'] ?? json['consultation_fee']) as num?)?.toDouble() ?? 0) > 0
