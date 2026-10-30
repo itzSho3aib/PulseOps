@@ -126,9 +126,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
             const SizedBox(height: 14),
 
-            // Dual Security & Notification Strip
-            _buildSecurityNotificationStrip(isAr: isAr, isDark: isDark),
-            const SizedBox(height: 16),
+
 
             // PulseOps Wallet Action Card
             _buildWalletCard(
@@ -557,26 +555,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 4),
-                    // Role badge
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 2.5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.emerald.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        isAr ? 'مريض موثق' : 'Verified patient',
-                        style: const TextStyle(
-                          color: AppColors.emerald,
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
+
                     const SizedBox(height: 8),
                     // Phone
                     Row(
@@ -638,7 +617,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               const Icon(LucideIcons.droplet, size: 11, color: Color(0xFFEF4444)),
                               const SizedBox(width: 4),
                               Text(
-                                isAr ? 'فصيلة: ' : 'Blood: ',
+                                isAr ? 'فصيلة: $bloodType' : 'Blood: $bloodType',
                                 style: const TextStyle(
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w700,
@@ -710,7 +689,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           // Edit Profile Pill Button
           SizedBox(
             width: double.infinity,
-            height: 38,
+            height: 44,
             child: OutlinedButton.icon(
               onPressed: () => _showEditProfileSheet(
                 context,
@@ -723,16 +702,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 isAr: isAr,
                 isDark: isDark,
               ),
-              icon: const Icon(LucideIcons.pencil, size: 14, color: AppColors.cyan),
+              icon: const Icon(LucideIcons.pencil, size: 15, color: AppColors.cyan),
               label: Text(
                 isAr ? 'تعديل الملف الشخصي' : 'Edit profile',
                 style: const TextStyle(
-                  fontSize: 12.5,
+                  fontSize: 13,
                   fontWeight: FontWeight.w800,
+                  height: 1.2,
                   color: AppColors.cyan,
                 ),
               ),
               style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                alignment: Alignment.center,
                 side: BorderSide(
                   color: AppColors.cyan.withValues(alpha: 0.5),
                   width: 1.2,
@@ -741,105 +723,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSecurityNotificationStrip({
-    required bool isAr,
-    required bool isDark,
-  }) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final isNarrow = constraints.maxWidth < 340;
-        final pills = [
-          _securityPill(
-            icon: LucideIcons.shieldCheck,
-            iconColor: AppColors.emerald,
-            bgColor: isDark
-                ? AppColors.emerald.withValues(alpha: 0.15)
-                : const Color(0xFFE8F5E9),
-            title: isAr ? 'الحساب آمن' : 'Account secure',
-            subtitle: isAr ? 'بياناتك محمية' : 'Your data is protected',
-          ),
-          _securityPill(
-            icon: LucideIcons.bellRing,
-            iconColor: AppColors.cyan,
-            bgColor: isDark
-                ? AppColors.cyan.withValues(alpha: 0.15)
-                : const Color(0xFFE0F7FA),
-            title: isAr ? 'التنبيهات مفعلة' : 'Notifications on',
-            subtitle: isAr ? 'متابعة مباشرة' : "You'll stay updated",
-          ),
-        ];
-
-        if (isNarrow) {
-          return Column(
-            children: [
-              pills[0],
-              const SizedBox(height: 8),
-              pills[1],
-            ],
-          );
-        }
-
-        return Row(
-          children: [
-            Expanded(child: pills[0]),
-            const SizedBox(width: 8),
-            Expanded(child: pills[1]),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _securityPill({
-    required IconData icon,
-    required Color iconColor,
-    required Color bgColor,
-    required String title,
-    required String subtitle,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          Icon(icon, size: 16, color: iconColor),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: iconColor,
-                  ),
-                ),
-                Text(
-                  subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 9.5,
-                    color: iconColor.withValues(alpha: 0.85),
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
             ),
           ),
         ],

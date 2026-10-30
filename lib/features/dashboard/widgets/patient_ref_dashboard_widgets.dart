@@ -157,7 +157,7 @@ class PatientRefMetricsCards extends StatelessWidget {
         : _compactRemaining(nextAppointment!, isAr);
     final waitValue = hasWait
         ? (isAr ? '$estimatedWaitMinutes دقيقة' : '$estimatedWaitMinutes min')
-        : (nextLabel ?? '—');
+        : (nextLabel ?? (isAr ? 'لا يوجد' : '—'));
     final waitSubtitle = hasWait
         ? (isAr ? 'وقت الانتظار' : 'estimated wait')
         : (nextLabel != null

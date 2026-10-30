@@ -112,8 +112,15 @@ class AuthNotifier extends StateNotifier<AuthState> {
         if (res.data != null && res.data['success'] == true) {
           final meData = res.data['data'] as Map<String, dynamic>;
           final updatedUser = UserModel.fromBackendPayload(meData);
-          await prefs.setString('pulseops_user_id', updatedUser.id);
-          await prefs.setString('pulseops_user_name', updatedUser.name);
+          final savedCustomName = prefs.getString('pulseops_user_name');
+          final effectiveName = (savedCustomName != null &&
+                  savedCustomName.trim().isNotEmpty &&
+                  savedCustomName != 'Patient User')
+              ? savedCustomName
+              : updatedUser.name;
+          final finalUser = updatedUser.copyWith(name: effectiveName);
+          await prefs.setString('pulseops_user_id', finalUser.id);
+          await prefs.setString('pulseops_user_name', finalUser.name);
           await prefs.setString('pulseops_user_role', updatedUser.role);
           await prefs.setString('pulseops_user_phone', updatedUser.phone);
           await prefs.setString('pulseops_user_email', updatedUser.email);

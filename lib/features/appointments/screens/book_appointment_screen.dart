@@ -123,7 +123,27 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
   Future<void> _applyInitialHospital() async {
     if (!mounted) return;
     var state = ref.read(appointmentsProvider);
-    final target = widget.initialHospitalId?.trim();
+    String? target = widget.initialHospitalId?.trim();
+
+    // If target hospital is not passed, but doctor is passed, search for doctor's hospital
+    if ((target == null || target.isEmpty) &&
+        (widget.initialDoctorId != null || widget.initialDoctorName != null)) {
+      final docIdQuery = (widget.initialDoctorId ?? '').trim().toLowerCase();
+      final docNameQuery = (widget.initialDoctorName ?? '').trim().toLowerCase();
+      for (final doc in state.doctors) {
+        final matches = (docIdQuery.isNotEmpty &&
+                (doc.id.toLowerCase() == docIdQuery ||
+                    doc.id.toLowerCase().contains(docIdQuery))) ||
+            (docNameQuery.isNotEmpty &&
+                (doc.nameAr.toLowerCase().contains(docNameQuery) ||
+                    doc.nameEn.toLowerCase().contains(docNameQuery)));
+        if (matches && doc.hospitalId.isNotEmpty) {
+          target = doc.hospitalId;
+          break;
+        }
+      }
+    }
+
     if (target != null &&
         target.isNotEmpty &&
         target != state.selectedHospitalId) {
@@ -131,7 +151,15 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
       if (!mounted) return;
       state = ref.read(appointmentsProvider);
     }
-    _syncSelection(state);
+    _syncSelection(state, forceInitialDoctor: true);
+
+    if (widget.initialDoctorId != null || widget.initialDoctorName != null) {
+      Future.delayed(const Duration(milliseconds: 350), () {
+        if (mounted) {
+          _scrollToKey(_dateSlotSectionKey);
+        }
+      });
+    }
   }
 
   void _onPatientQueryChanged(String value) {
@@ -168,12 +196,22 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
     });
   }
 
-  void _syncSelection(AppointmentsState state) {
+  void _syncSelection(AppointmentsState state, {bool forceInitialDoctor = false}) {
     if (state.hospitals.isEmpty || state.isCatalogLoading) return;
+
+    final targetHosp = widget.initialHospitalId?.trim();
+    if (!forceInitialDoctor &&
+        targetHosp != null &&
+        targetHosp.isNotEmpty &&
+        state.selectedHospitalId != targetHosp &&
+        state.hospitals.any((h) => h.id == targetHosp)) {
+      // Waiting for selectHospital to switch to the intended hospital
+      return;
+    }
 
     // Check if initial doctor is specified by ID or Name
     DoctorModel? matchedInitialDoctor;
-    if (_doctorId == null) {
+    if (_doctorId == null || forceInitialDoctor) {
       final docIdQuery = (widget.initialDoctorId ?? '').trim().toLowerCase();
       final docNameQuery = (widget.initialDoctorName ?? '').trim().toLowerCase();
 

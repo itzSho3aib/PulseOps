@@ -132,11 +132,9 @@ class _PatientDashboardScreenState
               queueTicket == apptTicket);
     }
 
-    final queueForSelected =
-        queueIsActive &&
-            (selectedAppt == null ||
-                selectedIsCheckedIn ||
-                queueMatchesSelected)
+    final queueForSelected = queueIsActive &&
+            selectedAppt != null &&
+            (selectedIsCheckedIn || queueMatchesSelected)
         ? queue
         : null;
     final estimatedWait = queueForSelected != null
@@ -220,7 +218,7 @@ class _PatientDashboardScreenState
                   // 5. Your Journey Today: only when there is a real visit to
                   // follow. This also prevents a second empty-state card when
                   // the upcoming section already says there are no visits.
-                  if (selectedAppt != null || queueForSelected != null) ...[
+                  if (selectedAppt != null) ...[
                     PatientRefJourneyTodayCard(
                       queue: queueForSelected,
                       appointment: selectedAppt,

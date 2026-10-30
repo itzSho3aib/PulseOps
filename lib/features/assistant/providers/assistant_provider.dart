@@ -255,8 +255,8 @@ class AssistantNotifier extends StateNotifier<AssistantState> {
     return ChatMessageModel(
       id: message is Map
           ? message['id']?.toString() ??
-                'ai_'
-          : 'ai_',
+                'ai_${DateTime.now().millisecondsSinceEpoch}'
+          : 'ai_${DateTime.now().millisecondsSinceEpoch}',
       text: content,
       isUser: false,
       timestamp: DateTime.now(),
@@ -323,10 +323,13 @@ class AssistantNotifier extends StateNotifier<AssistantState> {
       return const [];
     }
 
-    final combined = ' ';
+    final deptFromData = (data['recommended_department'] ?? '').toString().toLowerCase();
+    final combined = '$prompt ${botText.toLowerCase()} $deptFromData';
 
     // 1. Bones & Spine (العظام والعمود الفقري والمفاصل)
-    if (combined.contains('ظهر') ||
+    if (deptFromData.contains('عظام') ||
+        deptFromData.contains('ortho') ||
+        combined.contains('ظهر') ||
         combined.contains('واجعني') ||
         combined.contains('يوجعني') ||
         combined.contains('بيوجعني') ||

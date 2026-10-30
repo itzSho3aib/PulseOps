@@ -10,6 +10,12 @@ class FirestoreInterceptor extends Interceptor {
   static List<Map<String, dynamic>> _cachedDoctors = [];
   static final List<Map<String, dynamic>> _localAppointments = [];
   static double _walletBalance = 1500.0;
+  static String _userName = 'سارة أحمد';
+  static String _userEmail = 'patient.sara@pulseops.dev';
+  static String _userPhone = '+20 10 1234 5678';
+  static String _userBloodType = 'A+';
+  static String _userGender = 'أنثى';
+  static String _userEmergency = '+20 10 9876 5432';
   static final List<Map<String, dynamic>> _walletTransactions = [
     {
       'id': 'tx_init_1',
@@ -328,7 +334,9 @@ class FirestoreInterceptor extends Interceptor {
       const defaultTimes = [
         '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
         '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
-        '15:00', '15:30', '16:00', '16:30'
+        '15:00', '15:30', '16:00', '16:30', '17:00', '17:30',
+        '18:00', '18:30', '19:00', '19:30', '20:00', '20:30',
+        '21:00', '21:30', '22:00', '22:30'
       ];
       final slots = defaultTimes.map((t) {
         final h = int.parse(t.split(':')[0]);
@@ -446,20 +454,56 @@ class FirestoreInterceptor extends Interceptor {
       );
     }
 
-    // 8. Auth: Me
-    if (cleanPath == 'auth/me' && method == 'GET') {
+    // 8. Auth: Me & Profile
+    if ((cleanPath == 'auth/me' || cleanPath == 'auth/profile')) {
+      if (method == 'PATCH' || method == 'PUT') {
+        final reqData = options.data is Map ? (options.data as Map) : {};
+        final newName = reqData['name'] ?? reqData['full_name'];
+        if (newName != null && newName.toString().trim().isNotEmpty) {
+          _userName = newName.toString().trim();
+        }
+        final newPhone = reqData['phone'];
+        if (newPhone != null && newPhone.toString().trim().isNotEmpty) {
+          _userPhone = newPhone.toString().trim();
+        }
+        final newEmail = reqData['email'];
+        if (newEmail != null && newEmail.toString().trim().isNotEmpty) {
+          _userEmail = newEmail.toString().trim();
+        }
+        final newBlood = reqData['blood_type'];
+        if (newBlood != null && newBlood.toString().trim().isNotEmpty) {
+          _userBloodType = newBlood.toString().trim();
+        }
+        final newGender = reqData['gender'];
+        if (newGender != null && newGender.toString().trim().isNotEmpty) {
+          _userGender = newGender.toString().trim();
+        }
+        final newEmergency = reqData['emergency_contact'];
+        if (newEmergency != null && newEmergency.toString().trim().isNotEmpty) {
+          _userEmergency = newEmergency.toString().trim();
+        }
+      }
+
+      final userData = {
+        'id': 'current_user',
+        'email': _userEmail,
+        'full_name': _userName,
+        'name': _userName,
+        'phone': _userPhone,
+        'role': 'patient',
+        'blood_type': _userBloodType,
+        'gender': _userGender,
+        'emergency_contact': _userEmergency,
+        'is_active': true,
+      };
+
       return Response(
         requestOptions: options,
         statusCode: 200,
         data: {
           'success': true,
-          'data': {
-            'id': 'current_user',
-            'email': 'patient@pulseops.dev',
-            'full_name': 'Patient User',
-            'role': 'patient',
-            'is_active': true,
-          },
+          'data': userData,
+          'user': userData,
         },
       );
     }
@@ -967,32 +1011,78 @@ class FirestoreInterceptor extends Interceptor {
 
     // 11b. Queues (mine & all)
     if (cleanPath.startsWith('queues')) {
-      return Response(
-        requestOptions: options,
-        statusCode: 200,
-        data: {
-          'success': true,
-          'data': {
-            'ticket_number': 'A-14',
-            'queue_number': 2,
-            'estimated_wait_minutes': 12,
-            'clinic_name': 'عيادة الباطنة العامة',
-            'clinic_room': 'غرفة 204',
-            'doctor_name': 'د. رانيا البنا',
-            'status': 'WAITING',
-            'items': [
-              {
-                'id': 'q_01',
-                'ticket_number': 'A-14',
-                'patient_name': 'مريض PulseOps',
-                'status': 'WAITING',
-                'position': 2,
-              }
-            ],
-            'total': 1,
+      final now = DateTime.now();
+      final todayStr = '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+
+      Map<String, dynamic>? activeAppt;
+      for (final app in _localAppointments) {
+        final status = (app['status'] ?? '').toString().toLowerCase();
+        final date = (app['appointment_date'] ?? app['date'] ?? '').toString();
+        final checkedIn = app['checked_in'] == true ||
+            status == 'arrived' ||
+            status == 'waiting' ||
+            status == 'in_consultation';
+        if (checkedIn &&
+            (date.isEmpty || date.startsWith(todayStr)) &&
+            status != 'cancelled' &&
+            status != 'completed') {
+          activeAppt = app;
+          break;
+        }
+      }
+
+      if (activeAppt != null) {
+        final ticket = activeAppt['ticket_number'] ?? 'A-14';
+        final docName = activeAppt['doctor_name'] ??
+            (activeAppt['doctor'] is Map ? activeAppt['doctor']['name'] : 'د. الطبيب المعالج');
+        final dept = activeAppt['department'] ??
+            (activeAppt['doctor'] is Map ? activeAppt['doctor']['department'] : 'العيادات الخارجية');
+        return Response(
+          requestOptions: options,
+          statusCode: 200,
+          data: {
+            'success': true,
+            'data': {
+              'ticket_number': ticket,
+              'queue_number': 1,
+              'estimated_wait_minutes': 10,
+              'clinic_name': 'عيادة $dept',
+              'clinic_room': 'غرفة 102',
+              'doctor_name': docName,
+              'status': 'WAITING',
+              'items': [
+                {
+                  'id': 'q_01',
+                  'ticket_number': ticket,
+                  'patient_name': 'مريض PulseOps',
+                  'status': 'WAITING',
+                  'position': 1,
+                }
+              ],
+              'total': 1,
+            },
           },
-        },
-      );
+        );
+      } else {
+        return Response(
+          requestOptions: options,
+          statusCode: 200,
+          data: {
+            'success': true,
+            'data': {
+              'ticket_number': '',
+              'queue_number': 0,
+              'estimated_wait_minutes': 0,
+              'clinic_name': '',
+              'clinic_room': '',
+              'doctor_name': '',
+              'status': 'NONE',
+              'items': [],
+              'total': 0,
+            },
+          },
+        );
+      }
     }
 
     // 11c. Patients & Barcode
