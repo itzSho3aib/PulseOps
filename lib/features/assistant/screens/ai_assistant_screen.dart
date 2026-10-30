@@ -861,7 +861,15 @@ class _ChatBubble extends StatelessWidget {
                       ),
                     ),
                   ],
-                  if (message.recommendedDoctor != null) ...[
+                  if (message.recommendedDoctors.isNotEmpty) ...[
+                    _buildDoctorRecommendationsSection(
+                      context,
+                      message.recommendedDoctors,
+                      message.recommendedDepartment,
+                      isDark,
+                      isAr,
+                    ),
+                  ] else if (message.recommendedDoctor != null) ...[
                     _buildDoctorRecommendationCard(
                       context,
                       message.recommendedDoctor!,
@@ -1016,27 +1024,90 @@ class _ChatBubble extends StatelessWidget {
 );
 }
 
+  Widget _buildDoctorRecommendationsSection(
+    BuildContext context,
+    List<RecommendedDoctorInfo> doctors,
+    String? department,
+    bool isDark,
+    bool isAr,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: AppColors.teal.withAlpha(isDark ? 30 : 20),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: AppColors.teal.withAlpha(80),
+              width: 1,
+            ),
+          ),
+          child: Row(
+            children: [
+              const Icon(
+                LucideIcons.sparkles,
+                size: 15,
+                color: AppColors.teal,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  isAr
+                      ? 'الأطباء المقترحون لتخصصك في أكثر من مستشفى:'
+                      : 'Recommended Specialists across Hospitals for your case:',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.teal,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        ...doctors.map(
+          (doc) => _buildDoctorRecommendationCard(
+            context,
+            doc,
+            isDark,
+            isAr,
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildDoctorRecommendationCard(
     BuildContext context,
     RecommendedDoctorInfo doc,
     bool isDark,
     bool isAr,
   ) {
+    final hospName = isAr
+        ? (doc.hospitalNameAr.isNotEmpty ? doc.hospitalNameAr : 'مستشفى الشفاء الدولي')
+        : (doc.hospitalNameEn.isNotEmpty ? doc.hospitalNameEn : 'Al-Shifa International Hospital');
+    final deptName = isAr ? doc.departmentAr : doc.departmentEn;
+    final docName = isAr ? doc.doctorNameAr : doc.doctorNameEn;
+    final title = isAr ? doc.titleAr : doc.titleEn;
+
     return Container(
-      margin: const EdgeInsets.only(top: 12),
+      margin: const EdgeInsets.only(top: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
+        color: isDark ? const Color(0xFF0F172A) : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isDark ? const Color(0xFF222222) : const Color(0xFFE2E8F0),
+          color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
           width: 1.2,
         ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(isDark ? 0.35 : 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
           ),
         ],
       ),
@@ -1046,22 +1117,18 @@ class _ChatBubble extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: AppColors.teal.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
-                      LucideIcons.sparkles,
-                      size: 13,
-                      color: AppColors.teal,
-                    ),
-                    const SizedBox(width: 5),
+                    const Icon(LucideIcons.stethoscope, size: 12, color: AppColors.teal),
+                    const SizedBox(width: 4),
                     Text(
-                      isAr ? 'الطبيب المقترح لحالتك' : 'Recommended Doctor',
+                      deptName,
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -1089,53 +1156,32 @@ class _ChatBubble extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
-                    child: Image.asset(
-                      doc.avatarAsset,
-                      width: 58,
-                      height: 58,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Container(
-                        width: 58,
-                        height: 58,
-                        decoration: BoxDecoration(
-                          color: AppColors.teal.withOpacity(0.15),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: const Icon(
-                          LucideIcons.user,
-                          color: AppColors.teal,
-                          size: 28,
-                        ),
-                      ),
-                    ),
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFFE0F7F6), Color(0xFFC7F0ED)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
-                  Positioned(
-                    bottom: -2,
-                    right: isAr ? -2 : null,
-                    left: isAr ? null : -2,
-                    child: Container(
-                      padding: const EdgeInsets.all(2.5),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF0284C7),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.check,
-                        size: 10,
-                        color: Colors.white,
-                      ),
-                    ),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: AppColors.teal.withOpacity(0.3),
+                    width: 1.2,
                   ),
-                ],
+                ),
+                child: const Center(
+                  child: Icon(
+                    LucideIcons.userCheck,
+                    size: 24,
+                    color: AppColors.teal,
+                  ),
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -1143,7 +1189,7 @@ class _ChatBubble extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      isAr ? doc.doctorNameAr : doc.doctorNameEn,
+                      docName,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
@@ -1152,52 +1198,30 @@ class _ChatBubble extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      isAr ? doc.titleAr : doc.titleEn,
+                      title,
                       style: TextStyle(
                         fontSize: 11.5,
                         color: isDark ? Colors.white70 : const Color(0xFF64748B),
                         height: 1.25,
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 5),
                     Row(
                       children: [
                         const Icon(
-                          Icons.star_rounded,
-                          size: 15,
-                          color: Color(0xFFF59E0B),
-                        ),
-                        const SizedBox(width: 3),
-                        Text(
-                          '${doc.rating}',
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white : const Color(0xFF0F172A),
-                          ),
-                        ),
-                        const SizedBox(width: 3),
-                        Text(
-                          '(${doc.reviewsCount})',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Icon(
-                          LucideIcons.mapPin,
+                          LucideIcons.building2,
                           size: 12,
-                          color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
+                          color: Color(0xFF0284C7),
                         ),
-                        const SizedBox(width: 3),
+                        const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            doc.clinicRoom,
+                            hospName,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 11,
-                              color: isDark ? Colors.white60 : const Color(0xFF64748B),
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF0284C7),
                             ),
                           ),
                         ),
@@ -1208,7 +1232,7 @@ class _ChatBubble extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Divider(
             height: 1,
             thickness: 0.8,
@@ -1222,7 +1246,7 @@ class _ChatBubble extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isAr ? 'سعر الكشف' : 'Consultation Fee',
+                    isAr ? 'قيمة الكشف' : 'Consultation Fee',
                     style: TextStyle(
                       fontSize: 10,
                       color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
@@ -1241,29 +1265,34 @@ class _ChatBubble extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () {
                   HapticFeedback.lightImpact();
-                  final doctorName = isAr ? doc.doctorNameAr : doc.doctorNameEn;
-                  final deptName = isAr ? doc.departmentAr : doc.departmentEn;
-                  final docQuery = Uri.encodeComponent(doctorName);
+                  final docQuery = Uri.encodeComponent(docName);
                   final deptQuery = Uri.encodeComponent(deptName);
-                  context.push('/book?department=$deptQuery&doctor=$docQuery&doctorId=${doc.doctorId}', extra: {
-                    'doctor': doctorName,
-                    'doctorId': doc.doctorId,
-                    'department': deptName,
-                  });
+                  final hospQuery = Uri.encodeComponent(doc.hospitalId);
+                  context.push(
+                    '/book?hospitalId=$hospQuery&department=$deptQuery&doctor=$docQuery&doctorId=${doc.doctorId}',
+                    extra: {
+                      'hospitalId': doc.hospitalId,
+                      'doctor': docName,
+                      'doctorId': doc.doctorId,
+                      'department': deptName,
+                    },
+                  );
                 },
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.teal,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  elevation: 0,
                 ),
-                icon: const Icon(LucideIcons.calendarCheck2, size: 15),
+                icon: const Icon(LucideIcons.calendarCheck, size: 14),
                 label: Text(
-                  isAr ? 'احجز الآن مع الطبيب' : 'Book with Doctor',
-                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                  isAr ? 'احجز الموعد' : 'Book Slot',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],

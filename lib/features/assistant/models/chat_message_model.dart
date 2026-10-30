@@ -54,6 +54,9 @@ class RecommendedDoctorInfo {
   final String doctorNameEn;
   final String departmentAr;
   final String departmentEn;
+  final String hospitalId;
+  final String hospitalNameAr;
+  final String hospitalNameEn;
   final String titleAr;
   final String titleEn;
   final String avatarAsset;
@@ -69,14 +72,17 @@ class RecommendedDoctorInfo {
     required this.doctorNameEn,
     required this.departmentAr,
     required this.departmentEn,
+    this.hospitalId = '',
+    this.hospitalNameAr = '',
+    this.hospitalNameEn = '',
     required this.titleAr,
     required this.titleEn,
-    required this.avatarAsset,
+    this.avatarAsset = '',
     this.rating = 4.9,
     this.reviewsCount = 142,
-    this.fee = 250.0,
-    this.clinicRoom = 'عيادة 204 • الطابق الثاني',
-    this.nextAvailableSlot = 'متاح اليوم • 11:30 ص',
+    this.fee = 350.0,
+    this.clinicRoom = 'عيادة كشف • الاستشاريين',
+    this.nextAvailableSlot = 'متاح اليوم',
   });
 }
 
@@ -87,21 +93,27 @@ class ChatMessageModel {
   final DateTime timestamp;
   final bool isTriageWarning;
   final String? recommendedDepartment;
-  final RecommendedDoctorInfo? recommendedDoctor;
+  final List<RecommendedDoctorInfo> recommendedDoctors;
   final List<String> quickActions;
   final PendingAssistantAction? pendingAction;
 
-  const ChatMessageModel({
+  RecommendedDoctorInfo? get recommendedDoctor =>
+      recommendedDoctors.isNotEmpty ? recommendedDoctors.first : null;
+
+  ChatMessageModel({
     required this.id,
     required this.text,
     required this.isUser,
     required this.timestamp,
     this.isTriageWarning = false,
     this.recommendedDepartment,
-    this.recommendedDoctor,
+    List<RecommendedDoctorInfo> recommendedDoctors = const [],
+    RecommendedDoctorInfo? recommendedDoctor,
     this.quickActions = const [],
     this.pendingAction,
-  });
+  }) : recommendedDoctors = recommendedDoctors.isNotEmpty
+            ? recommendedDoctors
+            : (recommendedDoctor != null ? [recommendedDoctor] : const []);
 
   ChatMessageModel copyWith({
     String? id,
@@ -110,11 +122,14 @@ class ChatMessageModel {
     DateTime? timestamp,
     bool? isTriageWarning,
     String? recommendedDepartment,
+    List<RecommendedDoctorInfo>? recommendedDoctors,
     RecommendedDoctorInfo? recommendedDoctor,
     List<String>? quickActions,
     PendingAssistantAction? pendingAction,
     bool clearPendingAction = false,
   }) {
+    final docs = recommendedDoctors ??
+        (recommendedDoctor != null ? [recommendedDoctor] : this.recommendedDoctors);
     return ChatMessageModel(
       id: id ?? this.id,
       text: text ?? this.text,
@@ -123,7 +138,7 @@ class ChatMessageModel {
       isTriageWarning: isTriageWarning ?? this.isTriageWarning,
       recommendedDepartment:
           recommendedDepartment ?? this.recommendedDepartment,
-      recommendedDoctor: recommendedDoctor ?? this.recommendedDoctor,
+      recommendedDoctors: docs,
       quickActions: quickActions ?? this.quickActions,
       pendingAction: clearPendingAction
           ? null

@@ -19,22 +19,22 @@
     "redirects": [
       {
         "source": "/PulseOps.apk",
-        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.20/PulseOps.apk",
+        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.21/PulseOps.apk",
         "type": 302
       },
       {
         "source": "/app/PulseOps.apk",
-        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.20/PulseOps.apk",
+        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.21/PulseOps.apk",
         "type": 302
       },
       {
         "source": "/PulseOps.exe",
-        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.20/PulseOps.exe",
+        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.21/PulseOps.exe",
         "type": 302
       },
       {
         "source": "/app/PulseOps.exe",
-        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.20/PulseOps.exe",
+        "destination": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.21/PulseOps.exe",
         "type": 302
       },
       {

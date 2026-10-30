@@ -67,6 +67,18 @@ class AvailableSlot {
     required this.available,
   });
 
+  AvailableSlot copyWith({
+    String? start,
+    String? end,
+    bool? available,
+  }) {
+    return AvailableSlot(
+      start: start ?? this.start,
+      end: end ?? this.end,
+      available: available ?? this.available,
+    );
+  }
+
   factory AvailableSlot.fromJson(Map<String, dynamic> json) {
     return AvailableSlot(
       start: json['start']?.toString() ?? '',
@@ -369,11 +381,30 @@ class AppointmentsNotifier extends StateNotifier<AppointmentsState> {
       final data = body is Map && body['data'] != null ? body['data'] : body;
       final rawSlots = data is Map ? data['slots'] : data;
       if (rawSlots is! List) return const [];
+      final now = DateTime.now();
+      final isToday = date.year == now.year && date.month == now.month && date.day == now.day;
+      final isPast = date.isBefore(DateTime(now.year, now.month, now.day));
+
       return rawSlots
           .whereType<Map>()
-          .map(
-            (item) => AvailableSlot.fromJson(Map<String, dynamic>.from(item)),
-          )
+          .map((item) {
+            final slotMap = Map<String, dynamic>.from(item);
+            final start = slotMap['start']?.toString() ?? '';
+            var avail = slotMap['available'] == true;
+            if (isPast) {
+              avail = false;
+            } else if (isToday && start.isNotEmpty) {
+              final parts = start.split(':');
+              final h = int.tryParse(parts[0]) ?? 0;
+              final m = parts.length > 1 ? (int.tryParse(parts[1]) ?? 0) : 0;
+              final slotTime = DateTime(date.year, date.month, date.day, h, m);
+              if (slotTime.isBefore(now.add(const Duration(minutes: 5)))) {
+                avail = false;
+              }
+            }
+            slotMap['available'] = avail;
+            return AvailableSlot.fromJson(slotMap);
+          })
           .where((slot) => slot.start.isNotEmpty)
           .toList();
     } catch (error) {
@@ -674,7 +705,7 @@ class AppointmentsNotifier extends StateNotifier<AppointmentsState> {
       throw AppointmentsException(
         _errorMessage(
           error,
-          'الرصيد في المحفظة غير كافٍ. يمكنك شحن المحفظة أو الدفع عبر Paymob.',
+          'تعذر استكمال السداد من المحفظة. تأكد من توفر الرصيد أو استخدم وسيلة دفع أخرى.',
         ),
       );
     }

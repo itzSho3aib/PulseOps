@@ -9,6 +9,88 @@ import 'package:flutter/foundation.dart';
 class FirestoreInterceptor extends Interceptor {
   static List<Map<String, dynamic>> _cachedDoctors = [];
   static final List<Map<String, dynamic>> _localAppointments = [];
+  static double _walletBalance = 1500.0;
+  static final List<Map<String, dynamic>> _walletTransactions = [
+    {
+      'id': 'tx_init_1',
+      'direction': 'CREDIT',
+      'amount': 1500.0,
+      'balance_after': 1500.0,
+      'category': 'INITIAL_TOPUP',
+      'description': 'رصيد محفظة PulseOps الترحيبي',
+      'created_at': DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
+    }
+  ];
+  static final List<Map<String, dynamic>> _localConsultations = [
+    {
+      'id': 'cs_live_01',
+      'doctor_id': '8446d0f7-6b18-42d2-a61d-af957d599bad',
+      'doctor_name': 'د. هبة مجدي',
+      'doctor_department': 'المخ والأعصاب',
+      'patient_id': 'pat_current',
+      'patient_name': 'محمد أحمد',
+      'appointment_id': null,
+      'status': 'ACTIVE',
+      'fee': 200.0,
+      'currency': 'EGP',
+      'started_at': DateTime.now().subtract(const Duration(hours: 3)).toIso8601String(),
+      'last_message_at': DateTime.now().subtract(const Duration(minutes: 25)).toIso8601String(),
+      'messages': [
+        {
+          'id': 'm_01',
+          'sender_id': '8446d0f7-6b18-42d2-a61d-af957d599bad',
+          'body': 'أهلاً بك يا فندم. معك د. هبة مجدي استشاري المخ والأعصاب. أنا متواجدة للرد على أي استفسار طبي.',
+          'created_at': DateTime.now().subtract(const Duration(hours: 3)).toIso8601String(),
+        },
+        {
+          'id': 'm_02',
+          'sender_id': 'pat_current',
+          'body': 'شكراً دكتورة، كنت محتاج استشارة بخصوص الصداع المستمر مع إرهاق خفيف.',
+          'created_at': DateTime.now().subtract(const Duration(hours: 1)).toIso8601String(),
+        },
+        {
+          'id': 'm_03',
+          'sender_id': '8446d0f7-6b18-42d2-a61d-af957d599bad',
+          'body': 'سلامتك ألف سلامة. هل الصداع نابض أو شادد على الرقبة؟ وهل فحصت ضغط الدم مؤخراً؟',
+          'created_at': DateTime.now().subtract(const Duration(minutes: 25)).toIso8601String(),
+        },
+      ],
+    },
+    {
+      'id': 'cs_live_02',
+      'doctor_id': '09405a69-6796-4a11-9965-3d7cc93af3d7',
+      'doctor_name': 'د. زياد البنا',
+      'doctor_department': 'جراحة العظام والمفاصل',
+      'patient_id': 'pat_current',
+      'patient_name': 'محمد أحمد',
+      'appointment_id': null,
+      'status': 'ACTIVE',
+      'fee': 200.0,
+      'currency': 'EGP',
+      'started_at': DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
+      'last_message_at': DateTime.now().subtract(const Duration(hours: 4)).toIso8601String(),
+      'messages': [
+        {
+          'id': 'm_10',
+          'sender_id': '09405a69-6796-4a11-9965-3d7cc93af3d7',
+          'body': 'مرحباً بك. معك د. زياد البنا استشاري جراحة العظام والعمود الفقري. كيف يمكنني مساعدتك اليوم؟',
+          'created_at': DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
+        },
+        {
+          'id': 'm_11',
+          'sender_id': 'pat_current',
+          'body': 'عندي ألم في أسفل الظهر عند الجلوس لفترات طويلة في العمل.',
+          'created_at': DateTime.now().subtract(const Duration(hours: 5)).toIso8601String(),
+        },
+        {
+          'id': 'm_12',
+          'sender_id': '09405a69-6796-4a11-9965-3d7cc93af3d7',
+          'body': 'غالباً شد عضلي مع إجهاد فقرات. أنصحك بالوقوف كل 45 دقيقة مع وضع وسادة لدعم الفقرات القطنية، وسأحدد لك تمارين إطالة مناسبة.',
+          'created_at': DateTime.now().subtract(const Duration(hours: 4)).toIso8601String(),
+        },
+      ],
+    },
+  ];
   static const String projectId = 'pulseops-4ed60';
   static const String firestoreBase =
       'https://firestore.googleapis.com/v1/projects/$projectId/databases/(default)/documents';
@@ -59,7 +141,10 @@ class FirestoreInterceptor extends Interceptor {
 
   Future<Response?> _handleFirestoreRequest(RequestOptions options) async {
     final path = options.path;
-    final cleanPath = path.startsWith('/') ? path.substring(1) : path;
+    var cleanPath = path.startsWith('/') ? path.substring(1) : path;
+    if (cleanPath.startsWith('api/v1/')) {
+      cleanPath = cleanPath.substring('api/v1/'.length);
+    }
     final segments = cleanPath.split('?').first.split('/');
     final method = options.method.toUpperCase();
 
@@ -231,6 +316,15 @@ class FirestoreInterceptor extends Interceptor {
     if (segments.length >= 3 && segments[0] == 'doctors' && segments[2] == 'available-slots') {
       final docId = segments[1];
       final dateStr = options.queryParameters['date']?.toString() ?? '';
+      final now = DateTime.now();
+      final parsedDate = DateTime.tryParse(dateStr);
+      final isToday = parsedDate != null &&
+          parsedDate.year == now.year &&
+          parsedDate.month == now.month &&
+          parsedDate.day == now.day;
+      final isPastDay = parsedDate != null &&
+          parsedDate.isBefore(DateTime(now.year, now.month, now.day));
+
       const defaultTimes = [
         '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
         '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
@@ -241,8 +335,19 @@ class FirestoreInterceptor extends Interceptor {
         final m = int.parse(t.split(':')[1]);
         final endM = (m + 30) % 60;
         final endH = m + 30 >= 60 ? h + 1 : h;
+        bool available = true;
+        if (isPastDay) {
+          available = false;
+        } else if (isToday) {
+          final slotDt = DateTime(now.year, now.month, now.day, h, m);
+          if (slotDt.isBefore(now.add(const Duration(minutes: 5)))) {
+            available = false;
+          }
+        }
         return {
-          'start': t, 'end': '${endH.toString().padLeft(2, '0')}:${endM.toString().padLeft(2, '0')}', 'available': true,
+          'start': t,
+          'end': '${endH.toString().padLeft(2, '0')}:${endM.toString().padLeft(2, '0')}',
+          'available': available,
         };
       }).toList();
 
@@ -588,10 +693,41 @@ class FirestoreInterceptor extends Interceptor {
 
       // D. Payment (online, collect, wallet)
       if (cleanPath.contains('/payment')) {
+        final rawFee = (app['fee'] as num?)?.toDouble() ?? 350.0;
         final p = app['payment'] is Map ? Map<String, dynamic>.from(app['payment'] as Map) : <String, dynamic>{};
+        final isWallet = cleanPath.contains('wallet') || (options.data is Map && options.data['method'] == 'WALLET');
+
+        if (isWallet) {
+          if (_walletBalance < rawFee) {
+            return Response(
+              requestOptions: options,
+              statusCode: 400,
+              data: {
+                'success': false,
+                'error': {
+                  'message': 'الرصيد في المحفظة غير كافٍ. رصيدك الحالي ${_walletBalance.toStringAsFixed(2)} ج.م والمطلوب ${rawFee.toStringAsFixed(2)} ج.م.',
+                },
+              },
+            );
+          }
+          _walletBalance -= rawFee;
+          _walletTransactions.insert(0, {
+            'id': 'tx_${DateTime.now().millisecondsSinceEpoch}',
+            'direction': 'DEBIT',
+            'amount': rawFee,
+            'balance_after': _walletBalance,
+            'category': 'APPOINTMENT',
+            'description': 'سداد كشف طبي - ${app['doctor_name'] ?? 'العيادة'}',
+            'created_at': DateTime.now().toIso8601String(),
+          });
+          p['method'] = 'WALLET';
+        }
+
         p['status'] = 'PAID';
+        p['amount'] = rawFee;
         app['payment'] = p;
         app['payment_status'] = 'PAID';
+        app['status'] = 'confirmed';
         return Response(
           requestOptions: options,
           statusCode: 200,
@@ -601,6 +737,7 @@ class FirestoreInterceptor extends Interceptor {
               'status': 'PAID',
               'appointment_id': appId,
               'payment': p,
+              'balance': _walletBalance,
             },
           },
         );
@@ -648,16 +785,182 @@ class FirestoreInterceptor extends Interceptor {
 
     // 11. Wallet: GET & TOPUP
     if (cleanPath.startsWith('wallet')) {
+      if (cleanPath.contains('topup') && method == 'POST') {
+        final reqData = options.data is Map ? options.data as Map : {};
+        final amountCents = (reqData['amount_cents'] as num?)?.toDouble() ?? 0.0;
+        final topupAmount = amountCents > 0 ? (amountCents / 100.0) : ((reqData['amount'] as num?)?.toDouble() ?? 100.0);
+        _walletBalance += topupAmount;
+        _walletTransactions.insert(0, {
+          'id': 'tx_${DateTime.now().millisecondsSinceEpoch}',
+          'direction': 'CREDIT',
+          'amount': topupAmount,
+          'balance_after': _walletBalance,
+          'category': 'TOPUP',
+          'description': reqData['description']?.toString() ?? 'شحن رصيد المحفظة',
+          'created_at': DateTime.now().toIso8601String(),
+        });
+      }
       return Response(
         requestOptions: options,
         statusCode: 200,
         data: {
           'success': true,
           'data': {
-            'balance': 1500.0,
+            'balance': _walletBalance,
             'currency': 'EGP',
-            'transactions': [],
+            'transactions': _walletTransactions,
           },
+        },
+      );
+    }
+
+    // 11-B. Consultations: GET, POST, DETAILS, MESSAGES, END
+    if (cleanPath.startsWith('consultations')) {
+      final subPath = cleanPath.substring('consultations'.length);
+      final cleanSub = subPath.startsWith('/') ? subPath.substring(1) : subPath;
+      final parts = cleanSub.split('?').first.split('/');
+      final sessId = parts[0];
+
+      // A. List Consultations (GET /consultations or /consultations?mode=...)
+      if (sessId.isEmpty && method == 'GET') {
+        return Response(
+          requestOptions: options,
+          statusCode: 200,
+          data: {
+            'success': true,
+            'data': _localConsultations,
+          },
+        );
+      }
+
+      // B. Start New Consultation (POST /consultations)
+      if (sessId.isEmpty && method == 'POST') {
+        final reqData = options.data is Map ? options.data as Map : {};
+        final docId = reqData['doctor_id']?.toString() ?? 'doc_consult';
+        final paymentMethod = reqData['payment_method']?.toString().toUpperCase() ?? 'WALLET';
+        final fee = 200.0;
+
+        String docName = 'د. استشاري PulseOps';
+        String docDept = 'الاستشارات العامة';
+        for (final app in _localAppointments) {
+          if (app['doctor_id'] == docId || (app['doctor'] is Map && app['doctor']['id'] == docId)) {
+            docName = app['doctor_name'] ?? (app['doctor'] is Map ? app['doctor']['name'] : docName);
+            docDept = app['department_name'] ?? (app['department'] is Map ? app['department']['name'] : docDept);
+            break;
+          }
+        }
+
+        if (paymentMethod == 'WALLET') {
+          if (_walletBalance < fee) {
+            return Response(
+              requestOptions: options,
+              statusCode: 400,
+              data: {
+                'success': false,
+                'error': {
+                  'message': 'الرصيد في المحفظة غير كافٍ لسداد الاستشارة (${fee.toStringAsFixed(0)} ج.م). رصيدك الحالي ${_walletBalance.toStringAsFixed(2)} ج.م.',
+                },
+              },
+            );
+          }
+          _walletBalance -= fee;
+          _walletTransactions.insert(0, {
+            'id': 'tx_${DateTime.now().millisecondsSinceEpoch}',
+            'direction': 'DEBIT',
+            'amount': fee,
+            'balance_after': _walletBalance,
+            'category': 'CONSULTATION',
+            'description': 'سداد استشارة طبية أونلاين - $docName',
+            'created_at': DateTime.now().toIso8601String(),
+          });
+        }
+
+        final newSession = {
+          'id': 'cs_${DateTime.now().millisecondsSinceEpoch}',
+          'doctor_id': docId,
+          'doctor_name': docName,
+          'doctor_department': docDept,
+          'patient_id': 'pat_current',
+          'patient_name': 'محمد أحمد',
+          'appointment_id': reqData['appointment_id'],
+          'status': 'ACTIVE',
+          'fee': fee,
+          'currency': 'EGP',
+          'started_at': DateTime.now().toIso8601String(),
+          'last_message_at': DateTime.now().toIso8601String(),
+          'messages': [
+            {
+              'id': 'm_${DateTime.now().millisecondsSinceEpoch}',
+              'sender_id': docId,
+              'body': 'أهلاً بك! معك $docName. تم تأكيد سداد الاستشارة وبدء الجلسة الطبية. تفضل بشرح ما تشعر به وسأكون معك خطوة بخطوة.',
+              'created_at': DateTime.now().toIso8601String(),
+            }
+          ],
+        };
+        _localConsultations.insert(0, newSession);
+
+        return Response(
+          requestOptions: options,
+          statusCode: 201,
+          data: {
+            'success': true,
+            'data': newSession,
+          },
+        );
+      }
+
+      // Find consultation session
+      final session = _localConsultations.firstWhere(
+        (s) => s['id'] == sessId,
+        orElse: () => _localConsultations.first,
+      );
+
+      // C. Send Message (POST /consultations/:id/messages)
+      if (parts.length > 1 && parts[1] == 'messages' && method == 'POST') {
+        final reqData = options.data is Map ? options.data as Map : {};
+        final userBody = reqData['body']?.toString() ?? '';
+        final userMsg = {
+          'id': 'm_${DateTime.now().millisecondsSinceEpoch}',
+          'sender_id': 'pat_current',
+          'body': userBody,
+          'created_at': DateTime.now().toIso8601String(),
+        };
+        final msgs = session['messages'] is List ? (session['messages'] as List) : [];
+        msgs.add(userMsg);
+        session['messages'] = msgs;
+        session['last_message_at'] = DateTime.now().toIso8601String();
+
+        return Response(
+          requestOptions: options,
+          statusCode: 200,
+          data: {
+            'success': true,
+            'data': userMsg,
+          },
+        );
+      }
+
+      // D. End Consultation (POST /consultations/:id/end)
+      if (parts.length > 1 && parts[1] == 'end' && method == 'POST') {
+        session['status'] = 'COMPLETED';
+        session['ended_at'] = DateTime.now().toIso8601String();
+        return Response(
+          requestOptions: options,
+          statusCode: 200,
+          data: {
+            'success': true,
+            'data': session,
+          },
+        );
+      }
+
+      // E. Single Consultation Details (GET /consultations/:id)
+      return Response(
+        requestOptions: options,
+        statusCode: 200,
+        data: {
+          'success': true,
+          'data': session,
         },
       );
     }

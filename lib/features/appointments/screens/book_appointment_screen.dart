@@ -1447,17 +1447,17 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                           color: selected
                               ? null
                               : (isDark
-                                    ? Colors.white.withAlpha(available ? 10 : 4)
+                                    ? (available ? Colors.white.withAlpha(10) : Colors.white.withAlpha(3))
                                     : (available
                                           ? const Color(0xFFF6FAFD)
-                                          : const Color(0xFFF1F5F9))),
+                                          : const Color(0xFFE2E8F0))),
                           borderRadius: BorderRadius.circular(11),
                           border: Border.all(
                             color: selected
                                 ? AppColors.aqua
                                 : (isDark
-                                      ? Colors.white12
-                                      : const Color(0xFFDCEAF8)),
+                                      ? (available ? Colors.white12 : Colors.white10)
+                                      : (available ? const Color(0xFFDCEAF8) : const Color(0xFFCBD5E1))),
                           ),
                         ),
                         child: Text(
@@ -1466,13 +1466,14 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                             fontSize: 12,
                             fontWeight: selected
                                 ? FontWeight.w700
-                                : FontWeight.w700,
+                                : FontWeight.w600,
                             color: selected
                                 ? Colors.white
-                                : (available ? text : muted.withAlpha(110)),
+                                : (available ? text : (isDark ? Colors.white38 : const Color(0xFF94A3B8))),
                             decoration: available
                                 ? TextDecoration.none
                                 : TextDecoration.lineThrough,
+                            decorationColor: isDark ? Colors.white38 : const Color(0xFF94A3B8),
                           ),
                         ),
                       ),
