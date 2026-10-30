@@ -1116,15 +1116,19 @@ class FirestoreInterceptor extends Interceptor {
 
     // 11c. Patients & Barcode
     if (cleanPath.startsWith('patients')) {
+      final code = 'P-948123';
+      final passCode = 'PULSEOPS-PASS-$code';
       return Response(
         requestOptions: options,
         statusCode: 200,
         data: {
           'success': true,
           'data': {
-            'barcode': 'P-948123',
-            'qr_code': 'P-948123',
-            'patient_name': 'مريض PulseOps',
+            'barcode': code,
+            'qr_code': passCode,
+            'barcode_value': passCode,
+            'patient_identifier': code,
+            'patient_name': _userName,
             'checked_in': true,
             'items': [],
             'total': 0,
@@ -1507,21 +1511,51 @@ class FirestoreInterceptor extends Interceptor {
       };
     }
 
-    // 10. Queue & Waiting Status (طابور، دوري، انتظار، متى ادخل)
+    // 10. Queue & Waiting Status (طابور، دوري، انتظار، متى ادخل، كشف)
     if (p.contains('دوري') || p.contains('طابور') || p.contains('انتظار') || p.contains('متى') || p.contains('queue') || p.contains('turn')) {
+      final activeAppointments = _localAppointments.where((app) {
+        final status = (app['status'] ?? '').toString().toLowerCase();
+        return status != 'cancelled' && status != 'completed' && status != 'no_show';
+      }).toList();
+
+      if (activeAppointments.isEmpty) {
+        return {
+          'message': {
+            'content': '''لا توجد لديك أي مواعيد محجوزة أو أدوار انتظار نشطة حالياً في النظام.
+
+💡 يمكنك حجز موعد جديد في أي تخصص بسهولة عبر قسم "احجز موعد" في التطبيق واختيار الطبيب والوقت المناسب لك.''',
+          },
+          'suggested_replies': [
+            {'label': 'احجز موعد الآن'},
+            {'label': 'عرض العيادات المتاحة'},
+            {'label': 'استشارة طبية سريعة'},
+          ],
+        };
+      }
+
+      final appt = activeAppointments.first;
+      final docName = appt['doctor_name'] ?? (appt['doctor'] is Map ? (appt['doctor']['name_ar'] ?? appt['doctor']['name']) : 'الطبيب المعالج');
+      final deptName = appt['department_name'] ?? (appt['department'] is Map ? (appt['department']['name_ar'] ?? appt['department']['name']) : 'العيادة التخصصية');
+      final apptDate = appt['appointment_date'] ?? appt['date'] ?? '';
+      final apptTime = appt['appointment_time'] ?? appt['time'] ?? '';
+      final ticketNum = appt['ticket_number'] ?? 'قيد التجهيز';
+      final status = (appt['status'] ?? '').toString().toLowerCase();
+      final isCheckedIn = appt['checked_in'] == true ||
+          const {'arrived', 'waiting', 'serving', 'in_consultation'}.contains(status);
+
       return {
         'message': {
-          'content': '''وفقاً لنظام PulseOps الذكي لإدارة التدفق الطبي:
-- عيادتك المسجلة: عيادة الباطنة العامة (غرفة 204)
-- دورك الحالي في الانتظار: رقم 2 في الطابور
-- الوقت التقديري المتوقع لدخولك: حوالي 10 - 15 دقيقة.
-
-يرجى التواجد بالقرب من صالة الانتظار للاستماع إلى النداء الصوتي الآلي.''',
+          'content': '''وفقاً لسجل مواعيدك الفعلي في PulseOps:
+- العيادة: $deptName
+- الطبيب المعالج: $docName
+- موعد الكشف: $apptDate في تمام الساعة $apptTime
+- تذكرة الحضور: $ticketNum
+- حالة الدور: ${isCheckedIn ? 'تم تأكيد حضورك، وأنت مسجل في قائمة الانتظار للمعاينة.' : 'لم يتم تسجيل الحضور بعد (يرجى إبراز كود الحضور عند الوصول للعيادة للبدء في النداء الآلي).'}''',
         },
         'suggested_replies': [
-          {'label': 'تأكيد الحضور'},
-          {'label': 'تفاصيل موعدي'},
-          {'label': 'تحديث الطابور'},
+          {'label': 'عرض تذكرة الحضور'},
+          {'label': 'تعديل الموعد'},
+          {'label': 'موقعي بالمستشفى'},
         ],
       };
     }

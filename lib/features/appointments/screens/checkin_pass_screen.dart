@@ -252,18 +252,43 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                           // The actual QR code inside
                           Padding(
                             padding: const EdgeInsets.all(16),
-                            child: BarcodeWidget(
-                              barcode: Barcode.qrCode(),
-                              data: barcode?.barcodeValue ??
-                                  'PULSEOPS-PASS-$apptCode-${appt?.id ?? 'DEMO'}',
-                              drawText: false,
-                              width: 170,
-                              height: 170,
-                              color: isDark ? Colors.white : const Color(0xFF0B2848),
-                              backgroundColor: Colors.transparent,
-                              errorBuilder: (context, error) => const Center(
-                                child: Text('QR Code Unavailable'),
-                              ),
+                            child: Builder(
+                              builder: (context) {
+                                final rawVal = (barcode?.barcodeValue ?? '').trim();
+                                final qrPayload = rawVal.isNotEmpty
+                                    ? rawVal
+                                    : 'PULSEOPS-PASS-$apptCode-${appt?.id ?? "VERIFIED"}';
+                                return BarcodeWidget(
+                                  barcode: Barcode.qrCode(),
+                                  data: qrPayload,
+                                  drawText: false,
+                                  width: 170,
+                                  height: 170,
+                                  color: isDark ? Colors.white : const Color(0xFF0B2848),
+                                  backgroundColor: Colors.transparent,
+                                  errorBuilder: (context, error) => Center(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        const Icon(
+                                          LucideIcons.qrCode,
+                                          size: 52,
+                                          color: Color(0xFF00B4D8),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          apptCode,
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w800,
+                                            color: isDark ? Colors.white : const Color(0xFF0B2848),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
                           ),
                         ],

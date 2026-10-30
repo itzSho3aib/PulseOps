@@ -187,9 +187,42 @@ class AppointmentModel {
     }
   }
 
+  static const Map<String, String> _doctorNameEnToAr = {
+    'rania el-banna': 'د. رانيا البنا',
+    'ziad el-banna': 'د. زياد البنا',
+    'khaled el-sawy': 'د. خالد الصاوي',
+    'salma kamel': 'د. سلمى كامل',
+    'heba magdy': 'د. هبة مجدي',
+    'sameh sobhy': 'د. سامح صبحي',
+    'hany adel': 'د. هاني عادل',
+    'hassan kamel': 'د. حسن كامل',
+    'ahmed hassan': 'د. أحمد حسن',
+    'aya el-banna': 'د. آية البنا',
+    'hany kamel': 'د. هاني كامل',
+    'omar sobhy': 'د. عمر صبحي',
+    'sherif el-banna': 'د. شريف البنا',
+    'tamer kamel': 'د. تامر كامل',
+    'mostafa el-banna': 'د. مصطفى البنا',
+    'sarah mansour': 'د. سارة منصور',
+    'nour kamel': 'د. نور كامل',
+    'rania sobhy': 'د. رانيا صبحي',
+    'rania kamel': 'د. رانيا كامل',
+    'sherif kamel': 'د. شريف كامل',
+    'amr el-banna': 'د. عمرو البنا',
+    'nada kamel': 'د. ندى كامل',
+    'ibrahim fawzy': 'د. إبراهيم فوزي',
+    'farida sobhy': 'د. فريدة صبحي',
+    'hany sobhy': 'د. هاني صبحي',
+    'tamer el-banna': 'د. تامر البنا',
+  };
+
   String getLocalizedDoctorName(bool isAr) {
     if (doctorName.trim().isEmpty) return '—';
     if (isAr) {
+      final clean = doctorName.toLowerCase().replaceFirst(RegExp(r'^(dr\.?|د\.?)\s*'), '').trim();
+      if (_doctorNameEnToAr.containsKey(clean)) {
+        return _doctorNameEnToAr[clean]!;
+      }
       if (doctorName.startsWith('د.')) return doctorName;
       return doctorName
           .replaceFirst(RegExp(r'^Dr\.?\s*'), 'د. ')
