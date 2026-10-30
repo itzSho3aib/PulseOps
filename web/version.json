@@ -1,14 +1,14 @@
 {
   "app_name": "PulseOps",
-  "version": "2.3.23",
-  "build_number": 39,
+  "version": "2.3.24",
+  "build_number": 40,
   "release_date": "2026-10-30",
   "package_name": "pulseops_flutter",
-  "release_name": "PulseOps 2.3.23 - Full Day Names, Hospital Catalog Sync & Auto-scroll Booking",
+  "release_name": "PulseOps 2.3.24 - Instant Auto-Scroll & Persistent Profile Synchronization",
   "updatable": true,
   "downloads": {
     "web": "https://pulseops-4ed60.web.app/app/",
-    "apk": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.23/PulseOps-2.3.23.apk",
+    "apk": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.24/PulseOps-2.3.24.apk",
     "exe": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.23/PulseOps.exe",
     "windows_zip": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.23/PulseOps-Windows.zip"
   },
@@ -19,8 +19,8 @@
     },
     "android": {
       "updatable": true,
-      "url": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.23/PulseOps-2.3.23.apk",
-      "file_name": "PulseOps-2.3.23.apk"
+      "url": "https://github.com/itzSho3aib/PulseOps-Releases/releases/download/v2.3.24/PulseOps-2.3.24.apk",
+      "file_name": "PulseOps-2.3.24.apk"
     },
     "windows": {
       "updatable": true,

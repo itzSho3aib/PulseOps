@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Pure Serverless Firebase Firestore Adapter for PulseOps.
 /// Directly bridges all Flutter HTTP calls to Cloud Firestore REST API
@@ -456,6 +457,21 @@ class FirestoreInterceptor extends Interceptor {
 
     // 8. Auth: Me & Profile
     if ((cleanPath == 'auth/me' || cleanPath == 'auth/profile')) {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        final savedCustom = prefs.getString('pulseops_user_name');
+        if (savedCustom != null && savedCustom.trim().isNotEmpty && savedCustom != 'Patient User') {
+          _userName = savedCustom.trim();
+        }
+        final savedPhone = prefs.getString('pulseops_user_phone');
+        if (savedPhone != null && savedPhone.trim().isNotEmpty) {
+          _userPhone = savedPhone.trim();
+        }
+        final savedEmail = prefs.getString('pulseops_user_email');
+        if (savedEmail != null && savedEmail.trim().isNotEmpty) {
+          _userEmail = savedEmail.trim();
+        }
+      } catch (_) {}
       if (method == 'PATCH' || method == 'PUT') {
         final reqData = options.data is Map ? (options.data as Map) : {};
         final newName = reqData['name'] ?? reqData['full_name'];
@@ -497,12 +513,25 @@ class FirestoreInterceptor extends Interceptor {
         'is_active': true,
       };
 
+      if (method == 'PATCH' || method == 'PUT') {
+        try {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setString('pulseops_user_name', _userName);
+          await prefs.setString('pulseops_user_phone', _userPhone);
+          await prefs.setString('pulseops_user_email', _userEmail);
+        } catch (_) {}
+      }
+
       return Response(
         requestOptions: options,
         statusCode: 200,
         data: {
           'success': true,
-          'data': userData,
+          'data': {
+            'user': userData,
+            'roles': ['PATIENT'],
+            'permissions': [],
+          },
           'user': userData,
         },
       );

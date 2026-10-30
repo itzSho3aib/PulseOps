@@ -63,15 +63,41 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
   final GlobalKey _doctorsSectionKey = GlobalKey();
   final GlobalKey _dateSlotSectionKey = GlobalKey();
   final GlobalKey _summarySectionKey = GlobalKey();
+  bool _initialAutoScrollDone = false;
 
   void _scrollToKey(GlobalKey key) {
+    if (!mounted) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       final ctx = key.currentContext;
       if (ctx != null) {
+        if (_scrollController.hasClients) {
+          try {
+            final renderObject = ctx.findRenderObject();
+            if (renderObject is RenderBox) {
+              final scrollBox = _scrollController.position.context.storageContext.findRenderObject() as RenderBox?;
+              if (scrollBox != null) {
+                final offset = renderObject.localToGlobal(Offset.zero, ancestor: scrollBox);
+                final target = (_scrollController.offset + offset.dy - 16).clamp(
+                  0.0,
+                  _scrollController.position.maxScrollExtent,
+                );
+                if ((target - _scrollController.offset).abs() > 8) {
+                  _scrollController.animateTo(
+                    target,
+                    duration: const Duration(milliseconds: 450),
+                    curve: Curves.easeOutCubic,
+                  );
+                  return;
+                }
+              }
+            }
+          } catch (_) {}
+        }
         Scrollable.ensureVisible(
           ctx,
-          duration: const Duration(milliseconds: 380),
-          curve: Curves.easeInOutCubic,
+          duration: const Duration(milliseconds: 450),
+          curve: Curves.easeOutCubic,
           alignment: 0.05,
         );
       }
@@ -161,9 +187,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
     _syncSelection(state, forceInitialDoctor: true);
 
     if (widget.initialDoctorId != null || widget.initialDoctorName != null) {
-      for (final delayMs in [400, 800, 1400]) {
+      for (final delayMs in [200, 500, 900, 1600]) {
         Future.delayed(Duration(milliseconds: delayMs), () {
-          if (mounted) {
+          if (mounted && !_initialAutoScrollDone) {
             _scrollToKey(_dateSlotSectionKey);
           }
         });
@@ -368,6 +394,16 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           _selectedSlot = firstAvailable?.start;
         }
       });
+      if (!_initialAutoScrollDone && (widget.initialDoctorId != null || widget.initialDoctorName != null)) {
+        _initialAutoScrollDone = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          Future.delayed(const Duration(milliseconds: 100), () {
+            if (mounted) {
+              _scrollToKey(_dateSlotSectionKey);
+            }
+          });
+        });
+      }
     } catch (error) {
       if (!mounted || key != _lastSlotKey) return;
       setState(() {

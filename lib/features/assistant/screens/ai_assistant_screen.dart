@@ -932,6 +932,7 @@ class _ChatBubble extends StatelessWidget {
                           FilledButton.icon(
                             onPressed: () {
                               HapticFeedback.lightImpact();
+                              FocusScope.of(context).unfocus();
                               final deptEncoded = Uri.encodeComponent(message.recommendedDepartment!);
                               context.push('/book?department=$deptEncoded', extra: {
                                 'department': message.recommendedDepartment,
@@ -1265,6 +1266,7 @@ class _ChatBubble extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () {
                   HapticFeedback.lightImpact();
+                  FocusScope.of(context).unfocus();
                   final docQuery = Uri.encodeComponent(docName);
                   final deptQuery = Uri.encodeComponent(deptName);
                   final hospQuery = Uri.encodeComponent(doc.hospitalId);

@@ -132,7 +132,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
           if (hospitalName != null && hospitalName.isNotEmpty) {
             await prefs.setString('pulseops_user_hospital', hospitalName);
           }
-          state = state.copyWith(user: updatedUser);
+          state = state.copyWith(user: finalUser);
         }
       } catch (_) {
         // Keep the cached user. A transient network error or an expired token
@@ -775,16 +775,22 @@ class AuthNotifier extends StateNotifier<AuthState> {
         ApiEndpoints.me,
         data: {
           'name': updatedUser.name,
+          'full_name': updatedUser.name,
           'phone': updatedUser.phone,
           'email': updatedUser.email,
+          if (bloodType != null) 'blood_type': bloodType,
+          if (gender != null) 'gender': gender,
           if (emergencyContact != null) 'emergency_contact': emergencyContact,
         },
-      ).timeout(const Duration(seconds: 6));
+      ).timeout(const Duration(seconds: 8));
 
       if (res.data != null && res.data['success'] == true) {
-        final data = res.data['data'] as Map<String, dynamic>;
+        final rawData = res.data['data'];
+        final Map<String, dynamic> data = rawData is Map
+            ? (rawData['user'] is Map ? Map<String, dynamic>.from(rawData) : {'user': rawData})
+            : {};
         if (data['user'] is Map) {
-          final refreshed = UserModel.fromBackendPayload(data);
+          final refreshed = UserModel.fromBackendPayload(data).copyWith(name: updatedUser.name);
           state = state.copyWith(user: refreshed);
         }
       }
