@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'package:flutter/services.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -125,23 +127,28 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
     var state = ref.read(appointmentsProvider);
     String? target = widget.initialHospitalId?.trim();
 
-    // If target hospital is not passed, but doctor is passed, search for doctor's hospital
-    if ((target == null || target.isEmpty) &&
-        (widget.initialDoctorId != null || widget.initialDoctorName != null)) {
-      final docIdQuery = (widget.initialDoctorId ?? '').trim().toLowerCase();
-      final docNameQuery = (widget.initialDoctorName ?? '').trim().toLowerCase();
-      for (final doc in state.doctors) {
-        final matches = (docIdQuery.isNotEmpty &&
-                (doc.id.toLowerCase() == docIdQuery ||
-                    doc.id.toLowerCase().contains(docIdQuery))) ||
-            (docNameQuery.isNotEmpty &&
-                (doc.nameAr.toLowerCase().contains(docNameQuery) ||
-                    doc.nameEn.toLowerCase().contains(docNameQuery)));
-        if (matches && doc.hospitalId.isNotEmpty) {
-          target = doc.hospitalId;
-          break;
+    // Always look up doctor's true hospital from doctors catalog
+    if (widget.initialDoctorId != null || widget.initialDoctorName != null) {
+      try {
+        final raw = await rootBundle.loadString('assets/data/doctors.json');
+        final decoded = jsonDecode(raw);
+        if (decoded is Map && decoded['data'] is Map && decoded['data']['items'] is List) {
+          final docIdQuery = (widget.initialDoctorId ?? '').trim().toLowerCase();
+          final docNameQuery = (widget.initialDoctorName ?? '').trim().toLowerCase();
+          for (final item in decoded['data']['items']) {
+            final id = (item['id'] ?? '').toString().toLowerCase();
+            final nameAr = (item['name_ar'] ?? '').toString().toLowerCase();
+            final nameEn = (item['name_en'] ?? item['name'] ?? '').toString().toLowerCase();
+            final hospId = (item['hospital_id'] ?? '').toString();
+            final matchId = docIdQuery.isNotEmpty && (id == docIdQuery || id.contains(docIdQuery));
+            final matchName = docNameQuery.isNotEmpty && (nameAr.contains(docNameQuery) || nameEn.contains(docNameQuery));
+            if ((matchId || matchName) && hospId.isNotEmpty) {
+              target = hospId;
+              break;
+            }
+          }
         }
-      }
+      } catch (_) {}
     }
 
     if (target != null &&
@@ -154,11 +161,13 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
     _syncSelection(state, forceInitialDoctor: true);
 
     if (widget.initialDoctorId != null || widget.initialDoctorName != null) {
-      Future.delayed(const Duration(milliseconds: 350), () {
-        if (mounted) {
-          _scrollToKey(_dateSlotSectionKey);
-        }
-      });
+      for (final delayMs in [400, 800, 1400]) {
+        Future.delayed(Duration(milliseconds: delayMs), () {
+          if (mounted) {
+            _scrollToKey(_dateSlotSectionKey);
+          }
+        });
+      }
     }
   }
 
@@ -1325,7 +1334,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                       onTap: () => _selectDate(normalized),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 160),
-                        width: 78,
+                        width: isAr ? 88 : 78,
                         padding: const EdgeInsets.symmetric(
                           vertical: 8,
                           horizontal: 6,
@@ -3235,7 +3244,15 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
       '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
 
   String _weekdayLabel(DateTime date, bool isAr) {
-    const ar = ['اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت', 'أحد'];
+    const ar = [
+      'الإثنين',
+      'الثلاثاء',
+      'الأربعاء',
+      'الخميس',
+      'الجمعة',
+      'السبت',
+      'الأحد',
+    ];
     const en = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     return (isAr ? ar : en)[date.weekday - 1];
   }

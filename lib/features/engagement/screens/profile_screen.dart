@@ -1027,7 +1027,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     String selectedBloodType = bloodType;
     String selectedGender = gender;
 
-    final bloodTypes = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
 
     showModalBottomSheet(
       context: context,
@@ -1157,62 +1156,52 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                         const SizedBox(height: 16),
 
-                        Text(
-                          isAr ? 'فصيلة الدم' : 'Blood Type',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white70 : const Color(0xFF475569),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: bloodTypes.map((type) {
-                            final isSelected = selectedBloodType == type;
-                            return ChoiceChip(
-                              label: Text(
-                                type,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  color: isSelected
-                                      ? Colors.white
-                                      : (isDark ? Colors.white70 : const Color(0xFF334155)),
-                                ),
-                              ),
-                              selected: isSelected,
-                              selectedColor: const Color(0xFFEF4444),
-                              backgroundColor: isDark ? const Color(0xFF141414) : const Color(0xFFF1F5F9),
-                              onSelected: (val) {
-                                if (val) {
-                                  HapticFeedback.selectionClick();
-                                  setSheetState(() => selectedBloodType = type);
-                                }
-                              },
-                            );
-                          }).toList(),
-                        ),
-                        const SizedBox(height: 16),
-
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                           decoration: BoxDecoration(
                             color: isDark ? Colors.white.withOpacity(0.04) : const Color(0xFFF1F5F9),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(color: isDark ? Colors.white10 : const Color(0xFFE2E8F0)),
                           ),
-                          child: Row(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(LucideIcons.shieldCheck, size: 16, color: AppColors.teal),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  isAr
-                                      ? 'النوع البيولوجي مسجل سريريًا: $selectedGender (سجل طبي ثابت)'
-                                      : 'Clinical biological sex: $selectedGender (Immutable record)',
-                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? Colors.white70 : const Color(0xFF475569)),
-                                ),
+                              Row(
+                                children: [
+                                  const Icon(LucideIcons.droplet, size: 16, color: Color(0xFFEF4444)),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      isAr
+                                          ? 'فصيلة الدم مسجلة سريريًا: $bloodType (سجل طبي ثابت)'
+                                          : 'Clinical blood group: $bloodType (Immutable record)',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: isDark ? Colors.white70 : const Color(0xFF475569),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                children: [
+                                  Icon(LucideIcons.shieldCheck, size: 16, color: AppColors.teal),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      isAr
+                                          ? 'النوع البيولوجي مسجل سريريًا: $selectedGender (سجل طبي ثابت)'
+                                          : 'Clinical biological sex: $selectedGender (Immutable record)',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: isDark ? Colors.white70 : const Color(0xFF475569),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
