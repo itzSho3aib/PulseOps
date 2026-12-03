@@ -399,7 +399,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
         WidgetsBinding.instance.addPostFrameCallback((_) {
           Future.delayed(const Duration(milliseconds: 100), () {
             if (mounted) {
-              _scrollToKey(_dateSlotSectionKey);
+              // Coming from the assistant with a doctor: slot already picked
+              // (nearest available), so land on the summary + pay button.
+              _scrollToKey(
+                _selectedSlot != null ? _summarySectionKey : _dateSlotSectionKey,
+              );
             }
           });
         });
