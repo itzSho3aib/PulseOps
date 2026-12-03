@@ -263,18 +263,11 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                       Row(
                         children: [
                           Flexible(
-                            child: Text(
+                                                        child: Text(
                               isAr
-                                  ? 'اسأل مساعد PulseOps'
-                                  : 'Ask PulseOps AI',
-                              style: TextStyle(
-                                fontSize: context.isMobile ? 20 : 24,
-                                fontWeight: FontWeight.w700,
-                                color: isDark
-                                    ? Colors.white
-                                    : const Color(0xFF0B2848),
-                                letterSpacing: -0.5,
-                              ),
+                              ? 'اسأل مساعد PulseOps'
+                              : 'Ask PulseOps AI',
+                              style: TextStyle(fontSize: context.isMobile ? 20 : 24, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848), letterSpacing: -0.5),
                             ),
                           ),
                           const SizedBox(width: 6),
@@ -287,31 +280,19 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                               color: const Color(0xFFE0F2FE),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Text(
+                                                        child: const Text(
                               'AI',
-                              style: TextStyle(
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.w800,
-                                color: Color(0xFF0284C7),
-                              ),
+                              style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, color: Color(0xFF0284C7)),
                             ),
                           ),
                         ],
                       ),
                       const SizedBox(height: 2),
-                      Text(
+                                            Text(
                         isAr
-                            ? 'إرشادات تنظيمية لزيارتك في المستشفى'
-                            : 'Operational guidance for your hospital visit',
-                        style: TextStyle(
-                          fontSize: context.isMobile ? 11.5 : 12.5,
-                          fontWeight: FontWeight.w500,
-                          color: isDark
-                              ? Colors.white60
-                              : const Color(0xFF5A7B9A),
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        ? 'إرشادات تنظيمية لزيارتك في المستشفى'
+                        : 'Operational guidance for your hospital visit',
+                        style: TextStyle(fontSize: context.isMobile ? 11.5 : 12.5, fontWeight: FontWeight.w500, color: isDark ? Colors.white60 : const Color(0xFF5A7B9A)), maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
@@ -548,15 +529,11 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                     ),
                     const SizedBox(width: 5),
                     Flexible(
-                      child: Text(
+                                            child: Text(
                         isAr
-                            ? 'يقدم مساعد PulseOps الذكي إرشادات تنظيمية وتشغيلية ولا يقدم تشخيصاً طبياً.'
-                            : 'PulseOps AI provides operational guidance and does not provide medical diagnosis.',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: Color(0xFF64748B),
-                        ),
-                        textAlign: TextAlign.center,
+                        ? 'يقدم مساعد PulseOps الذكي إرشادات تنظيمية وتشغيلية ولا يقدم تشخيصاً طبياً.'
+                        : 'PulseOps AI provides operational guidance and does not provide medical diagnosis.',
+                        style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)), textAlign: TextAlign.center,
                       ),
                     ),
                   ],
@@ -622,27 +599,18 @@ class _ChatBubble extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: Text(
+                                child: Text(
                   message.text,
-                  style: const TextStyle(
-                    fontSize: 14.5,
-                    color: Colors.white,
-                    height: 1.4,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: const TextStyle(fontSize: 14.5, color: Colors.white, height: 1.4, fontWeight: FontWeight.w500),
                 ),
               ),
               const SizedBox(height: 4),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
+                                    Text(
                     timeStr,
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      color:
-                          isDark ? Colors.white54 : const Color(0xFF94A3B8),
-                    ),
+                    style: TextStyle(fontSize: 10.5, color: isDark ? Colors.white54 : const Color(0xFF94A3B8)),
                   ),
                   const SizedBox(width: 4),
                   const Icon(
@@ -729,15 +697,9 @@ class _ChatBubble extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           message.text,
-                          style: TextStyle(
-                            fontSize: 14,
-                            height: 1.55,
-                            color: isDark
-                                ? Colors.white
-                                : const Color(0xFF0B2848),
-                          ),
+                          style: TextStyle(fontSize: 14, height: 1.55, color: isDark ? Colors.white : const Color(0xFF0B2848)),
                         ),
                         const SizedBox(height: 6),
                         Row(
@@ -767,13 +729,9 @@ class _ChatBubble extends StatelessWidget {
                                       color: Color(0xFF0A84FF),
                                     ),
                                     const SizedBox(width: 4),
-                                    Text(
+                                                                        Text(
                                       isAr ? 'استمع للرد' : 'Listen',
-                                      style: const TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w700,
-                                        color: Color(0xFF0A84FF),
-                                      ),
+                                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
                                     ),
                                   ],
                                 ),
@@ -815,23 +773,16 @@ class _ChatBubble extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                                                Text(
                                   isAr ? 'حالة طوارئ فورية' : 'Immediate Emergency',
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w800,
-                                    color: Color(0xFFEF4444),
-                                  ),
+                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFFEF4444)),
                                 ),
                                 const SizedBox(height: 2),
-                                Text(
+                                                                Text(
                                   isAr
-                                      ? 'في حال كانت الأعراض شديدة أو مفاجئة، انتقل فوراً لقسم الطوارئ'
-                                      : 'If symptoms are severe or sudden, proceed directly to ER',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    color: isDark ? const Color(0xFFFCA5A5) : const Color(0xFF991B1B),
-                                  ),
+                                  ? 'في حال كانت الأعراض شديدة أو مفاجئة، انتقل فوراً لقسم الطوارئ'
+                                  : 'If symptoms are severe or sudden, proceed directly to ER',
+                                  style: TextStyle(fontSize: 11, color: isDark ? const Color(0xFFFCA5A5) : const Color(0xFF991B1B)),
                                 ),
                               ],
                             ),
@@ -853,7 +804,7 @@ class _ChatBubble extends StatelessWidget {
                               ),
                             ),
                             icon: const Icon(LucideIcons.siren, size: 14),
-                            label: Text(
+                                                        label: Text(
                               isAr ? 'فتح الطوارئ' : 'Emergency',
                               style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
                             ),
@@ -911,21 +862,13 @@ class _ChatBubble extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                                                Text(
                                   isAr ? "العيادة المقترحة لحالتك" : "Recommended Clinic",
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    color: isDark ? Colors.white60 : const Color(0xFF64748B),
-                                  ),
+                                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? Colors.white60 : const Color(0xFF64748B)),
                                 ),
-                                Text(
+                                                                Text(
                                   message.recommendedDepartment!,
-                                  style: TextStyle(
-                                    fontSize: 13.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: isDark ? Colors.white : const Color(0xFF0F172A),
-                                  ),
+                                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0F172A)),
                                 ),
                               ],
                             ),
@@ -949,7 +892,7 @@ class _ChatBubble extends StatelessWidget {
                               ),
                             ),
                             icon: const Icon(LucideIcons.calendarPlus, size: 14),
-                            label: Text(
+                                                        label: Text(
                               isAr ? 'احجز الآن' : 'Book Now',
                               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                             ),
@@ -998,15 +941,9 @@ class _ChatBubble extends StatelessWidget {
                               ),
                               const SizedBox(width: 6),
                               Flexible(
-                                child: Text(
+                                                                child: Text(
                                   action,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: isDark
-                                        ? AppColors.textDarkPrimary
-                                        : AppColors.textLightPrimary,
-                                  ),
+                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? AppColors.textDarkPrimary : AppColors.textLightPrimary),
                                 ),
                               ),
                             ],
@@ -1056,15 +993,11 @@ class _ChatBubble extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr
-                      ? 'الأطباء المقترحون لتخصصك في أكثر من مستشفى:'
-                      : 'Recommended Specialists across Hospitals for your case:',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.teal,
-                  ),
+                  ? 'الأطباء المقترحون لتخصصك في أكثر من مستشفى:'
+                  : 'Recommended Specialists across Hospitals for your case:',
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.teal),
                 ),
               ),
             ],
@@ -1129,13 +1062,9 @@ class _ChatBubble extends StatelessWidget {
                   children: [
                     const Icon(LucideIcons.stethoscope, size: 12, color: AppColors.teal),
                     const SizedBox(width: 4),
-                    Text(
+                                        Text(
                       deptName,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.teal,
-                      ),
+                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.teal),
                     ),
                   ],
                 ),
@@ -1147,13 +1076,9 @@ class _ChatBubble extends StatelessWidget {
                   color: const Color(0xFF10B981).withOpacity(0.12),
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: Text(
+                                child: Text(
                   doc.nextAvailableSlot,
-                  style: const TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF10B981),
-                  ),
+                  style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: Color(0xFF10B981)),
                 ),
               ),
             ],
@@ -1190,22 +1115,14 @@ class _ChatBubble extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       docName,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: isDark ? Colors.white : const Color(0xFF0F172A),
-                      ),
+                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: isDark ? Colors.white : const Color(0xFF0F172A)),
                     ),
                     const SizedBox(height: 2),
-                    Text(
+                                        Text(
                       title,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: isDark ? Colors.white70 : const Color(0xFF64748B),
-                        height: 1.25,
-                      ),
+                      style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white70 : const Color(0xFF64748B), height: 1.25),
                     ),
                     const SizedBox(height: 5),
                     Row(
@@ -1217,14 +1134,9 @@ class _ChatBubble extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Expanded(
-                          child: Text(
+                                                    child: Text(
                             hospName,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF0284C7),
-                            ),
+                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF0284C7)), overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],
@@ -1247,20 +1159,13 @@ class _ChatBubble extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                                    Text(
                     isAr ? 'قيمة الكشف' : 'Consultation Fee',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
-                    ),
+                    style: TextStyle(fontSize: 10, color: isDark ? Colors.white38 : const Color(0xFF94A3B8)),
                   ),
-                  Text(
+                                    Text(
                     isAr ? '${doc.fee.toInt()} ج.م' : 'EGP ${doc.fee.toInt()}',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.teal,
-                    ),
+                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.teal),
                   ),
                 ],
               ),
@@ -1290,12 +1195,9 @@ class _ChatBubble extends StatelessWidget {
                   ),
                 ),
                 icon: const Icon(LucideIcons.calendarCheck, size: 14),
-                label: Text(
+                                label: Text(
                   isAr ? 'احجز الموعد' : 'Book Slot',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
               ),
             ],
@@ -1387,15 +1289,11 @@ class _QuickSuggestionsCard extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr
-                      ? 'كيف يمكنني مساعدتك اليوم؟'
-                      : 'How can I help you today?',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: isDark ? Colors.white : const Color(0xFF0B2848),
-                  ),
+                  ? 'كيف يمكنني مساعدتك اليوم؟'
+                  : 'How can I help you today?',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: isDark ? Colors.white : const Color(0xFF0B2848)),
                 ),
               ),
             ],
@@ -1434,15 +1332,9 @@ class _QuickSuggestionsCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: Text(
+                                                    child: Text(
                             q.text,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: isDark
-                                  ? Colors.white
-                                  : const Color(0xFF0B2848),
-                            ),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? Colors.white : const Color(0xFF0B2848)),
                           ),
                         ),
                         Icon(
@@ -1549,27 +1441,18 @@ class _PendingActionCard extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
+                                child: Text(
                   title,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white : const Color(0xFF0F172A),
-                  ),
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0F172A)),
                 ),
               ),
             ],
           ),
           if (details.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Text(
+                        Text(
               details.join(' • '),
-              style: TextStyle(
-                fontSize: 11.5,
-                height: 1.45,
-                fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white70 : const Color(0xFF475569),
-              ),
+              style: TextStyle(fontSize: 11.5, height: 1.45, fontWeight: FontWeight.w600, color: isDark ? Colors.white70 : const Color(0xFF475569)),
             ),
           ],
           const SizedBox(height: 8),
@@ -1578,14 +1461,11 @@ class _PendingActionCard extends StatelessWidget {
               const Icon(LucideIcons.lock, size: 12, color: AppColors.amber),
               const SizedBox(width: 5),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr
-                      ? 'لن يتم التنفيذ إلا بعد تأكيدك.'
-                      : 'Nothing is executed until you confirm.',
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    color: isDark ? Colors.white54 : const Color(0xFF64748B),
-                  ),
+                  ? 'لن يتم التنفيذ إلا بعد تأكيدك.'
+                  : 'Nothing is executed until you confirm.',
+                  style: TextStyle(fontSize: 10.5, color: isDark ? Colors.white54 : const Color(0xFF64748B)),
                 ),
               ),
             ],
@@ -1624,7 +1504,7 @@ class _PendingActionCard extends StatelessWidget {
             child: OutlinedButton(
               onPressed: isBusy ? null : onCancel,
               style: OutlinedButton.styleFrom(minimumSize: const Size(0, 42)),
-              child: Text(
+                            child: Text(
                 isAr ? 'رفض الطلب' : 'Reject request',
                 style: const TextStyle(fontSize: 11.5),
               ),
@@ -1670,10 +1550,10 @@ class _TypingIndicatorBubble extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            Text(
+                        Text(
               isAr
-                  ? 'المساعد الطبي يقوم بالتحليل وفرز الأعراض...'
-                  : 'Analyzing symptoms & preparing triage...',
+              ? 'المساعد الطبي يقوم بالتحليل وفرز الأعراض...'
+              : 'Analyzing symptoms & preparing triage...',
               style: const TextStyle(fontSize: 12.5, color: Colors.grey),
             ),
           ],

@@ -272,19 +272,15 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+                            Text(
                 isAr ? 'مكتب التمريض والعلامات الحيوية' : 'Triage & vitals desk',
-                style: TextStyle(
-                  fontSize: context.isMobile ? 23 : 29,
-                  fontWeight: FontWeight.w700,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: context.isMobile ? 23 : 29, fontWeight: FontWeight.w700, color: text),
               ),
               const SizedBox(height: 5),
-              Text(
+                            Text(
                 isAr
-                    ? 'سجّل العلامات الحيوية لكل مريض قبل نداء الطبيب، وتابع الطابور من نفس المكان.'
-                    : 'Record vitals before the doctor calls each patient, and keep the waiting room moving.',
+                ? 'سجّل العلامات الحيوية لكل مريض قبل نداء الطبيب، وتابع الطابور من نفس المكان.'
+                : 'Record vitals before the doctor calls each patient, and keep the waiting room moving.',
                 style: TextStyle(fontSize: 12.5, color: muted),
               ),
               const SizedBox(height: 10),
@@ -312,14 +308,11 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
                       size: 15,
                       color: AppColors.emerald,
                     ),
-                    label: Text(
+                                        label: Text(
                       isAr
-                          ? 'احجز كشفك بخصم التمريض 50%'
-                          : 'Book check-up • 50% staff off',
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      ? 'احجز كشفك بخصم التمريض 50%'
+                      : 'Book check-up • 50% staff off',
+                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
                     ),
                     onPressed: () => context.push('/book?self=1'),
                   ),
@@ -361,13 +354,9 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
           const SizedBox(width: 7),
           Text(label, style: const TextStyle(fontSize: 11.5)),
           const SizedBox(width: 8),
-          Text(
+                    Text(
             value,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color),
           ),
         ],
       ),
@@ -401,13 +390,9 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
                   borderRadius: BorderRadius.circular(13),
                   border: Border.all(color: statusColor.withAlpha(65)),
                 ),
-                child: Text(
+                                child: Text(
                   entry.ticketNumber,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: statusColor,
-                  ),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: statusColor),
                 ),
               ),
               const SizedBox(width: 12),
@@ -418,17 +403,11 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
                     Row(
                       children: [
                         Expanded(
-                          child: Text(
+                                                    child: Text(
                             entry.patientName.isEmpty
-                                ? (isAr ? 'مريض' : 'Patient')
-                                : entry.patientName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: text,
-                            ),
+                            ? (isAr ? 'مريض' : 'Patient')
+                            : entry.patientName,
+                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         PulseBadge(
@@ -439,31 +418,29 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
                       ],
                     ),
                     const SizedBox(height: 3),
-                    Text(
+                                        Text(
                       '${entry.departmentName.isEmpty ? '—' : entry.departmentName} • '
                       '${entry.doctorName.isEmpty ? (isAr ? 'طبيب غير محدد' : 'Unassigned doctor') : entry.doctorName}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 10.5, color: muted),
+                      style: TextStyle(fontSize: 10.5, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 3),
                     Row(
                       children: [
                         Icon(LucideIcons.clock, size: 11, color: muted),
                         const SizedBox(width: 4),
-                        Text(
+                                                Text(
                           isAr
-                              ? 'انتظار ${entry.waitedMinutes} دقيقة'
-                              : 'Waiting ${entry.waitedMinutes} min',
+                          ? 'انتظار ${entry.waitedMinutes} دقيقة'
+                          : 'Waiting ${entry.waitedMinutes} min',
                           style: TextStyle(fontSize: 10, color: muted),
                         ),
                         if (entry.arrivalTime != null) ...[
                           const SizedBox(width: 10),
                           Icon(LucideIcons.logIn, size: 11, color: muted),
                           const SizedBox(width: 4),
-                          Text(
+                                                    Text(
                             DateFormat('HH:mm').format(
-                              entry.arrivalTime!.toLocal(),
+                            entry.arrivalTime!.toLocal(),
                             ),
                             style: TextStyle(fontSize: 10, color: muted),
                           ),
@@ -530,10 +507,10 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
           ),
           const SizedBox(width: 6),
           Expanded(
-            child: Text(
+                        child: Text(
               isAr
-                  ? 'لا يوجد موعد مرتبط لهذه التذكرة — سجّل العلامات من ملف المريض.'
-                  : 'No linked appointment — record vitals from the patient record.',
+              ? 'لا يوجد موعد مرتبط لهذه التذكرة — سجّل العلامات من ملف المريض.'
+              : 'No linked appointment — record vitals from the patient record.',
               style: TextStyle(fontSize: 10.5, color: muted),
             ),
           ),
@@ -553,7 +530,7 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
                 child: CircularProgressIndicator(strokeWidth: 2),
               ),
               const SizedBox(width: 7),
-              Text(
+                            Text(
                 isAr ? 'جارٍ تحميل العلامات الحيوية…' : 'Loading vitals…',
                 style: TextStyle(fontSize: 10.5, color: muted),
               ),
@@ -568,19 +545,16 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
               ),
               const SizedBox(width: 6),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr
-                      ? 'تعذر تحميل العلامات الحيوية.'
-                      : 'Unable to load vitals.',
-                  style: const TextStyle(
-                    fontSize: 10.5,
-                    color: AppColors.error,
-                  ),
+                  ? 'تعذر تحميل العلامات الحيوية.'
+                  : 'Unable to load vitals.',
+                  style: const TextStyle(fontSize: 10.5, color: AppColors.error),
                 ),
               ),
               OutlinedButton(
                 onPressed: () => _recordVitals(entry, isAr),
-                child: Text(
+                                child: Text(
                   isAr ? 'تسجيل' : 'Record',
                   style: const TextStyle(fontSize: 10.5),
                 ),
@@ -625,7 +599,7 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
                     ? OutlinedButton.icon(
                         onPressed: () => _recordVitals(entry, isAr),
                         icon: const Icon(LucideIcons.pencil, size: 12),
-                        label: Text(
+                                                label: Text(
                           isAr ? 'تحديث' : 'Update',
                           style: const TextStyle(fontSize: 10.5),
                         ),
@@ -633,7 +607,7 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
                     : FilledButton.icon(
                         onPressed: () => _recordVitals(entry, isAr),
                         icon: const Icon(LucideIcons.plus, size: 12),
-                        label: Text(
+                                                label: Text(
                           isAr ? 'تسجيل' : 'Record',
                           style: const TextStyle(fontSize: 10.5),
                         ),
@@ -678,21 +652,16 @@ class _NurseDashboardScreenState extends ConsumerState<NurseDashboardScreen> {
             color: AppColors.emerald,
           ),
           const SizedBox(height: 10),
-          Text(
+                    Text(
             isAr ? 'لا يوجد مرضى في الطابور الآن' : 'No patients in the queue',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w800,
-              color: text,
-            ),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: text),
           ),
           const SizedBox(height: 4),
-          Text(
+                    Text(
             isAr
-                ? 'ستظهر هنا التذاكر النشطة تلقائياً بعد تسجيل وصول المرضى.'
-                : 'Active tickets appear here automatically after patients check in.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 11.5, color: muted),
+            ? 'ستظهر هنا التذاكر النشطة تلقائياً بعد تسجيل وصول المرضى.'
+            : 'Active tickets appear here automatically after patients check in.',
+            style: TextStyle(fontSize: 11.5, color: muted), textAlign: TextAlign.center,
           ),
         ],
       ),

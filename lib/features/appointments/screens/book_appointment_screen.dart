@@ -658,10 +658,10 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             ),
           ],
         ),
-        content: Text(
+                content: Text(
           isAr
-              ? 'تم تأكيد دفع الموعد. سيظهر الموعد كمدفوع في قائمتك.'
-              : 'Your appointment payment is confirmed and the booking now shows as paid.',
+          ? 'تم تأكيد دفع الموعد. سيظهر الموعد كمدفوع في قائمتك.'
+          : 'Your appointment payment is confirmed and the booking now shows as paid.',
           style: const TextStyle(fontSize: 12.5, height: 1.5),
         ),
         actions: [
@@ -731,10 +731,10 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+                        Text(
               isAr
-                  ? 'تم تسجيل الموعد في قاعدة بيانات المستشفى.'
-                  : 'The appointment was saved to the hospital database.',
+              ? 'تم تسجيل الموعد في قاعدة بيانات المستشفى.'
+              : 'The appointment was saved to the hospital database.',
               style: const TextStyle(fontSize: 12.5),
             ),
             const SizedBox(height: 14),
@@ -805,26 +805,21 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                               : 'Pay at reception')),
             ),
             const SizedBox(height: 12),
-            Text(
+                        Text(
               paymentNoteAr != null || paymentNoteEn != null
-                  ? (isAr ? paymentNoteAr! : paymentNoteEn!)
-                  : staffSelfBooking
-                  ? (isAr
-                        ? 'تم تطبيق خصم الكادر 50% على قيمة الكشف. يمكنك تسجيل الوصول من الاستقبال يوم الزيارة.'
-                        : 'Your 50% staff discount was applied. Check in at reception on the visit day.')
-                  : patient == null
-                  ? (isAr
-                        ? 'يمكنك تسجيل الوصول من الاستقبال عند الحضور، وسيظهر الموعد في قائمة مواعيدك.'
-                        : 'Check in at reception when you arrive; the appointment is now in your list.')
-                  : (isAr
-                        ? 'تم حفظ الموعد في ملف المريض. يمكن للاستقبال تسجيل وصوله في يوم الزيارة.'
-                        : 'The appointment is saved to the patient’s file. Reception can check them in on the visit day.'),
-              style: TextStyle(
-                fontSize: 11,
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? AppColors.textDarkSecondary
-                    : AppColors.textLightSecondary,
-              ),
+              ? (isAr ? paymentNoteAr! : paymentNoteEn!)
+              : staffSelfBooking
+              ? (isAr
+              ? 'تم تطبيق خصم الكادر 50% على قيمة الكشف. يمكنك تسجيل الوصول من الاستقبال يوم الزيارة.'
+              : 'Your 50% staff discount was applied. Check in at reception on the visit day.')
+              : patient == null
+              ? (isAr
+              ? 'يمكنك تسجيل الوصول من الاستقبال عند الحضور، وسيظهر الموعد في قائمة مواعيدك.'
+              : 'Check in at reception when you arrive; the appointment is now in your list.')
+              : (isAr
+              ? 'تم حفظ الموعد في ملف المريض. يمكن للاستقبال تسجيل وصوله في يوم الزيارة.'
+              : 'The appointment is saved to the patient’s file. Reception can check them in on the visit day.'),
+              style: TextStyle(fontSize: 11, color: Theme.of(context).brightness == Brightness.dark ? AppColors.textDarkSecondary : AppColors.textLightSecondary),
             ),
           ],
         ),
@@ -940,21 +935,15 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                 alignment: isAr
                                     ? Alignment.centerRight
                                     : Alignment.centerLeft,
-                                child: Text(
+                                                                child: Text(
                                   isAr
-                                      ? (selfBooking
-                                            ? 'حجز موعد لنفسي'
-                                            : 'احجز موعداً')
-                                      : (selfBooking
-                                            ? 'Book appointment for myself'
-                                            : 'Book an appointment'),
-                                  maxLines: 1,
-                                  style: TextStyle(
-                                    fontSize: context.isMobile ? 24 : 30,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: -0.6,
-                                    color: text,
-                                  ),
+                                  ? (selfBooking
+                                  ? 'حجز موعد لنفسي'
+                                  : 'احجز موعداً')
+                                  : (selfBooking
+                                  ? 'Book appointment for myself'
+                                  : 'Book an appointment'),
+                                  style: TextStyle(fontSize: context.isMobile ? 24 : 30, fontWeight: FontWeight.w700, letterSpacing: -0.6, color: text), maxLines: 1,
                                 ),
                               ),
                             ),
@@ -971,19 +960,15 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                           ],
                         ),
                         const SizedBox(height: 4),
-                        Text(
+                                                Text(
                           isAr
-                              ? (selfBooking
-                                    ? 'جدولة زيارتك الطبية الخاصة في المستشفى.'
-                                    : 'اختر المستشفى والطبيب والوقت المناسب لك.')
-                              : (selfBooking
-                                    ? 'Schedule your own hospital visit'
-                                    : 'Choose your preferred hospital, doctor and time.'),
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w500,
-                            color: muted,
-                          ),
+                          ? (selfBooking
+                          ? 'جدولة زيارتك الطبية الخاصة في المستشفى.'
+                          : 'اختر المستشفى والطبيب والوقت المناسب لك.')
+                          : (selfBooking
+                          ? 'Schedule your own hospital visit'
+                          : 'Choose your preferred hospital, doctor and time.'),
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: muted),
                         ),
                       ],
                     ),
@@ -1326,13 +1311,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           isAr ? 'اختر التاريخ والوقت' : 'Choose date & time',
-                          style: TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w700,
-                            color: text,
-                          ),
+                          style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: text),
                         ),
                         Text(
                           doctor != null
@@ -1350,12 +1331,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                   TextButton.icon(
                     onPressed: () => _pickMoreDate(context, isAr),
                     icon: const Icon(LucideIcons.calendarSearch, size: 15),
-                    label: Text(
+                                        label: Text(
                       isAr ? 'تواريخ أخرى' : 'More dates',
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
                     ),
                   ),
                 ],
@@ -1413,24 +1391,14 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(
+                                                        Text(
                               topLabel,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 10.5,
-                                color: selected ? Colors.white : muted,
-                                fontWeight: FontWeight.w800,
-                              ),
+                              style: TextStyle(fontSize: 10.5, color: selected ? Colors.white : muted, fontWeight: FontWeight.w800), maxLines: 1, overflow: TextOverflow.ellipsis,
                             ),
                             const SizedBox(height: 3),
-                            Text(
+                                                        Text(
                               '${date.day} ${_monthLabel(date, isAr)}',
-                              style: TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
-                                color: selected ? Colors.white : text,
-                              ),
+                              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: selected ? Colors.white : text),
                             ),
                           ],
                         ),
@@ -1460,18 +1428,14 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           isAr ? 'اختر الوقت المتاح' : 'Choose time',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: text,
-                          ),
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text),
                         ),
-                        Text(
+                                                Text(
                           isAr
-                              ? 'الأوقات المتاحة ليوم ${_dateLabel(_selectedDate, true)}'
-                              : 'Available time slots for ${_dateLabel(_selectedDate, false)}',
+                          ? 'الأوقات المتاحة ليوم ${_dateLabel(_selectedDate, true)}'
+                          : 'Available time slots for ${_dateLabel(_selectedDate, false)}',
                           style: TextStyle(fontSize: 11, color: muted),
                         ),
                       ],
@@ -1489,12 +1453,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                 Row(
                   children: [
                     Expanded(
-                      child: Text(
+                                            child: Text(
                         _slotError!,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.rose,
-                        ),
+                        style: const TextStyle(fontSize: 12, color: AppColors.rose),
                       ),
                     ),
                     TextButton(
@@ -1507,10 +1468,10 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                   ],
                 )
               else if (_slots.isEmpty)
-                Text(
+                                Text(
                   isAr
-                      ? 'لا توجد أوقات متاحة لهذا الطبيب في هذا اليوم. جرّب يوماً آخر.'
-                      : 'No slots available for this doctor on this day. Try another date.',
+                  ? 'لا توجد أوقات متاحة لهذا الطبيب في هذا اليوم. جرّب يوماً آخر.'
+                  : 'No slots available for this doctor on this day. Try another date.',
                   style: TextStyle(fontSize: 12, color: muted),
                 )
               else
@@ -1600,24 +1561,16 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
-                child: const Text(
+                                child: const Text(
                   '1',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr ? 'ملخص الموعد' : 'Appointment summary',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: text),
                 ),
               ),
             ],
@@ -1687,16 +1640,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           if (selfBooking) ...[
             const SizedBox(height: 10),
             Center(
-              child: Text(
+                            child: Text(
                 isAr
-                    ? 'يبقى حسابك كطبيب منفصلاً تماماً عن ملف زيارتك كمرضي.'
-                    : 'Your doctor account remains separate from your patient visit.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w500,
-                  color: muted,
-                ),
+                ? 'يبقى حسابك كطبيب منفصلاً تماماً عن ملف زيارتك كمرضي.'
+                : 'Your doctor account remains separate from your patient visit.',
+                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500, color: muted), textAlign: TextAlign.center,
               ),
             ),
           ],
@@ -1785,19 +1733,12 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+                            Text(
                 title,
-                style: TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w700,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: text),
               ),
               if (subtitle != null && subtitle.isNotEmpty)
-                Text(
-                  subtitle,
-                  style: TextStyle(fontSize: 11, color: muted),
-                ),
+                                Text(subtitle, style: TextStyle(fontSize: 11, color: muted)),
             ],
           ),
         ),
@@ -1859,28 +1800,15 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                             size: 14,
                             color: Colors.white,
                           )
-                        : Text(
-                            '$step',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: isActive ? Colors.white : color,
-                            ),
-                          ),
+                                                : Text(
+                          '$step',
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: isActive ? Colors.white : color),
+                        ),
                   ),
                   const SizedBox(height: 5),
-                  Text(
+                                    Text(
                     labels[index],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 9.5,
-                      fontWeight: isDone || isActive
-                          ? FontWeight.w800
-                          : FontWeight.w600,
-                      color: isDone || isActive ? text : muted,
-                    ),
+                    style: TextStyle(fontSize: 9.5, fontWeight: isDone || isActive ? FontWeight.w800 : FontWeight.w600, color: isDone || isActive ? text : muted), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
                   ),
                 ],
               ),
@@ -1974,15 +1902,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
               size: 14,
               color: AppColors.aqua,
             ),
-            label: Text(
+                        label: Text(
               isAr
-                  ? 'التبديل إلى ${matchingHospitals.first.localizedName(true)}'
-                  : 'Switch to ${matchingHospitals.first.localizedName(false)}',
-              style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                color: text,
-              ),
+              ? 'التبديل إلى ${matchingHospitals.first.localizedName(true)}'
+              : 'Switch to ${matchingHospitals.first.localizedName(false)}',
+              style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: text),
             ),
             onPressed: () => _changeHospital(matchingHospitals.first.id),
           ),
@@ -2034,14 +1958,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                 ),
                                 const SizedBox(width: 8),
                                 Expanded(
-                                  child: Text(
+                                                                    child: Text(
                                     hospital.localizedName(isAr),
-                                    style: TextStyle(
-                                      fontWeight:
-                                          hospital.id == selectedHospital?.id
-                                          ? FontWeight.w700
-                                          : FontWeight.w600,
-                                    ),
+                                    style: TextStyle(fontWeight: hospital.id == selectedHospital?.id ? FontWeight.w700 : FontWeight.w600),
                                   ),
                                 ),
                               ],
@@ -2067,13 +1986,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                             color: Color(0xFF0A84FF),
                           ),
                           const SizedBox(width: 4),
-                          Text(
+                                                    Text(
                             isAr ? 'تغيير' : 'Change',
-                            style: const TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF0A84FF),
-                            ),
+                            style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: Color(0xFF0A84FF)),
                           ),
                         ],
                       ),
@@ -2125,13 +2040,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         selectedHospital.localizedName(isAr),
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: text,
-                        ),
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text),
                       ),
                       const SizedBox(height: 4),
                       Row(
@@ -2139,31 +2050,29 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                           Icon(LucideIcons.mapPin, size: 13, color: muted),
                           const SizedBox(width: 4),
                           Expanded(
-                            child: Text(
+                                                        child: Text(
                               [
-                                if (selectedHospital
-                                    .localizedAddress(isAr)
-                                    .isNotEmpty)
-                                  selectedHospital.localizedAddress(isAr),
-                                if (selectedHospital
-                                    .localizedCity(isAr)
-                                    .isNotEmpty)
-                                  selectedHospital.localizedCity(isAr),
+                              if (selectedHospital
+                              .localizedAddress(isAr)
+                              .isNotEmpty)
+                              selectedHospital.localizedAddress(isAr),
+                              if (selectedHospital
+                              .localizedCity(isAr)
+                              .isNotEmpty)
+                              selectedHospital.localizedCity(isAr),
                               ].join(' • ').isNotEmpty
-                                  ? [
-                                      if (selectedHospital
-                                          .localizedAddress(isAr)
-                                          .isNotEmpty)
-                                        selectedHospital.localizedAddress(isAr),
-                                      if (selectedHospital
-                                          .localizedCity(isAr)
-                                          .isNotEmpty)
-                                        selectedHospital.localizedCity(isAr),
-                                    ].join(' • ')
-                                  : (isAr ? 'القاهرة، مصر' : 'Cairo, Egypt'),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 11.5, color: muted),
+                              ? [
+                              if (selectedHospital
+                              .localizedAddress(isAr)
+                              .isNotEmpty)
+                              selectedHospital.localizedAddress(isAr),
+                              if (selectedHospital
+                              .localizedCity(isAr)
+                              .isNotEmpty)
+                              selectedHospital.localizedCity(isAr),
+                              ].join(' • ')
+                              : (isAr ? 'القاهرة، مصر' : 'Cairo, Egypt'),
+                              style: TextStyle(fontSize: 11.5, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
@@ -2190,13 +2099,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                         color: AppColors.emerald,
                       ),
                       const SizedBox(width: 4),
-                      Text(
+                                            Text(
                         isAr ? 'محدد' : 'Selected',
-                        style: const TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.emerald,
-                        ),
+                        style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: AppColors.emerald),
                       ),
                     ],
                   ),
@@ -2239,10 +2144,10 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             child: LinearProgressIndicator(),
           )
         else if (departments.isEmpty)
-          Text(
+                    Text(
             isAr
-                ? 'لا توجد أقسام مسجلة لهذا المستشفى.'
-                : 'No departments registered.',
+            ? 'لا توجد أقسام مسجلة لهذا المستشفى.'
+            : 'No departments registered.',
             style: TextStyle(fontSize: 12, color: muted),
           )
         else
@@ -2318,17 +2223,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                             ),
                           ),
                           const SizedBox(height: 8),
-                          Text(
+                                                    Text(
                             isAr ? 'الكل / أخرى' : 'Others / All',
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                              color: text,
-                              height: 1.2,
-                            ),
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: text, height: 1.2), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
                           ),
                         ],
                       ),
@@ -2401,17 +2298,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
               ),
             ),
             const SizedBox(height: 8),
-            Text(
+                        Text(
               item.localizedName(isAr),
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w800,
-                color: text,
-                height: 1.2,
-              ),
+              style: TextStyle(fontSize: 11, fontWeight: selected ? FontWeight.w700 : FontWeight.w800, color: text, height: 1.2), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
             ),
           ],
         ),
@@ -2482,10 +2371,10 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                 color: isDark ? Colors.white12 : const Color(0xFFDCEAF8),
               ),
             ),
-            child: Text(
+                        child: Text(
               isAr
-                  ? 'لا يوجد أطباء مطابقون للبحث الحالي. جرّب اختيار الكل أو تعديل كلمة البحث.'
-                  : 'No matching doctors found. Try selecting All specialties or clearing the search.',
+              ? 'لا يوجد أطباء مطابقون للبحث الحالي. جرّب اختيار الكل أو تعديل كلمة البحث.'
+              : 'No matching doctors found. Try selecting All specialties or clearing the search.',
               style: TextStyle(fontSize: 12, color: muted),
             ),
           )
@@ -2562,15 +2451,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                             Row(
                               children: [
                                 Flexible(
-                                  child: Text(
+                                                                    child: Text(
                                     item.localizedName(isAr),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 14.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: text,
-                                    ),
+                                    style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
                                 const SizedBox(width: 5),
@@ -2582,17 +2465,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                               ],
                             ),
                             const SizedBox(height: 2),
-                            Text(
+                                                        Text(
                               deptLabel.isNotEmpty
-                                  ? deptLabel
-                                  : item.localizedTitle(isAr),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.aqua,
-                              ),
+                              ? deptLabel
+                              : item.localizedTitle(isAr),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.aqua), maxLines: 1, overflow: TextOverflow.ellipsis,
                             ),
                             const SizedBox(height: 4),
                             LayoutBuilder(builder: (context, bc) => Wrap(
@@ -2613,15 +2490,10 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                       ),
                                       const SizedBox(width: 3),
                                       Flexible(
-                                        child: Text(
-                                        hospLabel,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: 11,
-                                          color: muted,
+                                                                                child: Text(
+                                          hospLabel,
+                                          style: TextStyle(fontSize: 11, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                                         ),
-                                      ),
                                       ),
                                     ],
                                   ),
@@ -2638,17 +2510,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                     ),
                                     const SizedBox(width: 3),
                                     Flexible(
-                                      child: Text(
-                                      '${_weekdayLabel(_selectedDate, isAr)}, ${_selectedDate.day} ${_monthLabel(_selectedDate, isAr)}'
-                                      '${selected && _selectedSlot != null ? ' • ${_displayTimeString(_selectedSlot!, isAr)}' : ''}',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w700,
-                                        color: text.withAlpha(210),
+                                                                            child: Text(
+                                        '${_weekdayLabel(_selectedDate, isAr)}, ${_selectedDate.day} ${_monthLabel(_selectedDate, isAr)}'
+                                        '${selected && _selectedSlot != null ? ' • ${_displayTimeString(_selectedSlot!, isAr)}' : ''}',
+                                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: text.withAlpha(210)), maxLines: 1, overflow: TextOverflow.ellipsis,
                                       ),
-                                    ),
                                     ),
                                   ],
                                 ),
@@ -2663,15 +2529,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                       color: AppColors.emerald.withAlpha(20),
                                       borderRadius: BorderRadius.circular(999),
                                     ),
-                                    child: Text(
+                                                                        child: Text(
                                       selfBooking
-                                          ? '${_money(displayFee)} ${isAr ? 'ج.م (-50%)' : 'EGP (-50%)'}'
-                                          : '${_money(displayFee)} ${isAr ? 'ج.م' : 'EGP'}',
-                                      style: const TextStyle(
-                                        fontSize: 10.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.emerald,
-                                      ),
+                                      ? '${_money(displayFee)} ${isAr ? 'ج.م (-50%)' : 'EGP (-50%)'}'
+                                      : '${_money(displayFee)} ${isAr ? 'ج.م' : 'EGP'}',
+                                      style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: AppColors.emerald),
                                     ),
                                   ),
                               ],
@@ -2696,14 +2558,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                         ),
                         onPressed: () =>
                             _selectDoctorFromAnyHospital(item, state),
-                        child: Text(
+                                                child: Text(
                           selected
-                              ? (isAr ? 'محدد ✓' : 'Selected')
-                              : (isAr ? 'احجز' : 'Book'),
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                          ),
+                          ? (isAr ? 'محدد ✓' : 'Selected')
+                          : (isAr ? 'احجز' : 'Book'),
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                         ),
                       ),
                     ],
@@ -2779,27 +2638,15 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Text(
+                                    Text(
                     items[i].label,
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w600,
-                      color: muted,
-                    ),
+                    style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: muted),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(
+                                        child: Text(
                       items[i].value,
-                      textAlign: TextAlign.end,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w800,
-                        color: text,
-                        height: 1.25,
-                      ),
+                      style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: text, height: 1.25), textAlign: TextAlign.end, maxLines: 2, overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ],
@@ -2836,13 +2683,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                 color: AppColors.electricCyan,
               ),
               const SizedBox(width: 7),
-              Text(
+                            Text(
                 isAr ? 'لمن هذا الحجز؟' : 'Who is this booking for?',
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w800,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: text),
               ),
             ],
           ),
@@ -2871,14 +2714,14 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             ],
           ),
           const SizedBox(height: 8),
-          Text(
+                    Text(
             _selfBooking
-                ? (isAr
-                      ? 'خصم الكادر 50% يُطبق على قيمة الكشف تلقائياً.'
-                      : 'The 50% staff discount is applied automatically.')
-                : (isAr
-                      ? 'حجز لمريض آخر بالسعر الكامل، ويُحصّل عند الاستقبال.'
-                      : 'Bookings for another patient are at full price and collected at reception.'),
+            ? (isAr
+            ? 'خصم الكادر 50% يُطبق على قيمة الكشف تلقائياً.'
+            : 'The 50% staff discount is applied automatically.')
+            : (isAr
+            ? 'حجز لمريض آخر بالسعر الكامل، ويُحصّل عند الاستقبال.'
+            : 'Bookings for another patient are at full price and collected at reception.'),
             style: TextStyle(fontSize: 10.5, color: muted),
           ),
         ],
@@ -2913,20 +2756,16 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         selected.name,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                          color: text,
-                        ),
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text),
                       ),
                       if (selected.phone.isNotEmpty ||
                           selected.email.isNotEmpty)
-                        Text(
+                                                Text(
                           [
-                            if (selected.phone.isNotEmpty) selected.phone,
-                            if (selected.email.isNotEmpty) selected.email,
+                          if (selected.phone.isNotEmpty) selected.phone,
+                          if (selected.email.isNotEmpty) selected.email,
                           ].join(' • '),
                           style: TextStyle(fontSize: 10.5, color: muted),
                         ),
@@ -2972,14 +2811,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                     error: (error, stackTrace) => Row(
                       children: [
                         Expanded(
-                          child: Text(
+                                                    child: Text(
                             isAr
-                                ? 'تعذر البحث في ملفات المرضى. تحقق من صلاحية قراءة المرضى ثم أعد المحاولة.'
-                                : 'Could not search patient records. Check patients:read permission and retry.',
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: AppColors.rose,
-                            ),
+                            ? 'تعذر البحث في ملفات المرضى. تحقق من صلاحية قراءة المرضى ثم أعد المحاولة.'
+                            : 'Could not search patient records. Check patients:read permission and retry.',
+                            style: const TextStyle(fontSize: 11, color: AppColors.rose),
                           ),
                         ),
                         TextButton(
@@ -2992,10 +2828,10 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                     ),
                     data: (patients) {
                       if (patients.isEmpty) {
-                        return Text(
+                                                return Text(
                           isAr
-                              ? 'لا يوجد مريض مطابق. جرّب الاسم الكامل أو رقم الهاتف.'
-                              : 'No matching patient. Try a full name or phone number.',
+                          ? 'لا يوجد مريض مطابق. جرّب الاسم الكامل أو رقم الهاتف.'
+                          : 'No matching patient. Try a full name or phone number.',
                           style: TextStyle(fontSize: 11.5, color: muted),
                         );
                       }
@@ -3031,21 +2867,14 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Text(
+                                                                                    Text(
                                             patient.name,
-                                            style: TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w700,
-                                              color: text,
-                                            ),
+                                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: text),
                                           ),
                                           if (patient.phone.isNotEmpty)
-                                            Text(
+                                                                                        Text(
                                               patient.phone,
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                                color: muted,
-                                              ),
+                                              style: TextStyle(fontSize: 10, color: muted),
                                             ),
                                         ],
                                       ),
@@ -3066,10 +2895,10 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                   ),
             ),
           const SizedBox(height: 6),
-          Text(
+                    Text(
             isAr
-                ? 'ابحث واختر ملف المريض أولاً. الحجز يُسجَّل على ملفه في الخادم.'
-                : 'Search and select the patient first. The booking is saved to their server file.',
+            ? 'ابحث واختر ملف المريض أولاً. الحجز يُسجَّل على ملفه في الخادم.'
+            : 'Search and select the patient first. The booking is saved to their server file.',
             style: TextStyle(fontSize: 10.5, color: muted),
           ),
         ],
@@ -3082,13 +2911,9 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
       children: [
         Icon(icon, size: 16, color: AppColors.electricCyan),
         const SizedBox(width: 7),
-        Text(
+                Text(
           title,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w800,
-            color: text,
-          ),
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text),
         ),
       ],
     );
@@ -3149,15 +2974,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           ),
           const SizedBox(width: 9),
           Expanded(
-            child: Text(
+                        child: Text(
               isAr
-                  ? 'خصم الكادر 50% — تدفع فقط ${_money(payable)} جنيه بدلاً من ${originalLabel ?? 'سعر الكشف'}.'
-                  : '50% staff discount — pay only ${_money(payable)} EGP instead of ${originalLabel ?? 'the doctor fee'}.',
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                height: 1.4,
-              ),
+              ? 'خصم الكادر 50% — تدفع فقط ${_money(payable)} جنيه بدلاً من ${originalLabel ?? 'سعر الكشف'}.'
+              : '50% staff discount — pay only ${_money(payable)} EGP instead of ${originalLabel ?? 'the doctor fee'}.',
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, height: 1.4),
             ),
           ),
         ],
@@ -3232,22 +3053,14 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
     return Row(
       children: [
         Expanded(
-          child: Text(
+                    child: Text(
             label,
-            style: TextStyle(
-              fontSize: emphasize ? 12.5 : 11.5,
-              fontWeight: emphasize ? FontWeight.w700 : FontWeight.w600,
-              color: emphasize ? text : muted,
-            ),
+            style: TextStyle(fontSize: emphasize ? 12.5 : 11.5, fontWeight: emphasize ? FontWeight.w700 : FontWeight.w600, color: emphasize ? text : muted),
           ),
         ),
-        Text(
+                Text(
           value,
-          style: TextStyle(
-            fontSize: emphasize ? 16 : 12,
-            fontWeight: FontWeight.w700,
-            color: emphasize ? AppColors.teal : text,
-          ),
+          style: TextStyle(fontSize: emphasize ? 16 : 12, fontWeight: FontWeight.w700, color: emphasize ? AppColors.teal : text),
         ),
       ],
     );
@@ -3261,12 +3074,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
         children: [
           const Icon(LucideIcons.building2, size: 38, color: AppColors.rose),
           const SizedBox(height: 10),
-          Text(
+                    Text(
             isAr
-                ? 'تعذر تحميل المستشفيات. تأكد من تشغيل الخادم ثم أعد المحاولة.'
-                : 'Could not load hospitals. Make sure the server is running and try again.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: muted),
+            ? 'تعذر تحميل المستشفيات. تأكد من تشغيل الخادم ثم أعد المحاولة.'
+            : 'Could not load hospitals. Make sure the server is running and try again.',
+            style: TextStyle(fontSize: 12, color: muted), textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(

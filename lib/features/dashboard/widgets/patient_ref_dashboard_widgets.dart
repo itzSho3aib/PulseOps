@@ -60,36 +60,18 @@ class PatientRefGreetingHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
+                                    Text(
                     greetingLabel,
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.8,
-                      color: isDark ? const Color(0xFF9CCBFF) : const Color(0xFF7C93B4),
-                    ),
+                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: isDark ? const Color(0xFF9CCBFF) : const Color(0xFF7C93B4)),
                   ),
-                  Text(
+                                    Text(
                     firstName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: isMobile ? 19 : 22,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white : const Color(0xFF0B2848),
-                      letterSpacing: -0.4,
-                    ),
+                    style: TextStyle(fontSize: isMobile ? 19 : 22, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848), letterSpacing: -0.4), maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 1),
-                  Text(
+                                    Text(
                     isAr ? 'رحلتك الصحية بنظرة واحدة.' : 'Your healthcare journey at a glance.',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      color: isDark ? Colors.white70 : const Color(0xFF5A7B9A),
-                    ),
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: isDark ? Colors.white70 : const Color(0xFF5A7B9A)), maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
@@ -268,26 +250,13 @@ class _StatCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
+                Text(
           value,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: valueSize,
-            fontWeight: FontWeight.w700,
-            color: isDark ? Colors.white : const Color(0xFF0B2848),
-            letterSpacing: -0.2,
-          ),
+          style: TextStyle(fontSize: valueSize, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848), letterSpacing: -0.2), maxLines: 1, overflow: TextOverflow.ellipsis,
         ),
-        Text(
+                Text(
           subtitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: subtitleSize,
-            fontWeight: FontWeight.w600,
-            color: isDark ? Colors.white60 : const Color(0xFF7C93B4),
-          ),
+          style: TextStyle(fontSize: subtitleSize, fontWeight: FontWeight.w600, color: isDark ? Colors.white60 : const Color(0xFF7C93B4)), maxLines: 1, overflow: TextOverflow.ellipsis,
         ),
       ],
     );
@@ -454,14 +423,9 @@ class _PatientRefUpcomingAppointmentState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'المواعيد القادمة' : 'Upcoming appointments',
-                      style: TextStyle(
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white : const Color(0xFF0B2848),
-                        letterSpacing: -0.3,
-                      ),
+                      style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848), letterSpacing: -0.3),
                     ),
                     Text(
                       total == 0
@@ -491,12 +455,9 @@ class _PatientRefUpcomingAppointmentState
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'عرض الكل' : 'View all',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(width: 2),
                     Icon(
@@ -571,32 +532,22 @@ class _UpcomingEmptyState extends StatelessWidget {
             circle: true,
           ),
           const SizedBox(height: 10),
-          Text(
+                    Text(
             isAr ? 'لا توجد مواعيد قادمة' : 'No upcoming appointments',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: isDark ? Colors.white : const Color(0xFF0B2848),
-            ),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)), textAlign: TextAlign.center,
           ),
           const SizedBox(height: 3),
-          Text(
+                    Text(
             isAr
-                ? 'اختر طبيبك واحجز موعدك في ثوانٍ.'
-                : 'Pick your doctor and book in seconds.',
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w500,
-              color: Color(0xFF5A7B9A),
-            ),
+            ? 'اختر طبيبك واحجز موعدك في ثوانٍ.'
+            : 'Pick your doctor and book in seconds.',
+            style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500, color: Color(0xFF5A7B9A)), textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: () => context.push('/book'),
             icon: const Icon(LucideIcons.plus, size: 15),
-            label: Text(
+                        label: Text(
               isAr ? 'حجز موعد' : 'Book appointment',
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
             ),
@@ -703,29 +654,13 @@ class _UpcomingTicketCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
+                                                    Text(
                             appt.getLocalizedSpecialty(isAr),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w700,
-                              color: isDark
-                                  ? Colors.white
-                                  : const Color(0xFF0F172A),
-                            ),
+                            style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0F172A)), maxLines: 2, overflow: TextOverflow.ellipsis,
                           ),
-                          Text(
+                                                    Text(
                             appt.getLocalizedDoctorName(isAr),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w700,
-                              color: isDark
-                                  ? const Color(0xFF93C5FD)
-                                  : const Color(0xFF1E5AA8),
-                            ),
+                            style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: isDark ? const Color(0xFF93C5FD) : const Color(0xFF1E5AA8)), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                           const SizedBox(height: 2),
                           Row(
@@ -737,17 +672,9 @@ class _UpcomingTicketCard extends StatelessWidget {
                               ),
                               const SizedBox(width: 4),
                               Flexible(
-                                child: Text(
+                                                                child: Text(
                                   displayTime,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: isDark
-                                        ? Colors.white70
-                                        : const Color(0xFF5A7B9A),
-                                  ),
+                                  style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: isDark ? Colors.white70 : const Color(0xFF5A7B9A)), maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                             ],
@@ -770,17 +697,9 @@ class _UpcomingTicketCard extends StatelessWidget {
                               ),
                               const SizedBox(width: 4),
                               Expanded(
-                                child: Text(
+                                                                child: Text(
                                   location.isEmpty ? '—' : location,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w500,
-                                    color: isDark
-                                        ? Colors.white60
-                                        : const Color(0xFF7C93B4),
-                                  ),
+                                  style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: isDark ? Colors.white60 : const Color(0xFF7C93B4)), maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                             ],
@@ -811,13 +730,9 @@ class _UpcomingTicketCard extends StatelessWidget {
                             ),
                           ],
                         ),
-                        Text(
+                                                Text(
                           isAr ? 'انقر للتكبير' : 'Tap to enlarge',
-                          style: const TextStyle(
-                            fontSize: 8.5,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF7C93B4),
-                          ),
+                          style: const TextStyle(fontSize: 8.5, fontWeight: FontWeight.w600, color: Color(0xFF7C93B4)),
                         ),
                       ],
                     ),
@@ -853,15 +768,11 @@ class _UpcomingTicketCard extends StatelessWidget {
                       ),
                       Align(
                         alignment: AlignmentDirectional.centerEnd,
-                        child: Text(
+                                                child: Text(
                           isAr
-                              ? '${index + 1} من $total'
-                              : '${index + 1} of $total',
-                          style: const TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFF7C93B4),
-                          ),
+                          ? '${index + 1} من $total'
+                          : '${index + 1} of $total',
+                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF7C93B4)),
                         ),
                       ),
                     ],
@@ -995,15 +906,9 @@ class _RemainingTimePill extends StatelessWidget {
           Icon(info.icon, size: 9.5, color: info.foreground),
           const SizedBox(width: 3),
           Flexible(
-            child: Text(
+                        child: Text(
               info.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 9.5,
-                fontWeight: FontWeight.w800,
-                color: info.foreground,
-              ),
+              style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, color: info.foreground), maxLines: 1, overflow: TextOverflow.ellipsis,
             ),
           ),
         ],
@@ -1039,13 +944,9 @@ class ConfirmedBadge extends StatelessWidget {
             child: const Icon(Icons.check, size: 7, color: Colors.white),
           ),
           const SizedBox(width: 3),
-          Text(
+                    Text(
             isAr ? 'مؤكد' : 'Confirmed',
-            style: const TextStyle(
-              fontSize: 9,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFF12B76A),
-            ),
+            style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: Color(0xFF12B76A)),
           ),
         ],
       ),
@@ -1279,27 +1180,13 @@ class PatientRefLiveQueueCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         isAr ? 'الدور المباشر' : 'Live queue',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
-                          color: isDark
-                              ? Colors.white
-                              : const Color(0xFF0B2848),
-                        ),
+                        style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)), maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
-                      Text(
+                                            Text(
                         subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF5A7B9A),
-                        ),
+                        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Color(0xFF5A7B9A)), maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
@@ -1332,13 +1219,9 @@ class PatientRefLiveQueueCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 3),
-                      Text(
+                                            Text(
                         statusLabel,
-                        style: TextStyle(
-                          fontSize: 9,
-                          fontWeight: FontWeight.w800,
-                          color: accent,
-                        ),
+                        style: TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: accent),
                       ),
                     ],
                   ),
@@ -1356,32 +1239,15 @@ class PatientRefLiveQueueCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               children: [
-                Text(
+                                Text(
                   waitText,
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: isMissed
-                        ? (isDark
-                              ? const Color(0xFFFCD34D)
-                              : const Color(0xFFB45309))
-                        : (isDark
-                              ? Colors.white
-                              : const Color(0xFF00509D)),
-                    letterSpacing: -0.4,
-                  ),
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: isMissed ? (isDark ? const Color(0xFFFCD34D) : const Color(0xFFB45309)) : (isDark ? Colors.white : const Color(0xFF00509D)), letterSpacing: -0.4),
                 ),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: Text(
+                                    child: Text(
                     isAr ? 'تم التحديث الآن' : 'Updated just now',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF7C93B4),
-                    ),
+                    style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Color(0xFF7C93B4)), maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
@@ -1396,15 +1262,9 @@ class PatientRefLiveQueueCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 3.5),
                 Expanded(
-                  child: Text(
+                                    child: Text(
                     locationText,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 9.5,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF5A7B9A),
-                    ),
+                    style: const TextStyle(fontSize: 9.5, fontWeight: FontWeight.w500, color: Color(0xFF5A7B9A)), maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
@@ -1481,23 +1341,14 @@ class _LiveQueueShell extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                                    Text(
                     title,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w800,
-                      color: isDark
-                          ? Colors.white
-                          : const Color(0xFF0B2848),
-                    ),
+                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: isDark ? Colors.white : const Color(0xFF0B2848)),
                   ),
                   const SizedBox(height: 2),
-                  Text(
+                                    Text(
                     subtitle,
-                    style: const TextStyle(
-                      fontSize: 10.5,
-                      color: Color(0xFF5A7B9A),
-                    ),
+                    style: const TextStyle(fontSize: 10.5, color: Color(0xFF5A7B9A)),
                   ),
                 ],
               ),
@@ -1602,13 +1453,9 @@ class PatientRefJourneyTodayCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: Text(
+                            child: Text(
                 journeyTitle,
-                style: TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white : const Color(0xFF0B2848),
-                ),
+                style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)),
               ),
             ),
             InkWell(
@@ -1622,13 +1469,9 @@ class PatientRefJourneyTodayCard extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'عرض الرحلة' : 'View journey',
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFF0A84FF),
-                      ),
+                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Color(0xFF0A84FF)),
                     ),
                     const SizedBox(width: 2),
                     Icon(
@@ -1807,22 +1650,14 @@ class _JourneyMessageCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                                Text(
                   title,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white : const Color(0xFF0B2848),
-                  ),
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)),
                 ),
                 const SizedBox(height: 2),
-                Text(
+                                Text(
                   subtitle,
-                  style: const TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xFF5A7B9A),
-                  ),
+                  style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w500, color: Color(0xFF5A7B9A)),
                 ),
               ],
             ),
@@ -1836,12 +1671,9 @@ class _JourneyMessageCard extends StatelessWidget {
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            child: Text(
+                        child: Text(
               isAr ? 'حجز موعد' : 'Book',
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-              ),
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
             ),
           ),
         ],
@@ -1923,31 +1755,15 @@ class _StepItem extends StatelessWidget {
       children: [
         indicator,
         const SizedBox(height: 4),
-        Text(
+                Text(
           title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 9,
-            fontWeight: isCompleted ? FontWeight.w800 : FontWeight.w600,
-            color: isCompleted
-                ? const Color(0xFF0A84FF)
-                : (isDark ? Colors.white60 : const Color(0xFF5A7B9A)),
-          ),
+          style: TextStyle(fontSize: 9, fontWeight: isCompleted ? FontWeight.w800 : FontWeight.w600, color: isCompleted ? const Color(0xFF0A84FF) : (isDark ? Colors.white60 : const Color(0xFF5A7B9A))), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
         ),
         if (time.isNotEmpty) ...[
           const SizedBox(height: 1),
-          Text(
+                    Text(
             time,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 8,
-              fontWeight: FontWeight.w500,
-              color: isDark ? Colors.white38 : const Color(0xFF7C93B4),
-            ),
+            style: TextStyle(fontSize: 8, fontWeight: FontWeight.w500, color: isDark ? Colors.white38 : const Color(0xFF7C93B4)), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
           ),
         ],
       ],
@@ -2013,17 +1829,9 @@ class PatientRefQuickActions extends StatelessWidget {
                 children: [
                   PulseIconTile(icon: tiles[i].$1, size: 40, iconSize: 20, circle: true),
                   const SizedBox(height: 8),
-                  Text(
+                                    Text(
                     tiles[i].$2.replaceAll('\n', ' '),
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white : const Color(0xFF0B2848),
-                      height: 1.15,
-                    ),
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848), height: 1.15), maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),

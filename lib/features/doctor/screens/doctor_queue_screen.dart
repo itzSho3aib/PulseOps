@@ -189,14 +189,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 ),
                 const SizedBox(width: 5),
                 Flexible(
-                  child: Text(
+                                    child: Text(
                     isAr ? 'بوابة الطبيب' : 'Doctor Portal',
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF0A84FF),
-                    ),
+                    style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)), overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
@@ -219,13 +214,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
               ),
             ),
             child: Center(
-              child: Text(
+                            child: Text(
                 _getInitials(doctorName),
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF0A84FF),
-                ),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0A84FF)),
               ),
             ),
           ),
@@ -273,13 +264,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
+                                Text(
                   isAr ? 'اليوم، $dateStr' : 'Today, $dateStr',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: textPrimary,
-                  ),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: textPrimary),
                 ),
                 const SizedBox(width: 4),
                 const Icon(
@@ -375,22 +362,14 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+                    Text(
             value,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: color),
           ),
           const SizedBox(height: 2),
-          Text(
+                    Text(
             label,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w600,
-              color: isDark ? Colors.white70 : const Color(0xFF6B7F96),
-            ),
+            style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: isDark ? Colors.white70 : const Color(0xFF6B7F96)),
           ),
         ],
       ),
@@ -426,13 +405,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
               children: [
                 const Icon(LucideIcons.stethoscope, size: 22, color: Color(0xFF0A84FF)),
                 const SizedBox(width: 8),
-                Text(
+                                Text(
                   isAr ? 'العيادة جاهزة لاستقبال المرضى' : 'Clinic Ready for Patients',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: textPrimary,
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: textPrimary),
                 ),
               ],
             ),
@@ -459,7 +434,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                   icon: const Icon(LucideIcons.phoneCall, size: 16),
-                  label: Text(
+                                    label: Text(
                     isAr ? 'نداء: ${nextPatient.patientName}' : 'Call: ${nextPatient.patientName}',
                     style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                   ),
@@ -496,13 +471,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
         children: [
           Row(
             children: [
-              Text(
+                            Text(
                 isAr ? 'قيد الكشف الآن' : 'Currently serving',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: textPrimary,
-                ),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: textPrimary),
               ),
               const Spacer(),
               Container(
@@ -523,13 +494,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Text(
+                                        Text(
                       isAr ? 'قيد الكشف' : 'In consultation',
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF10B981),
-                      ),
+                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Color(0xFF10B981)),
                     ),
                   ],
                 ),
@@ -551,13 +518,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Center(
-                  child: Text(
+                                    child: Text(
                     _getInitials(patientName),
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white),
                   ),
                 ),
               ),
@@ -566,24 +529,16 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       patientName,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: textPrimary,
-                      ),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: textPrimary),
                     ),
                     const SizedBox(height: 2),
-                    Text(
+                                        Text(
                       isAr
-                          ? 'الموعد: $apptTime • وصل: 10:28 ص'
-                          : 'Appointment: $apptTime • Arrived: 10:28 AM',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w500,
-                        color: textMuted,
-                      ),
+                      ? 'الموعد: $apptTime • وصل: 10:28 ص'
+                      : 'Appointment: $apptTime • Arrived: 10:28 AM',
+                      style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500, color: textMuted),
                     ),
                   ],
                 ),
@@ -610,13 +565,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                       color: Color(0xFF0A84FF),
                     ),
                     const SizedBox(width: 5),
-                    Text(
+                                        Text(
                       isAr ? 'مدة الكشف: $duration دقيقة' : 'Consultation time $duration min',
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF0A84FF),
-                      ),
+                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
                     ),
                   ],
                 ),
@@ -642,12 +593,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                child: Text(
+                                child: Text(
                   isAr ? 'إنهاء الكشف' : 'End consultation',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
                 ),
               ),
             ],
@@ -682,21 +630,13 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
+                            Text(
                 isAr ? 'طابور الانتظار' : 'Patient queue',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: textPrimary,
-                ),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: textPrimary),
               ),
-              Text(
+                            Text(
                 isAr ? 'عرض الكل (${items.length}) >' : 'See all (${items.length}) >',
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF0A84FF),
-                ),
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
               ),
             ],
           ),
@@ -757,13 +697,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 shape: BoxShape.circle,
               ),
               child: Center(
-                child: Text(
+                                child: Text(
                   '$index',
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF0A84FF),
-                  ),
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
                 ),
               ),
             ),
@@ -775,25 +711,14 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                                    Text(
                     entry.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                      color: textPrimary,
-                    ),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: textPrimary), maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 2),
-                  Text(
+                                    Text(
                     '${entry.apptTime} • ${entry.waitTime}',
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w500,
-                      color: textMuted,
-                    ),
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500, color: textMuted), maxLines: 1,
                   ),
                 ],
               ),
@@ -807,13 +732,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 color: entry.statusColor.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Text(
+                            child: Text(
                 entry.statusLabel,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: entry.statusColor,
-                ),
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: entry.statusColor),
               ),
             ),
             const SizedBox(width: 8),
@@ -837,13 +758,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: Text(
+                                child: Text(
                   isAr ? 'بدء' : 'Start',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                  ),
+                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Colors.white),
                 ),
               )
             else
@@ -889,13 +806,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
             ),
           ),
           const Spacer(),
-          Text(
+                    Text(
             isAr ? 'تم التحديث للتو' : 'Last updated just now',
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w500,
-              color: isDark ? Colors.white60 : const Color(0xFF6B7F96),
-            ),
+            style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500, color: isDark ? Colors.white60 : const Color(0xFF6B7F96)),
           ),
         ],
       ),
@@ -939,29 +852,19 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr ? 'اسأل مساعد PulseOps الذكي' : 'Ask PulseOps AI',
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                  ),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white), overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 8),
-          Text(
+                    Text(
             isAr
-                ? 'احصل على معلومات سريعة عن الطابور، الجدول، والمهام اليومية.'
-                : '+ Get quick information about your queue, schedule, and daily tasks.',
-            style: const TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w400,
-              color: Color(0xFFB0C4DE),
-              height: 1.4,
-            ),
+            ? 'احصل على معلومات سريعة عن الطابور، الجدول، والمهام اليومية.'
+            : '+ Get quick information about your queue, schedule, and daily tasks.',
+            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w400, color: Color(0xFFB0C4DE), height: 1.4),
           ),
         ],
       ),

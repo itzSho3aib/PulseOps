@@ -174,26 +174,18 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                                                    Text(
                             isAr
-                                ? 'خدمة إنقاذ فورية بدون تسجيل دخول'
-                                : 'Instant Life-Saving — No Login Required',
-                            style: const TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFFDC2626),
-                            ),
+                            ? 'خدمة إنقاذ فورية بدون تسجيل دخول'
+                            : 'Instant Life-Saving — No Login Required',
+                            style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: Color(0xFFDC2626)),
                           ),
                           const SizedBox(height: 2),
-                          Text(
+                                                    Text(
                             isAr
-                                ? 'إذا كانت الحالة حرجة جداً، اتصل بالإسعاف (123) فوراً دون أي تردد.'
-                                : 'For life-threatening emergencies, call ambulance (123) directly.',
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              color: isDark ? Colors.white70 : const Color(0xFF7F1D1D),
-                              height: 1.35,
-                            ),
+                            ? 'إذا كانت الحالة حرجة جداً، اتصل بالإسعاف (123) فوراً دون أي تردد.'
+                            : 'For life-threatening emergencies, call ambulance (123) directly.',
+                            style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white70 : const Color(0xFF7F1D1D), height: 1.35),
                           ),
                         ],
                       ),
@@ -233,23 +225,14 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                               size: 28,
                             ),
                             const SizedBox(height: 8),
-                            Text(
+                                                        Text(
                               isAr ? 'الإسعاف المصري' : 'Ambulance',
-                              style: const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                              ),
+                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
                             ),
                             const SizedBox(height: 4),
-                            const Text(
+                                                        const Text(
                               '123',
-                              style: TextStyle(
-                                fontSize: 28,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.white,
-                                letterSpacing: 1.5,
-                              ),
+                              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: 1.5),
                             ),
                             const SizedBox(height: 6),
                             Container(
@@ -258,13 +241,9 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                                 color: Colors.white24,
                                 borderRadius: BorderRadius.circular(99),
                               ),
-                              child: Text(
+                                                            child: Text(
                                 isAr ? 'اتصال مباشر مجاني' : 'Toll-free Direct Call',
-                                style: const TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.white,
-                                ),
+                                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white),
                               ),
                             ),
                           ],
@@ -304,23 +283,14 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                               size: 28,
                             ),
                             const SizedBox(height: 8),
-                            Text(
+                                                        Text(
                               isAr ? 'طوارئ المستشفى' : 'Hospital ER',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white.withOpacity(0.9),
-                              ),
+                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white.withOpacity(0.9)),
                             ),
                             const SizedBox(height: 4),
-                            const Text(
+                                                        const Text(
                               '19000',
-                              style: TextStyle(
-                                fontSize: 28,
-                                fontWeight: FontWeight.w900,
-                                color: Color(0xFF409CFF),
-                                letterSpacing: 1.5,
-                              ),
+                              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: Color(0xFF409CFF), letterSpacing: 1.5),
                             ),
                             const SizedBox(height: 6),
                             Container(
@@ -329,13 +299,9 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                                 color: const Color(0xFF409CFF).withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(99),
                               ),
-                              child: Text(
+                                                            child: Text(
                                 isAr ? 'استقبال الحالات' : 'ER Reception Desk',
-                                style: const TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF409CFF),
-                                ),
+                                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF409CFF)),
                               ),
                             ),
                           ],
@@ -377,13 +343,9 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                               size: 18,
                             ),
                             const SizedBox(width: 8),
-                            Text(
+                                                        Text(
                               isAr ? 'أقرب قسم طوارئ شاغر' : 'Nearest ER Status',
-                              style: TextStyle(
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w800,
-                                color: textColor,
-                              ),
+                              style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: textColor),
                             ),
                           ],
                         ),
@@ -408,13 +370,9 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                                 ),
                               ),
                               const SizedBox(width: 5),
-                              Text(
+                                                            Text(
                                 isAr ? 'متاح' : 'Ready',
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w800,
-                                  color: Color(0xFF059669),
-                                ),
+                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF059669)),
                               ),
                             ],
                           ),
@@ -422,21 +380,17 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                       ],
                     ),
                     const SizedBox(height: 12),
-                    Text(
+                                        Text(
                       isAr
-                          ? 'قسم الطوارئ والاستقبال الفوري • وحدة العناية المركزة'
-                          : 'Emergency & Trauma Department • Critical Care Hub',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: textColor,
-                      ),
+                      ? 'قسم الطوارئ والاستقبال الفوري • وحدة العناية المركزة'
+                      : 'Emergency & Trauma Department • Critical Care Hub',
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: textColor),
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                                        Text(
                       isAr
-                          ? '3 أسِرّة إنعاش شاغرة • فريق جراحة وإنعاش متواجد 24 ساعة'
-                          : '3 critical care beds available • Trauma surgeons on duty 24/7',
+                      ? '3 أسِرّة إنعاش شاغرة • فريق جراحة وإنعاش متواجد 24 ساعة'
+                      : '3 critical care beds available • Trauma surgeons on duty 24/7',
                       style: TextStyle(fontSize: 12, color: subtitleColor),
                     ),
                     const SizedBox(height: 14),
@@ -455,23 +409,15 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                             children: [
                               const Icon(LucideIcons.navigation, size: 15, color: AppColors.teal),
                               const SizedBox(width: 6),
-                              Text(
+                                                            Text(
                                 isAr ? 'المسافة: 2.4 كم (8 دقائق)' : 'Distance: 2.4 km (~8 mins)',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: textColor,
-                                ),
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: textColor),
                               ),
                             ],
                           ),
-                          Text(
+                                                    Text(
                             isAr ? 'حركة سالكة' : 'Traffic: Light',
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF10B981),
-                            ),
+                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF10B981)),
                           ),
                         ],
                       ),
@@ -495,12 +441,9 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                             ),
                             onPressed: _openNavigation,
                             icon: const Icon(LucideIcons.compass, size: 16),
-                            label: Text(
+                                                        label: Text(
                               isAr ? 'بدء الملاحة الفورية' : 'Start Navigation',
-                              style: const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w800,
-                              ),
+                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
                             ),
                           ),
                         ),
@@ -518,12 +461,9 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                             ),
                             onPressed: () => _shareEmergencyLocation(isAr),
                             icon: const Icon(LucideIcons.share2, size: 16),
-                            label: Text(
+                                                        label: Text(
                               isAr ? 'مشاركة موقعي' : 'Share Location',
-                              style: const TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
-                              ),
+                              style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
                             ),
                           ),
                         ),
@@ -540,21 +480,17 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                 children: [
                   const Icon(LucideIcons.activity, color: Color(0xFFF59E0B), size: 18),
                   const SizedBox(width: 8),
-                  Text(
+                                    Text(
                     isAr ? 'دليل الفرز والتدخل السريع للحالات الحرجة' : 'Critical Fast Triage Guide',
-                    style: TextStyle(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w800,
-                      color: textColor,
-                    ),
+                    style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: textColor),
                   ),
                 ],
               ),
               const SizedBox(height: 6),
-              Text(
+                            Text(
                 isAr
-                    ? 'إرشادات فورية لإنقاذ المصاب أثناء انتظار وصول الإسعاف:'
-                    : 'Immediate stabilization steps while waiting for first responders:',
+                ? 'إرشادات فورية لإنقاذ المصاب أثناء انتظار وصول الإسعاف:'
+                : 'Immediate stabilization steps while waiting for first responders:',
                 style: TextStyle(fontSize: 12, color: subtitleColor),
               ),
               const SizedBox(height: 12),
@@ -733,16 +669,12 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         title,
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
-                          color: textColor,
-                        ),
+                        style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: textColor),
                       ),
                       const SizedBox(height: 2),
-                      Text(
+                                            Text(
                         summary,
                         style: TextStyle(fontSize: 11.5, color: subtitleColor),
                       ),
@@ -767,13 +699,9 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                       children: [
                         const Text('• ', style: TextStyle(fontWeight: FontWeight.bold)),
                         Expanded(
-                          child: Text(
+                                                    child: Text(
                             step,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: textColor.withOpacity(0.9),
-                              height: 1.35,
-                            ),
+                            style: TextStyle(fontSize: 12, color: textColor.withOpacity(0.9), height: 1.35),
                           ),
                         ),
                       ],

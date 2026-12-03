@@ -145,19 +145,15 @@ class _SystemAdminDashboardScreenState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+                            Text(
                 isAr ? 'صحة النظام والتدقيق' : 'System health & audit',
-                style: TextStyle(
-                  fontSize: context.isMobile ? 24 : 30,
-                  fontWeight: FontWeight.w700,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: context.isMobile ? 24 : 30, fontWeight: FontWeight.w700, color: text),
               ),
               const SizedBox(height: 6),
-              Text(
+                            Text(
                 isAr
-                    ? 'بيانات حقيقية من /admin/health و /audit/logs — بدون مؤشرات وهمية.'
-                    : 'Real data from /admin/health and /audit/logs — no simulated metrics.',
+                ? 'بيانات حقيقية من /admin/health و /audit/logs — بدون مؤشرات وهمية.'
+                : 'Real data from /admin/health and /audit/logs — no simulated metrics.',
                 style: TextStyle(fontSize: 13, color: muted),
               ),
               const SizedBox(height: 10),
@@ -356,28 +352,17 @@ class _SystemAdminDashboardScreenState
               Icon(icon, size: 17, color: color),
               const SizedBox(width: 7),
               Expanded(
-                child: Text(
+                                child: Text(
                   label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 10),
-          Text(
+                    Text(
             value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: isGood ? color : AppColors.rose,
-            ),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: isGood ? color : AppColors.rose), maxLines: 1, overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
@@ -400,15 +385,11 @@ class _SystemAdminDashboardScreenState
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr
-                      ? 'أحدث سجلات التدقيق (${_auditLogs.length})'
-                      : 'Latest audit logs (${_auditLogs.length})',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: text,
-                  ),
+                  ? 'أحدث سجلات التدقيق (${_auditLogs.length})'
+                  : 'Latest audit logs (${_auditLogs.length})',
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: text),
                 ),
               ),
               TextButton.icon(
@@ -422,10 +403,10 @@ class _SystemAdminDashboardScreenState
           if (_auditLogs.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 18),
-              child: Text(
+                            child: Text(
                 isAr
-                    ? 'لا توجد سجلات تدقيق بعد. ستظهر هنا تلقائياً عند تنفيذ أي إجراء.'
-                    : 'No audit logs yet. They appear here automatically after actions.',
+                ? 'لا توجد سجلات تدقيق بعد. ستظهر هنا تلقائياً عند تنفيذ أي إجراء.'
+                : 'No audit logs yet. They appear here automatically after actions.',
                 style: TextStyle(fontSize: 12, color: muted),
               ),
             )
@@ -454,27 +435,19 @@ class _SystemAdminDashboardScreenState
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                                                    Text(
                             _formatAction(log['action']?.toString() ?? ''),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                              color: text,
-                            ),
+                            style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
-                          Text(
+                                                    Text(
                             '${log['user_email'] ?? (isAr ? 'نظام' : 'System')} • ${log['resource_type'] ?? '—'}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 10.5, color: muted),
+                            style: TextStyle(fontSize: 10.5, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text(
+                                        Text(
                       _formatTime(log['created_at']),
                       style: TextStyle(fontSize: 10.5, color: muted),
                     ),

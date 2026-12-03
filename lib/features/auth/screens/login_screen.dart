@@ -114,21 +114,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            Text(
+                        Text(
               isAr ? 'المصادقة البيومترية' : 'Biometric Sign In',
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF0B2848),
-              ),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF0B2848)),
             ),
             const SizedBox(height: 8),
-            Text(
+                        Text(
               isAr
-                  ? 'يرجى النظر للكاميرا أو مسح البصمة للمتابعة الفورية'
-                  : 'Scan your Face ID or fingerprint to sign in securely',
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: Color(0xFF6B7F96)),
+              ? 'يرجى النظر للكاميرا أو مسح البصمة للمتابعة الفورية'
+              : 'Scan your Face ID or fingerprint to sign in securely',
+              style: const TextStyle(fontSize: 13, color: Color(0xFF6B7F96)), textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
             Row(
@@ -179,10 +174,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(isAr ? 'تسجيل الدخول عبر $provider' : 'Sign in with $provider'),
-        content: Text(
+                content: Text(
           isAr
-              ? 'تسجيل الدخول الموحد عبر $provider متاح للمنشآت المعتمدة. يمكنك تسجيل الدخول ببياناتك أو المتابعة كزائر فوراً.'
-              : 'Single sign-on via $provider is enabled for verified hospital staff and patients. You can sign in using your credentials or continue as guest.',
+          ? 'تسجيل الدخول الموحد عبر $provider متاح للمنشآت المعتمدة. يمكنك تسجيل الدخول ببياناتك أو المتابعة كزائر فوراً.'
+          : 'Single sign-on via $provider is enabled for verified hospital staff and patients. You can sign in using your credentials or continue as guest.',
           style: const TextStyle(height: 1.5),
         ),
         actions: [
@@ -291,13 +286,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 color: isDark ? const Color(0xFFF87171) : const Color(0xFFE05353),
                               ),
                               const SizedBox(width: 6),
-                              Text(
+                                                            Text(
                                 isAr ? 'طوارئ 123' : 'Emergency',
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: isDark ? const Color(0xFFF87171) : const Color(0xFFE05353),
-                                ),
+                                style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: isDark ? const Color(0xFFF87171) : const Color(0xFFE05353)),
                               ),
                             ],
                           ),
@@ -422,26 +413,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.stretch,
                                   children: [
                                     // Title & Subtitle
-                                    Text(
+                                                                        Text(
                                       isAr ? 'مرحبًا بعودتك' : 'Welcome back',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        fontSize: 25,
-                                        fontWeight: FontWeight.w700,
-                                        color: titleColor,
-                                        letterSpacing: -0.4,
-                                      ),
+                                      style: TextStyle(fontSize: 25, fontWeight: FontWeight.w700, color: titleColor, letterSpacing: -0.4), textAlign: TextAlign.center,
                                     ),
                                     const SizedBox(height: 6),
-                                    Text(
+                                                                        Text(
                                       isAr
-                                          ? 'سجّل الدخول للمتابعة بأمان'
-                                          : 'Sign in securely to continue',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        color: subtitleColor,
-                                      ),
+                                      ? 'سجّل الدخول للمتابعة بأمان'
+                                      : 'Sign in securely to continue',
+                                      style: TextStyle(fontSize: 13, color: subtitleColor), textAlign: TextAlign.center,
                                     ),
 
                                     const SizedBox(height: 24),
@@ -467,13 +448,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                             ),
                                             const SizedBox(width: 8),
                                             Expanded(
-                                              child: Text(
+                                                                                            child: Text(
                                                 authState.errorMessage!,
-                                                style: const TextStyle(
-                                                  color: Color(0xFFEF4444),
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
+                                                style: const TextStyle(color: Color(0xFFEF4444), fontSize: 12, fontWeight: FontWeight.w600),
                                               ),
                                             ),
                                           ],
@@ -639,15 +616,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                             GestureDetector(
                                               onTap: () => setState(() =>
                                                   _rememberMe = !_rememberMe),
-                                              child: Text(
+                                                                                            child: Text(
                                                 isAr
-                                                    ? 'تذكرني'
-                                                    : 'Remember me',
-                                                style: TextStyle(
-                                                  fontSize: 12.5,
-                                                  fontWeight: FontWeight.w600,
-                                                  color: isDark ? Colors.white70 : const Color(0xFF2C3E50),
-                                                ),
+                                                ? 'تذكرني'
+                                                : 'Remember me',
+                                                style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: isDark ? Colors.white70 : const Color(0xFF2C3E50)),
                                               ),
                                             ),
                                           ],
@@ -661,15 +634,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                             tapTargetSize: MaterialTapTargetSize
                                                 .shrinkWrap,
                                           ),
-                                          child: Text(
+                                                                                    child: Text(
                                             isAr
-                                                ? 'نسيت كلمة المرور؟'
-                                                : 'Forgot password?',
-                                            style: const TextStyle(
-                                              fontSize: 12.5,
-                                              fontWeight: FontWeight.w700,
-                                              color: Color(0xFF0A84FF),
-                                            ),
+                                            ? 'نسيت كلمة المرور؟'
+                                            : 'Forgot password?',
+                                            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
                                           ),
                                         ),
                                       ],
@@ -708,16 +677,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                                 mainAxisAlignment:
                                                     MainAxisAlignment.center,
                                                 children: [
-                                                  Text(
+                                                                                                    Text(
                                                     isAr
-                                                        ? 'تسجيل الدخول'
-                                                        : 'Sign In',
-                                                    style: const TextStyle(
-                                                      fontSize: 14.5,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      letterSpacing: 0.2,
-                                                    ),
+                                                    ? 'تسجيل الدخول'
+                                                    : 'Sign In',
+                                                    style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.bold, letterSpacing: 0.2),
                                                   ),
                                                   const SizedBox(width: 8),
                                                   const Icon(
@@ -743,13 +707,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 12),
-                                          child: Text(
+                                                                                    child: Text(
                                             isAr ? 'أو' : 'OR',
-                                            style: TextStyle(
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.w700,
-                                              color: Color(0xFF94A3B8),
-                                            ),
+                                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF94A3B8)),
                                           ),
                                         ),
                                         Expanded(
@@ -814,28 +774,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        Text(
+                                                                                Text(
                                           isAr
-                                              ? 'جديد في PulseOps؟'
-                                              : 'New to PulseOps?',
-                                          style: const TextStyle(
-                                            fontSize: 12.5,
-                                            color: Color(0xFF64748B),
-                                          ),
+                                          ? 'جديد في PulseOps؟'
+                                          : 'New to PulseOps?',
+                                          style: const TextStyle(fontSize: 12.5, color: Color(0xFF64748B)),
                                         ),
                                         const SizedBox(width: 4),
                                         GestureDetector(
                                           onTap: () =>
                                               context.push('/register'),
-                                          child: Text(
+                                                                                    child: Text(
                                             isAr
-                                                ? 'إنشاء حساب.'
-                                                : 'Create account.',
-                                            style: const TextStyle(
-                                              fontSize: 12.5,
-                                              fontWeight: FontWeight.bold,
-                                              color: Color(0xFF0A84FF),
-                                            ),
+                                            ? 'إنشاء حساب.'
+                                            : 'Create account.',
+                                            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.bold, color: Color(0xFF0A84FF)),
                                           ),
                                         ),
                                       ],
@@ -852,15 +805,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               onPressed: authState.isLoading
                                   ? null
                                   : _handleGuestLogin,
-                              child: Text(
+                                                            child: Text(
                                 isAr
-                                    ? 'المتابعة كزائر'
-                                    : 'Continue as Guest',
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0A84FF),
-                                ),
+                                ? 'المتابعة كزائر'
+                                : 'Continue as Guest',
+                                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0A84FF)),
                               ),
                             ),
 
@@ -876,14 +825,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   color: Color(0xFF64748B),
                                 ),
                                 const SizedBox(width: 6),
-                                Text(
+                                                                Text(
                                   isAr
-                                      ? 'دخولك آمن ومُدار بواسطة مستشفاك.'
-                                      : 'Your access is securely managed by your hospital.',
-                                  style: const TextStyle(
-                                    fontSize: 11,
-                                    color: Color(0xFF64748B),
-                                  ),
+                                  ? 'دخولك آمن ومُدار بواسطة مستشفاك.'
+                                  : 'Your access is securely managed by your hospital.',
+                                  style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
                                 ),
                               ],
                             ),
@@ -922,14 +868,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           children: [
             icon,
             const SizedBox(width: 8),
-            Text(
+                        Text(
               label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white70 : const Color(0xFF334155),
-                height: 1.2,
-              ),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? Colors.white70 : const Color(0xFF334155), height: 1.2),
             ),
           ],
         ),

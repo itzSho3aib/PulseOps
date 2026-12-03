@@ -260,12 +260,11 @@ class _SystemAdminAiTelemetryScreenState
                         color: AppColors.electricCyan,
                       ),
                       const SizedBox(height: 10),
-                      Text(
+                                            Text(
                         isAr
-                            ? 'لا توجد سجلات AI مطابقة. ستُسجّل تلقائياً عند استخدام المساعد.'
-                            : 'No matching AI logs. They are recorded automatically when the assistant is used.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 12, color: muted),
+                        ? 'لا توجد سجلات AI مطابقة. ستُسجّل تلقائياً عند استخدام المساعد.'
+                        : 'No matching AI logs. They are recorded automatically when the assistant is used.',
+                        style: TextStyle(fontSize: 12, color: muted), textAlign: TextAlign.center,
                       ),
                     ],
                   ),
@@ -288,19 +287,15 @@ class _SystemAdminAiTelemetryScreenState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+                Text(
           isAr ? 'سجلات تدقيق الذكاء الاصطناعي' : 'AI audit logs',
-          style: TextStyle(
-            fontSize: context.isMobile ? 24 : 30,
-            fontWeight: FontWeight.w700,
-            color: text,
-          ),
+          style: TextStyle(fontSize: context.isMobile ? 24 : 30, fontWeight: FontWeight.w700, color: text),
         ),
         const SizedBox(height: 6),
-        Text(
+                Text(
           isAr
-              ? 'كل طلب حقيقي للمساعد الذكي مسجّل من /audit/ai مع الحالة وزمن الاستجابة.'
-              : 'Every real assistant request from /audit/ai with status and latency.',
+          ? 'كل طلب حقيقي للمساعد الذكي مسجّل من /audit/ai مع الحالة وزمن الاستجابة.'
+          : 'Every real assistant request from /audit/ai with status and latency.',
           style: TextStyle(fontSize: 13, color: muted),
         ),
         const SizedBox(height: 10),
@@ -369,22 +364,14 @@ class _SystemAdminAiTelemetryScreenState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       log['tool_requested']?.toString() ??
-                          (isAr ? 'طلب مساعد' : 'Assistant request'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: text,
-                      ),
+                      (isAr ? 'طلب مساعد' : 'Assistant request'),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
-                    Text(
+                                        Text(
                       '${log['user_email'] ?? (isAr ? 'مستخدم' : 'User')} • ${log['intent'] ?? '—'}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 10.5, color: muted),
+                      style: TextStyle(fontSize: 10.5, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
@@ -456,13 +443,9 @@ class _SystemAdminAiTelemetryScreenState
           const SizedBox(width: 7),
           Text(label, style: const TextStyle(fontSize: 11.5)),
           const SizedBox(width: 8),
-          Text(
+                    Text(
             value,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color),
           ),
         ],
       ),

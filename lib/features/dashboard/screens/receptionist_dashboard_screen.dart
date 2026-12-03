@@ -160,17 +160,17 @@ class _ReceptionistDashboardScreenState
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+                        Text(
               isAr
-                  ? 'المبلغ المستحق: $amountLabel'
-                  : 'Amount due: $amountLabel',
+              ? 'المبلغ المستحق: $amountLabel'
+              : 'Amount due: $amountLabel',
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
-            Text(
+                        Text(
               isAr
-                  ? 'اختر طريقة التحصيل. سيتم إشعار المريض فور تسجيل الدفع.'
-                  : 'Choose how the desk collected the fee. The patient is notified immediately.',
+              ? 'اختر طريقة التحصيل. سيتم إشعار المريض فور تسجيل الدفع.'
+              : 'Choose how the desk collected the fee. The patient is notified immediately.',
               style: const TextStyle(fontSize: 11.5, height: 1.5),
             ),
           ],
@@ -362,7 +362,7 @@ class _ReceptionistDashboardScreenState
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          title: Text(
+                    title: Text(
             isAr ? 'تحديث موقع المريض' : 'Update patient location',
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
@@ -376,12 +376,9 @@ class _ReceptionistDashboardScreenState
                   if (patientName.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
-                      child: Text(
+                                            child: Text(
                         patientName,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                        ),
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
                       ),
                     ),
                   DropdownButtonFormField<String>(
@@ -675,12 +672,9 @@ class _ReceptionistDashboardScreenState
                   ),
                   if (dialogError != null) ...[
                     const SizedBox(height: 10),
-                    Text(
+                                        Text(
                       dialogError!,
-                      style: const TextStyle(
-                        color: AppColors.rose,
-                        fontSize: 11.5,
-                      ),
+                      style: const TextStyle(color: AppColors.rose, fontSize: 11.5),
                     ),
                   ],
                 ],
@@ -838,19 +832,15 @@ class _ReceptionistDashboardScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                                    Text(
                     isAr ? 'استقبال المرضى' : 'Patient reception',
-                    style: TextStyle(
-                      fontSize: context.isMobile ? 24 : 30,
-                      fontWeight: FontWeight.w700,
-                      color: text,
-                    ),
+                    style: TextStyle(fontSize: context.isMobile ? 24 : 30, fontWeight: FontWeight.w700, color: text),
                   ),
                   const SizedBox(height: 5),
-                  Text(
+                                    Text(
                     isAr
-                        ? 'المواعيد والطوابير من الخادم مباشرة. سجّل الوصول أو أضف حالة جديدة.'
-                        : 'Appointments and queues straight from the server. Check in or add a walk-in.',
+                    ? 'المواعيد والطوابير من الخادم مباشرة. سجّل الوصول أو أضف حالة جديدة.'
+                    : 'Appointments and queues straight from the server. Check in or add a walk-in.',
                     style: TextStyle(fontSize: 13, color: muted),
                   ),
                 ],
@@ -886,10 +876,10 @@ class _ReceptionistDashboardScreenState
               label: Text(DateFormat('dd/MM/yyyy').format(_selectedDate)),
             ),
             if (!isToday)
-              Text(
+                            Text(
                 isAr
-                    ? 'تسجيل الوصول متاح لمواعيد اليوم فقط.'
-                    : 'Check-in is available for today only.',
+                ? 'تسجيل الوصول متاح لمواعيد اليوم فقط.'
+                : 'Check-in is available for today only.',
                 style: const TextStyle(fontSize: 11, color: AppColors.amber),
               ),
             FilledButton.icon(
@@ -940,15 +930,11 @@ class _ReceptionistDashboardScreenState
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr
-                      ? 'مواعيد ${DateFormat('dd/MM/yyyy').format(_selectedDate)} (${_appointments.length})'
-                      : 'Appointments ${DateFormat('dd/MM/yyyy').format(_selectedDate)} (${_appointments.length})',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: text,
-                  ),
+                  ? 'مواعيد ${DateFormat('dd/MM/yyyy').format(_selectedDate)} (${_appointments.length})'
+                  : 'Appointments ${DateFormat('dd/MM/yyyy').format(_selectedDate)} (${_appointments.length})',
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: text),
                 ),
               ),
               IconButton(
@@ -968,7 +954,7 @@ class _ReceptionistDashboardScreenState
           if (_appointmentsError != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
-              child: Text(
+                            child: Text(
                 _appointmentsError!,
                 style: const TextStyle(color: AppColors.rose, fontSize: 12),
               ),
@@ -981,10 +967,10 @@ class _ReceptionistDashboardScreenState
           else if (_appointments.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 24),
-              child: Text(
+                            child: Text(
                 isAr
-                    ? 'لا توجد مواعيد مسجلة في هذا اليوم.'
-                    : 'No appointments booked for this day.',
+                ? 'لا توجد مواعيد مسجلة في هذا اليوم.'
+                : 'No appointments booked for this day.',
                 style: TextStyle(fontSize: 12, color: muted),
               ),
             )
@@ -1081,13 +1067,9 @@ class _ReceptionistDashboardScreenState
               color: AppColors.pulseBlue.withAlpha(22),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Text(
+                        child: Text(
               startTime.length >= 5 ? startTime.substring(0, 5) : startTime,
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: AppColors.pulseBlue,
-              ),
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.pulseBlue),
             ),
           ),
           const SizedBox(width: 10),
@@ -1098,17 +1080,11 @@ class _ReceptionistDashboardScreenState
                 Row(
                   children: [
                     Expanded(
-                      child: Text(
+                                            child: Text(
                         patientName.isEmpty
-                            ? (isAr ? 'مريض' : 'Patient')
-                            : patientName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                          color: text,
-                        ),
+                        ? (isAr ? 'مريض' : 'Patient')
+                        : patientName,
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     PulseBadge(
@@ -1128,11 +1104,9 @@ class _ReceptionistDashboardScreenState
                   ],
                 ),
                 const SizedBox(height: 3),
-                Text(
+                                Text(
                   '${departmentName.isEmpty ? '—' : departmentName} • ${doctorName.isEmpty ? (isAr ? 'طبيب غير محدد' : 'Unassigned') : doctorName}${patientPhone.isEmpty ? '' : ' • $patientPhone'}${paymentAmount != null && paymentAmount > 0 ? ' • ${paymentAmount.toStringAsFixed(0)} ${isAr ? 'جنيه' : 'EGP'}' : ''}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 10.5, color: muted),
+                  style: TextStyle(fontSize: 10.5, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
@@ -1158,7 +1132,7 @@ class _ReceptionistDashboardScreenState
                       side: BorderSide(color: AppColors.amber.withAlpha(70)),
                     ),
                     icon: const Icon(LucideIcons.userCheck, size: 13),
-                    label: Text(
+                                        label: Text(
                       isAr ? 'وصول' : 'In',
                       style: const TextStyle(fontSize: 10),
                     ),
@@ -1278,15 +1252,11 @@ class _ReceptionistDashboardScreenState
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr
-                      ? 'الطابور المباشر (${active.length})'
-                      : 'Live queue (${active.length})',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: text,
-                  ),
+                  ? 'الطابور المباشر (${active.length})'
+                  : 'Live queue (${active.length})',
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: text),
                 ),
               ),
               IconButton(
@@ -1306,10 +1276,10 @@ class _ReceptionistDashboardScreenState
           ),
           const SizedBox(height: 10),
           if (active.isEmpty)
-            Text(
+                        Text(
               isAr
-                  ? 'لا يوجد مرضى في الطابور الآن.'
-                  : 'No patients in the queue right now.',
+              ? 'لا يوجد مرضى في الطابور الآن.'
+              : 'No patients in the queue right now.',
               style: TextStyle(fontSize: 12, color: muted),
             )
           else
@@ -1330,13 +1300,9 @@ class _ReceptionistDashboardScreenState
                             ).withAlpha(22),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Text(
+                                                    child: Text(
                             entry.ticketNumber,
-                            style: TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w700,
-                              color: _queueStatusColor(entry.status),
-                            ),
+                            style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: _queueStatusColor(entry.status)),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -1344,21 +1310,13 @@ class _ReceptionistDashboardScreenState
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                                                            Text(
                                 entry.patientName,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: text,
-                                ),
+                                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
-                              Text(
+                                                            Text(
                                 '${entry.departmentName} • ${entry.waitedMinutes} ${isAr ? 'د' : 'min'}',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontSize: 9.5, color: muted),
+                                style: TextStyle(fontSize: 9.5, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
                             ],
                           ),
@@ -1403,13 +1361,9 @@ class _ReceptionistDashboardScreenState
           const SizedBox(width: 7),
           Text(label, style: const TextStyle(fontSize: 11.5)),
           const SizedBox(width: 8),
-          Text(
+                    Text(
             value,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color),
           ),
         ],
       ),

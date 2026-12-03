@@ -52,12 +52,9 @@ Future<void> maybeShowUpdatePrompt(BuildContext context, WidgetRef ref) async {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr ? 'تحديث جديد متاح' : 'A new update is available',
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                 ),
               ),
             ],
@@ -66,21 +63,17 @@ Future<void> maybeShowUpdatePrompt(BuildContext context, WidgetRef ref) async {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+                            Text(
                 isAr
-                    ? 'الإصدار ${info.version} (بناء ${info.buildNumber}) متاح الآن. حدّث التطبيق لتحصل على آخر الإصلاحات والتحسينات.'
-                    : 'Version ${info.version} (build ${info.buildNumber}) is available. Update to get the latest fixes and improvements.',
+                ? 'الإصدار ${info.version} (بناء ${info.buildNumber}) متاح الآن. حدّث التطبيق لتحصل على آخر الإصلاحات والتحسينات.'
+                : 'Version ${info.version} (build ${info.buildNumber}) is available. Update to get the latest fixes and improvements.',
                 style: const TextStyle(fontSize: 13.5, height: 1.6),
               ),
               if (info.releaseName.trim().isNotEmpty) ...[
                 const SizedBox(height: 10),
-                Text(
+                                Text(
                   info.releaseName,
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.45,
-                    color: isDark ? Colors.white60 : const Color(0xFF64748B),
-                  ),
+                  style: TextStyle(fontSize: 12, height: 1.45, color: isDark ? Colors.white60 : const Color(0xFF64748B)),
                 ),
               ],
               const SizedBox(height: 12),
@@ -102,15 +95,11 @@ Future<void> maybeShowUpdatePrompt(BuildContext context, WidgetRef ref) async {
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(
+                                            child: Text(
                         isAr
-                            ? 'لن تتأثر بياناتك أو مواعيدك بهذا التحديث.'
-                            : 'Your data and appointments are not affected by this update.',
-                        style: const TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
-                          height: 1.4,
-                        ),
+                        ? 'لن تتأثر بياناتك أو مواعيدك بهذا التحديث.'
+                        : 'Your data and appointments are not affected by this update.',
+                        style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, height: 1.4),
                       ),
                     ),
                   ],

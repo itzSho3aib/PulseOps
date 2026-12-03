@@ -103,16 +103,9 @@ class PulseBadge extends StatelessWidget {
             const SizedBox(width: 5),
           ],
           Flexible(
-            child: Text(
+                        child: Text(
               label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: text,
-                fontSize: fontSize,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.1,
-              ),
+              style: TextStyle(color: text, fontSize: fontSize, fontWeight: FontWeight.w700, letterSpacing: 0.1), maxLines: 1, overflow: TextOverflow.ellipsis,
             ),
           ),
         ],

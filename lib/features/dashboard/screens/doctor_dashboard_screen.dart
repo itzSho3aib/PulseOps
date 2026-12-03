@@ -263,14 +263,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
                 ),
                 const SizedBox(width: 5),
                 Flexible(
-                  child: Text(
+                                    child: Text(
                     isAr ? 'بوابة الطبيب' : 'Doctor Portal',
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF0A84FF),
-                    ),
+                    style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)), overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
@@ -294,13 +289,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
               ),
             ),
             child: Center(
-              child: Text(
+                            child: Text(
                 _getInitials(doctorName),
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF0A84FF),
-                ),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0A84FF)),
               ),
             ),
           ),
@@ -352,13 +343,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
               color: Color(0xFF0A84FF),
             ),
             const SizedBox(width: 6),
-            Text(
+                        Text(
               isAr ? 'احجز لنفسي' : 'Book for myself',
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF0A84FF),
-              ),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
             ),
           ],
         ),
@@ -407,21 +394,17 @@ class DoctorDashboardScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Text(
+                        Text(
               isAr ? 'العيادة جاهزة لاستقبال المرضى' : 'Clinic Ready for Patients',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: isDark ? Colors.white : const Color(0xFF0B2848),
-              ),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: isDark ? Colors.white : const Color(0xFF0B2848)),
             ),
             const SizedBox(height: 4),
-            Text(
+                        Text(
               hasWaiting
-                  ? (isAr
-                      ? 'يوجد \${queueState.waitingQueue.length} مريض في قاعة الانتظار'
-                      : '\${queueState.waitingQueue.length} patients waiting in queue')
-                  : (isAr ? 'لا يوجد مريض قيد الكشف حالياً' : 'No patients currently in consultation'),
+              ? (isAr
+              ? 'يوجد \${queueState.waitingQueue.length} مريض في قاعة الانتظار'
+              : '\${queueState.waitingQueue.length} patients waiting in queue')
+              : (isAr ? 'لا يوجد مريض قيد الكشف حالياً' : 'No patients currently in consultation'),
               style: const TextStyle(fontSize: 12.5, color: Color(0xFF6B7F96)),
             ),
             const SizedBox(height: 16),
@@ -438,7 +421,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                   icon: const Icon(LucideIcons.phoneCall, size: 17),
-                  label: Text(
+                                    label: Text(
                     isAr ? 'نداء المريض: \${nextPatient.patientName}' : 'Call: \${nextPatient.patientName}',
                     style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                   ),
@@ -501,15 +484,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
+                                    child: Text(
                     isAr ? 'قيد الكشف الآن' : 'Now serving',
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w800,
-                      color: Color(0xFF0A84FF),
-                      letterSpacing: 0.3,
-                    ),
+                    style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: Color(0xFF0A84FF), letterSpacing: 0.3), overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -519,13 +496,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
                     color: const Color(0xFF10B981).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Text(
+                                    child: Text(
                     isAr ? 'العيادة مباشرة' : 'Clinic live',
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF10B981),
-                    ),
+                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF10B981)),
                   ),
                 ),
               ],
@@ -553,13 +526,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Center(
-                        child: Text(
+                                                child: Text(
                           _getInitials(patientName),
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
+                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white),
                         ),
                       ),
                     ),
@@ -568,28 +537,16 @@ class DoctorDashboardScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                                                    Text(
                             patientName,
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: isDark
-                                  ? Colors.white
-                                  : const Color(0xFF0B2848),
-                            ),
+                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)),
                           ),
                           const SizedBox(height: 3),
-                          Text(
+                                                    Text(
                             isAr
-                                ? 'أمراض القلب • $apptTime • غرفة الكشف A'
-                                : 'Cardiology • $apptTime • Consultation room A',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: isDark
-                                  ? Colors.white70
-                                  : const Color(0xFF6B7F96),
-                            ),
+                            ? 'أمراض القلب • $apptTime • غرفة الكشف A'
+                            : 'Cardiology • $apptTime • Consultation room A',
+                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: isDark ? Colors.white70 : const Color(0xFF6B7F96)),
                           ),
                         ],
                       ),
@@ -648,13 +605,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
                         const Icon(LucideIcons.playCircle, size: 18),
                         const SizedBox(width: 8),
                         Flexible(
-                          child: Text(
+                                                    child: Text(
                             isAr ? 'بدء الكشف الطبي' : 'Start consultation',
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w800,
-                            ),
+                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800), overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],
@@ -673,16 +626,11 @@ class DoctorDashboardScreen extends ConsumerWidget {
                     ),
                     const SizedBox(width: 6),
                     Expanded(
-                      child: Text(
+                                            child: Text(
                         isAr
-                            ? 'المريض التالي خلال 18 دقيقة'
-                            : 'Next patient in 18 min',
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: Color(0xFF6B7F96),
-                        ),
+                        ? 'المريض التالي خلال 18 دقيقة'
+                        : 'Next patient in 18 min',
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFF6B7F96)), overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
@@ -711,13 +659,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+                Text(
           isAr ? 'نظرة سريعة على اليوم' : 'Today at a glance',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: isDark ? Colors.white : const Color(0xFF0B2848),
-          ),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)),
         ),
         const SizedBox(height: 12),
         GridView.count(
@@ -808,13 +752,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
+                            Text(
                 value,
-                style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white : const Color(0xFF0B2848),
-                ),
+                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)),
               ),
               Container(
                 padding: const EdgeInsets.all(7),
@@ -829,26 +769,14 @@ class DoctorDashboardScreen extends ConsumerWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+                            Text(
                 title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white70 : const Color(0xFF0B2848),
-                ),
+                style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white70 : const Color(0xFF0B2848)), maxLines: 1, overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 2),
-              Text(
+                            Text(
                 isAr ? trendAr : trend,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 10.5,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF10B981),
-                ),
+                style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: Color(0xFF10B981)), maxLines: 1, overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
@@ -881,14 +809,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr ? 'التالي في القائمة' : 'Up next',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white : const Color(0xFF0B2848),
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)), overflow: TextOverflow.ellipsis,
                 ),
               ),
               const SizedBox(width: 8),
@@ -901,13 +824,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
                 ),
                 child: Row(
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'عرض الكل' : 'View all',
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF0A84FF),
-                      ),
+                      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
                     ),
                     const SizedBox(width: 4),
                     const Icon(
@@ -930,7 +849,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   children: [
                     const Icon(LucideIcons.checkCircle2, size: 28, color: Color(0xFF10B981)),
                     const SizedBox(height: 8),
-                    Text(
+                                        Text(
                       isAr ? 'قائمة الانتظار فارغة حالياً' : 'No patients waiting in queue',
                       style: const TextStyle(fontSize: 12.5, color: Color(0xFF6B7F96)),
                     ),
@@ -992,12 +911,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
             borderRadius: BorderRadius.circular(12),
           ),
           child: Center(
-            child: Text(
+                        child: Text(
               _getInitials(name),
-              style: const TextStyle(
-                fontWeight: FontWeight.w800,
-                color: Color(0xFF0A84FF),
-              ),
+              style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF0A84FF)),
             ),
           ),
         ),
@@ -1006,22 +922,14 @@ class DoctorDashboardScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+                            Text(
                 name,
-                style: TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w800,
-                  color: isDark ? Colors.white : const Color(0xFF0B2848),
-                ),
+                style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: isDark ? Colors.white : const Color(0xFF0B2848)),
               ),
               const SizedBox(height: 2),
-              Text(
+                            Text(
                 '$type • $time',
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w500,
-                  color: isDark ? Colors.white70 : const Color(0xFF6B7F96),
-                ),
+                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500, color: isDark ? Colors.white70 : const Color(0xFF6B7F96)),
               ),
             ],
           ),
@@ -1033,13 +941,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
             color: statusColor.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Text(
+                    child: Text(
             status,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: statusColor,
-            ),
+            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: statusColor),
           ),
         ),
         const SizedBox(width: 8),
@@ -1053,12 +957,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
               borderRadius: BorderRadius.circular(10),
             ),
           ),
-          child: Text(
+                    child: Text(
             actionLabel,
-            style: const TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
-            ),
+            style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
           ),
         ),
       ],
@@ -1088,14 +989,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr ? 'تحديثات الرحلة العلاجية' : 'Journey updates',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white : const Color(0xFF0B2848),
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)), overflow: TextOverflow.ellipsis,
                 ),
               ),
               const SizedBox(width: 8),
@@ -1108,13 +1004,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
                 ),
                 child: Row(
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'عرض الكل' : 'View all',
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF0A84FF),
-                      ),
+                      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
                     ),
                     const SizedBox(width: 4),
                     const Icon(
@@ -1133,7 +1025,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 16),
               child: Center(
-                child: Text(
+                                child: Text(
                   isAr ? 'لا توجد تحديثات سريرية جديدة اليوم' : 'No clinical journey updates today',
                   style: const TextStyle(fontSize: 12.5, color: Color(0xFF6B7F96)),
                 ),
@@ -1182,33 +1074,21 @@ class DoctorDashboardScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+                            Text(
                 title,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white : const Color(0xFF0B2848),
-                ),
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)),
               ),
               const SizedBox(height: 1),
-              Text(
+                            Text(
                 subtitle,
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w500,
-                  color: isDark ? Colors.white70 : const Color(0xFF6B7F96),
-                ),
+                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500, color: isDark ? Colors.white70 : const Color(0xFF6B7F96)),
               ),
             ],
           ),
         ),
-        Text(
+                Text(
           time,
-          style: const TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF6B7F96),
-          ),
+          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF6B7F96)),
         ),
       ],
     );
@@ -1269,24 +1149,17 @@ class DoctorDashboardScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       isAr
-                          ? 'حجزك الشخصي ككادر طبي • تتبع دورك'
-                          : 'My Staff Appointment • Live Queue',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: textPrimary,
-                      ),
+                      ? 'حجزك الشخصي ككادر طبي • تتبع دورك'
+                      : 'My Staff Appointment • Live Queue',
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: textPrimary),
                     ),
-                    Text(
+                                        Text(
                       isAr
-                          ? 'كشف طبي شخصي بخصم الكادر 50%'
-                          : 'Personal visit with 50% staff discount',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: textMuted,
-                      ),
+                      ? 'كشف طبي شخصي بخصم الكادر 50%'
+                      : 'Personal visit with 50% staff discount',
+                      style: TextStyle(fontSize: 11, color: textMuted),
                     ),
                   ],
                 ),
@@ -1298,13 +1171,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: AppColors.teal),
                 ),
-                child: Text(
+                                child: Text(
                   isAr ? 'خصم كادر 50%' : '50% Staff',
-                  style: const TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.teal,
-                  ),
+                  style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: AppColors.teal),
                 ),
               ),
             ],
@@ -1322,34 +1191,23 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         appt.getLocalizedDoctorName(isAr),
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                          color: textPrimary,
-                        ),
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: textPrimary),
                       ),
                       const SizedBox(height: 2),
-                      Text(
+                                            Text(
                         '${appt.getLocalizedDepartment(isAr)} • ${appt.getLocalizedHospitalName(isAr)}',
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: textMuted,
-                        ),
+                        style: TextStyle(fontSize: 11.5, color: textMuted),
                       ),
                       const SizedBox(height: 4),
                       Row(
                         children: [
                           const Icon(LucideIcons.clock, size: 12, color: Color(0xFF0A84FF)),
                           const SizedBox(width: 4),
-                          Text(
+                                                    Text(
                             DateFormat('EEEE d MMM • h:mm a', isAr ? 'ar' : 'en').format(appt.dateTime),
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFF0A84FF),
-                            ),
+                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
                           ),
                         ],
                       ),
@@ -1372,7 +1230,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 icon: const Icon(LucideIcons.qrCode, size: 16),
-                label: Text(
+                                label: Text(
                   isAr ? 'تذكرة الدخول والباركود' : 'Check-in Pass & QR',
                   style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
                 ),
@@ -1385,7 +1243,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 icon: const Icon(LucideIcons.navigation, size: 16),
-                label: Text(
+                                label: Text(
                   isAr ? 'تتبع مسار دورك' : 'Track Queue',
                   style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
@@ -1407,7 +1265,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 icon: const Icon(LucideIcons.calendarClock, size: 16),
-                label: Text(
+                                label: Text(
                   isAr ? 'تعديل الموعد' : 'Reschedule',
                   style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
@@ -1446,7 +1304,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 ),
                 icon: const Icon(LucideIcons.trash2, size: 15, color: AppColors.rose),
-                label: Text(
+                                label: Text(
                   isAr ? 'إلغاء الحجز' : 'Cancel',
                   style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
@@ -1501,29 +1359,19 @@ class DoctorDashboardScreen extends ConsumerWidget {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr ? 'اسأل مساعد PulseOps الذكي' : 'Ask PulseOps AI',
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                  ),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white), overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 8),
-          Text(
+                    Text(
             isAr
-                ? 'احصل على معلومات فورية وسريعة عن جدولك، مرضاك، والمهام التشغيلية اليومية.'
-                : '+ Get quick information about your schedule, patients, and daily tasks.',
-            style: const TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w400,
-              color: Color(0xFFB0C4DE),
-              height: 1.4,
-            ),
+            ? 'احصل على معلومات فورية وسريعة عن جدولك، مرضاك، والمهام التشغيلية اليومية.'
+            : '+ Get quick information about your schedule, patients, and daily tasks.',
+            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w400, color: Color(0xFFB0C4DE), height: 1.4),
           ),
           const SizedBox(height: 14),
           InkWell(
@@ -1547,15 +1395,11 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
+                                        child: Text(
                       isAr
-                          ? 'اسأل سؤالاً عن مرضاك، جدولك، أو مجريات اليوم...'
-                          : 'Ask a question about your patients, schedule, or day...',
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: Color(0xFFCBD5E1),
-                      ),
+                      ? 'اسأل سؤالاً عن مرضاك، جدولك، أو مجريات اليوم...'
+                      : 'Ask a question about your patients, schedule, or day...',
+                      style: const TextStyle(fontSize: 12, color: Color(0xFFCBD5E1)), overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const Icon(
@@ -1588,13 +1432,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
         children: [
           Icon(icon, size: 12.5, color: color),
           const SizedBox(width: 5),
-          Text(
+                    Text(
             label,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
+            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color),
           ),
         ],
       ),

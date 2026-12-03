@@ -192,25 +192,16 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               // Screen Title & Subtitle
-              Text(
+                            Text(
                 isAr ? 'تذكرة الحضور السريع' : 'Check-in pass',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white : const Color(0xFF0B2848),
-                  letterSpacing: -0.5,
-                ),
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848), letterSpacing: -0.5),
               ),
               const SizedBox(height: 6),
-              Text(
+                            Text(
                 isAr
-                    ? 'أظهر هذه التذكرة عند مدخل المستشفى أو لموظف الاستقبال.'
-                    : 'Show this pass at the hospital entrance or reception.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: isDark ? Colors.white70 : const Color(0xFF5A7B9A),
-                ),
+                ? 'أظهر هذه التذكرة عند مدخل المستشفى أو لموظف الاستقبال.'
+                : 'Show this pass at the hospital entrance or reception.',
+                style: TextStyle(fontSize: 13, color: isDark ? Colors.white70 : const Color(0xFF5A7B9A)), textAlign: TextAlign.center,
               ),
               const SizedBox(height: 20),
 
@@ -276,13 +267,9 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                                           color: Color(0xFF0A84FF),
                                         ),
                                         const SizedBox(height: 8),
-                                        Text(
+                                                                                Text(
                                           apptCode,
-                                          style: TextStyle(
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.w800,
-                                            color: isDark ? Colors.white : const Color(0xFF0B2848),
-                                          ),
+                                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: isDark ? Colors.white : const Color(0xFF0B2848)),
                                         ),
                                       ],
                                     ),
@@ -306,13 +293,9 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                           color: isDark ? const Color(0xFF9CCBFF) : const Color(0xFF0284C7),
                         ),
                         const SizedBox(width: 6),
-                        Text(
+                                                Text(
                           isAr ? 'صالحة حتى $validUntilTime' : 'Valid until $validUntilTime',
-                          style: TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white : const Color(0xFF0B2848),
-                          ),
+                          style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)),
                         ),
                         const SizedBox(width: 12),
                         Container(
@@ -322,15 +305,11 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                             borderRadius: BorderRadius.circular(99),
                             border: Border.all(color: const Color(0xFF9CCBFF)),
                           ),
-                          child: Text(
+                                                    child: Text(
                             isAr
-                                ? 'تنتهي خلال $safeMinutesLeft دقيقة'
-                                : 'Expires in $safeMinutesLeft min',
-                            style: const TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF0066D6),
-                            ),
+                            ? 'تنتهي خلال $safeMinutesLeft دقيقة'
+                            : 'Expires in $safeMinutesLeft min',
+                            style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Color(0xFF0066D6)),
                           ),
                         ),
                       ],
@@ -376,22 +355,14 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                                                Text(
                                   appt.getLocalizedDoctorName(isAr),
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700,
-                                    color: isDark ? Colors.white : const Color(0xFF0B2848),
-                                  ),
+                                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)),
                                 ),
                                 const SizedBox(height: 2),
-                                Text(
+                                                                Text(
                                   appt.getLocalizedDepartment(isAr),
-                                  style: const TextStyle(
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: Color(0xFF5A7B9A),
-                                  ),
+                                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: Color(0xFF5A7B9A)),
                                 ),
                               ],
                             ),
@@ -409,12 +380,9 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                             onPressed: () {
                               context.push('/book?dept=${appt.department}');
                             },
-                            child: Text(
+                                                        child: Text(
                               isAr ? 'تعديل الموعد' : 'Edit appointment',
-                              style: const TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w800,
-                              ),
+                              style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
                             ),
                           ),
                         ],
@@ -473,12 +441,9 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                     }
                   },
                   icon: const Icon(LucideIcons.calendarClock, size: 16),
-                  label: Text(
+                                    label: Text(
                     isAr ? 'تعديل موعد الزيارة' : 'Reschedule visit',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -501,12 +466,9 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                           ),
                         ),
                         onPressed: () => _handleCancel(appt),
-                        child: Text(
+                                                child: Text(
                           isAr ? 'إلغاء واسترداد' : 'Cancel & Refund',
-                          style: const TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w800,
-                          ),
+                          style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
                         ),
                       ),
                     ),
@@ -531,12 +493,9 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                         }
                       },
                       icon: const Icon(LucideIcons.navigation, size: 16),
-                      label: Text(
+                                            label: Text(
                         isAr ? 'الاتجاهات للعيادة' : 'Get directions',
-                        style: const TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w800,
-                        ),
+                        style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
                       ),
                     ),
                   ),
@@ -573,13 +532,9 @@ class _MetaItem extends StatelessWidget {
           color: const Color(0xFF0A84FF),
         ),
         const SizedBox(width: 5),
-        Text(
+                Text(
           label,
-          style: TextStyle(
-            fontSize: 11.5,
-            fontWeight: FontWeight.w700,
-            color: isDark ? Colors.white70 : const Color(0xFF0B2848),
-          ),
+          style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white70 : const Color(0xFF0B2848)),
         ),
       ],
     );

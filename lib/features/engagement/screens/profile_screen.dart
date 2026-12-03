@@ -229,18 +229,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       color: isDark ? AppColors.cyanLight : AppColors.navy,
                     ),
                   ),
-                  title: Text(
+                                    title: Text(
                     isAr ? 'المظهر (الوضع الليلي)' : 'Appearance (Dark mode)',
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w700,
-                      color: text,
-                    ),
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: text),
                   ),
-                  subtitle: Text(
+                                    subtitle: Text(
                     isDark
-                        ? (isAr ? 'مفعّل حالياً' : 'Dark theme active')
-                        : (isAr ? 'الوضع النهاري' : 'Light theme active'),
+                    ? (isAr ? 'مفعّل حالياً' : 'Dark theme active')
+                    : (isAr ? 'الوضع النهاري' : 'Light theme active'),
                     style: TextStyle(fontSize: 11, color: muted),
                   ),
                   activeColor: AppColors.cyan,
@@ -263,15 +259,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       color: AppColors.cyan,
                     ),
                   ),
-                  title: Text(
+                                    title: Text(
                     isAr ? 'لغة التطبيق' : 'Language',
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w700,
-                      color: text,
-                    ),
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: text),
                   ),
-                  subtitle: Text(
+                                    subtitle: Text(
                     isAr ? 'العربية (RTL)' : 'English (LTR)',
                     style: TextStyle(fontSize: 11, color: muted),
                   ),
@@ -287,13 +279,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         color: AppColors.cyan.withValues(alpha: 0.3),
                       ),
                     ),
-                    child: Text(
+                                        child: Text(
                       isAr ? 'English' : 'عربي',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.cyan,
-                      ),
+                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.cyan),
                     ),
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14),
@@ -319,18 +307,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       color: AppColors.amber,
                     ),
                   ),
-                  title: Text(
+                                    title: Text(
                     isAr ? 'الإشعارات والتنبيهات' : 'Notifications & Alerts',
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w700,
-                      color: text,
-                    ),
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: text),
                   ),
-                  subtitle: Text(
+                                    subtitle: Text(
                     isAr
-                        ? 'تنبيهات الدور والمواعيد المباشرة'
-                        : 'Live queue and appointment reminders',
+                    ? 'تنبيهات الدور والمواعيد المباشرة'
+                    : 'Live queue and appointment reminders',
                     style: TextStyle(fontSize: 11, color: muted),
                   ),
                   activeColor: AppColors.cyan,
@@ -418,18 +402,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   const Icon(LucideIcons.shield, size: 12, color: AppColors.cyan),
                   const SizedBox(width: 6),
                   Flexible(
-                    child: Text(
+                                        child: Text(
                       isAr
-                          ? 'PulseOps • بياناتك مشفرة بتشفير 256-bit ومعزولة بأمان'
-                          : 'PulseOps • 256-bit encrypted & isolated to your hospital',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 10.5,
-                        color: muted.withValues(alpha: 0.8),
-                        fontWeight: FontWeight.w500,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      ? 'PulseOps • بياناتك مشفرة بتشفير 256-bit ومعزولة بأمان'
+                      : 'PulseOps • 256-bit encrypted & isolated to your hospital',
+                      style: TextStyle(fontSize: 10.5, color: muted.withValues(alpha: 0.8), fontWeight: FontWeight.w500), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ],
@@ -499,13 +476,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ],
                 ),
                 alignment: Alignment.center,
-                child: Text(
+                                child: Text(
                   initials.toUpperCase(),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700),
                 ),
               ),
               const SizedBox(width: 14),
@@ -517,15 +490,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     Row(
                       children: [
                         Flexible(
-                          child: Text(
+                                                    child: Text(
                             name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: text,
-                            ),
+                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         const SizedBox(width: 6),
@@ -544,15 +511,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         Icon(LucideIcons.phone, size: 12, color: muted),
                         const SizedBox(width: 6),
                         Flexible(
-                          child: Text(
+                                                    child: Text(
                             phone,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              color: muted,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style: TextStyle(fontSize: 11.5, color: muted, fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],
@@ -564,15 +525,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         Icon(LucideIcons.mail, size: 12, color: muted),
                         const SizedBox(width: 6),
                         Flexible(
-                          child: Text(
+                                                    child: Text(
                             email,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              color: muted,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style: TextStyle(fontSize: 11.5, color: muted, fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],
@@ -597,15 +552,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             children: [
                               const Icon(LucideIcons.droplet, size: 11, color: Color(0xFFEF4444)),
                               const SizedBox(width: 4),
-                              Text(
+                                                            Text(
                                 isAr
-                                    ? 'فصيلة: \u2066$bloodType\u2069'
-                                    : 'Blood: $bloodType',
-                                style: const TextStyle(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFFEF4444),
-                                ),
+                                ? 'فصيلة: \u2066$bloodType\u2069'
+                                : 'Blood: $bloodType',
+                                style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: Color(0xFFEF4444)),
                               ),
                             ],
                           ),
@@ -624,13 +575,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             children: [
                               const Icon(LucideIcons.user, size: 11, color: AppColors.cyan),
                               const SizedBox(width: 4),
-                              Text(
+                                                            Text(
                                 isAr ? gender : (gender == 'أنثى' ? 'Female' : 'Male'),
-                                style: const TextStyle(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.cyan,
-                                ),
+                                style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: AppColors.cyan),
                               ),
                             ],
                           ),
@@ -650,15 +597,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               children: [
                                 const Icon(LucideIcons.phoneCall, size: 11, color: Color(0xFFF59E0B)),
                                 const SizedBox(width: 4),
-                                Text(
+                                                                Text(
                                   isAr
-                                      ? 'طوارئ: \u2066$emergencyContact\u2069'
-                                      : 'SOS: $emergencyContact',
-                                  style: const TextStyle(
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFFD97706),
-                                  ),
+                                  ? 'طوارئ: \u2066$emergencyContact\u2069'
+                                  : 'SOS: $emergencyContact',
+                                  style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: Color(0xFFD97706)),
                                 ),
                               ],
                             ),
@@ -688,14 +631,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 isDark: isDark,
               ),
               icon: const Icon(LucideIcons.pencil, size: 15, color: AppColors.cyan),
-              label: Text(
+                            label: Text(
                 isAr ? 'تعديل الملف الشخصي' : 'Edit profile',
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  height: 1.2,
-                  color: AppColors.cyan,
-                ),
+                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, height: 1.2, color: AppColors.cyan),
               ),
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -772,22 +710,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                                    Text(
                     isAr ? 'محفظة PulseOps الرقمية' : 'PulseOps Wallet',
-                    style: TextStyle(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w700,
-                      color: text,
-                    ),
+                    style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: text),
                   ),
                   const SizedBox(height: 2),
-                  Text(
+                                    Text(
                     isAr
-                        ? 'عرض رصيدك المتاح وسجل المعاملات.'
-                        : 'Balance',
-                    style: TextStyle(fontSize: 11, color: muted),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    ? 'عرض رصيدك المتاح وسجل المعاملات.'
+                    : 'Balance',
+                    style: TextStyle(fontSize: 11, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
@@ -799,13 +731,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 color: AppColors.cyan.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Text(
+                            child: Text(
                 balanceText,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.cyan,
-                ),
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.cyan),
               ),
             ),
             const SizedBox(width: 6),
@@ -822,14 +750,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Text(
+            child: Text(
         title,
-        style: TextStyle(
-          fontSize: 11.5,
-          fontWeight: FontWeight.w700,
-          color: muted,
-          letterSpacing: 0.8,
-        ),
+        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: muted, letterSpacing: 0.8),
       ),
     );
   }
@@ -887,19 +810,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         alignment: Alignment.center,
         child: Icon(icon, size: 18, color: AppColors.navy),
       ),
-      title: Text(
+            title: Text(
         title,
-        style: TextStyle(
-          fontSize: 13.5,
-          fontWeight: FontWeight.w700,
-          color: text,
-        ),
+        style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: text),
       ),
-      subtitle: Text(
+            subtitle: Text(
         subtitle,
-        style: TextStyle(fontSize: 11, color: muted),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
+        style: TextStyle(fontSize: 11, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
       ),
       trailing: Icon(LucideIcons.chevronRight, size: 16, color: muted),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
@@ -956,13 +873,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           if (context.mounted) context.go('/login');
         },
         icon: const Icon(LucideIcons.logOut, size: 16, color: AppColors.error),
-        label: Text(
+                label: Text(
           isAr ? 'تسجيل الخروج' : 'Sign out',
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w800,
-            color: AppColors.error,
-          ),
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.error),
         ),
         style: OutlinedButton.styleFrom(
           side: BorderSide(
@@ -1062,13 +975,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
+                                            Text(
                         isAr ? 'تعديل الملف الشخصي والبيانات الطبية' : 'Edit Profile & Health Details',
-                        style: TextStyle(
-                          fontSize: 16.5,
-                          fontWeight: FontWeight.w800,
-                          color: isDark ? Colors.white : const Color(0xFF0F172A),
-                        ),
+                        style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800, color: isDark ? Colors.white : const Color(0xFF0F172A)),
                       ),
                       IconButton(
                         onPressed: () => Navigator.of(ctx).pop(),
@@ -1085,13 +994,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           isAr ? 'الاسم الكامل' : 'Full Name',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white70 : const Color(0xFF475569),
-                          ),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? Colors.white70 : const Color(0xFF475569)),
                         ),
                         const SizedBox(height: 6),
                         TextField(
@@ -1104,13 +1009,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                         const SizedBox(height: 14),
 
-                        Text(
+                                                Text(
                           isAr ? 'رقم الهاتف' : 'Phone Number',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white70 : const Color(0xFF475569),
-                          ),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? Colors.white70 : const Color(0xFF475569)),
                         ),
                         const SizedBox(height: 6),
                         TextField(
@@ -1124,13 +1025,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                         const SizedBox(height: 14),
 
-                        Text(
+                                                Text(
                           isAr ? 'البريد الإلكتروني' : 'Email Address',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white70 : const Color(0xFF475569),
-                          ),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? Colors.white70 : const Color(0xFF475569)),
                         ),
                         const SizedBox(height: 6),
                         TextField(
@@ -1159,15 +1056,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                   const Icon(LucideIcons.droplet, size: 16, color: Color(0xFFEF4444)),
                                   const SizedBox(width: 8),
                                   Expanded(
-                                    child: Text(
+                                                                        child: Text(
                                       isAr
-                                          ? 'فصيلة الدم مسجلة سريريًا: $bloodType (سجل طبي ثابت)'
-                                          : 'Clinical blood group: $bloodType (Immutable record)',
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: isDark ? Colors.white70 : const Color(0xFF475569),
-                                      ),
+                                      ? 'فصيلة الدم مسجلة سريريًا: $bloodType (سجل طبي ثابت)'
+                                      : 'Clinical blood group: $bloodType (Immutable record)',
+                                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? Colors.white70 : const Color(0xFF475569)),
                                     ),
                                   ),
                                 ],
@@ -1178,15 +1071,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                   Icon(LucideIcons.shieldCheck, size: 16, color: AppColors.teal),
                                   const SizedBox(width: 8),
                                   Expanded(
-                                    child: Text(
+                                                                        child: Text(
                                       isAr
-                                          ? 'النوع البيولوجي مسجل سريريًا: $selectedGender (سجل طبي ثابت)'
-                                          : 'Clinical biological sex: $selectedGender (Immutable record)',
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: isDark ? Colors.white70 : const Color(0xFF475569),
-                                      ),
+                                      ? 'النوع البيولوجي مسجل سريريًا: $selectedGender (سجل طبي ثابت)'
+                                      : 'Clinical biological sex: $selectedGender (Immutable record)',
+                                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? Colors.white70 : const Color(0xFF475569)),
                                     ),
                                   ),
                                 ],
@@ -1196,13 +1085,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                         const SizedBox(height: 16),
 
-                        Text(
+                                                Text(
                           isAr ? 'رقم هاتف الطوارئ (شخص موثوق)' : 'Emergency Contact Phone',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white70 : const Color(0xFF475569),
-                          ),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? Colors.white70 : const Color(0xFF475569)),
                         ),
                         const SizedBox(height: 6),
                         TextField(
@@ -1294,7 +1179,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         }
                       },
                       icon: const Icon(LucideIcons.check, size: 18),
-                      label: Text(
+                                            label: Text(
                         isAr ? 'تأكيد وحفظ التغييرات' : 'Save Changes',
                         style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
                       ),

@@ -44,14 +44,9 @@ class ThemeModeSelector extends ConsumerWidget {
                       Icon(icon, size: 14, color: mode == m ? Colors.white : cs.onSurface.withAlpha(150)),
                       const SizedBox(width: 6),
                       Flexible(
-                        child: Text(
+                                                child: Text(
                           label,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: mode == m ? FontWeight.w800 : FontWeight.w600,
-                            color: mode == m ? Colors.white : cs.onSurface.withAlpha(150),
-                          ),
+                          style: TextStyle(fontSize: 12, fontWeight: mode == m ? FontWeight.w800 : FontWeight.w600, color: mode == m ? Colors.white : cs.onSurface.withAlpha(150)), overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ],

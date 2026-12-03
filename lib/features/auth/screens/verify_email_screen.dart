@@ -112,15 +112,11 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
                             color: AppColors.cyan.withAlpha(70),
                           ),
                         ),
-                        child: Text(
+                                                child: Text(
                           isAr
-                              ? 'الخطوة 1 من 2: التحقق من البريد'
-                              : 'Step 1 of 2: Email Verification',
-                          style: const TextStyle(
-                            color: AppColors.cyanLight,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 12,
-                          ),
+                          ? 'الخطوة 1 من 2: التحقق من البريد'
+                          : 'Step 1 of 2: Email Verification',
+                          style: const TextStyle(color: AppColors.cyanLight, fontWeight: FontWeight.bold, fontSize: 12),
                         ),
                       ),
                     ),
@@ -152,33 +148,19 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
                     ),
                     const SizedBox(height: 22),
 
-                    Text(
+                                        Text(
                       isAr ? 'تأكيد البريد الإلكتروني' : 'Verify Email Address',
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold), textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 10),
-                    Text(
+                                        Text(
                       AppStrings.verifyEmailDesc(isAr),
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        color: Colors.grey,
-                        height: 1.5,
-                      ),
-                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 13.5, color: Colors.grey, height: 1.5), textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 6),
-                    Text(
+                                        Text(
                       targetEmail,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.cyanLight,
-                      ),
-                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.cyanLight), textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 30),
 
@@ -192,13 +174,9 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
                             color: AppColors.error.withAlpha(80),
                           ),
                         ),
-                        child: Text(
+                                                child: Text(
                           authState.errorMessage!,
-                          style: const TextStyle(
-                            color: AppColors.error,
-                            fontSize: 13,
-                          ),
-                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: AppColors.error, fontSize: 13), textAlign: TextAlign.center,
                         ),
                       ),
                       const SizedBox(height: 20),
@@ -228,13 +206,10 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
                     // Resend countdown
                     Center(
                       child: _secondsRemaining > 0
-                          ? Text(
-                              AppStrings.resendIn(isAr, _secondsRemaining),
-                              style: const TextStyle(
-                                fontSize: 13,
-                                color: Colors.grey,
-                              ),
-                            )
+                                                    ? Text(
+                            AppStrings.resendIn(isAr, _secondsRemaining),
+                            style: const TextStyle(fontSize: 13, color: Colors.grey),
+                          )
                           : TextButton.icon(
                               onPressed: () {
                                 _startTimer();
@@ -253,12 +228,9 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
                                 );
                               },
                               icon: const Icon(LucideIcons.refreshCw, size: 15),
-                              label: Text(
+                                                            label: Text(
                                 AppStrings.resendCode(isAr),
-                                style: const TextStyle(
-                                  color: AppColors.cyanLight,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                                style: const TextStyle(color: AppColors.cyanLight, fontWeight: FontWeight.bold),
                               ),
                             ),
                     ),

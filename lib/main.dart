@@ -129,7 +129,7 @@ class _PulseOpsAppState extends ConsumerState<PulseOpsApp> {
                 children: [
                   const Icon(LucideIcons.sparkles, color: AppColors.electricCyan),
                   const SizedBox(width: 8),
-                  Text(
+                                    Text(
                     isAr ? 'تحديث جديد متوفر' : 'New Update Available',
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),

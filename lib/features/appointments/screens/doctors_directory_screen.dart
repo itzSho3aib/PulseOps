@@ -131,10 +131,10 @@ class _DoctorsDirectoryScreenState
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(
+                                            child: Text(
                         isAr
-                            ? 'قائمة الأطباء محدثة من الخادم • كل المستشفيات'
-                            : 'Live directory from the server • all hospitals',
+                        ? 'قائمة الأطباء محدثة من الخادم • كل المستشفيات'
+                        : 'Live directory from the server • all hospitals',
                         style: TextStyle(fontSize: 11.5, color: muted),
                       ),
                     ),
@@ -186,13 +186,9 @@ class _DoctorsDirectoryScreenState
               ),
               const SizedBox(height: 14),
               if (state.hospitals.isNotEmpty) ...[
-                Text(
+                                Text(
                   isAr ? 'المستشفى' : 'Hospital',
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                    color: muted,
-                  ),
+                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: muted),
                 ),
                 const SizedBox(height: 7),
                 ShaderMask(
@@ -242,13 +238,9 @@ class _DoctorsDirectoryScreenState
                 const SizedBox(height: 12),
               ],
               if (departments.isNotEmpty) ...[
-                Text(
+                                Text(
                   isAr ? 'التخصص' : 'Specialty',
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                    color: muted,
-                  ),
+                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: muted),
                 ),
                 const SizedBox(height: 7),
                 ShaderMask(
@@ -317,7 +309,7 @@ class _DoctorsDirectoryScreenState
                       ),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: Text(
+                                                child: Text(
                           state.error!,
                           style: const TextStyle(fontSize: 12),
                         ),
@@ -349,31 +341,26 @@ class _DoctorsDirectoryScreenState
                           color: isDark ? Colors.white24 : Colors.black26,
                         ),
                         const SizedBox(height: 12),
-                        Text(
+                                                Text(
                           state.doctors.isEmpty
-                              ? (isAr
-                                    ? 'لا يوجد أطباء محمّلون من الخادم.'
-                                    : 'No doctors loaded from the server.')
-                              : (isAr
-                                    ? 'لم نجد أطباء يطابقون بحثك.'
-                                    : 'No doctors matched your search.'),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 13, color: muted),
+                          ? (isAr
+                          ? 'لا يوجد أطباء محمّلون من الخادم.'
+                          : 'No doctors loaded from the server.')
+                          : (isAr
+                          ? 'لم نجد أطباء يطابقون بحثك.'
+                          : 'No doctors matched your search.'),
+                          style: TextStyle(fontSize: 13, color: muted), textAlign: TextAlign.center,
                         ),
                       ],
                     ),
                   ),
                 )
               else ...[
-                Text(
+                                Text(
                   isAr
-                      ? '${doctors.length} طبيب متاح • ${doctors.map((d) => d.hospitalId).toSet().length} مستشفى'
-                      : '${doctors.length} doctors available • ${doctors.map((d) => d.hospitalId).toSet().length} ${doctors.map((d) => d.hospitalId).toSet().length == 1 ? 'hospital' : 'hospitals'}',
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.bold,
-                    color: muted,
-                  ),
+                  ? '${doctors.length} طبيب متاح • ${doctors.map((d) => d.hospitalId).toSet().length} مستشفى'
+                  : '${doctors.length} doctors available • ${doctors.map((d) => d.hospitalId).toSet().length} ${doctors.map((d) => d.hospitalId).toSet().length == 1 ? 'hospital' : 'hospitals'}',
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.bold, color: muted),
                 ),
                 const SizedBox(height: 10),
                 ...doctors.map(
@@ -502,13 +489,9 @@ class _DoctorCard extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
-                child: Text(
+                                child: Text(
                   initial,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 19,
-                  ),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 19),
                 ),
               ),
               const SizedBox(width: 12),
@@ -516,27 +499,15 @@ class _DoctorCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       displayName,
-                      style: TextStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w700,
-                        color: text,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
                     if (doctor.localizedTitle(isAr).isNotEmpty) ...[
                       const SizedBox(height: 2),
-                      Text(
+                                            Text(
                         doctor.localizedTitle(isAr),
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: muted,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 11.5, color: muted, fontWeight: FontWeight.w500), maxLines: 2, overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ],
@@ -559,14 +530,14 @@ class _DoctorCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
+                                child: Text(
                   isStaffSelfBooking
-                      ? (isAr
-                            ? 'متاح لحجز الكادر والإدارة بخصم 50% فوري.'
-                            : 'Available for 50% staff self-booking discount.')
-                      : (isAr
-                            ? 'اختر هذا الطبيب لعرض الأوقات المتاحة من جدوله.'
-                            : 'Choose this doctor to load real available slots.'),
+                  ? (isAr
+                  ? 'متاح لحجز الكادر والإدارة بخصم 50% فوري.'
+                  : 'Available for 50% staff self-booking discount.')
+                  : (isAr
+                  ? 'اختر هذا الطبيب لعرض الأوقات المتاحة من جدوله.'
+                  : 'Choose this doctor to load real available slots.'),
                   style: TextStyle(fontSize: 10.5, height: 1.4, color: muted),
                 ),
               ),
@@ -593,14 +564,11 @@ class _DoctorCard extends StatelessWidget {
                         : LucideIcons.calendarCheck,
                     size: 14,
                   ),
-                  label: Text(
+                                    label: Text(
                     isStaffSelfBooking
-                        ? (isAr ? 'حجز بخصم 50%' : 'Book (-50%)')
-                        : (isAr ? 'حجز' : 'Book'),
-                    style: const TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    ? (isAr ? 'حجز بخصم 50%' : 'Book (-50%)')
+                    : (isAr ? 'حجز' : 'Book'),
+                    style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
@@ -623,13 +591,9 @@ class _DoctorCard extends StatelessWidget {
         children: [
           Icon(icon, size: 11, color: AppColors.teal),
           const SizedBox(width: 4),
-          Text(
+                    Text(
             label,
-            style: const TextStyle(
-              fontSize: 9.5,
-              color: AppColors.teal,
-              fontWeight: FontWeight.w600,
-            ),
+            style: const TextStyle(fontSize: 9.5, color: AppColors.teal, fontWeight: FontWeight.w600),
           ),
         ],
       ),

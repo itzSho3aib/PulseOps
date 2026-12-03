@@ -86,38 +86,22 @@ class NotFoundScreen extends ConsumerWidget {
                                 : const Color(0xFFE2E8F0),
                             borderRadius: BorderRadius.circular(20),
                           ),
-                          child: Text(
+                                                    child: Text(
                             '404',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
-                              letterSpacing: 2,
-                            ),
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.primary, letterSpacing: 2),
                           ),
                         ),
                         const SizedBox(height: 16),
-                        Text(
+                                                Text(
                           isAr ? 'الصفحة غير موجودة' : 'Page Not Found',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w700,
-                            color: textColor,
-                          ),
+                          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: textColor), textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 10),
-                        Text(
+                                                Text(
                           isAr
-                              ? 'يبدو أن المسار الذي تحاول الوصول إليه غير متاح أو تم تغييره. يمكنك العودة للرئيسية ومتابعة رحلتك الصحية.'
-                              : 'The link or screen you are looking for does not exist or has been moved. You can safely return to your dashboard.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 13.5,
-                            height: 1.5,
-                            color: mutedColor,
-                            fontWeight: FontWeight.w500,
-                          ),
+                          ? 'يبدو أن المسار الذي تحاول الوصول إليه غير متاح أو تم تغييره. يمكنك العودة للرئيسية ومتابعة رحلتك الصحية.'
+                          : 'The link or screen you are looking for does not exist or has been moved. You can safely return to your dashboard.',
+                          style: TextStyle(fontSize: 13.5, height: 1.5, color: mutedColor, fontWeight: FontWeight.w500), textAlign: TextAlign.center,
                         ),
                         if (location != null && location!.isNotEmpty) ...[
                           const SizedBox(height: 16),

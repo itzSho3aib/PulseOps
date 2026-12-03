@@ -48,14 +48,9 @@ class AccessibilityService {
               const Icon(Icons.volume_up, color: Colors.white, size: 20),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
+                                child: Text(
                   text,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.bold), maxLines: 3, overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],

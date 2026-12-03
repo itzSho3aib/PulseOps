@@ -6,7 +6,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/locale_provider.dart';
-import '../../../core/widgets/pulseops_logo.dart';
 import '../../appointments/models/appointment_model.dart';
 import '../../appointments/providers/appointments_provider.dart';
 import '../models/engagement_models.dart';
@@ -118,7 +117,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text(
+                title: Text(
           isAr ? 'تعديل المبلغ المطلوب' : 'Edit Required Amount',
           style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
         ),
@@ -126,7 +125,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+                        Text(
               isAr ? 'أدخل المبلغ بالجنيه المصري (ج.م):' : 'Enter amount in EGP:',
               style: const TextStyle(fontSize: 12),
             ),
@@ -543,13 +542,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           }
         },
       ),
-      title: Text(
+            title: Text(
         isAr ? 'الدفع' : 'Payment',
-        style: TextStyle(
-          fontSize: 17,
-          fontWeight: FontWeight.w800,
-          color: isDark ? AppColors.textDarkPrimary : const Color(0xFF0B2848),
-        ),
+        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: isDark ? AppColors.textDarkPrimary : const Color(0xFF0B2848)),
       ),
       centerTitle: true,
       actions: const [
@@ -580,45 +575,30 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
             color: AppColors.cyan.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(6),
           ),
-          child: Text(
+                    child: Text(
             tagText,
-            style: const TextStyle(
-              color: AppColors.cyan,
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.8,
-            ),
+            style: const TextStyle(color: AppColors.cyan, fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.8),
           ),
         ),
         const SizedBox(height: 6),
-        Text(
+                Text(
           isAr ? 'تفاصيل الدفع' : 'Payment details',
-          style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            color: textPrimary,
-            letterSpacing: -0.5,
-          ),
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: textPrimary, letterSpacing: -0.5),
         ),
         const SizedBox(height: 4),
-        Text(
+                Text(
           widget.isConsultation
-              ? (isAr
-                  ? 'سدد رسوم الاستشارة الطبية أونلاين (${_amount.toStringAsFixed(0)} ج.م) بأمان مع د. ${(widget.consultationDoctorName ?? widget.appointment?.doctorName ?? "").trim()}'
-                  : 'Securely pay for your online consultation (${_amount.toStringAsFixed(0)} EGP) with ${(widget.consultationDoctorName ?? widget.appointment?.doctorName ?? "").trim()}')
-              : _isTopUpMode
-                  ? (isAr
-                      ? 'اشحن محفظة تطبيق PulseOps بأمان لتسريع حجوزاتك واستشاراتك الطبية.'
-                      : 'Top up your PulseOps wallet securely to streamline appointments & consultations.')
-                  : (isAr
-                      ? 'سدد رسوم الكشف الطبي بأمان عبر قنوات الدفع المتنوعة.'
-                      : 'Securely pay for your doctor appointment and medical services.'),
-          style: TextStyle(
-            fontSize: 12,
-            color: textSecondary,
-            fontWeight: FontWeight.w500,
-            height: 1.35,
-          ),
+          ? (isAr
+          ? 'سدد رسوم الاستشارة الطبية أونلاين (${_amount.toStringAsFixed(0)} ج.م) بأمان مع د. ${(widget.consultationDoctorName ?? widget.appointment?.doctorName ?? "").trim()}'
+          : 'Securely pay for your online consultation (${_amount.toStringAsFixed(0)} EGP) with ${(widget.consultationDoctorName ?? widget.appointment?.doctorName ?? "").trim()}')
+          : _isTopUpMode
+          ? (isAr
+          ? 'اشحن محفظة تطبيق PulseOps بأمان لتسريع حجوزاتك واستشاراتك الطبية.'
+          : 'Top up your PulseOps wallet securely to streamline appointments & consultations.')
+          : (isAr
+          ? 'سدد رسوم الكشف الطبي بأمان عبر قنوات الدفع المتنوعة.'
+          : 'Securely pay for your doctor appointment and medical services.'),
+          style: TextStyle(fontSize: 12, color: textSecondary, fontWeight: FontWeight.w500, height: 1.35),
         ),
       ],
     );
@@ -654,26 +634,14 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                                Text(
                   isAr ? 'الرصيد المتاح بالمحفظة' : 'Available balance',
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    color: textSecondary,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: textSecondary), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 2),
-                Text(
+                                Text(
                   moneyLabel(currentBalance, isAr, decimals: 2),
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: textPrimary,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: textPrimary), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
@@ -703,23 +671,15 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         _isTopUpMode
-                            ? (isAr ? 'مبلغ الشحن' : 'Top up')
-                            : (isAr ? 'مبلغ السداد' : 'Pay'),
-                        style: const TextStyle(
-                          fontSize: 9.0,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.cyan,
-                        ),
+                        ? (isAr ? 'مبلغ الشحن' : 'Top up')
+                        : (isAr ? 'مبلغ السداد' : 'Pay'),
+                        style: const TextStyle(fontSize: 9.0, fontWeight: FontWeight.w700, color: AppColors.cyan),
                       ),
-                      Text(
+                                            Text(
                         '${_amount.toStringAsFixed(0)} ${isAr ? "ج.م" : "EGP"}',
-                        style: const TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.cyan,
-                        ),
+                        style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.cyan),
                       ),
                     ],
                   ),
@@ -749,26 +709,16 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
             shape: BoxShape.circle,
           ),
           alignment: Alignment.center,
-          child: Text(
+                    child: Text(
             step,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-            ),
+            style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
           ),
         ),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(
+                    child: Text(
             title,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: textPrimary,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: textPrimary), maxLines: 1, overflow: TextOverflow.ellipsis,
           ),
         ),
       ],
@@ -892,28 +842,14 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         item.title,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: isSelected
-                              ? AppColors.cyan
-                              : textPrimary,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: isSelected ? AppColors.cyan : textPrimary), maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 2),
-                      Text(
+                                            Text(
                         item.subtitle,
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w500,
-                          color: isDark ? Colors.white54 : Colors.black45,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: isDark ? Colors.white54 : Colors.black45), maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
@@ -946,13 +882,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Card Number Field with real PNG logos
-          Text(
+                    Text(
             isAr ? 'رقم البطاقة البنكية' : 'Card number',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: textPrimary,
-            ),
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: textPrimary),
           ),
           const SizedBox(height: 6),
           TextField(
@@ -1003,13 +935,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'تاريخ الانتهاء' : 'Expiry date',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: textPrimary,
-                      ),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: textPrimary),
                     ),
                     const SizedBox(height: 6),
                     TextField(
@@ -1034,13 +962,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'رمز الأمان (CVV)' : 'CVV',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: textPrimary,
-                      ),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: textPrimary),
                     ),
                     const SizedBox(height: 6),
                     TextField(
@@ -1073,13 +997,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           const SizedBox(height: 14),
 
           // Cardholder Name
-          Text(
+                    Text(
             isAr ? 'اسم صاحب البطاقة' : 'Cardholder name',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: textPrimary,
-            ),
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: textPrimary),
           ),
           const SizedBox(height: 6),
           TextField(
@@ -1114,15 +1034,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
+                                    child: Text(
                     isAr ? 'حفظ البطاقة للاستخدام في المرات القادمة بأمان' : 'Save card for next time securely',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: textPrimary,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: textPrimary), maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
@@ -1174,13 +1088,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Providers Grid / Row
-          Text(
+                    Text(
             isAr ? 'اختر مزود المحفظة الذكية' : 'Select wallet provider',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: textPrimary,
-            ),
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: textPrimary),
           ),
           const SizedBox(height: 10),
           Row(
@@ -1229,13 +1139,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           const SizedBox(height: 16),
 
           // Mobile wallet phone input
-          Text(
+                    Text(
             isAr ? 'رقم الهاتف المرتبط بالمحفظة' : 'Mobile wallet number',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: textPrimary,
-            ),
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: textPrimary),
           ),
           const SizedBox(height: 6),
           TextField(
@@ -1311,15 +1217,11 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'الخصم المباشر من محفظة التطبيق' : 'Direct deduction from wallet',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: textPrimary,
-                      ),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: textPrimary),
                     ),
-                    Text(
+                                        Text(
                       isAr ? 'سداد فوري بدون أي رسوم إضافية' : 'Zero transaction fees, instant confirmation',
                       style: TextStyle(fontSize: 11, color: textSecondary),
                     ),
@@ -1340,17 +1242,13 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'الرصيد المتاح حالياً:' : 'Current balance:',
                       style: TextStyle(fontSize: 12, color: textSecondary),
                     ),
-                    Text(
+                                        Text(
                       moneyLabel(currentBalance, isAr, decimals: 2),
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: textPrimary,
-                      ),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: textPrimary),
                     ),
                   ],
                 ),
@@ -1358,17 +1256,13 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'المبلغ المطلوب خصمه:' : 'Deduction amount:',
                       style: TextStyle(fontSize: 12, color: textSecondary),
                     ),
-                    Text(
+                                        Text(
                       '−${moneyLabel(_amount, isAr, decimals: 2)}',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.error,
-                      ),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.error),
                     ),
                   ],
                 ),
@@ -1376,21 +1270,13 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'الرصيد المتبقي بعد السداد:' : 'Balance after payment:',
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w800,
-                        color: textPrimary,
-                      ),
+                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: textPrimary),
                     ),
-                    Text(
+                                        Text(
                       moneyLabel(hasEnough ? balanceAfter : 0.0, isAr, decimals: 2),
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: hasEnough ? AppColors.emerald : AppColors.error,
-                      ),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: hasEnough ? AppColors.emerald : AppColors.error),
                     ),
                   ],
                 ),
@@ -1444,15 +1330,11 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'السداد بمكتب الاستقبال بالمستشفى' : 'Pay at Admissions Desk',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: textPrimary,
-                      ),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: textPrimary),
                     ),
-                    Text(
+                                        Text(
                       isAr ? 'نقداً أو عبر ماكينات POS البنكية' : 'Cash or bank card at counter',
                       style: TextStyle(fontSize: 11, color: textSecondary),
                     ),
@@ -1474,10 +1356,10 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                 const Icon(LucideIcons.info, size: 18, color: AppColors.cyan),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
+                                    child: Text(
                     isAr
-                        ? 'سيتم تثبيت موعدك الطبي. يرجى التوجه إلى مكتب الدخول قبل الموعد بـ 15 دقيقة لسداد الرسوم وطباعة تذكرة الدخول.'
-                        : 'Your appointment will be confirmed. Please check in at admissions desk 15 mins prior to your visit to complete payment.',
+                    ? 'سيتم تثبيت موعدك الطبي. يرجى التوجه إلى مكتب الدخول قبل الموعد بـ 15 دقيقة لسداد الرسوم وطباعة تذكرة الدخول.'
+                    : 'Your appointment will be confirmed. Please check in at admissions desk 15 mins prior to your visit to complete payment.',
                     style: TextStyle(fontSize: 11, color: textPrimary, height: 1.35),
                   ),
                 ),
@@ -1507,16 +1389,11 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           const Icon(LucideIcons.shieldCheck, size: 18, color: AppColors.emerald),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
+                        child: Text(
               isAr
-                  ? 'مدفوعات مؤمنة بتشفير 256-bit عبر بوابة Paymob مصر المعتمدة من البنك المركزي المصري.'
-                  : 'Secured with 256-bit encryption powered by Paymob Egypt, licensed by CBE.',
-              style: const TextStyle(
-                fontSize: 10.5,
-                color: AppColors.emerald,
-                fontWeight: FontWeight.w600,
-                height: 1.35,
-              ),
+              ? 'مدفوعات مؤمنة بتشفير 256-bit عبر بوابة Paymob مصر المعتمدة من البنك المركزي المصري.'
+              : 'Secured with 256-bit encryption powered by Paymob Egypt, licensed by CBE.',
+              style: const TextStyle(fontSize: 10.5, color: AppColors.emerald, fontWeight: FontWeight.w600, height: 1.35),
             ),
           ),
         ],
@@ -1537,27 +1414,15 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                                    Text(
                     _isTopUpMode
-                        ? (isAr ? 'المبلغ المراد شحنه:' : 'Amount to pay:')
-                        : (isAr ? 'رسوم الكشف الإجمالية:' : 'Total fee to pay:'),
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.grey,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    ? (isAr ? 'المبلغ المراد شحنه:' : 'Amount to pay:')
+                    : (isAr ? 'رسوم الكشف الإجمالية:' : 'Total fee to pay:'),
+                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.grey), maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
-                  Text(
+                                    Text(
                     ' ',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.cyan,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.cyan), maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
@@ -1568,13 +1433,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
               children: [
                 const Icon(LucideIcons.lock, size: 14, color: AppColors.cyan),
                 const SizedBox(width: 4),
-                Text(
+                                Text(
                   isAr ? 'دفع آمن' : 'Secure',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.cyan,
-                  ),
+                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.cyan),
                 ),
               ],
             ),
@@ -1617,15 +1478,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Flexible(
-                          child: Text(
+                                                    child: Text(
                             buttonLabel,
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -1655,16 +1510,12 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
       children: [
         Row(
           children: [
-            Text(
+                        Text(
               isAr ? 'سجل العمليات الأخير' : 'Recent Transactions',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                color: text,
-              ),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text),
             ),
             const Spacer(),
-            Text(
+                        Text(
               '${data.transactions.length}',
               style: TextStyle(fontSize: 11, color: muted),
             ),
@@ -1679,7 +1530,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
               borderRadius: BorderRadius.circular(14),
             ),
             alignment: Alignment.center,
-            child: Text(
+                        child: Text(
               isAr ? 'لا توجد حركات على المحفظة بعد.' : 'No wallet activity yet.',
               style: TextStyle(fontSize: 12, color: muted),
             ),
@@ -1757,37 +1608,27 @@ class _TransactionTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                                Text(
                   _categoryLabel(transaction.category, isAr),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: text),
                 ),
-                Text(
+                                Text(
                   transaction.description?.isNotEmpty == true
-                      ? transaction.description!
-                      : (transaction.createdAt != null
-                          ? DateFormat(
-                              'd MMM • hh:mm a',
-                              isAr ? 'ar' : 'en',
-                            ).format(transaction.createdAt!)
-                          : '—'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 10, color: muted),
+                  ? transaction.description!
+                  : (transaction.createdAt != null
+                  ? DateFormat(
+                  'd MMM • hh:mm a',
+                  isAr ? 'ar' : 'en',
+                  ).format(transaction.createdAt!)
+                  : '—'),
+                  style: TextStyle(fontSize: 10, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
           ),
-          Text(
+                    Text(
             '${credit ? '+' : '−'}${transaction.amount.toStringAsFixed(2)}',
-            style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
+            style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: color),
           ),
         ],
       ),

@@ -81,28 +81,17 @@ class NotificationsSheet extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         isAr
-                            ? 'مركز الإشعارات الحية'
-                            : 'Live Notification Center',
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                          color: isDark
-                              ? Colors.white
-                              : const Color(0xFF0F172A),
-                        ),
+                        ? 'مركز الإشعارات الحية'
+                        : 'Live Notification Center',
+                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0F172A)),
                       ),
-                      Text(
+                                            Text(
                         isAr
-                            ? '${notifsState.unreadCount} إشعارات غير مقروءة'
-                            : '${notifsState.unreadCount} unread alerts',
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: isDark
-                              ? Colors.white60
-                              : const Color(0xFF64748B),
-                        ),
+                        ? '${notifsState.unreadCount} إشعارات غير مقروءة'
+                        : '${notifsState.unreadCount} unread alerts',
+                        style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white60 : const Color(0xFF64748B)),
                       ),
                     ],
                   ),
@@ -112,12 +101,9 @@ class NotificationsSheet extends ConsumerWidget {
                     onPressed: () => ref
                         .read(notificationsProvider.notifier)
                         .markAllAsRead(),
-                    child: Text(
+                                        child: Text(
                       isAr ? 'قراءة الكل' : 'Mark Read',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ],
@@ -147,18 +133,15 @@ class NotificationsSheet extends ConsumerWidget {
                   ),
                   const SizedBox(width: 9),
                   Expanded(
-                    child: Text(
+                                        child: Text(
                       permission.status == AppNotificationPermission.denied
-                          ? (isAr
-                                ? 'الإشعارات محظورة من إعدادات المتصفح أو الجهاز.'
-                                : 'Notifications are blocked in browser/device settings.')
-                          : (isAr
-                                ? 'فعّل إشعارات النظام لتصلك التنبيهات على جهازك.'
-                                : 'Enable OS notifications to receive real device alerts.'),
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: isDark ? Colors.white70 : AppColors.slate600,
-                      ),
+                      ? (isAr
+                      ? 'الإشعارات محظورة من إعدادات المتصفح أو الجهاز.'
+                      : 'Notifications are blocked in browser/device settings.')
+                      : (isAr
+                      ? 'فعّل إشعارات النظام لتصلك التنبيهات على جهازك.'
+                      : 'Enable OS notifications to receive real device alerts.'),
+                      style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white70 : AppColors.slate600),
                     ),
                   ),
                   if (permission.status ==
@@ -169,7 +152,7 @@ class NotificationsSheet extends ConsumerWidget {
                           : () => ref
                                 .read(notificationPermissionProvider.notifier)
                                 .request(),
-                      child: Text(
+                                            child: Text(
                         isAr ? 'تفعيل' : 'Enable',
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
@@ -193,25 +176,18 @@ class NotificationsSheet extends ConsumerWidget {
                           color: Colors.grey.withOpacity(0.5),
                         ),
                         const SizedBox(height: 12),
-                        Text(
+                                                Text(
                           isAr
-                              ? 'لا توجد إشعارات حالياً'
-                              : 'No notifications yet',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: isDark ? Colors.white60 : Colors.black54,
-                          ),
+                          ? 'لا توجد إشعارات حالياً'
+                          : 'No notifications yet',
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: isDark ? Colors.white60 : Colors.black54),
                         ),
                         const SizedBox(height: 4),
-                        Text(
+                                                Text(
                           isAr
-                              ? 'ستصلك التنبيهات تلقائياً عند اقتراب دورك'
-                              : 'You will be alerted when your turn nears',
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            color: Colors.grey.withOpacity(0.8),
-                          ),
+                          ? 'ستصلك التنبيهات تلقائياً عند اقتراب دورك'
+                          : 'You will be alerted when your turn nears',
+                          style: TextStyle(fontSize: 11.5, color: Colors.grey.withOpacity(0.8)),
                         ),
                       ],
                     ),
@@ -334,37 +310,21 @@ class _NotificationTile extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(
+                                                child: Text(
                           localized.title,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: notif.isRead
-                                ? FontWeight.bold
-                                : FontWeight.w700,
-                            color: isDark
-                                ? Colors.white
-                                : const Color(0xFF0F172A),
-                          ),
+                          style: TextStyle(fontSize: 13, fontWeight: notif.isRead ? FontWeight.bold : FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0F172A)),
                         ),
                       ),
-                      Text(
+                                            Text(
                         timeStr,
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: isDark
-                              ? Colors.white54
-                              : const Color(0xFF94A3B8),
-                        ),
+                        style: TextStyle(fontSize: 10, color: isDark ? Colors.white54 : const Color(0xFF94A3B8)),
                       ),
                     ],
                   ),
                   const SizedBox(height: 3),
-                  Text(
+                                    Text(
                     localized.body,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      color: isDark ? Colors.white70 : const Color(0xFF475569),
-                    ),
+                    style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white70 : const Color(0xFF475569)),
                   ),
                 ],
               ),

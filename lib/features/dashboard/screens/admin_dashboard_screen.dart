@@ -277,13 +277,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 children: [
                   Icon(action.icon, size: 15, color: action.color),
                   const SizedBox(width: 7),
-                  Text(
+                                    Text(
                     action.label,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w800,
-                      color: text,
-                    ),
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: text),
                   ),
                   const SizedBox(width: 5),
                   Icon(
@@ -445,34 +441,23 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         Icon(stages[i].icon, size: 16, color: stages[i].color),
                         const SizedBox(width: 6),
                         Expanded(
-                          child: Text(
+                                                    child: Text(
                             stages[i].label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w700,
-                              color: muted,
-                            ),
+                            style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 9),
-                    Text(
+                                        Text(
                       '${stages[i].value}',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w700,
-                        height: 1,
-                        color: stages[i].color,
-                      ),
+                      style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, height: 1, color: stages[i].color),
                     ),
                     const SizedBox(height: 3),
-                    Text(
+                                        Text(
                       i == 0
-                          ? (isAr ? 'إجمالي الحجوزات' : 'Total bookings')
-                          : (isAr ? 'لحظي الآن' : 'Live right now'),
+                      ? (isAr ? 'إجمالي الحجوزات' : 'Total bookings')
+                      : (isAr ? 'لحظي الآن' : 'Live right now'),
                       style: TextStyle(fontSize: 9, color: muted),
                     ),
                   ],
@@ -499,21 +484,14 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+                    Text(
             '$value',
-            style: TextStyle(
-              fontSize: 18,
-              height: 1,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
+            style: TextStyle(fontSize: 18, height: 1, fontWeight: FontWeight.w700, color: color),
           ),
           const SizedBox(height: 3),
-          Text(
+                    Text(
             label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 8.5, color: muted),
+            style: TextStyle(fontSize: 8.5, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
@@ -552,11 +530,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     children: [
                       SizedBox(
                         width: 120,
-                        child: Text(
+                                                child: Text(
                           row.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 12, color: text),
+                          style: TextStyle(fontSize: 12, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -574,14 +550,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       const SizedBox(width: 8),
                       SizedBox(
                         width: 30,
-                        child: Text(
+                                                child: Text(
                           '${row.count}',
-                          textAlign: TextAlign.end,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: text,
-                          ),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: text), textAlign: TextAlign.end,
                         ),
                       ),
                     ],
@@ -665,15 +636,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                                 ),
                                 const SizedBox(width: 8),
                                 Expanded(
-                                  child: Text(
+                                                                    child: Text(
                                     row.departmentName,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w800,
-                                      color: text,
-                                    ),
+                                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
                                 Container(
@@ -697,15 +662,11 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                                         ),
                                       ),
                                       const SizedBox(width: 4),
-                                      Text(
+                                                                            Text(
                                         row.active > 0
-                                            ? (isAr ? 'نشط' : 'Live')
-                                            : (isAr ? 'هادئ' : 'Idle'),
-                                        style: TextStyle(
-                                          fontSize: 8.5,
-                                          fontWeight: FontWeight.w800,
-                                          color: accent,
-                                        ),
+                                        ? (isAr ? 'نشط' : 'Live')
+                                        : (isAr ? 'هادئ' : 'Idle'),
+                                        style: TextStyle(fontSize: 8.5, fontWeight: FontWeight.w800, color: accent),
                                       ),
                                     ],
                                   ),
@@ -752,10 +713,10 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                               ),
                             ),
                             const SizedBox(height: 5),
-                            Text(
+                                                        Text(
                               isAr
-                                  ? '${row.active} نشط من $total زيارة اليوم'
-                                  : '${row.active} active of $total visits today',
+                              ? '${row.active} نشط من $total زيارة اليوم'
+                              : '${row.active} active of $total visits today',
                               style: TextStyle(fontSize: 8.5, color: muted),
                             ),
                           ],
@@ -789,10 +750,10 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
+                                    child: Text(
                     isAr
-                        ? 'لا توجد اختناقات تشغيلية مرصودة حالياً.'
-                        : 'No operational bottlenecks detected right now.',
+                    ? 'لا توجد اختناقات تشغيلية مرصودة حالياً.'
+                    : 'No operational bottlenecks detected right now.',
                     style: TextStyle(fontSize: 12, color: muted),
                   ),
                 ),
@@ -811,25 +772,17 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         row.departmentName,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                          color: text,
-                        ),
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text),
                       ),
                       const SizedBox(height: 4),
                       ...row.findings.map(
                         (f) => Padding(
                           padding: const EdgeInsets.only(top: 3),
-                          child: Text(
+                                                    child: Text(
                             '• $f',
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              height: 1.4,
-                              color: muted,
-                            ),
+                            style: TextStyle(fontSize: 11.5, height: 1.4, color: muted),
                           ),
                         ),
                       ),
@@ -869,31 +822,19 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       Row(
                         children: [
                           Expanded(
-                            child: Text(
+                                                        child: Text(
                               row.doctorName,
-                              style: TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
-                                color: text,
-                              ),
+                              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: text),
                             ),
                           ),
-                          Text(
+                                                    Text(
                             '${(value * 100).toStringAsFixed(0)}%',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              color: value >= 0.85
-                                  ? AppColors.rose
-                                  : value >= 0.6
-                                  ? AppColors.amber
-                                  : AppColors.success,
-                            ),
+                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: value >= 0.85 ? AppColors.rose : value >= 0.6 ? AppColors.amber : AppColors.success),
                           ),
                         ],
                       ),
                       const SizedBox(height: 2),
-                      Text(
+                                            Text(
                         '${row.departmentName} • ${row.bookedSlots}/${row.capacitySlots}',
                         style: TextStyle(fontSize: 10.5, color: muted),
                       ),
@@ -932,10 +873,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         children: [
           const Icon(LucideIcons.wifiOff, size: 36, color: AppColors.rose),
           const SizedBox(height: 10),
-          Text(
+                    Text(
             message,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 13, height: 1.5),
+            style: const TextStyle(fontSize: 13, height: 1.5), textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12),
           FilledButton.icon(
@@ -966,10 +906,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           ),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              message,
-              style: const TextStyle(fontSize: 12, height: 1.4),
-            ),
+                        child: Text(message, style: const TextStyle(fontSize: 12, height: 1.4)),
           ),
           TextButton(
             onPressed: () => ref.read(opsAnalyticsProvider.notifier).refresh(),
@@ -1023,15 +960,9 @@ class _MetricCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? AppColors.slate400 : AppColors.slate600,
-                  ),
+                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: isDark ? AppColors.slate400 : AppColors.slate600), maxLines: 2, overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
@@ -1039,25 +970,14 @@ class _MetricCard extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text(
+                        child: Text(
               value,
-              style: TextStyle(
-                fontSize: 25,
-                fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white : AppColors.textLightPrimary,
-              ),
+              style: TextStyle(fontSize: 25, fontWeight: FontWeight.w700, color: isDark ? Colors.white : AppColors.textLightPrimary),
             ),
           ),
-          Text(
+                    Text(
             subtitle,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 10,
-              color: isDark
-                  ? AppColors.textLightMuted
-                  : AppColors.textLightMuted,
-            ),
+            style: TextStyle(fontSize: 10, color: isDark ? AppColors.textLightMuted : AppColors.textLightMuted), maxLines: 1, overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
@@ -1085,23 +1005,14 @@ class _SectionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+                    Text(
             title,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-              color: isDark ? Colors.white : AppColors.textLightPrimary,
-            ),
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: isDark ? Colors.white : AppColors.textLightPrimary),
           ),
           const SizedBox(height: 2),
-          Text(
+                    Text(
             subtitle,
-            style: TextStyle(
-              fontSize: 10.5,
-              color: isDark
-                  ? AppColors.textLightMuted
-                  : AppColors.textLightMuted,
-            ),
+            style: TextStyle(fontSize: 10.5, color: isDark ? AppColors.textLightMuted : AppColors.textLightMuted),
           ),
           const SizedBox(height: 14),
           child,

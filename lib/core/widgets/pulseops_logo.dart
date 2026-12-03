@@ -89,38 +89,21 @@ class PulseOpsLogo extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Text(
+                                    Text(
                     'Pulse',
-                    style: TextStyle(
-                      fontSize: size * 0.95,
-                      fontWeight: FontWeight.w900,
-                      color: titleColor,
-                      letterSpacing: -0.6,
-                      height: 1.0,
-                    ),
+                    style: TextStyle(fontSize: size * 0.95, fontWeight: FontWeight.w900, color: titleColor, letterSpacing: -0.6, height: 1.0),
                   ),
-                  Text(
+                                    Text(
                     'Ops',
-                    style: TextStyle(
-                      fontSize: size * 0.95,
-                      fontWeight: FontWeight.w900,
-                      color: opsColor,
-                      letterSpacing: -0.6,
-                      height: 1.0,
-                    ),
+                    style: TextStyle(fontSize: size * 0.95, fontWeight: FontWeight.w900, color: opsColor, letterSpacing: -0.6, height: 1.0),
                   ),
                 ],
               ),
               if (subtitle != null && subtitle!.isNotEmpty) ...[
                 const SizedBox(height: 4),
-                Text(
+                                Text(
                   subtitle!,
-                  style: TextStyle(
-                    fontSize: size * 0.32,
-                    fontWeight: FontWeight.w700,
-                    color: opsColor,
-                    letterSpacing: 0.5,
-                  ),
+                  style: TextStyle(fontSize: size * 0.32, fontWeight: FontWeight.w700, color: opsColor, letterSpacing: 0.5),
                 ),
               ],
             ],
@@ -173,15 +156,9 @@ class PulseOpsLogo extends StatelessWidget {
                   ),
                   if (subtitle != null && subtitle!.isNotEmpty) ...[
                     const SizedBox(height: 1),
-                    Text(
+                                        Text(
                       subtitle!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: size * 0.28,
-                        fontWeight: FontWeight.w700,
-                        color: opsColor,
-                      ),
+                      style: TextStyle(fontSize: size * 0.28, fontWeight: FontWeight.w700, color: opsColor), maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ],

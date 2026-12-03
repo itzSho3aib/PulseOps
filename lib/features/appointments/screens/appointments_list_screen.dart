@@ -328,13 +328,9 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
+                                    child: Text(
                     AppStrings.bookAppointment(isAr),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w800),
                   ),
                 ),
                 Icon(
@@ -460,17 +456,17 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+                        Text(
               isAr
-                  ? 'المبلغ المستحق: ${appointment.paymentAmount?.toStringAsFixed(2) ?? appointment.fee.toStringAsFixed(2)} جنيه'
-                  : 'Amount due: ${appointment.paymentAmount?.toStringAsFixed(2) ?? appointment.fee.toStringAsFixed(2)} EGP',
+              ? 'المبلغ المستحق: ${appointment.paymentAmount?.toStringAsFixed(2) ?? appointment.fee.toStringAsFixed(2)} جنيه'
+              : 'Amount due: ${appointment.paymentAmount?.toStringAsFixed(2) ?? appointment.fee.toStringAsFixed(2)} EGP',
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
-            Text(
+                        Text(
               isAr
-                  ? 'اختر طريقة الدفع في الاستقبال. سيتم إشعار المريض فور التحصيل.'
-                  : 'Choose how the desk collected the fee. The patient is notified immediately.',
+              ? 'اختر طريقة الدفع في الاستقبال. سيتم إشعار المريض فور التحصيل.'
+              : 'Choose how the desk collected the fee. The patient is notified immediately.',
               style: const TextStyle(fontSize: 11.5, height: 1.5),
             ),
           ],
@@ -540,7 +536,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(
+                        child: Text(
               isAr ? 'تأكيد الإلغاء' : 'Confirm Cancel',
               style: const TextStyle(color: AppColors.rose),
             ),
@@ -605,7 +601,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(
+                        child: Text(
               isAr ? 'نعم، إلغاء الكل' : 'Yes, Cancel All',
               style: const TextStyle(color: AppColors.rose),
             ),
@@ -677,7 +673,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(
+                        child: Text(
               confirmLabel,
               style: const TextStyle(color: AppColors.rose),
             ),
@@ -816,7 +812,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
           OutlinedButton.icon(
             onPressed: () => _updateStatus(appointment, 'start'),
             icon: const Icon(LucideIcons.play, size: 14),
-            label: Text(
+                        label: Text(
               isAr ? 'بدء الكشف' : 'Start visit',
               style: const TextStyle(fontSize: 11.5),
             ),
@@ -828,7 +824,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
           FilledButton.icon(
             onPressed: () => _updateStatus(appointment, 'complete'),
             icon: const Icon(LucideIcons.checkCheck, size: 14),
-            label: Text(
+                        label: Text(
               isAr ? 'إنهاء الكشف' : 'Complete visit',
               style: const TextStyle(fontSize: 11.5),
             ),
@@ -841,7 +837,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
           OutlinedButton.icon(
             onPressed: () => _updateStatus(appointment, 'confirm'),
             icon: const Icon(LucideIcons.badgeCheck, size: 14),
-            label: Text(
+                        label: Text(
               isAr ? 'تأكيد' : 'Confirm',
               style: const TextStyle(fontSize: 11.5),
             ),
@@ -855,7 +851,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
           FilledButton.tonalIcon(
             onPressed: () => _updateStatus(appointment, 'check_in'),
             icon: const Icon(LucideIcons.logIn, size: 14),
-            label: Text(
+                        label: Text(
               isAr ? 'تسجيل وصول' : 'Check in',
               style: const TextStyle(fontSize: 11.5),
             ),
@@ -869,7 +865,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
           TextButton.icon(
             onPressed: () => _updateStatus(appointment, 'no_show'),
             icon: const Icon(LucideIcons.userX, size: 14),
-            label: Text(
+                        label: Text(
               isAr ? 'لم يحضر' : 'No-show',
               style: const TextStyle(fontSize: 11.5),
             ),
@@ -922,15 +918,11 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
               ),
             ),
             const SizedBox(height: 16),
-            Text(
+                        Text(
               isAr
-                  ? 'لا توجد مواعيد في هذا القسم'
-                  : 'No appointments in this section',
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white70 : const Color(0xFF5A7B9A),
-              ),
+              ? 'لا توجد مواعيد في هذا القسم'
+              : 'No appointments in this section',
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: isDark ? Colors.white70 : const Color(0xFF5A7B9A)),
             ),
           ],
         ),
@@ -946,15 +938,11 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
+                            Text(
                 isUpcoming
-                    ? (isAr ? 'المواعيد القادمة' : 'Upcoming')
-                    : (isAr ? 'الزيارات السابقة' : 'Past visits'),
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  color: isDark ? Colors.white : const Color(0xFF0B2848),
-                ),
+                ? (isAr ? 'المواعيد القادمة' : 'Upcoming')
+                : (isAr ? 'الزيارات السابقة' : 'Past visits'),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: isDark ? Colors.white : const Color(0xFF0B2848)),
               ),
               if (isUpcoming && _isPatient)
                 InkWell(
@@ -980,15 +968,11 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                           color: const Color(0xFFEF4444),
                         ),
                         const SizedBox(width: 5),
-                        Text(
+                                                Text(
                           _isSelectMode
-                              ? (isAr ? 'إلغاء التحديد' : 'Done')
-                              : (isAr ? 'تحديد للإلغاء' : 'Select to cancel'),
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFFEF4444),
-                          ),
+                          ? (isAr ? 'إلغاء التحديد' : 'Done')
+                          : (isAr ? 'تحديد للإلغاء' : 'Select to cancel'),
+                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFFEF4444)),
                         ),
                       ],
                     ),
@@ -1021,17 +1005,13 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                     ),
                     minimumSize: Size.zero,
                   ),
-                  child: Text(
+                                    child: Text(
                     _selectedIds.length == appointments.length
-                        ? (isAr ? 'إلغاء تحديد الكل' : 'Deselect All')
-                        : (isAr
-                            ? 'تحديد الكل (${appointments.length})'
-                            : 'Select All (${appointments.length})'),
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFFEF4444),
-                    ),
+                    ? (isAr ? 'إلغاء تحديد الكل' : 'Deselect All')
+                    : (isAr
+                    ? 'تحديد الكل (${appointments.length})'
+                    : 'Select All (${appointments.length})'),
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFFEF4444)),
                   ),
                 ),
                 const Spacer(),
@@ -1051,14 +1031,11 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                     ),
                     onPressed: _cancelSelected,
                     icon: const Icon(LucideIcons.trash2, size: 14),
-                    label: Text(
+                                        label: Text(
                       isAr
-                          ? 'إلغاء (${_selectedIds.length})'
-                          : 'Cancel (${_selectedIds.length})',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      ? 'إلغاء (${_selectedIds.length})'
+                      : 'Cancel (${_selectedIds.length})',
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                   ),
                 if (_selectedIds.isEmpty)
@@ -1080,12 +1057,9 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                     ),
                     onPressed: _cancelAll,
                     icon: const Icon(LucideIcons.trash, size: 13),
-                    label: Text(
+                                        label: Text(
                       isAr ? 'إلغاء الكل' : 'Cancel All',
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold),
                     ),
                   ),
               ],
@@ -1209,14 +1183,9 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Flexible(
-                                child: Text(
+                                                                child: Text(
                                   formattedTime,
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF0A84FF),
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)), overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                               const SizedBox(width: 6),
@@ -1224,45 +1193,26 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                             ],
                           ),
                           const SizedBox(height: 4),
-                          Text(
+                                                    Text(
                             showPatient
-                                ? patientName
-                                : apt.getLocalizedSpecialty(isAr),
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w800,
-                              color: isDark
-                                  ? Colors.white
-                                  : const Color(0xFF0B2848),
-                            ),
+                            ? patientName
+                            : apt.getLocalizedSpecialty(isAr),
+                            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: isDark ? Colors.white : const Color(0xFF0B2848)),
                           ),
                           const SizedBox(height: 2),
-                          Text(
+                                                    Text(
                             showPatient
-                                ? '${apt.getLocalizedDepartment(isAr)} • '
-                                      '${apt.getLocalizedDoctorName(isAr)}'
-                                : apt.getLocalizedDoctorName(isAr),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w500,
-                              color: isDark
-                                  ? Colors.white60
-                                  : const Color(0xFF5A7B9A),
-                            ),
+                            ? '${apt.getLocalizedDepartment(isAr)} • '
+                            '${apt.getLocalizedDoctorName(isAr)}'
+                            : apt.getLocalizedDoctorName(isAr),
+                            style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: isDark ? Colors.white60 : const Color(0xFF5A7B9A)), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                           if (showPatient &&
                               (apt.patientPhone ?? '').trim().isNotEmpty) ...[
                             const SizedBox(height: 2),
-                            Text(
+                                                        Text(
                               apt.patientPhone!.trim(),
-                              textDirection: ui.TextDirection.ltr,
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF7C93B4),
-                              ),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF7C93B4)), textDirection: ui.TextDirection.ltr,
                             ),
                           ],
                         ],
@@ -1282,28 +1232,20 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                     ),
                     const SizedBox(width: 6),
                     Expanded(
-                      child: Text(
+                                            child: Text(
                         (apt.clinicRoom.trim().isNotEmpty &&
-                                apt.clinicRoom.trim() != '-')
-                            ? apt.getLocalizedClinicRoom(isAr)
-                            : [
-                                if ((apt.hospitalName ?? '').trim().isNotEmpty)
-                                  apt.hospitalName!.trim(),
-                                apt.getLocalizedDepartment(isAr),
-                              ]
-                                .where(
-                                  (e) => e.trim().isNotEmpty && e.trim() != '-',
-                                )
-                                .join(' • '),
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w500,
-                          color: isDark
-                              ? Colors.white70
-                              : const Color(0xFF475569),
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        apt.clinicRoom.trim() != '-')
+                        ? apt.getLocalizedClinicRoom(isAr)
+                        : [
+                        if ((apt.hospitalName ?? '').trim().isNotEmpty)
+                        apt.hospitalName!.trim(),
+                        apt.getLocalizedDepartment(isAr),
+                        ]
+                        .where(
+                        (e) => e.trim().isNotEmpty && e.trim() != '-',
+                        )
+                        .join(' • '),
+                        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: isDark ? Colors.white70 : const Color(0xFF475569)), maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     if (apt.ticketNumber != null) ...[
@@ -1319,13 +1261,9 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                               : const Color(0xFFF1F5F9),
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        child: Text(
+                                                child: Text(
                           '#${apt.ticketNumber}',
-                          style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFF0A84FF),
-                          ),
+                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
                         ),
                       ),
                     ],
@@ -1356,15 +1294,11 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                         ),
                         const SizedBox(width: 6),
                         Expanded(
-                          child: Text(
+                                                    child: Text(
                             isAr
-                                ? 'رسوم الكشف: ${apt.paymentAmount?.toStringAsFixed(0) ?? apt.fee.toStringAsFixed(0)} ج.م (بانتظار السداد)'
-                                : 'Visit fee: ${apt.paymentAmount?.toStringAsFixed(0) ?? apt.fee.toStringAsFixed(0)} EGP (Pending payment)',
-                            style: const TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFFB45309),
-                            ),
+                            ? 'رسوم الكشف: ${apt.paymentAmount?.toStringAsFixed(0) ?? apt.fee.toStringAsFixed(0)} ج.م (بانتظار السداد)'
+                            : 'Visit fee: ${apt.paymentAmount?.toStringAsFixed(0) ?? apt.fee.toStringAsFixed(0)} EGP (Pending payment)',
+                            style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: Color(0xFFB45309)),
                           ),
                         ),
                       ],
@@ -1399,12 +1333,9 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                               appointment: apt,
                             ),
                             icon: const Icon(LucideIcons.qrCode, size: 16),
-                            label: Text(
+                                                        label: Text(
                               isAr ? 'تذكرة الحضور' : 'View QR',
-                              style: const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                              ),
+                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                             ),
                           ),
                         ),
@@ -1430,15 +1361,10 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Flexible(
-                                  child: Text(
-                                  isAr ? 'التفاصيل' : 'View details',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
+                                                                    child: Text(
+                                    isAr ? 'التفاصيل' : 'View details',
+                                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis,
                                   ),
-                                ),
                                 ),
                                 const SizedBox(width: 4),
                                 Icon(
@@ -1475,7 +1401,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                                   ? null
                                   : () => _payOnline(apt),
                               icon: const Icon(LucideIcons.creditCard, size: 13),
-                              label: Text(
+                                                            label: Text(
                                 isAr ? 'دفع عبر Paymob' : 'Paymob Egypt',
                                 style: const TextStyle(fontSize: 11),
                               ),
@@ -1493,7 +1419,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                                   ? null
                                   : () => _payWithWallet(apt),
                               icon: const Icon(LucideIcons.wallet, size: 13),
-                              label: Text(
+                                                            label: Text(
                                 isAr ? 'دفع بالمحفظة' : 'Pay with Wallet',
                                 style: const TextStyle(fontSize: 11),
                               ),
@@ -1513,12 +1439,9 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                               appointment: apt,
                             ),
                             icon: const Icon(LucideIcons.calendarClock, size: 13),
-                            label: Text(
+                                                        label: Text(
                               isAr ? 'تعديل الموعد' : 'Reschedule',
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                              ),
+                              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
                             ),
                           ),
                           TextButton.icon(
@@ -1532,12 +1455,9 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                             ),
                             onPressed: () => _cancelAppointment(apt),
                             icon: const Icon(LucideIcons.trash2, size: 13),
-                            label: Text(
+                                                        label: Text(
                               isAr ? 'إلغاء واسترداد' : 'Cancel & Refund',
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                              ),
+                              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
                             ),
                           ),
                         ],
@@ -1554,7 +1474,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                           OutlinedButton.icon(
                             onPressed: () => _collectPayment(apt),
                             icon: const Icon(LucideIcons.banknote, size: 14),
-                            label: Text(
+                                                        label: Text(
                               isAr ? 'تحصيل الدفع' : 'Collect payment',
                               style: const TextStyle(fontSize: 11.5),
                             ),
@@ -1564,7 +1484,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                             _isPatient ? '/dashboard' : '/queue-board',
                           ),
                           icon: const Icon(LucideIcons.activity, size: 14),
-                          label: Text(
+                                                    label: Text(
                             isAr ? 'لوحة الطابور' : 'Queue board',
                             style: const TextStyle(fontSize: 11.5),
                           ),
@@ -1640,13 +1560,9 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
             Icon(icon, size: 11, color: fg),
             const SizedBox(width: 3),
           ],
-          Text(
+                    Text(
             label,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: fg,
-            ),
+            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: fg),
           ),
         ],
       ),

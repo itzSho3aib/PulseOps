@@ -155,21 +155,15 @@ class _BarcodeCheckInSheetState extends ConsumerState<BarcodeCheckInSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           isAr ? 'مسح QR المريض' : 'Scan patient QR',
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w800,
-                          ),
+                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                         ),
-                        Text(
+                                                Text(
                           isAr
-                              ? 'قارئ QR USB/Bluetooth أو إدخال القيمة يدوياً'
-                              : 'USB/Bluetooth QR scanner or manual value entry',
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: Colors.grey,
-                          ),
+                          ? 'قارئ QR USB/Bluetooth أو إدخال القيمة يدوياً'
+                          : 'USB/Bluetooth QR scanner or manual value entry',
+                          style: const TextStyle(fontSize: 11, color: Colors.grey),
                         ),
                       ],
                     ),
@@ -212,12 +206,9 @@ class _BarcodeCheckInSheetState extends ConsumerState<BarcodeCheckInSheet> {
               if (_error != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 12),
-                  child: Text(
+                                    child: Text(
                     _error!,
-                    style: const TextStyle(
-                      color: AppColors.error,
-                      fontSize: 12,
-                    ),
+                    style: const TextStyle(color: AppColors.error, fontSize: 12),
                   ),
                 ),
               if (_lookup != null)
@@ -273,7 +264,7 @@ class _LookupConfirmation extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       lookup.patientName,
                       style: const TextStyle(fontWeight: FontWeight.w800),
                     ),
@@ -297,12 +288,12 @@ class _LookupConfirmation extends StatelessWidget {
             ],
           ),
           const Divider(height: 24),
-          Text(
+                    Text(
             '${isAr ? 'الطبيب' : 'Doctor'}: ${lookup.doctorName.isEmpty ? '—' : lookup.doctorName}',
             style: const TextStyle(fontSize: 12),
           ),
           const SizedBox(height: 5),
-          Text(
+                    Text(
             '${isAr ? 'الموعد' : 'Appointment'}: ${lookup.appointmentDate} · ${lookup.startTime}',
             style: const TextStyle(fontSize: 12),
           ),
@@ -327,14 +318,11 @@ class _LookupConfirmation extends StatelessWidget {
                     size: 18,
                   ),
                   const SizedBox(width: 6),
-                  Text(
+                                    Text(
                     isAr
-                        ? 'تمت إضافة المريض إلى الطابور.'
-                        : 'Patient added to queue.',
-                    style: const TextStyle(
-                      color: AppColors.emerald,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    ? 'تمت إضافة المريض إلى الطابور.'
+                    : 'Patient added to queue.',
+                    style: const TextStyle(color: AppColors.emerald, fontWeight: FontWeight.w700),
                   ),
                 ],
               ),
@@ -369,13 +357,9 @@ class _EligibilityPill extends StatelessWidget {
       color: (ready ? AppColors.emerald : AppColors.amber).withAlpha(24),
       borderRadius: BorderRadius.circular(100),
     ),
-    child: Text(
+        child: Text(
       text,
-      style: TextStyle(
-        fontSize: 10,
-        fontWeight: FontWeight.w700,
-        color: ready ? AppColors.emerald : AppColors.amber,
-      ),
+      style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: ready ? AppColors.emerald : AppColors.amber),
     ),
   );
 }

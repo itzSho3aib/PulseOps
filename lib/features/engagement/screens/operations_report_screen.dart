@@ -108,7 +108,7 @@ class _OperationsReportScreenState
               OutlinedButton.icon(
                 onPressed: _pickDate,
                 icon: const Icon(LucideIcons.calendar, size: 15),
-                label: Text(
+                                label: Text(
                   DateFormat('d MMM yyyy', isAr ? 'ar' : 'en').format(_date),
                   style: const TextStyle(fontSize: 11),
                 ),
@@ -145,12 +145,12 @@ class _OperationsReportScreenState
             error: (error, _) => PulseLiquidGlass(
               level: GlassLevel.subtle,
               padding: const EdgeInsets.all(18),
-              child: Text(
+                            child: Text(
                 error is EngagementException
-                    ? error.message
-                    : (isAr
-                          ? 'تعذر إنشاء التقرير التشغيلي.'
-                          : 'Unable to generate the operational report.'),
+                ? error.message
+                : (isAr
+                ? 'تعذر إنشاء التقرير التشغيلي.'
+                : 'Unable to generate the operational report.'),
                 style: const TextStyle(color: AppColors.error),
               ),
             ),
@@ -272,19 +272,15 @@ class _ReportBody extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         isAr ? 'اختناقات تشغيلية' : 'Operational bottlenecks',
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
-                          color: text,
-                        ),
+                        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: text),
                       ),
                       const SizedBox(height: 3),
-                      Text(
+                                            Text(
                         isAr
-                            ? 'الأقسام التالية لديها كثافة انتظار تحتاج تعزيزًا: ${report.bottlenecks.join('، ')}. هذا مؤشر تشغيلي وليس تشخيصًا طبيًا.'
-                            : 'These departments have a high waiting density: ${report.bottlenecks.join(', ')}. This is an operational signal, not a medical diagnosis.',
+                        ? 'الأقسام التالية لديها كثافة انتظار تحتاج تعزيزًا: ${report.bottlenecks.join('، ')}. هذا مؤشر تشغيلي وليس تشخيصًا طبيًا.'
+                        : 'These departments have a high waiting density: ${report.bottlenecks.join(', ')}. This is an operational signal, not a medical diagnosis.',
                         style: TextStyle(fontSize: 10.5, color: muted, height: 1.45),
                       ),
                     ],
@@ -300,17 +296,13 @@ class _ReportBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+                            Text(
                 isAr ? 'الأقسام والطاقة' : 'Departments & capacity',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text),
               ),
               const SizedBox(height: 10),
               if (report.departments.isEmpty)
-                Text(
+                                Text(
                   isAr ? 'لا توجد بيانات لهذا اليوم.' : 'No data for this day.',
                   style: TextStyle(fontSize: 11.5, color: muted),
                 )
@@ -340,14 +332,9 @@ class _ReportBody extends StatelessWidget {
                               DataCell(Text(department.department)),
                               DataCell(Text('${department.total}')),
                               DataCell(
-                                Text(
+                                                                Text(
                                   '${department.waiting}',
-                                  style: TextStyle(
-                                    color: department.waiting >= 3
-                                        ? AppColors.amber
-                                        : text,
-                                    fontWeight: FontWeight.w800,
-                                  ),
+                                  style: TextStyle(color: department.waiting >= 3 ? AppColors.amber : text, fontWeight: FontWeight.w800),
                                 ),
                               ),
                               DataCell(Text('${department.inConsultation}')),
@@ -375,7 +362,7 @@ class _ReportBody extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
+                                child: Text(
                   _insight(report, isAr),
                   style: TextStyle(fontSize: 11, color: muted, height: 1.5),
                 ),
@@ -447,19 +434,11 @@ class _Kpi extends StatelessWidget {
             child: Icon(icon, size: 15, color: color),
           ),
           const SizedBox(height: 8),
-          Text(
+                    Text(
             value,
-            style: TextStyle(
-              fontSize: 19,
-              fontWeight: FontWeight.w700,
-              color: text,
-              letterSpacing: -0.4,
-            ),
+            style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: text, letterSpacing: -0.4),
           ),
-          Text(
-            label,
-            style: TextStyle(fontSize: 9.5, color: muted),
-          ),
+                    Text(label, style: TextStyle(fontSize: 9.5, color: muted)),
         ],
       ),
     );

@@ -199,16 +199,12 @@ class _RescheduleAppointmentSheetState
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           isAr ? 'تعديل موعد الكشف' : 'Reschedule Appointment',
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w800,
-                            color: text,
-                          ),
+                          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: text),
                         ),
                         const SizedBox(height: 2),
-                        Text(
+                                                Text(
                           widget.appointment.getLocalizedDoctorName(isAr),
                           style: TextStyle(fontSize: 12.5, color: muted),
                         ),
@@ -243,23 +239,14 @@ class _RescheduleAppointmentSheetState
                       color: Color(0xFFF59E0B),
                     ),
                     const SizedBox(width: 8),
-                    Text(
+                                        Text(
                       isAr ? 'الموعد الحالي: ' : 'Current: ',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w700,
-                        color: muted,
-                      ),
+                      style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: muted),
                     ),
                     Expanded(
-                      child: Text(
+                                            child: Text(
                         '${DateFormat('EEEE d MMMM', isAr ? 'ar' : 'en').format(widget.appointment.dateTime)} • ${DateFormat('hh:mm a', isAr ? 'ar' : 'en').format(widget.appointment.dateTime)}',
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w700,
-                          color: text,
-                        ),
-                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: text), overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
@@ -268,13 +255,9 @@ class _RescheduleAppointmentSheetState
               const SizedBox(height: 20),
 
               // 1. Step 1: Choose Date
-              Text(
+                            Text(
                 isAr ? '1. اختر اليوم الجديد' : '1. Choose new date',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text),
               ),
               const SizedBox(height: 10),
               SizedBox(
@@ -329,22 +312,14 @@ class _RescheduleAppointmentSheetState
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(
+                                                        Text(
                               DateFormat('E', isAr ? 'ar' : 'en').format(d),
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: isSelected ? Colors.white70 : muted,
-                              ),
+                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: isSelected ? Colors.white70 : muted),
                             ),
                             const SizedBox(height: 3),
-                            Text(
+                                                        Text(
                               '${d.day}',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
-                                color: isSelected ? Colors.white : text,
-                              ),
+                              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: isSelected ? Colors.white : text),
                             ),
                           ],
                         ),
@@ -356,13 +331,9 @@ class _RescheduleAppointmentSheetState
               const SizedBox(height: 20),
 
               // 2. Step 2: Choose Slot
-              Text(
+                            Text(
                 isAr ? '2. اختر التوقيت المناسب' : '2. Choose available slot',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text),
               ),
               const SizedBox(height: 10),
 
@@ -383,10 +354,10 @@ class _RescheduleAppointmentSheetState
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Center(
-                    child: Text(
+                                        child: Text(
                       isAr
-                          ? 'لا توجد مواعيد متاحة في هذا اليوم. جرب اختيار يوم آخر.'
-                          : 'No slots available on this date. Please pick another date.',
+                      ? 'لا توجد مواعيد متاحة في هذا اليوم. جرب اختيار يوم آخر.'
+                      : 'No slots available on this date. Please pick another date.',
                       style: TextStyle(fontSize: 12.5, color: muted),
                     ),
                   ),
@@ -428,17 +399,9 @@ class _RescheduleAppointmentSheetState
                             width: isSelected ? 1.6 : 1.0,
                           ),
                         ),
-                        child: Text(
+                                                child: Text(
                           _formatSlot(slot.start, isAr),
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700,
-                            color: !available
-                                ? (isDark ? Colors.white24 : Colors.black26)
-                                : isSelected
-                                    ? Colors.white
-                                    : text,
-                          ),
+                          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: !available ? (isDark ? Colors.white24 : Colors.black26) : isSelected ? Colors.white : text),
                         ),
                       ),
                     );
@@ -487,15 +450,12 @@ class _RescheduleAppointmentSheetState
                                 color: Colors.white,
                               ),
                             )
-                          : Text(
-                              isAr
-                                  ? 'تأكيد الموعد الجديد'
-                                  : 'Confirm New Time',
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
+                                                    : Text(
+                            isAr
+                            ? 'تأكيد الموعد الجديد'
+                            : 'Confirm New Time',
+                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                          ),
                     ),
                   ),
                 ],

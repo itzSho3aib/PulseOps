@@ -126,15 +126,11 @@ class _VerifySmsScreenState extends ConsumerState<VerifySmsScreen> {
                               color: AppColors.success,
                             ),
                             const SizedBox(width: 6),
-                            Text(
+                                                        Text(
                               isAr
-                                  ? 'الخطوة 2 من 2: تأكيد الهاتف SMS'
-                                  : 'Step 2 of 2: SMS Mobile Verification',
-                              style: const TextStyle(
-                                color: AppColors.success,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 12,
-                              ),
+                              ? 'الخطوة 2 من 2: تأكيد الهاتف SMS'
+                              : 'Step 2 of 2: SMS Mobile Verification',
+                              style: const TextStyle(color: AppColors.success, fontWeight: FontWeight.bold, fontSize: 12),
                             ),
                           ],
                         ),
@@ -164,33 +160,19 @@ class _VerifySmsScreenState extends ConsumerState<VerifySmsScreen> {
                     ),
                     const SizedBox(height: 22),
 
-                    Text(
+                                        Text(
                       isAr ? 'تأكيد رقم الهاتف المحمول' : 'Verify Mobile Phone',
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold), textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 10),
-                    Text(
+                                        Text(
                       AppStrings.verifyPhoneDesc(isAr),
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        color: Colors.grey,
-                        height: 1.5,
-                      ),
-                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 13.5, color: Colors.grey, height: 1.5), textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 6),
-                    Text(
+                                        Text(
                       targetPhone,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.cyanLight,
-                      ),
-                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.cyanLight), textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 30),
 
@@ -204,13 +186,9 @@ class _VerifySmsScreenState extends ConsumerState<VerifySmsScreen> {
                             color: AppColors.error.withAlpha(80),
                           ),
                         ),
-                        child: Text(
+                                                child: Text(
                           authState.errorMessage!,
-                          style: const TextStyle(
-                            color: AppColors.error,
-                            fontSize: 13,
-                          ),
-                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: AppColors.error, fontSize: 13), textAlign: TextAlign.center,
                         ),
                       ),
                       const SizedBox(height: 20),
@@ -243,13 +221,10 @@ class _VerifySmsScreenState extends ConsumerState<VerifySmsScreen> {
                     // Resend countdown
                     Center(
                       child: _secondsRemaining > 0
-                          ? Text(
-                              AppStrings.resendIn(isAr, _secondsRemaining),
-                              style: const TextStyle(
-                                fontSize: 13,
-                                color: Colors.grey,
-                              ),
-                            )
+                                                    ? Text(
+                            AppStrings.resendIn(isAr, _secondsRemaining),
+                            style: const TextStyle(fontSize: 13, color: Colors.grey),
+                          )
                           : TextButton.icon(
                               onPressed: () {
                                 _startTimer();
@@ -268,12 +243,9 @@ class _VerifySmsScreenState extends ConsumerState<VerifySmsScreen> {
                                 );
                               },
                               icon: const Icon(LucideIcons.refreshCw, size: 15),
-                              label: Text(
+                                                            label: Text(
                                 AppStrings.resendCode(isAr),
-                                style: const TextStyle(
-                                  color: AppColors.cyanLight,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                                style: const TextStyle(color: AppColors.cyanLight, fontWeight: FontWeight.bold),
                               ),
                             ),
                     ),

@@ -132,19 +132,15 @@ class _QueueBoardScreenState extends ConsumerState<QueueBoardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+                            Text(
                 isAr ? 'لوحة الطوابير الحية' : 'Live queue board',
-                style: TextStyle(
-                  fontSize: context.isMobile ? 24 : 30,
-                  fontWeight: FontWeight.w700,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: context.isMobile ? 24 : 30, fontWeight: FontWeight.w700, color: text),
               ),
               const SizedBox(height: 6),
-              Text(
+                            Text(
                 isAr
-                    ? 'تحديث فوري ومباشر لجميع التذاكر وحالة الانتظار.'
-                    : 'Real-time live queue feed and ticket status.',
+                ? 'تحديث فوري ومباشر لجميع التذاكر وحالة الانتظار.'
+                : 'Real-time live queue feed and ticket status.',
                 style: TextStyle(fontSize: 13, color: muted),
               ),
               const SizedBox(height: 10),
@@ -283,7 +279,7 @@ class _QueueBoardScreenState extends ConsumerState<QueueBoardScreen> {
   }
 
   Widget _sectionTitle(String title, Color color) {
-    return Text(
+        return Text(
       title,
       style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: color),
     );
@@ -357,13 +353,9 @@ class _QueueBoardScreenState extends ConsumerState<QueueBoardScreen> {
                   borderRadius: BorderRadius.circular(13),
                   border: Border.all(color: statusColor.withAlpha(65)),
                 ),
-                child: Text(
+                                child: Text(
                   entry.ticketNumber,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: statusColor,
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: statusColor),
                 ),
               ),
               const SizedBox(width: 12),
@@ -374,17 +366,11 @@ class _QueueBoardScreenState extends ConsumerState<QueueBoardScreen> {
                     Row(
                       children: [
                         Expanded(
-                          child: Text(
+                                                    child: Text(
                             entry.patientName.isEmpty
-                                ? (isAr ? 'مريض' : 'Patient')
-                                : entry.patientName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w800,
-                              color: text,
-                            ),
+                            ? (isAr ? 'مريض' : 'Patient')
+                            : entry.patientName,
+                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         PulseBadge(
@@ -395,11 +381,9 @@ class _QueueBoardScreenState extends ConsumerState<QueueBoardScreen> {
                       ],
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                                        Text(
                       '${entry.departmentName} • ${entry.doctorName.isEmpty ? (isAr ? 'طبيب غير محدد' : 'Unassigned doctor') : entry.doctorName}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 11.5, color: muted),
+                      style: TextStyle(fontSize: 11.5, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 4),
                     Wrap(
@@ -537,12 +521,11 @@ class _QueueBoardScreenState extends ConsumerState<QueueBoardScreen> {
             color: AppColors.electricCyan,
           ),
           const SizedBox(height: 10),
-          Text(
+                    Text(
             isAr
-                ? 'لا توجد تذاكر في الطوابير لهذا اليوم بعد.'
-                : 'No queue tickets for today yet.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: muted),
+            ? 'لا توجد تذاكر في الطوابير لهذا اليوم بعد.'
+            : 'No queue tickets for today yet.',
+            style: TextStyle(fontSize: 13, color: muted), textAlign: TextAlign.center,
           ),
         ],
       ),
@@ -632,23 +615,14 @@ class _StatPill extends StatelessWidget {
         children: [
           Icon(icon, size: 16, color: color),
           const SizedBox(width: 7),
-          Text(
+                    Text(
             label,
-            style: TextStyle(
-              fontSize: 11.5,
-              color: isDark
-                  ? AppColors.textDarkSecondary
-                  : AppColors.textLightSecondary,
-            ),
+            style: TextStyle(fontSize: 11.5, color: isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary),
           ),
           const SizedBox(width: 8),
-          Text(
+                    Text(
             value,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color),
           ),
         ],
       ),

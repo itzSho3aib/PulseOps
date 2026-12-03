@@ -158,19 +158,15 @@ class DoctorConsoleScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+                            Text(
                 isAr ? 'عيادة الطبيب' : 'Doctor clinic',
-                style: TextStyle(
-                  fontSize: context.isMobile ? 22 : 28,
-                  fontWeight: FontWeight.w700,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: context.isMobile ? 22 : 28, fontWeight: FontWeight.w700, color: text),
               ),
               const SizedBox(height: 4),
-              Text(
+                            Text(
                 isAr
-                    ? '${doctorName.isEmpty ? 'الطبيب' : doctorName} — قائمة مرضاك من /queues مباشرة.'
-                    : '${doctorName.isEmpty ? 'Doctor' : doctorName} — your patients directly from /queues.',
+                ? '${doctorName.isEmpty ? 'الطبيب' : doctorName} — قائمة مرضاك من /queues مباشرة.'
+                : '${doctorName.isEmpty ? 'Doctor' : doctorName} — your patients directly from /queues.',
                 style: TextStyle(fontSize: 12.5, color: muted),
               ),
               const SizedBox(height: 10),
@@ -200,7 +196,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                   OutlinedButton.icon(
                     onPressed: () => context.push('/appointments'),
                     icon: const Icon(LucideIcons.calendarClock, size: 15),
-                    label: Text(
+                                        label: Text(
                       isAr ? 'مواعيدي' : 'My schedule',
                       style: const TextStyle(fontSize: 11.5),
                     ),
@@ -208,7 +204,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                   FilledButton.tonalIcon(
                     onPressed: () => context.push('/consultations'),
                     icon: const Icon(LucideIcons.messagesSquare, size: 15),
-                    label: Text(
+                                        label: Text(
                       isAr ? 'المحادثات المدفوعة' : 'Paid chats',
                       style: const TextStyle(fontSize: 11.5),
                     ),
@@ -291,18 +287,14 @@ class DoctorConsoleScreen extends ConsumerWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr ? 'الاستشارات الأونلاين المدفوعة' : 'Paid online consultations',
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: text),
                 ),
               ),
               TextButton(
                 onPressed: () => context.push('/consultations'),
-                child: Text(
+                                child: Text(
                   isAr ? 'عرض الكل' : 'View all',
                   style: const TextStyle(fontSize: 11),
                 ),
@@ -318,14 +310,11 @@ class DoctorConsoleScreen extends ConsumerWidget {
             error: (_, _) => Row(
               children: [
                 Expanded(
-                  child: Text(
+                                    child: Text(
                     isAr
-                        ? 'تعذر تحميل المحادثات المدفوعة.'
-                        : 'Unable to load paid chats.',
-                    style: const TextStyle(
-                      fontSize: 11.5,
-                      color: AppColors.error,
-                    ),
+                    ? 'تعذر تحميل المحادثات المدفوعة.'
+                    : 'Unable to load paid chats.',
+                    style: const TextStyle(fontSize: 11.5, color: AppColors.error),
                   ),
                 ),
                 TextButton(
@@ -341,10 +330,10 @@ class DoctorConsoleScreen extends ConsumerWidget {
               if (active.isEmpty) {
                 return Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: Text(
+                                    child: Text(
                     isAr
-                        ? 'لا توجد استشارات نشطة الآن. ستظهر هنا فور حجز المريض ودفع الرسوم.'
-                        : 'No active chats right now. New paid consultations appear here as soon as a patient books.',
+                    ? 'لا توجد استشارات نشطة الآن. ستظهر هنا فور حجز المريض ودفع الرسوم.'
+                    : 'No active chats right now. New paid consultations appear here as soon as a patient books.',
                     style: TextStyle(fontSize: 11.5, color: muted, height: 1.5),
                   ),
                 );
@@ -370,13 +359,9 @@ class DoctorConsoleScreen extends ConsumerWidget {
                               color: AppColors.electricCyan.withAlpha(55),
                             ),
                           ),
-                          child: Text(
+                                                    child: Text(
                             patient.substring(0, 1).toUpperCase(),
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.electricCyan,
-                            ),
+                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.electricCyan),
                           ),
                         ),
                         const SizedBox(width: 9),
@@ -384,15 +369,9 @@ class DoctorConsoleScreen extends ConsumerWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                                                            Text(
                                 patient,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w800,
-                                  color: text,
-                                ),
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
                               Text(
                                 last == null
@@ -408,7 +387,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                         FilledButton.tonal(
                           onPressed: () =>
                               context.push('/consultations/${session.id}'),
-                          child: Text(
+                                                    child: Text(
                             isAr ? 'فتح' : 'Open',
                             style: const TextStyle(fontSize: 10.5),
                           ),
@@ -440,13 +419,9 @@ class DoctorConsoleScreen extends ConsumerWidget {
           const SizedBox(width: 7),
           Text(label, style: const TextStyle(fontSize: 11.5)),
           const SizedBox(width: 8),
-          Text(
+                    Text(
             value,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color),
           ),
         ],
       ),
@@ -477,13 +452,9 @@ class DoctorConsoleScreen extends ConsumerWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr ? 'العلامات الحيوية قبل الكشف' : 'Pre-consultation vitals',
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: text),
                 ),
               ),
               if (appointmentId != null && appointmentId.isNotEmpty)
@@ -495,7 +466,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                     current,
                   ),
                   icon: const Icon(LucideIcons.plus, size: 14),
-                  label: Text(
+                                    label: Text(
                     isAr ? 'تسجيل' : 'Record',
                     style: const TextStyle(fontSize: 11),
                   ),
@@ -504,10 +475,10 @@ class DoctorConsoleScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           if (appointmentId == null || appointmentId.isEmpty)
-            Text(
+                        Text(
               isAr
-                  ? 'لا يوجد موعد مرتبط بهذه التذكرة، لذلك لا تتوفر علامات حيوية.'
-                  : 'No appointment is linked to this ticket, so vitals are unavailable.',
+              ? 'لا يوجد موعد مرتبط بهذه التذكرة، لذلك لا تتوفر علامات حيوية.'
+              : 'No appointment is linked to this ticket, so vitals are unavailable.',
               style: TextStyle(fontSize: 11.5, color: muted),
             )
           else
@@ -516,16 +487,16 @@ class DoctorConsoleScreen extends ConsumerWidget {
                     padding: EdgeInsets.symmetric(vertical: 8),
                     child: LinearProgressIndicator(minHeight: 2),
                   ),
-                  error: (_, _) => Text(
+                                    error: (_, _) => Text(
                     isAr ? 'تعذر تحميل العلامات الحيوية.' : 'Unable to load vitals.',
                     style: const TextStyle(color: AppColors.error, fontSize: 11.5),
                   ),
                   data: (vitals) {
                     if (vitals.isEmpty) {
-                      return Text(
+                                            return Text(
                         isAr
-                            ? 'لم تُسجل العلامات الحيوية بعد. سجّلها الآن قبل بدء الكشف.'
-                            : 'Vitals are not recorded yet. Record them before the consultation.',
+                        ? 'لم تُسجل العلامات الحيوية بعد. سجّلها الآن قبل بدء الكشف.'
+                        : 'Vitals are not recorded yet. Record them before the consultation.',
                         style: TextStyle(fontSize: 11.5, color: muted),
                       );
                     }
@@ -590,20 +561,13 @@ class DoctorConsoleScreen extends ConsumerWidget {
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Text(
+                                                                            Text(
                                         '${item.label} ',
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          color: muted,
-                                        ),
+                                        style: TextStyle(fontSize: 10, color: muted),
                                       ),
-                                      Text(
+                                                                            Text(
                                         item.value,
-                                        style: TextStyle(
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w700,
-                                          color: item.color,
-                                        ),
+                                        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: item.color),
                                       ),
                                     ],
                                   ),
@@ -612,10 +576,10 @@ class DoctorConsoleScreen extends ConsumerWidget {
                               .toList(),
                         ),
                         const SizedBox(height: 6),
-                        Text(
+                                                Text(
                           isAr
-                              ? 'آخر تسجيل: ${latest.recordedAt == null ? '—' : DateFormat('d MMM • hh:mm a').format(latest.recordedAt!)}${(latest.notes ?? '').isEmpty ? '' : ' • ${latest.notes}'}'
-                              : 'Last recorded: ${latest.recordedAt == null ? '—' : DateFormat('d MMM • hh:mm a').format(latest.recordedAt!)}${(latest.notes ?? '').isEmpty ? '' : ' • ${latest.notes}'}',
+                          ? 'آخر تسجيل: ${latest.recordedAt == null ? '—' : DateFormat('d MMM • hh:mm a').format(latest.recordedAt!)}${(latest.notes ?? '').isEmpty ? '' : ' • ${latest.notes}'}'
+                          : 'Last recorded: ${latest.recordedAt == null ? '—' : DateFormat('d MMM • hh:mm a').format(latest.recordedAt!)}${(latest.notes ?? '').isEmpty ? '' : ' • ${latest.notes}'}',
                           style: TextStyle(fontSize: 10, color: muted),
                         ),
                       ],
@@ -671,13 +635,9 @@ class DoctorConsoleScreen extends ConsumerWidget {
               const Icon(LucideIcons.badgeDollarSign, size: 17, color: AppColors.navy),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr ? 'رسوم العيادة والاستشارة' : 'Clinic & consultation fees',
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: text),
                 ),
               ),
               TextButton(
@@ -689,13 +649,13 @@ class DoctorConsoleScreen extends ConsumerWidget {
           const SizedBox(height: 6),
           profile.when(
             loading: () => const LinearProgressIndicator(minHeight: 2),
-            error: (_, _) => Text(
+                        error: (_, _) => Text(
               isAr ? 'تعذر تحميل رسوم العيادة.' : 'Unable to load fees.',
               style: const TextStyle(color: AppColors.error, fontSize: 11),
             ),
             data: (data) {
               if (data == null) {
-                return Text(
+                                return Text(
                   isAr ? 'لا يوجد ملف رسوم مرتبط بحسابك.' : 'No fee profile is linked to your account.',
                   style: TextStyle(fontSize: 11, color: muted),
                 );
@@ -746,18 +706,11 @@ class DoctorConsoleScreen extends ConsumerWidget {
       child: Row(
         children: [
           Expanded(
-            child: Text(
-              label,
-              style: TextStyle(fontSize: 11, color: muted),
-            ),
+                        child: Text(label, style: TextStyle(fontSize: 11, color: muted)),
           ),
-          Text(
+                    Text(
             value,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
-              color: text,
-            ),
+            style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: text),
           ),
         ],
       ),
@@ -781,7 +734,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          title: Text(
+                    title: Text(
             isAr ? 'تعديل رسوم العيادة' : 'Edit clinic fees',
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
@@ -813,7 +766,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                     value: chatEnabled,
                     contentPadding: EdgeInsets.zero,
                     onChanged: (value) => setDialogState(() => chatEnabled = value),
-                    title: Text(
+                                        title: Text(
                       isAr ? 'السماح بالمحادثات المدفوعة' : 'Allow paid chats',
                       style: const TextStyle(fontSize: 12),
                     ),
@@ -892,15 +845,9 @@ class DoctorConsoleScreen extends ConsumerWidget {
               const Icon(LucideIcons.building2, size: 17, color: AppColors.aqua),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr ? 'المستشفيات المرتبطة' : 'Hospital affiliations',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
@@ -908,13 +855,13 @@ class DoctorConsoleScreen extends ConsumerWidget {
           const SizedBox(height: 8),
           affiliations.when(
             loading: () => const LinearProgressIndicator(minHeight: 2),
-            error: (_, _) => Text(
+                        error: (_, _) => Text(
               isAr ? 'تعذر تحميل المستشفيات.' : 'Unable to load affiliations.',
               style: const TextStyle(color: AppColors.error, fontSize: 11),
             ),
             data: (items) {
               if (items.isEmpty) {
-                return Text(
+                                return Text(
                   isAr ? 'لا توجد ارتباطات أخرى.' : 'No other affiliations.',
                   style: TextStyle(fontSize: 11, color: muted),
                 );
@@ -941,19 +888,13 @@ class DoctorConsoleScreen extends ConsumerWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
+                                                                    Text(
                                     item.hospitalName.isEmpty
-                                        ? '—'
-                                        : item.hospitalName,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w800,
-                                      color: text,
-                                    ),
+                                    ? '—'
+                                    : item.hospitalName,
+                                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                                   ),
-                                  Text(
+                                                                    Text(
                                     '${item.city.isEmpty ? '' : '${item.city} • '}${isAr ? 'اليوم' : 'today'} ${item.todayAppointments} • ${isAr ? 'قادم' : 'upcoming'} ${item.upcomingAppointments}',
                                     style: TextStyle(fontSize: 9.5, color: muted),
                                   ),
@@ -963,7 +904,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                             if (!item.isCurrent)
                               TextButton(
                                 onPressed: () => _switchHospital(context, ref, isAr, item),
-                                child: Text(
+                                                                child: Text(
                                   isAr ? 'تبديل' : 'Switch',
                                   style: const TextStyle(fontSize: 10.5),
                                 ),
@@ -1045,13 +986,9 @@ class DoctorConsoleScreen extends ConsumerWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr ? 'المريض الحالي' : 'Current patient',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: text),
                 ),
               ),
               PulseBadge(
@@ -1066,10 +1003,10 @@ class DoctorConsoleScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           if (current == null)
-            Text(
+                        Text(
               isAr
-                  ? 'لا يوجد مريض داخل العيادة. نادِ التالي من قائمة الانتظار.'
-                  : 'No patient in the clinic. Call the next patient from the waiting list.',
+              ? 'لا يوجد مريض داخل العيادة. نادِ التالي من قائمة الانتظار.'
+              : 'No patient in the clinic. Call the next patient from the waiting list.',
               style: TextStyle(fontSize: 12.5, height: 1.5, color: muted),
             )
           else ...[
@@ -1084,13 +1021,9 @@ class DoctorConsoleScreen extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: AppColors.emerald.withAlpha(70)),
                   ),
-                  child: Text(
+                                    child: Text(
                     current.ticketNumber,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.emerald,
-                    ),
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.emerald),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -1098,19 +1031,15 @@ class DoctorConsoleScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         current.patientName,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                          color: text,
-                        ),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: text),
                       ),
                       const SizedBox(height: 3),
-                      Text(
+                                            Text(
                         isAr
-                            ? 'الموعد ${current.appointmentTime} • الانتظار ${current.waitMinutes} دقيقة'
-                            : 'Appointment ${current.appointmentTime} • Waited ${current.waitMinutes} min',
+                        ? 'الموعد ${current.appointmentTime} • الانتظار ${current.waitMinutes} دقيقة'
+                        : 'Appointment ${current.appointmentTime} • Waited ${current.waitMinutes} min',
                         style: TextStyle(fontSize: 11.5, color: muted),
                       ),
                     ],
@@ -1175,7 +1104,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          title: Text(
+                    title: Text(
             isAr ? 'تحديث رحلة المريض' : 'Update patient journey',
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
@@ -1312,15 +1241,11 @@ class DoctorConsoleScreen extends ConsumerWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr
-                      ? 'قائمة الانتظار (${state.waitingQueue.length})'
-                      : 'Waiting list (${state.waitingQueue.length})',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: text,
-                  ),
+                  ? 'قائمة الانتظار (${state.waitingQueue.length})'
+                  : 'Waiting list (${state.waitingQueue.length})',
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: text),
                 ),
               ),
               if (state.waitingQueue.isNotEmpty)
@@ -1343,7 +1268,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           if (state.waitingQueue.isEmpty)
-            Text(
+                        Text(
               isAr ? 'لا يوجد مرضى في الانتظار.' : 'No patients waiting.',
               style: TextStyle(fontSize: 12, color: muted),
             )
@@ -1368,12 +1293,9 @@ class DoctorConsoleScreen extends ConsumerWidget {
                           color: AppColors.amber.withAlpha(24),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Text(
+                                                child: Text(
                           item.ticketNumber,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.amber,
-                          ),
+                          style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.amber),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -1381,18 +1303,14 @@ class DoctorConsoleScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                                                        Text(
                               item.patientName,
-                              style: TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
-                                color: text,
-                              ),
+                              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: text),
                             ),
-                            Text(
+                                                        Text(
                               isAr
-                                  ? 'انتظار ${item.waitMinutes} د • ${item.appointmentTime}'
-                                  : 'Wait ${item.waitMinutes} min • ${item.appointmentTime}',
+                              ? 'انتظار ${item.waitMinutes} د • ${item.appointmentTime}'
+                              : 'Wait ${item.waitMinutes} min • ${item.appointmentTime}',
                               style: TextStyle(fontSize: 10.5, color: muted),
                             ),
                           ],
@@ -1426,15 +1344,11 @@ class DoctorConsoleScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+                    Text(
             isAr
-                ? 'مكتمل اليوم (${state.completedToday.length})'
-                : 'Completed today (${state.completedToday.length})',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w800,
-              color: text,
-            ),
+            ? 'مكتمل اليوم (${state.completedToday.length})'
+            : 'Completed today (${state.completedToday.length})',
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: text),
           ),
           const SizedBox(height: 12),
           Wrap(
@@ -1448,7 +1362,7 @@ class DoctorConsoleScreen extends ConsumerWidget {
                       size: 15,
                       color: AppColors.success,
                     ),
-                    label: Text(
+                                        label: Text(
                       '${item.ticketNumber} • ${item.patientName}',
                       style: TextStyle(fontSize: 11, color: muted),
                     ),

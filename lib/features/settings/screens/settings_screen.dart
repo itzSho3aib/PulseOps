@@ -120,15 +120,11 @@ class SettingsScreen extends ConsumerWidget {
                           ],
                         ),
                         child: Center(
-                          child: Text(
+                                                    child: Text(
                             user?.name.isNotEmpty == true
-                                ? user!.name.characters.first
-                                : 'P',
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
+                            ? user!.name.characters.first
+                            : 'P',
+                            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white),
                           ),
                         ),
                       ),
@@ -137,34 +133,21 @@ class SettingsScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                                                        Text(
                               user?.name ??
-                                  (isAr ? 'ضيف PulseOps' : 'PulseOps Guest'),
-                              style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                              ),
+                              (isAr ? 'ضيف PulseOps' : 'PulseOps Guest'),
+                              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                             ),
                             const SizedBox(height: 4),
-                            Text(
+                                                        Text(
                               user?.email ?? '',
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: isDark
-                                    ? AppColors.slate400
-                                    : AppColors.slate600,
-                              ),
+                              style: TextStyle(fontSize: 13, color: isDark ? AppColors.slate400 : AppColors.slate600),
                             ),
                             if (user?.phone.isNotEmpty == true) ...[
                               const SizedBox(height: 2),
-                              Text(
+                                                            Text(
                                 user!.phone,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: isDark
-                                      ? AppColors.slate400
-                                      : AppColors.slate600,
-                                ),
+                                style: TextStyle(fontSize: 12, color: isDark ? AppColors.slate400 : AppColors.slate600),
                               ),
                             ],
                           ],
@@ -178,14 +161,9 @@ class SettingsScreen extends ConsumerWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
+                                            Text(
                         isAr ? 'الدور الوظيفي' : 'Role & Portal',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: isDark
-                              ? AppColors.slate400
-                              : AppColors.slate600,
-                        ),
+                        style: TextStyle(fontSize: 12, color: isDark ? AppColors.slate400 : AppColors.slate600),
                       ),
                       PulseBadge(
                         label: getRoleLabel(user?.role, isAr),
@@ -230,24 +208,18 @@ class SettingsScreen extends ConsumerWidget {
                         color: AppColors.pulseTeal,
                       ),
                       const SizedBox(width: 8),
-                      Text(
+                                            Text(
                         isAr ? 'تفضيلات التطبيق' : 'Application Settings',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                        ),
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                       ),
                     ],
                   ),
                   const SizedBox(height: 18),
 
                   // Language Switcher (Segmented Control)
-                  Text(
+                                    Text(
                     AppStrings.language(isAr),
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 8),
                   Container(
@@ -289,21 +261,9 @@ class SettingsScreen extends ConsumerWidget {
                                     : null,
                               ),
                               child: Center(
-                                child: Text(
+                                                                child: Text(
                                   'العربية (RTL)',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: isAr
-                                        ? FontWeight.w800
-                                        : FontWeight.w600,
-                                    color: isAr
-                                        ? (isDark
-                                              ? Colors.black
-                                              : AppColors.pulseTeal)
-                                        : (isDark
-                                              ? AppColors.slate400
-                                              : AppColors.slate600),
-                                  ),
+                                  style: TextStyle(fontSize: 12, fontWeight: isAr ? FontWeight.w800 : FontWeight.w600, color: isAr ? (isDark ? Colors.black : AppColors.pulseTeal) : (isDark ? AppColors.slate400 : AppColors.slate600)),
                                 ),
                               ),
                             ),
@@ -338,21 +298,9 @@ class SettingsScreen extends ConsumerWidget {
                                     : null,
                               ),
                               child: Center(
-                                child: Text(
+                                                                child: Text(
                                   'English (LTR)',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: !isAr
-                                        ? FontWeight.w800
-                                        : FontWeight.w600,
-                                    color: !isAr
-                                        ? (isDark
-                                              ? Colors.black
-                                              : AppColors.pulseTeal)
-                                        : (isDark
-                                              ? AppColors.slate400
-                                              : AppColors.slate600),
-                                  ),
+                                  style: TextStyle(fontSize: 12, fontWeight: !isAr ? FontWeight.w800 : FontWeight.w600, color: !isAr ? (isDark ? Colors.black : AppColors.pulseTeal) : (isDark ? AppColors.slate400 : AppColors.slate600)),
                                 ),
                               ),
                             ),
@@ -364,12 +312,9 @@ class SettingsScreen extends ConsumerWidget {
                   const SizedBox(height: 20),
 
                   // Theme Mode (Segmented Control)
-                  Text(
+                                    Text(
                     AppStrings.themeMode(isAr),
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 8),
                   ThemeModeSelector(isAr: isAr),
@@ -393,21 +338,13 @@ class SettingsScreen extends ConsumerWidget {
                           color: AppColors.pulseTeal,
                         ),
                       ),
-                      title: Text(
+                                            title: Text(
                         isAr ? 'الفرع الطبي المعتمد' : 'Hospital Branch',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                       ),
-                      subtitle: Text(
+                                            subtitle: Text(
                         user.hospitalName!,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: isDark
-                              ? AppColors.slate400
-                              : AppColors.slate600,
-                        ),
+                        style: TextStyle(fontSize: 12, color: isDark ? AppColors.slate400 : AppColors.slate600),
                       ),
                     ),
 
@@ -431,35 +368,26 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: Text(
+                                                child: Text(
                           isAr
-                              ? 'إمكانية الوصول والمساعدة الصوتية'
-                              : 'Accessibility & Voice',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w800,
-                          ),
+                          ? 'إمكانية الوصول والمساعدة الصوتية'
+                          : 'Accessibility & Voice',
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Text(
+                                    Text(
                     isAr
-                        ? 'كبّر الخط، قلّل الحركة، وفعّل قارئ الشاشة أو نطق ردود المساعد.'
-                        : 'Larger text, reduced motion, screen reader announcements and spoken assistant replies.',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: isDark ? AppColors.slate400 : AppColors.slate600,
-                    ),
+                    ? 'كبّر الخط، قلّل الحركة، وفعّل قارئ الشاشة أو نطق ردود المساعد.'
+                    : 'Larger text, reduced motion, screen reader announcements and spoken assistant replies.',
+                    style: TextStyle(fontSize: 12, color: isDark ? AppColors.slate400 : AppColors.slate600),
                   ),
                   const SizedBox(height: 16),
-                  Text(
+                                    Text(
                     isAr ? 'حجم الخط' : 'Text size',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 8),
                   Semantics(
@@ -480,14 +408,11 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  Text(
+                                    Text(
                     isAr
-                        ? 'معاينة: هذه الجملة تظهر بحجم الخط المختار.'
-                        : 'Preview: this sentence uses your chosen text size.',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: isDark ? AppColors.slate400 : AppColors.slate600,
-                    ),
+                    ? 'معاينة: هذه الجملة تظهر بحجم الخط المختار.'
+                    : 'Preview: this sentence uses your chosen text size.',
+                    style: TextStyle(fontSize: 13, color: isDark ? AppColors.slate400 : AppColors.slate600),
                   ),
                   const SizedBox(height: 10),
                   SwitchListTile.adaptive(
@@ -496,17 +421,14 @@ class SettingsScreen extends ConsumerWidget {
                       LucideIcons.waves,
                       color: AppColors.pulseTeal,
                     ),
-                    title: Text(
+                                        title: Text(
                       isAr ? 'تقليل الحركة' : 'Reduce motion',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(
+                                        subtitle: Text(
                       isAr
-                          ? 'إيقاف الانتقالات والحركات غير الضرورية.'
-                          : 'Disable non-essential transitions and animations.',
+                      ? 'إيقاف الانتقالات والحركات غير الضرورية.'
+                      : 'Disable non-essential transitions and animations.',
                       style: const TextStyle(fontSize: 11.5),
                     ),
                     value: accessibility.reduceMotion,
@@ -520,19 +442,16 @@ class SettingsScreen extends ConsumerWidget {
                       LucideIcons.megaphone,
                       color: AppColors.pulseTeal,
                     ),
-                    title: Text(
+                                        title: Text(
                       isAr
-                          ? 'إعلانات قارئ الشاشة'
-                          : 'Screen reader announcements',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      ? 'إعلانات قارئ الشاشة'
+                      : 'Screen reader announcements',
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(
+                                        subtitle: Text(
                       isAr
-                          ? 'إعلان حالة التذكرة والدور بصوت قارئ الشاشة.'
-                          : 'Announce ticket and queue updates through the screen reader.',
+                      ? 'إعلان حالة التذكرة والدور بصوت قارئ الشاشة.'
+                      : 'Announce ticket and queue updates through the screen reader.',
                       style: const TextStyle(fontSize: 11.5),
                     ),
                     value: accessibility.screenReaderAnnouncements,
@@ -546,17 +465,14 @@ class SettingsScreen extends ConsumerWidget {
                       LucideIcons.volume2,
                       color: AppColors.pulseTeal,
                     ),
-                    title: Text(
+                                        title: Text(
                       isAr ? 'نطق ردود المساعد' : 'Speak assistant replies',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                     ),
-                    subtitle: Text(
+                                        subtitle: Text(
                       isAr
-                          ? 'قراءة ردود المساعد الذكي تلقائيًا بصوت عالٍ.'
-                          : 'Automatically read assistant replies aloud.',
+                      ? 'قراءة ردود المساعد الذكي تلقائيًا بصوت عالٍ.'
+                      : 'Automatically read assistant replies aloud.',
                       style: const TextStyle(fontSize: 11.5),
                     ),
                     value: accessibility.voiceReplies,
@@ -575,12 +491,9 @@ class SettingsScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                                    Text(
                     isAr ? 'الجلسة والحساب' : 'Session & Account',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 14),
                   PulseButton(

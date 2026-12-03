@@ -226,25 +226,17 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
+                                Text(
                   isDoctor ? session.patientName : session.doctorName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
-                Text(
+                                Text(
                   session.isActive
-                      ? (isDoctor
-                            ? (isAr ? 'استشارة مدفوعة • جارية' : 'Paid chat • Live')
-                            : (isAr ? 'استشارة جارية' : 'Live consultation'))
-                      : (isAr ? 'استشارة منتهية' : 'Consultation ended'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 10, color: muted),
+                  ? (isDoctor
+                  ? (isAr ? 'استشارة مدفوعة • جارية' : 'Paid chat • Live')
+                  : (isAr ? 'استشارة جارية' : 'Live consultation'))
+                  : (isAr ? 'استشارة منتهية' : 'Consultation ended'),
+                  style: TextStyle(fontSize: 10, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
               ],
             );
@@ -272,14 +264,11 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
                               ),
                             )
                           : const Icon(LucideIcons.logOut, size: 15),
-                      label: Text(
+                                            label: Text(
                         isDoctor
-                            ? (isAr ? 'إنهاء' : 'End')
-                            : (isAr ? 'إنهاء الكشف' : 'End visit'),
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                        ),
+                        ? (isAr ? 'إنهاء' : 'End')
+                        : (isAr ? 'إنهاء الكشف' : 'End visit'),
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
                       ),
                     ),
                   )
@@ -296,14 +285,13 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
+                                Text(
                   error is EngagementException
-                      ? error.message
-                      : (isAr
-                            ? 'تعذر تحميل المحادثة.'
-                            : 'Unable to load the conversation.'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.error),
+                  ? error.message
+                  : (isAr
+                  ? 'تعذر تحميل المحادثة.'
+                  : 'Unable to load the conversation.'),
+                  style: const TextStyle(color: AppColors.error), textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton(
@@ -437,26 +425,18 @@ class _PaymentStrip extends StatelessWidget {
           ),
           const SizedBox(width: 7),
           Expanded(
-            child: Text(
+                        child: Text(
               isAr
-                  ? 'تم دفع ${session.fee.toStringAsFixed(0)} ${currencyLabel(session.currency, isAr)} قبل بدء الاستشارة'
-                  : '${session.fee.toStringAsFixed(0)} ${currencyLabel(session.currency, isAr)} paid before the consultation',
-              style: TextStyle(
-                fontSize: 10.5,
-                color: muted,
-                fontWeight: FontWeight.w600,
-              ),
+              ? 'تم دفع ${session.fee.toStringAsFixed(0)} ${currencyLabel(session.currency, isAr)} قبل بدء الاستشارة'
+              : '${session.fee.toStringAsFixed(0)} ${currencyLabel(session.currency, isAr)} paid before the consultation',
+              style: TextStyle(fontSize: 10.5, color: muted, fontWeight: FontWeight.w600),
             ),
           ),
-          Text(
+                    Text(
             session.isActive
-                ? (isAr ? 'متاحة للرد' : 'Open')
-                : (isAr ? 'منتهية' : 'Ended'),
-            style: TextStyle(
-              fontSize: 10,
-              color: session.isActive ? AppColors.emerald : AppColors.error,
-              fontWeight: FontWeight.w800,
-            ),
+            ? (isAr ? 'متاحة للرد' : 'Open')
+            : (isAr ? 'منتهية' : 'Ended'),
+            style: TextStyle(fontSize: 10, color: session.isActive ? AppColors.emerald : AppColors.error, fontWeight: FontWeight.w800),
           ),
         ],
       ),
@@ -489,22 +469,16 @@ class _EmptyConversation extends StatelessWidget {
               color: AppColors.aqua,
             ),
             const SizedBox(height: 10),
-            Text(
+                        Text(
               isAr ? 'ابدأ المحادثة مع الطبيب' : 'Start the conversation',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w800,
-                color: text,
-              ),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: text), textAlign: TextAlign.center,
             ),
             const SizedBox(height: 4),
-            Text(
+                        Text(
               isAr
-                  ? 'اشرح أعراضك أو اسأل عن نتائجك. الطبيب سيرد هنا، ويمكنك الرجوع لهذه المحادثة في أي وقت.'
-                  : 'Describe your symptoms or ask about results. The doctor replies here, and you can resume this conversation any time.',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 11, height: 1.5, color: muted),
+              ? 'اشرح أعراضك أو اسأل عن نتائجك. الطبيب سيرد هنا، ويمكنك الرجوع لهذه المحادثة في أي وقت.'
+              : 'Describe your symptoms or ask about results. The doctor replies here, and you can resume this conversation any time.',
+              style: TextStyle(fontSize: 11, height: 1.5, color: muted), textAlign: TextAlign.center,
             ),
           ],
         ),
@@ -618,16 +592,11 @@ class _EndedStrip extends StatelessWidget {
           const Icon(LucideIcons.lock, size: 14, color: AppColors.error),
           const SizedBox(width: 8),
           Flexible(
-            child: Text(
+                        child: Text(
               isAr
-                  ? 'انتهت هذه الاستشارة. سجل المحادثة محفوظ للرجوع إليه.'
-                  : 'This consultation ended. The conversation history stays available.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 11,
-                color: muted,
-                fontWeight: FontWeight.w600,
-              ),
+              ? 'انتهت هذه الاستشارة. سجل المحادثة محفوظ للرجوع إليه.'
+              : 'This consultation ended. The conversation history stays available.',
+              style: TextStyle(fontSize: 11, color: muted, fontWeight: FontWeight.w600), textAlign: TextAlign.center,
             ),
           ),
         ],
@@ -686,31 +655,16 @@ class _MessageBubble extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+                        Text(
               message.body,
-              style: TextStyle(
-                fontSize: 12.5,
-                height: 1.45,
-                color: mine
-                    ? Colors.white
-                    : (isDark
-                          ? AppColors.textDarkPrimary
-                          : AppColors.textLightPrimary),
-              ),
+              style: TextStyle(fontSize: 12.5, height: 1.45, color: mine ? Colors.white : (isDark ? AppColors.textDarkPrimary : AppColors.textLightPrimary)),
             ),
             if (time.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 3),
-                child: Text(
+                                child: Text(
                   time,
-                  style: TextStyle(
-                    fontSize: 8.5,
-                    color: mine
-                        ? Colors.white.withOpacity(0.6)
-                        : (isDark
-                              ? AppColors.textDarkSecondary
-                              : AppColors.textLightSecondary),
-                  ),
+                  style: TextStyle(fontSize: 8.5, color: mine ? Colors.white.withOpacity(0.6) : (isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary)),
                 ),
               ),
           ],

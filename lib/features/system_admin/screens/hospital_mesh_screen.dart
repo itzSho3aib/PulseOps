@@ -246,19 +246,15 @@ class _HospitalMeshScreenState extends ConsumerState<HospitalMeshScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           isAr ? 'شبكة المستشفيات' : 'Hospital mesh',
-                          style: TextStyle(
-                            fontSize: context.isMobile ? 24 : 30,
-                            fontWeight: FontWeight.w700,
-                            color: text,
-                          ),
+                          style: TextStyle(fontSize: context.isMobile ? 24 : 30, fontWeight: FontWeight.w700, color: text),
                         ),
                         const SizedBox(height: 6),
-                        Text(
+                                                Text(
                           isAr
-                              ? 'إدارة المستأجرين والمستشفيات المسجلة على منصة PulseOps.'
-                              : 'Manage every hospital tenant registered on PulseOps.',
+                          ? 'إدارة المستأجرين والمستشفيات المسجلة على منصة PulseOps.'
+                          : 'Manage every hospital tenant registered on PulseOps.',
                           style: TextStyle(fontSize: 13, color: muted),
                         ),
                         const SizedBox(height: 10),
@@ -461,23 +457,13 @@ class _HospitalCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: text,
-                      ),
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
-                    Text(
+                                        Text(
                       code.isEmpty ? '—' : code,
-                      style: TextStyle(
-                        fontSize: 10.5,
-                        letterSpacing: 0.5,
-                        color: muted,
-                      ),
+                      style: TextStyle(fontSize: 10.5, letterSpacing: 0.5, color: muted),
                     ),
                   ],
                 ),
@@ -539,11 +525,9 @@ class _HospitalCard extends StatelessWidget {
           Icon(icon, size: 13, color: muted),
           const SizedBox(width: 6),
           Expanded(
-            child: Text(
+                        child: Text(
               value.trim().isEmpty ? (isAr ? 'غير مسجل' : 'Not set') : value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 11, color: muted),
+              style: TextStyle(fontSize: 11, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
             ),
           ),
         ],
@@ -578,21 +562,16 @@ class _EmptyState extends StatelessWidget {
             color: AppColors.aqua,
           ),
           const SizedBox(height: 10),
-          Text(
+                    Text(
             isAr ? 'لا توجد مستشفيات مطابقة.' : 'No matching hospitals.',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w800,
-              color: text,
-            ),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: text),
           ),
           const SizedBox(height: 5),
-          Text(
+                    Text(
             isAr
-                ? 'أضف مستشفى جديدًا لبدء استقبال المواعيد والطوابير.'
-                : 'Add a hospital to start receiving appointments and queues.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 11.5, color: muted),
+            ? 'أضف مستشفى جديدًا لبدء استقبال المواعيد والطوابير.'
+            : 'Add a hospital to start receiving appointments and queues.',
+            style: TextStyle(fontSize: 11.5, color: muted), textAlign: TextAlign.center,
           ),
           const SizedBox(height: 14),
           FilledButton.icon(
@@ -813,10 +792,10 @@ class _HospitalEditorDialogState extends State<_HospitalEditorDialog> {
     final isAr = widget.isAr;
     return AlertDialog(
       backgroundColor: widget.isDark ? AppColors.darkCard : Colors.white,
-      title: Text(
+            title: Text(
         _isEdit
-            ? (isAr ? 'تعديل المستشفى' : 'Edit hospital')
-            : (isAr ? 'مستشفى جديد' : 'New hospital'),
+        ? (isAr ? 'تعديل المستشفى' : 'Edit hospital')
+        : (isAr ? 'مستشفى جديد' : 'New hospital'),
         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
       ),
       content: SizedBox(
@@ -936,7 +915,7 @@ class _HospitalEditorDialogState extends State<_HospitalEditorDialog> {
                 contentPadding: EdgeInsets.zero,
                 value: _walkinEnabled,
                 onChanged: (value) => setState(() => _walkinEnabled = value),
-                title: Text(
+                                title: Text(
                   isAr ? 'السماح بالوصول بدون موعد' : 'Allow walk-in arrivals',
                   style: const TextStyle(fontSize: 12.5),
                 ),
@@ -946,7 +925,7 @@ class _HospitalEditorDialogState extends State<_HospitalEditorDialog> {
                   contentPadding: EdgeInsets.zero,
                   value: _active,
                   onChanged: (value) => setState(() => _active = value),
-                  title: Text(
+                                    title: Text(
                     isAr ? 'المستشفى نشط' : 'Hospital is active',
                     style: const TextStyle(fontSize: 12.5),
                   ),
@@ -955,12 +934,9 @@ class _HospitalEditorDialogState extends State<_HospitalEditorDialog> {
                 const SizedBox(height: 6),
                 Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: Text(
+                                    child: Text(
                     _error!,
-                    style: const TextStyle(
-                      color: AppColors.error,
-                      fontSize: 11.5,
-                    ),
+                    style: const TextStyle(color: AppColors.error, fontSize: 11.5),
                   ),
                 ),
               ],

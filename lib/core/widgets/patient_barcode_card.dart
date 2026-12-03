@@ -42,10 +42,10 @@ class PatientBarcodeCard extends ConsumerWidget {
             const Icon(LucideIcons.wifiOff, color: AppColors.slate400),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(
+                            child: Text(
                 isAr
-                    ? 'تعذر تحميل بطاقة الحضور.'
-                    : 'Could not load your arrival pass.',
+                ? 'تعذر تحميل بطاقة الحضور.'
+                : 'Could not load your arrival pass.',
                 style: const TextStyle(fontSize: 12),
               ),
             ),
@@ -84,18 +84,15 @@ class PatientBarcodeCard extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                                    Text(
                     isAr ? 'بطاقة الحضور الذكية' : 'Smart arrival pass',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 3),
-                  Text(
+                                    Text(
                     isAr
-                        ? 'رمز QR شخصي آمن لتسجيل الحضور.'
-                        : 'Secure personal QR pass for reception.',
+                    ? 'رمز QR شخصي آمن لتسجيل الحضور.'
+                    : 'Secure personal QR pass for reception.',
                     style: const TextStyle(fontSize: 11, color: Colors.grey),
                   ),
                 ],
@@ -124,15 +121,12 @@ class PatientBarcodeCard extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
+                            Text(
                 isAr ? 'بطاقة الحضور' : 'Arrival pass',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                ),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 6),
-              Text(
+                            Text(
                 value.patientName,
                 style: const TextStyle(fontSize: 13, color: Colors.grey),
               ),
@@ -167,12 +161,11 @@ class PatientBarcodeCard extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              Text(
+                            Text(
                 isAr
-                    ? 'اعرض الرمز عند الاستقبال. لا يحتوي على بيانات طبية.'
-                    : 'Show this code at reception. It contains no clinical data.',
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 12, color: Colors.grey),
+                ? 'اعرض الرمز عند الاستقبال. لا يحتوي على بيانات طبية.'
+                : 'Show this code at reception. It contains no clinical data.',
+                style: const TextStyle(fontSize: 12, color: Colors.grey), textAlign: TextAlign.center,
               ),
             ],
           ),

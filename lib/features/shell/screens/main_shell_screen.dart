@@ -550,19 +550,11 @@ class _DesktopSidebar extends ConsumerWidget {
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(
+                                        child: Text(
                       hospitalName != null && hospitalName.isNotEmpty
-                          ? '$hospitalName • ${isAr ? 'متصل' : 'Live'}'
-                          : 'PulseOps • ${isAr ? 'متصل' : 'Live'}',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w600,
-                        color: isDark
-                            ? AppColors.textDarkSecondary
-                            : AppColors.textLightSecondary,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      ? '$hospitalName • ${isAr ? 'متصل' : 'Live'}'
+                      : 'PulseOps • ${isAr ? 'متصل' : 'Live'}',
+                      style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary), maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ],
@@ -621,19 +613,9 @@ class _DesktopSidebar extends ConsumerWidget {
                         ),
                         const SizedBox(width: 14),
                         Expanded(
-                          child: Text(
+                                                    child: Text(
                             item.title,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: isSelected
-                                  ? FontWeight.bold
-                                  : FontWeight.w500,
-                              color: isSelected
-                                  ? Colors.white
-                                  : (isDark
-                                        ? AppColors.textDarkPrimary
-                                        : AppColors.textLightPrimary),
-                            ),
+                            style: TextStyle(fontSize: 14, fontWeight: isSelected ? FontWeight.bold : FontWeight.w500, color: isSelected ? Colors.white : (isDark ? AppColors.textDarkPrimary : AppColors.textLightPrimary)),
                           ),
                         ),
                         if (item.badge != null)
@@ -669,12 +651,9 @@ class _DesktopSidebar extends ConsumerWidget {
                     backgroundColor: AppColors.pulseBlue.withValues(
                       alpha: 0.25,
                     ),
-                    child: Text(
+                                        child: Text(
                       auth.user?.name.characters.first ?? 'P',
-                      style: const TextStyle(
-                        color: AppColors.electricCyan,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: const TextStyle(color: AppColors.electricCyan, fontWeight: FontWeight.bold),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -682,48 +661,40 @@ class _DesktopSidebar extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           auth.user?.name ?? 'ضيف PulseOps',
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
-                        Text(
+                                                Text(
                           currentRole == 'system_admin' ||
-                                  currentRole == 'SYSTEM_ADMIN'
-                              ? (isAr ? 'مدير النظام السحابي' : 'System Admin')
-                              : (currentRole == 'admin' ||
-                                        currentRole == 'hospital_admin'
-                                    ? (isAr
-                                          ? 'مدير المستشفى'
-                                          : 'Hospital Admin')
-                                    : (currentRole == 'doctor'
-                                          ? (isAr
-                                                ? 'طبيب استشاري'
-                                                : 'Consultant Doctor')
-                                          : (currentRole == 'manager' ||
-                                                    currentRole ==
-                                                        'department_manager'
-                                                ? (isAr
-                                                      ? 'مدير قسم (القلب)'
-                                                      : 'Dept Manager')
-                                                : (currentRole ==
-                                                              'receptionist' ||
-                                                          currentRole ==
-                                                              'reception'
-                                                      ? (isAr
-                                                            ? 'مسؤول الاستقبال'
-                                                            : 'Receptionist')
-                                                      : (isAr
-                                                            ? 'مريض معتمد'
-                                                            : 'Verified Patient'))))),
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: Colors.grey,
-                          ),
+                          currentRole == 'SYSTEM_ADMIN'
+                          ? (isAr ? 'مدير النظام السحابي' : 'System Admin')
+                          : (currentRole == 'admin' ||
+                          currentRole == 'hospital_admin'
+                          ? (isAr
+                          ? 'مدير المستشفى'
+                          : 'Hospital Admin')
+                          : (currentRole == 'doctor'
+                          ? (isAr
+                          ? 'طبيب استشاري'
+                          : 'Consultant Doctor')
+                          : (currentRole == 'manager' ||
+                          currentRole ==
+                          'department_manager'
+                          ? (isAr
+                          ? 'مدير قسم (القلب)'
+                          : 'Dept Manager')
+                          : (currentRole ==
+                          'receptionist' ||
+                          currentRole ==
+                          'reception'
+                          ? (isAr
+                          ? 'مسؤول الاستقبال'
+                          : 'Receptionist')
+                          : (isAr
+                          ? 'مريض معتمد'
+                          : 'Verified Patient'))))),
+                          style: const TextStyle(fontSize: 11, color: Colors.grey),
                         ),
                       ],
                     ),
@@ -828,24 +799,16 @@ class _DesktopHeader extends ConsumerWidget {
                 ),
                 const SizedBox(width: 10),
                 Flexible(
-                  child: Text(
+                                    child: Text(
                     currentRole == 'system_admin' ||
-                            currentRole == 'SYSTEM_ADMIN'
-                        ? (isAr
-                              ? 'منصة PulseOps السحابية'
-                              : 'PulseOps Cloud Platform')
-                        : (hospitalName != null && hospitalName.isNotEmpty
-                              ? hospitalName
-                              : (isAr ? 'PulseOps - متصل' : 'PulseOps - Live')),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.bold,
-                      color: isDark
-                          ? AppColors.textDarkPrimary
-                          : AppColors.textLightPrimary,
-                    ),
+                    currentRole == 'SYSTEM_ADMIN'
+                    ? (isAr
+                    ? 'منصة PulseOps السحابية'
+                    : 'PulseOps Cloud Platform')
+                    : (hospitalName != null && hospitalName.isNotEmpty
+                    ? hospitalName
+                    : (isAr ? 'PulseOps - متصل' : 'PulseOps - Live')),
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.bold, color: isDark ? AppColors.textDarkPrimary : AppColors.textLightPrimary), maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -908,13 +871,9 @@ class _DesktopHeader extends ConsumerWidget {
                     ),
                     if (!compact) ...[
                       const SizedBox(width: 7),
-                      Text(
+                                            Text(
                         isAr ? 'كشف بخصم 50%' : 'Check-up • 50% off',
-                        style: const TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.emerald,
-                        ),
+                        style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: AppColors.emerald),
                       ),
                     ],
                   ],
@@ -953,13 +912,9 @@ class _DesktopHeader extends ConsumerWidget {
                     ),
                     const SizedBox(width: 8),
                     if (!compact)
-                      Text(
+                                            Text(
                         isAr ? 'لوحة الطوابير الحية' : 'Live Queue Board',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
                       ),
                   ],
                 ),
@@ -992,13 +947,9 @@ class _DesktopHeader extends ConsumerWidget {
                   ),
                   if (!compact) ...[
                     const SizedBox(width: 7),
-                    Text(
+                                        Text(
                       isAr ? 'المحفظة' : 'Wallet',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.emerald,
-                      ),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.emerald),
                     ),
                   ],
                 ],
@@ -1016,12 +967,9 @@ class _DesktopHeader extends ConsumerWidget {
                 onPressed: () => showNotificationsModal(context),
                 icon: Badge(
                   isLabelVisible: unread > 0,
-                  label: Text(
+                                    label: Text(
                     '',
-                    style: const TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
                   ),
                   backgroundColor: AppColors.error,
                   child: Icon(
@@ -1063,23 +1011,16 @@ class _DesktopHeader extends ConsumerWidget {
                   CircleAvatar(
                     radius: 13,
                     backgroundColor: AppColors.teal,
-                    child: Text(
+                                        child: Text(
                       auth.user?.name.characters.first ?? 'P',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 11,
-                      ),
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11),
                     ),
                   ),
                   const SizedBox(width: 8),
                   if (!compact) ...[
-                    Text(
+                                        Text(
                       auth.user?.name ?? 'PulseOps User',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(width: 6),
                   ],
@@ -1227,12 +1168,9 @@ class _MobileHeader extends ConsumerWidget {
                       ),
                       child: Badge(
                         isLabelVisible: unread > 0,
-                        label: const Text(
+                                                label: const Text(
                           '',
-                          style: TextStyle(
-                            fontSize: 9,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold),
                         ),
                         backgroundColor: AppColors.error,
                         child: Icon(
@@ -1301,26 +1239,18 @@ class _MobileHeader extends ConsumerWidget {
                         shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
-                      child: Text(
+                                            child: Text(
                         (auth.user?.name.trim().isNotEmpty == true)
-                            ? auth.user!.name.trim().characters.first
-                            : 'P',
-                        style: const TextStyle(
-                          color: AppColors.navy,
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        ? auth.user!.name.trim().characters.first
+                        : 'P',
+                        style: const TextStyle(color: AppColors.navy, fontSize: 10.5, fontWeight: FontWeight.w700),
                       ),
                     ),
                     if (showFullRole) ...[
                       const SizedBox(width: 6),
-                      Text(
+                                            Text(
                         roleText,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          color: isDark ? Colors.white : AppColors.navy,
-                        ),
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: isDark ? Colors.white : AppColors.navy),
                       ),
                       const SizedBox(width: 4),
                       Icon(
@@ -1416,15 +1346,11 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                             borderRadius: BorderRadius.circular(14),
                           ),
                           alignment: Alignment.center,
-                          child: Text(
+                                                    child: Text(
                             (user?.name.trim().isNotEmpty == true)
-                                ? user!.name.trim().characters.first
-                                : 'P',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            ? user!.name.trim().characters.first
+                            : 'P',
+                            style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -1432,26 +1358,15 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                                                            Text(
                                 user?.name ??
-                                    (isAr ? 'مستخدم PulseOps' : 'PulseOps User'),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                                (isAr ? 'مستخدم PulseOps' : 'PulseOps User'),
+                                style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
                               const SizedBox(height: 2),
-                              Text(
+                                                            Text(
                                 user?.email ?? '',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.78),
-                                  fontSize: 11.5,
-                                ),
+                                style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 11.5), maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
                             ],
                           ),
@@ -1470,13 +1385,9 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                             Navigator.of(sheetCtx).pop();
                             context.push('/profile');
                           },
-                          child: Text(
+                                                    child: Text(
                             isAr ? 'ملفي' : 'Profile',
-                            style: const TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                            ),
+                            style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Colors.white),
                           ),
                         ),
                       ],
@@ -1558,13 +1469,9 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                             size: 18,
                             color: isDark ? Colors.amber : AppColors.navy,
                           ),
-                          title: Text(
+                                                    title: Text(
                             isAr ? 'الوضع الليلي' : 'Dark Mode',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                              color: text,
-                            ),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text),
                           ),
                         ),
                         Divider(height: 1, color: muted.withValues(alpha: 0.14)),
@@ -1575,13 +1482,9 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                             size: 18,
                             color: AppColors.navy,
                           ),
-                          title: Text(
+                                                    title: Text(
                             isAr ? 'لغة التطبيق' : 'App Language',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                              color: text,
-                            ),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text),
                           ),
                           trailing: Container(
                             padding: const EdgeInsets.symmetric(
@@ -1592,15 +1495,9 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                               color: AppColors.navy.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(99),
                             ),
-                            child: Text(
+                                                        child: Text(
                               isAr ? 'English' : 'العربية',
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                                color: isDark
-                                    ? AppColors.electricCyan
-                                    : AppColors.navy,
-                              ),
+                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: isDark ? AppColors.electricCyan : AppColors.navy),
                             ),
                           ),
                           onTap: () => sheetRef
@@ -1615,15 +1512,11 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                             size: 18,
                             color: AppColors.navy,
                           ),
-                          title: Text(
+                                                    title: Text(
                             isAr
-                                ? 'الإعدادات والتنبيهات'
-                                : 'Settings & Notifications',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                              color: text,
-                            ),
+                            ? 'الإعدادات والتنبيهات'
+                            : 'Settings & Notifications',
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text),
                           ),
                           trailing: Icon(
                             LucideIcons.chevronRight,
@@ -1687,7 +1580,7 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                         }
                       },
                       icon: const Icon(LucideIcons.logOut, size: 16),
-                      label: Text(
+                                            label: Text(
                         isAr ? 'تسجيل الخروج' : 'Sign Out',
                         style: const TextStyle(fontWeight: FontWeight.w800),
                       ),
@@ -1743,22 +1636,14 @@ Widget _quickActionTile({
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                                Text(
                   title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 2),
-                Text(
+                                Text(
                   subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 10, color: muted),
+                  style: TextStyle(fontSize: 10, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),

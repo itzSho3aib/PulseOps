@@ -147,18 +147,14 @@ class _RatingSheetState extends ConsumerState<_RatingSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           isAr ? 'قيّم زيارتك' : 'Rate your visit',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                            color: text,
-                          ),
+                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: text),
                         ),
-                        Text(
+                                                Text(
                           isAr
-                              ? 'رأيك يساعدنا على تحسين الخدمة'
-                              : 'Your feedback helps us improve',
+                          ? 'رأيك يساعدنا على تحسين الخدمة'
+                          : 'Your feedback helps us improve',
                           style: TextStyle(fontSize: 11.5, color: muted),
                         ),
                       ],
@@ -243,13 +239,9 @@ class _RatingSheetState extends ConsumerState<_RatingSheet> {
               ),
               if (_error != null) ...[
                 const SizedBox(height: 6),
-                Text(
+                                Text(
                   _error!,
-                  style: const TextStyle(
-                    color: AppColors.error,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: const TextStyle(color: AppColors.error, fontSize: 12, fontWeight: FontWeight.w600),
                 ),
               ],
               const SizedBox(height: 8),
@@ -299,20 +291,14 @@ class _RatingSheetState extends ConsumerState<_RatingSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+                            Text(
                 label,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w800,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: text),
               ),
               if (name.trim().isNotEmpty)
-                Text(
+                                Text(
                   name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11, color: muted),
+                  style: TextStyle(fontSize: 11, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
             ],
           ),

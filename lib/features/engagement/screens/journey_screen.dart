@@ -109,21 +109,16 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
         children: [
           const Icon(LucideIcons.map, size: 42, color: AppColors.pulseTeal),
           const SizedBox(height: 12),
-          Text(
+                    Text(
             isAr ? 'لا توجد زيارة بعد' : 'No visit yet',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              color: text,
-            ),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: text),
           ),
           const SizedBox(height: 6),
-          Text(
+                    Text(
             isAr
-                ? 'احجز موعدك الأول لتظهر رحلتك هنا خطوة بخطوة.'
-                : 'Book your first appointment to see your journey here.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: muted),
+            ? 'احجز موعدك الأول لتظهر رحلتك هنا خطوة بخطوة.'
+            : 'Book your first appointment to see your journey here.',
+            style: TextStyle(fontSize: 12, color: muted), textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
           FilledButton.icon(
@@ -193,15 +188,9 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(
+                                                child: Text(
                           item.doctorName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w800,
-                            color: active ? Colors.white : text,
-                          ),
+                          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: active ? Colors.white : text), maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       Container(
@@ -215,21 +204,14 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Text(
+                                    Text(
                     '${DateFormat('d MMM', isAr ? 'ar' : 'en').format(item.dateTime)} • ${DateFormat('hh:mm a', isAr ? 'ar' : 'en').format(item.dateTime)}',
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      color: active ? Colors.white70 : muted,
-                    ),
+                    style: TextStyle(fontSize: 10.5, color: active ? Colors.white70 : muted),
                   ),
                   const Spacer(),
-                  Text(
+                                    Text(
                     _localizedStatus(item.status, isAr),
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w800,
-                      color: active ? AppColors.cyanLight : color,
-                    ),
+                    style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: active ? AppColors.cyanLight : color),
                   ),
                 ],
               ),
@@ -356,31 +338,19 @@ class _JourneyBody extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       formattedTime,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF0A84FF),
-                      ),
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
                     ),
                     const SizedBox(height: 3),
-                    Text(
+                                        Text(
                       appointment.getLocalizedDepartment(isAr),
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                        color: text,
-                      ),
+                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: text),
                     ),
                     const SizedBox(height: 2),
-                    Text(
+                                        Text(
                       appointment.getLocalizedDoctorName(isAr),
-                      style: TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w500,
-                        color: muted,
-                      ),
+                      style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: muted),
                     ),
                   ],
                 ),
@@ -397,13 +367,9 @@ class _JourneyBody extends ConsumerWidget {
                     color: const Color(0xFFBAE6FD),
                   ),
                 ),
-                child: Text(
+                                child: Text(
                   ticketId,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    color: Color(0xFF0369A1),
-                  ),
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFF0369A1)),
                 ),
               ),
             ],
@@ -481,13 +447,9 @@ class _JourneyBody extends ConsumerWidget {
                   color: Color(0xFF15803D),
                 ),
                 const SizedBox(width: 6),
-                Text(
+                                Text(
                   isAr ? "تم تسجيل وصولك" : "You're checked in",
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF15803D),
-                  ),
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF15803D)),
                 ),
               ],
             ),
@@ -514,13 +476,9 @@ class _JourneyBody extends ConsumerWidget {
                   color: isDark ? Colors.white70 : const Color(0xFF475569),
                 ),
                 const SizedBox(width: 6),
-                Text(
+                                Text(
                   isAr ? "$ahead مرضى قبلك" : "$ahead patients ahead",
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: text),
                 ),
               ],
             ),
@@ -544,15 +502,11 @@ class _JourneyBody extends ConsumerWidget {
                   color: Color(0xFF0284C7),
                 ),
                 const SizedBox(width: 6),
-                Text(
+                                Text(
                   isAr
-                      ? "$waitMin دقيقة انتظار متوقع"
-                      : "$waitMin min estimated wait",
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF0369A1),
-                  ),
+                  ? "$waitMin دقيقة انتظار متوقع"
+                  : "$waitMin min estimated wait",
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF0369A1)),
                 ),
               ],
             ),
@@ -582,13 +536,9 @@ class _JourneyBody extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(width: 6),
-                Text(
+                                Text(
                   isAr ? "محدّث الآن" : "Updated just now",
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: muted,
-                  ),
+                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: muted),
                 ),
               ],
             ),
@@ -701,13 +651,9 @@ class _JourneyBody extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
+                            Text(
                 isAr ? 'خطوات الزيارة الحية' : 'Live Care Journey',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: text),
               ),
               Container(
                 padding:
@@ -716,13 +662,9 @@ class _JourneyBody extends ConsumerWidget {
                   color: const Color(0xFFE0F2FE),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Text(
+                                child: Text(
                   isAr ? 'مباشر' : 'LIVE',
-                  style: const TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w800,
-                    color: Color(0xFF0284C7),
-                  ),
+                  style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF0284C7)),
                 ),
               ),
             ],
@@ -765,30 +707,26 @@ class _JourneyBody extends ConsumerWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
+                                                Text(
                           isAr
-                              ? 'الوقت المتوقع للانتهاء: '
-                              : 'Estimated completion: ',
+                          ? 'الوقت المتوقع للانتهاء: '
+                          : 'Estimated completion: ',
                           style: TextStyle(fontSize: 12, color: muted),
                         ),
-                        Text(
+                                                Text(
                           DateFormat(
-                            'h:mm a',
-                            isAr ? 'ar' : 'en',
+                          'h:mm a',
+                          isAr ? 'ar' : 'en',
                           ).format(estCompletion),
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800,
-                            color: text,
-                          ),
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text),
                         ),
                       ],
                     ),
                     const SizedBox(height: 2),
-                    Text(
+                                        Text(
                       isAr
-                          ? 'بناءً على وقت الانتظار الحالي وتدفق العيادة.'
-                          : 'Based on current wait time and clinic flow.',
+                      ? 'بناءً على وقت الانتظار الحالي وتدفق العيادة.'
+                      : 'Based on current wait time and clinic flow.',
                       style: TextStyle(fontSize: 11, color: muted),
                     ),
                   ],
@@ -889,13 +827,9 @@ class _JourneyBody extends ConsumerWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(
+                                                child: Text(
                           step.title,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: text,
-                          ),
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text),
                         ),
                       ),
                       if (step.active)
@@ -908,25 +842,17 @@ class _JourneyBody extends ConsumerWidget {
                             color: const Color(0xFFE0F2FE),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Text(
+                                                    child: Text(
                             isAr ? 'جاري الآن' : 'Active',
-                            style: const TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF0284C7),
-                            ),
+                            style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: Color(0xFF0284C7)),
                           ),
                         ),
                     ],
                   ),
                   const SizedBox(height: 3),
-                  Text(
+                                    Text(
                     step.time,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: muted,
-                    ),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: muted),
                   ),
                 ],
               ),
@@ -961,12 +887,9 @@ class _JourneyBody extends ConsumerWidget {
                   appointment: appointment,
                 ),
                 icon: const Icon(LucideIcons.qrCode, size: 16),
-                label: Text(
+                                label: Text(
                   isAr ? 'تذكرة الحضور' : 'Check-in Pass',
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                 ),
               ),
             ),
@@ -986,12 +909,9 @@ class _JourneyBody extends ConsumerWidget {
                 ),
                 onPressed: () => context.push('/ai-assistant'),
                 icon: const Icon(LucideIcons.sparkles, size: 16),
-                label: Text(
+                                label: Text(
                   isAr ? 'اسأل المساعد' : 'Ask AI',
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                 ),
               ),
             ),
@@ -1053,13 +973,9 @@ class _JourneyBody extends ConsumerWidget {
           children: [
             Icon(icon, size: 14, color: color),
             const SizedBox(width: 6),
-            Text(
+                        Text(
               label,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-                color: color,
-              ),
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: color),
             ),
           ],
         ),
@@ -1077,28 +993,20 @@ class _JourneyBody extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Text(
+                            Text(
                 isAr ? 'محطات الزيارة' : 'Visit milestones',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text),
               ),
               const Spacer(),
-              Text(
+                            Text(
                 '${events.length}',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  color: muted,
-                ),
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: muted),
               ),
             ],
           ),
           const SizedBox(height: 16),
           if (events.isEmpty)
-            Text(
+                        Text(
               isAr ? 'ستظهر المحطات عند بدء الزيارة.' : 'Milestones appear when the visit starts.',
               style: TextStyle(fontSize: 12, color: muted),
             )
@@ -1142,13 +1050,9 @@ class _JourneyBody extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                                                        Text(
                               _eventLabel(event.eventType, isAr),
-                              style: TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w800,
-                                color: text,
-                              ),
+                              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: text),
                             ),
                             if ((event.location ?? '').isNotEmpty)
                               Padding(
@@ -1161,12 +1065,9 @@ class _JourneyBody extends ConsumerWidget {
                                       color: muted,
                                     ),
                                     const SizedBox(width: 4),
-                                    Text(
+                                                                        Text(
                                       event.location!,
-                                      style: TextStyle(
-                                        fontSize: 10.5,
-                                        color: muted,
-                                      ),
+                                      style: TextStyle(fontSize: 10.5, color: muted),
                                     ),
                                   ],
                                 ),
@@ -1174,27 +1075,20 @@ class _JourneyBody extends ConsumerWidget {
                             if ((event.note ?? '').isNotEmpty)
                               Padding(
                                 padding: const EdgeInsets.only(top: 2),
-                                child: Text(
+                                                                child: Text(
                                   event.note!,
-                                  style: TextStyle(
-                                    fontSize: 10.5,
-                                    color: muted,
-                                    height: 1.4,
-                                  ),
+                                  style: TextStyle(fontSize: 10.5, color: muted, height: 1.4),
                                 ),
                               ),
                             if (event.createdAt != null)
                               Padding(
                                 padding: const EdgeInsets.only(top: 3),
-                                child: Text(
+                                                                child: Text(
                                   DateFormat(
-                                    'd MMM • hh:mm a',
-                                    isAr ? 'ar' : 'en',
+                                  'd MMM • hh:mm a',
+                                  isAr ? 'ar' : 'en',
                                   ).format(event.createdAt!),
-                                  style: TextStyle(
-                                    fontSize: 9.5,
-                                    color: muted.withOpacity(0.75),
-                                  ),
+                                  style: TextStyle(fontSize: 9.5, color: muted.withOpacity(0.75)),
                                 ),
                               ),
                           ],

@@ -124,12 +124,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               children: [
                                 const Icon(LucideIcons.globe, size: 16),
                                 const SizedBox(width: 4),
-                                Text(
+                                                                Text(
                                   isAr ? 'EN' : 'عربي',
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                                 ),
                               ],
                             ),
@@ -203,31 +200,18 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                           : 'Smart Healthcare Network',
                                     ),
                                     const SizedBox(height: 28),
-                                    Text(
+                                                                        Text(
                                       isAr
-                                          ? 'بوابة الرعاية الطبية الرقمية الموحدة'
-                                          : 'Unified Digital Healthcare Portal',
-                                      style: TextStyle(
-                                        fontSize: 26,
-                                        fontWeight: FontWeight.w700,
-                                        color: isDark
-                                            ? AppColors.textDarkPrimary
-                                            : AppColors.textLightPrimary,
-                                        height: 1.3,
-                                      ),
+                                      ? 'بوابة الرعاية الطبية الرقمية الموحدة'
+                                      : 'Unified Digital Healthcare Portal',
+                                      style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: isDark ? AppColors.textDarkPrimary : AppColors.textLightPrimary, height: 1.3),
                                     ),
                                     const SizedBox(height: 14),
-                                    Text(
+                                                                        Text(
                                       isAr
-                                          ? 'أنشئ حسابك الآن لتتمكن من حجز مواعيد العيادات، إصدار تذاكر الطابور اللحظية، ومتابعة دورك بدقة عبر كافة مستشفيات PulseOps.'
-                                          : 'Create your account to book clinical visits, receive instant queue tickets, and track your consultation turn across all PulseOps medical centers.',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        color: isDark
-                                            ? AppColors.textDarkSecondary
-                                            : AppColors.textLightSecondary,
-                                        height: 1.6,
-                                      ),
+                                      ? 'أنشئ حسابك الآن لتتمكن من حجز مواعيد العيادات، إصدار تذاكر الطابور اللحظية، ومتابعة دورك بدقة عبر كافة مستشفيات PulseOps.'
+                                      : 'Create your account to book clinical visits, receive instant queue tickets, and track your consultation turn across all PulseOps medical centers.',
+                                      style: TextStyle(fontSize: 14, color: isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary, height: 1.6),
                                     ),
                                     const SizedBox(height: 28),
                                     _RegisterFeaturePill(
@@ -338,18 +322,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                             ),
                                             const SizedBox(width: 8),
                                             Flexible(
-                                              child: Text(
+                                                                                            child: Text(
                                                 isAr
-                                                    ? 'تسجيل آمن وتفعيل ثنائي (Email + SMS)'
-                                                    : '2-Step Secure Sign Up (Email + SMS)',
-                                                style: TextStyle(
-                                                  fontSize: 12,
-                                                  color: isDark
-                                                      ? AppColors.electricCyan
-                                                      : AppColors.pulseBlue,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                                overflow: TextOverflow.ellipsis,
+                                                ? 'تسجيل آمن وتفعيل ثنائي (Email + SMS)'
+                                                : '2-Step Secure Sign Up (Email + SMS)',
+                                                style: TextStyle(fontSize: 12, color: isDark ? AppColors.electricCyan : AppColors.pulseBlue, fontWeight: FontWeight.bold), overflow: TextOverflow.ellipsis,
                                               ),
                                             ),
                                           ],
@@ -358,33 +335,18 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                     ),
                                     const SizedBox(height: 20),
 
-                                    Text(
+                                                                        Text(
                                       isAr
-                                          ? 'إنشاء حساب جديد'
-                                          : 'Create New Account',
-                                      style: TextStyle(
-                                        fontSize: 24,
-                                        fontWeight: FontWeight.w700,
-                                        color: isDark
-                                            ? Colors.white
-                                            : const Color(0xFF0F172A),
-                                        letterSpacing: -0.3,
-                                      ),
-                                      textAlign: TextAlign.center,
+                                      ? 'إنشاء حساب جديد'
+                                      : 'Create New Account',
+                                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0F172A), letterSpacing: -0.3), textAlign: TextAlign.center,
                                     ),
                                     const SizedBox(height: 6),
-                                    Text(
+                                                                        Text(
                                       isAr
-                                          ? 'أدخل بياناتك وسيتم إرسال كود تأكيد أولاً إلى بريدك ثم رسالة SMS لهاتفك.'
-                                          : 'Enter your credentials to initiate dual 2-step verification.',
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        color: isDark
-                                            ? AppColors.textDarkSecondary
-                                            : const Color(0xFF64748B),
-                                        height: 1.5,
-                                      ),
-                                      textAlign: TextAlign.center,
+                                      ? 'أدخل بياناتك وسيتم إرسال كود تأكيد أولاً إلى بريدك ثم رسالة SMS لهاتفك.'
+                                      : 'Enter your credentials to initiate dual 2-step verification.',
+                                      style: TextStyle(fontSize: 13, color: isDark ? AppColors.textDarkSecondary : const Color(0xFF64748B), height: 1.5), textAlign: TextAlign.center,
                                     ),
                                     const SizedBox(height: 24),
 
@@ -402,12 +364,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                             ),
                                           ),
                                         ),
-                                        child: Text(
+                                                                                child: Text(
                                           authState.errorMessage!,
-                                          style: const TextStyle(
-                                            color: AppColors.error,
-                                            fontSize: 13,
-                                          ),
+                                          style: const TextStyle(color: AppColors.error, fontSize: 13),
                                         ),
                                       ),
                                       const SizedBox(height: 18),
@@ -525,14 +484,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                       crossAxisAlignment:
                                           WrapCrossAlignment.center,
                                       children: [
-                                        Text(
+                                                                                Text(
                                           AppStrings.haveAccount(isAr),
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            color: isDark
-                                                ? AppColors.textDarkSecondary
-                                                : const Color(0xFF64748B),
-                                          ),
+                                          style: TextStyle(fontSize: 13, color: isDark ? AppColors.textDarkSecondary : const Color(0xFF64748B)),
                                         ),
                                         TextButton(
                                           onPressed: () {
@@ -542,14 +496,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                               context.go('/login');
                                             }
                                           },
-                                          child: Text(
+                                                                                    child: Text(
                                             AppStrings.signIn(isAr),
-                                            style: TextStyle(
-                                              color: isDark
-                                                  ? AppColors.electricCyan
-                                                  : AppColors.primary,
-                                              fontWeight: FontWeight.w800,
-                                            ),
+                                            style: TextStyle(color: isDark ? AppColors.electricCyan : AppColors.primary, fontWeight: FontWeight.w800),
                                           ),
                                         ),
                                       ],
@@ -592,15 +541,9 @@ class _RegisterFeaturePill extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: Text(
+                    child: Text(
             text,
-            style: TextStyle(
-              color: isDark
-                  ? AppColors.textDarkPrimary
-                  : AppColors.textLightPrimary,
-              fontSize: 13.5,
-              fontWeight: FontWeight.w500,
-            ),
+            style: TextStyle(color: isDark ? AppColors.textDarkPrimary : AppColors.textLightPrimary, fontSize: 13.5, fontWeight: FontWeight.w500),
           ),
         ),
       ],

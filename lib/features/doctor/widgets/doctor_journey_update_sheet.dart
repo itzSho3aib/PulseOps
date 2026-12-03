@@ -118,13 +118,9 @@ class _DoctorJourneyUpdateSheetState
                               color: Color(0xFF0A84FF),
                             ),
                             const SizedBox(width: 5),
-                            Text(
+                                                        Text(
                               isAr ? 'بوابة الطبيب' : 'Doctor Portal',
-                              style: const TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFF0A84FF),
-                              ),
+                              style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
                             ),
                           ],
                         ),
@@ -140,24 +136,16 @@ class _DoctorJourneyUpdateSheetState
                   const SizedBox(height: 6),
 
                   // 2. Title & Subtitle
-                  Text(
+                                    Text(
                     isAr ? 'تحديث مسار المريض' : 'Update journey',
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      color: textPrimary,
-                    ),
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: textPrimary),
                   ),
                   const SizedBox(height: 3),
-                  Text(
+                                    Text(
                     isAr
-                        ? 'الحفاظ على المسار التشغيلي محدثاً بدقة'
-                        : 'Keep the operational flow up to date',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: textMuted,
-                    ),
+                    ? 'الحفاظ على المسار التشغيلي محدثاً بدقة'
+                    : 'Keep the operational flow up to date',
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: textMuted),
                   ),
                   const SizedBox(height: 16),
 
@@ -173,13 +161,9 @@ class _DoctorJourneyUpdateSheetState
                   const SizedBox(height: 20),
 
                   // 4. Live Journey Stepper
-                  Text(
+                                    Text(
                     isAr ? 'المسار المباشر' : 'Live journey',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: textPrimary,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: textPrimary),
                   ),
                   const SizedBox(height: 12),
                   _buildLiveJourneyStepper(
@@ -225,12 +209,9 @@ class _DoctorJourneyUpdateSheetState
                       ),
                       elevation: 0,
                     ),
-                    child: Text(
+                                        child: Text(
                       isAr ? 'حفظ التحديث' : 'Save update',
-                      style: const TextStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -246,12 +227,9 @@ class _DoctorJourneyUpdateSheetState
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: Text(
+                                        child: Text(
                       isAr ? 'تحويل لقسم آخر' : 'Transfer to department',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                     ),
                   ),
                 ],
@@ -287,21 +265,13 @@ class _DoctorJourneyUpdateSheetState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       widget.patientName,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: textPrimary,
-                      ),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: textPrimary),
                     ),
-                    Text(
+                                        Text(
                       isAr ? 'قسم القلب والأوعية' : 'Cardiology',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: textMuted,
-                      ),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: textMuted),
                     ),
                   ],
                 ),
@@ -312,13 +282,9 @@ class _DoctorJourneyUpdateSheetState
                   color: const Color(0xFF10B981).withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Text(
+                                child: Text(
                   isAr ? 'تم الدخول • 09:12 ص' : 'Checked in • 09:12 AM',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF10B981),
-                  ),
+                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF10B981)),
                 ),
               ),
             ],
@@ -356,21 +322,13 @@ class _DoctorJourneyUpdateSheetState
   }) {
     return Column(
       children: [
-        Text(
+                Text(
           value,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w800,
-            color: color,
-          ),
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: color),
         ),
-        Text(
+                Text(
           label,
-          style: const TextStyle(
-            fontSize: 10.5,
-            fontWeight: FontWeight.w500,
-            color: Color(0xFF6B7F96),
-          ),
+          style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w500, color: Color(0xFF6B7F96)),
         ),
       ],
     );
@@ -453,45 +411,23 @@ class _DoctorJourneyUpdateSheetState
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
-                            child: Text(
+                                                        child: Text(
                               step.title,
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                fontWeight: isCurrent
-                                    ? FontWeight.w700
-                                    : isDone
-                                        ? FontWeight.w700
-                                        : FontWeight.w500,
-                                color: isCurrent
-                                    ? const Color(0xFF0A84FF)
-                                    : isDone
-                                        ? textPrimary
-                                        : textMuted,
-                              ),
+                              style: TextStyle(fontSize: 13.5, fontWeight: isCurrent ? FontWeight.w700 : isDone ? FontWeight.w700 : FontWeight.w500, color: isCurrent ? const Color(0xFF0A84FF) : isDone ? textPrimary : textMuted),
                             ),
                           ),
                           if (step.time != null)
-                            Text(
+                                                        Text(
                               step.time!,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: textMuted,
-                              ),
+                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: textMuted),
                             ),
                         ],
                       ),
                       if (step.subtitle != null) ...[
                         const SizedBox(height: 2),
-                        Text(
+                                                Text(
                           step.subtitle!,
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w500,
-                            color: isCurrent
-                                ? const Color(0xFF0A84FF)
-                                : textMuted,
-                          ),
+                          style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500, color: isCurrent ? const Color(0xFF0A84FF) : textMuted),
                         ),
                       ],
                     ],
@@ -547,24 +483,16 @@ class _DoctorJourneyUpdateSheetState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+                    Text(
             isAr ? 'اختر الحالة التالية' : 'Choose next status',
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: textPrimary,
-            ),
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: textPrimary),
           ),
           const SizedBox(height: 2),
-          Text(
+                    Text(
             isAr
-                ? 'حدد الخطوة التالية واحفظها في مسار ${widget.patientName}'
-                : 'Select and save the next step in ${widget.patientName}\'s journey',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: textMuted,
-            ),
+            ? 'حدد الخطوة التالية واحفظها في مسار ${widget.patientName}'
+            : 'Select and save the next step in ${widget.patientName}\'s journey',
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: textMuted),
           ),
           const SizedBox(height: 12),
           ...options.map((opt) {
@@ -600,17 +528,9 @@ class _DoctorJourneyUpdateSheetState
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text(
+                                            child: Text(
                         opt.title,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: isSelected
-                              ? FontWeight.w800
-                              : FontWeight.w600,
-                          color: isSelected
-                              ? const Color(0xFF0A84FF)
-                              : textPrimary,
-                        ),
+                        style: TextStyle(fontSize: 13, fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600, color: isSelected ? const Color(0xFF0A84FF) : textPrimary),
                       ),
                     ),
                     Radio<int>(

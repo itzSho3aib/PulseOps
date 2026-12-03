@@ -280,17 +280,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                             ),
                           ),
                           const SizedBox(height: 12),
-                          Text(
+                                                    Text(
                             isAr
-                                ? 'جاري الاتصال بالشبكة الطبية السحابية...'
-                                : 'Connecting to Clinical Cloud Mesh...',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: isDark
-                                  ? Colors.white54
-                                  : const Color(0xFF64748B),
-                            ),
+                            ? 'جاري الاتصال بالشبكة الطبية السحابية...'
+                            : 'Connecting to Clinical Cloud Mesh...',
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? Colors.white54 : const Color(0xFF64748B)),
                           ),
                         ],
                       ),
@@ -350,13 +344,9 @@ class PulseOpsSplashLoader extends StatelessWidget {
           ),
           if (message != null) ...[
             const SizedBox(height: 14),
-            Text(
+                        Text(
               message!,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: effectiveDark ? Colors.white70 : const Color(0xFF475569),
-              ),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: effectiveDark ? Colors.white70 : const Color(0xFF475569)),
             ),
           ],
         ],

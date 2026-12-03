@@ -158,20 +158,14 @@ class _PaymentResultScreenState extends ConsumerState<PaymentResultScreen> {
                       : Icon(icon, size: 38, color: color),
                 ),
                 const SizedBox(height: 18),
-                Text(
+                                Text(
                   title,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 21,
-                    fontWeight: FontWeight.w700,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700, color: text), textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 10),
-                Text(
+                                Text(
                   message,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 13, height: 1.6, color: muted),
+                  style: TextStyle(fontSize: 13, height: 1.6, color: muted), textAlign: TextAlign.center,
                 ),
                 if (_error != null) ...[
                   const SizedBox(height: 14),
@@ -182,14 +176,9 @@ class _PaymentResultScreenState extends ConsumerState<PaymentResultScreen> {
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: AppColors.rose.withAlpha(60)),
                     ),
-                    child: Text(
+                                        child: Text(
                       _error!,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        color: AppColors.rose,
-                        height: 1.5,
-                      ),
+                      style: const TextStyle(fontSize: 11.5, color: AppColors.rose, height: 1.5), textAlign: TextAlign.center,
                     ),
                   ),
                 ],
@@ -212,10 +201,10 @@ class _PaymentResultScreenState extends ConsumerState<PaymentResultScreen> {
                 ],
                 if (widget.appointmentId.isNotEmpty) ...[
                   const SizedBox(height: 14),
-                  Text(
+                                    Text(
                     isAr
-                        ? 'مرجع الحجز: ${widget.appointmentId.substring(0, widget.appointmentId.length > 8 ? 8 : widget.appointmentId.length)}'
-                        : 'Booking ref: ${widget.appointmentId.substring(0, widget.appointmentId.length > 8 ? 8 : widget.appointmentId.length)}',
+                    ? 'مرجع الحجز: ${widget.appointmentId.substring(0, widget.appointmentId.length > 8 ? 8 : widget.appointmentId.length)}'
+                    : 'Booking ref: ${widget.appointmentId.substring(0, widget.appointmentId.length > 8 ? 8 : widget.appointmentId.length)}',
                     style: TextStyle(fontSize: 10.5, color: muted),
                   ),
                 ],

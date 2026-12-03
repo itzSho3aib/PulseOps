@@ -388,23 +388,19 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                     color: AppColors.electricCyan,
                   ),
                   const SizedBox(width: 10),
-                  Text(
+                                    Text(
                     isAr ? 'المستشفى المحدد:' : 'Target Hospital:',
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w800,
-                      color: text,
-                    ),
+                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: text),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: hospitals.isEmpty
-                        ? Text(
-                            isAr
-                                ? 'لا توجد مستشفيات بعد — أضف مستشفى من شبكة المستشفيات'
-                                : 'No hospitals yet — add one in Hospital Mesh',
-                            style: TextStyle(fontSize: 12, color: muted),
-                          )
+                                                ? Text(
+                          isAr
+                          ? 'لا توجد مستشفيات بعد — أضف مستشفى من شبكة المستشفيات'
+                          : 'No hospitals yet — add one in Hospital Mesh',
+                          style: TextStyle(fontSize: 12, color: muted),
+                        )
                         : DropdownButtonHideUnderline(
                             child: DropdownButton<String>(
                               value: activeHospitalId.isNotEmpty
@@ -415,13 +411,9 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                                   .map(
                                     (h) => DropdownMenuItem(
                                       value: h.id,
-                                      child: Text(
+                                                                            child: Text(
                                         '${h.localizedName(isAr)}${h.city.isNotEmpty ? ' • ${h.city}' : ''}',
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w700,
-                                          color: text,
-                                        ),
+                                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: text),
                                       ),
                                     ),
                                   )
@@ -456,15 +448,11 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(
+                                            child: Text(
                         isAr
-                            ? 'ترقية حساب مريض إلى أي دور (طبيب / تمريض / استقبال / مدير قسم / إدارة / مدير نظام)'
-                            : 'Promote a patient account to any role',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                          color: text,
-                        ),
+                        ? 'ترقية حساب مريض إلى أي دور (طبيب / تمريض / استقبال / مدير قسم / إدارة / مدير نظام)'
+                        : 'Promote a patient account to any role',
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: text),
                       ),
                     ),
                   ],
@@ -504,24 +492,21 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                   ),
                   error: (error, _) => Padding(
                     padding: const EdgeInsets.all(10),
-                    child: Text(
+                                        child: Text(
                       error is EngagementException
-                          ? error.message
-                          : (isAr ? 'تعذر البحث.' : 'Search failed.'),
-                      style: const TextStyle(
-                        color: AppColors.error,
-                        fontSize: 11.5,
-                      ),
+                      ? error.message
+                      : (isAr ? 'تعذر البحث.' : 'Search failed.'),
+                      style: const TextStyle(color: AppColors.error, fontSize: 11.5),
                     ),
                   ),
                   data: (items) {
                     if (items.isEmpty) {
                       return Padding(
                         padding: const EdgeInsets.all(10),
-                        child: Text(
+                                                child: Text(
                           isAr
-                              ? 'لا توجد حسابات مطابقة للبحث.'
-                              : 'No matching accounts found.',
+                          ? 'لا توجد حسابات مطابقة للبحث.'
+                          : 'No matching accounts found.',
                           style: TextStyle(fontSize: 11, color: muted),
                         ),
                       );
@@ -532,15 +517,11 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(bottom: 4),
-                          child: Text(
+                                                    child: Text(
                             isAr
-                                ? 'الحسابات المتاحة للترقية (${items.length}):'
-                                : 'Accounts available for promotion (${items.length}):',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: muted,
-                            ),
+                            ? 'الحسابات المتاحة للترقية (${items.length}):'
+                            : 'Accounts available for promotion (${items.length}):',
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: muted),
                           ),
                         ),
                         ...shown.map(
@@ -552,26 +533,18 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                               backgroundColor: AppColors.navy.withValues(
                                 alpha: 0.18,
                               ),
-                              child: Text(
+                                                            child: Text(
                                 candidate.fullName.isEmpty
-                                    ? '?'
-                                    : candidate.fullName.substring(0, 1),
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.electricCyan,
-                                ),
+                                ? '?'
+                                : candidate.fullName.substring(0, 1),
+                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.electricCyan),
                               ),
                             ),
-                            title: Text(
+                                                        title: Text(
                               candidate.fullName,
-                              style: TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
-                                color: text,
-                              ),
+                              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: text),
                             ),
-                            subtitle: Text(
+                                                        subtitle: Text(
                               '${candidate.email}${candidate.currentRole != null ? ' • ${_roleLabel(candidate.currentRole!, isAr)}' : ''}',
                               style: TextStyle(fontSize: 10.5, color: muted),
                             ),
@@ -586,12 +559,9 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                                         hospitals: hospitals,
                                       ),
                               icon: const Icon(LucideIcons.shieldCheck, size: 14),
-                              label: Text(
+                                                            label: Text(
                                 isAr ? 'ترقية الدور' : 'Promote',
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
                               ),
                             ),
                           ),
@@ -608,23 +578,17 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
           // Hospital Team Members
           Row(
             children: [
-              Text(
+                            Text(
                 isAr ? 'أعضاء المستشفى والكادر' : 'Hospital Team Members',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: text,
-                ),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text),
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   isAr
-                      ? 'يمكن تعديل الدور أو إرجاع العضو لحساب مريض'
-                      : 'Edit role or return member to patient account',
-                  textAlign: TextAlign.end,
-                  maxLines: 2,
-                  style: TextStyle(fontSize: 10, color: muted),
+                  ? 'يمكن تعديل الدور أو إرجاع العضو لحساب مريض'
+                  : 'Edit role or return member to patient account',
+                  style: TextStyle(fontSize: 10, color: muted), textAlign: TextAlign.end, maxLines: 2,
                 ),
               ),
             ],
@@ -640,10 +604,10 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
             error: (error, _) => PulseLiquidGlass(
               level: GlassLevel.subtle,
               padding: const EdgeInsets.all(18),
-              child: Text(
+                            child: Text(
                 error is EngagementException
-                    ? error.message
-                    : (isAr ? 'تعذر تحميل الفريق.' : 'Unable to load the team.'),
+                ? error.message
+                : (isAr ? 'تعذر تحميل الفريق.' : 'Unable to load the team.'),
                 style: const TextStyle(color: AppColors.error),
               ),
             ),
@@ -652,10 +616,10 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                 return PulseLiquidGlass(
                   level: GlassLevel.subtle,
                   padding: const EdgeInsets.all(16),
-                  child: Text(
+                                    child: Text(
                     isAr
-                        ? 'لا يوجد أعضاء معينون في هذا المستشفى بعد. استخدم بطاقة الترقية أعلاه لتعيين الأطباء والكادر.'
-                        : 'No team members assigned to this hospital yet. Use the promotion card above.',
+                    ? 'لا يوجد أعضاء معينون في هذا المستشفى بعد. استخدم بطاقة الترقية أعلاه لتعيين الأطباء والكادر.'
+                    : 'No team members assigned to this hospital yet. Use the promotion card above.',
                     style: TextStyle(fontSize: 12, color: muted),
                   ),
                 );
@@ -683,19 +647,14 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                               color: _roleColor(member.role),
                             ),
                           ),
-                          title: Text(
+                                                    title: Text(
                             member.fullName,
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                              color: text,
-                            ),
+                            style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: text),
                           ),
-                          subtitle: Text(
+                                                    subtitle: Text(
                             '${member.email} • ${_roleLabel(member.role, isAr)}'
                             '${member.departmentId != null && departmentNames[member.departmentId] != null ? ' • ${departmentNames[member.departmentId]}' : ''}',
-                            maxLines: 2,
-                            style: TextStyle(fontSize: 10, color: muted),
+                            style: TextStyle(fontSize: 10, color: muted), maxLines: 2,
                           ),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -749,13 +708,9 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
             const SizedBox(height: 22),
             Row(
               children: [
-                Text(
+                                Text(
                   isAr ? 'مديرو النظام السحابي (System Admins)' : 'Platform System Admins',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text),
                 ),
               ],
             ),
@@ -786,21 +741,17 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                                 color: AppColors.electricCyan,
                               ),
                             ),
-                            title: Text(
+                                                        title: Text(
                               admin.fullName,
-                              style: TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
-                                color: text,
-                              ),
+                              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: text),
                             ),
-                            subtitle: Text(
+                                                        subtitle: Text(
                               '${admin.email} • ${isAr ? 'مدير النظام السحابي' : 'System Admin'}',
                               style: TextStyle(fontSize: 10, color: muted),
                             ),
                             trailing: admin.isSelf
                                 ? Chip(
-                                    label: Text(
+                                                                        label: Text(
                                       isAr ? 'حسابك الحالي' : 'You',
                                       style: const TextStyle(fontSize: 10),
                                     ),

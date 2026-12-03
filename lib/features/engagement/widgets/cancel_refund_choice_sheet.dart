@@ -137,32 +137,24 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                                                    Text(
                             widget.isPaid
-                                ? (isAr
-                                      ? 'إلغاء الحجز واختيار طريقة الاسترداد'
-                                      : 'Cancel Booking & Choose Refund Method')
-                                : (isAr
-                                      ? 'تأكيد إلغاء الحجز'
-                                      : 'Confirm Appointment Cancellation'),
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: text,
-                            ),
+                            ? (isAr
+                            ? 'إلغاء الحجز واختيار طريقة الاسترداد'
+                            : 'Cancel Booking & Choose Refund Method')
+                            : (isAr
+                            ? 'تأكيد إلغاء الحجز'
+                            : 'Confirm Appointment Cancellation'),
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: text),
                           ),
                           const SizedBox(height: 3),
-                          Text(
+                                                    Text(
                             [
-                              widget.doctorName,
-                              if ((widget.departmentName ?? '').isNotEmpty)
-                                widget.departmentName!,
+                            widget.doctorName,
+                            if ((widget.departmentName ?? '').isNotEmpty)
+                            widget.departmentName!,
                             ].join(' • '),
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: muted,
-                            ),
+                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: muted),
                           ),
                         ],
                       ),
@@ -201,38 +193,26 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                         ),
                         const SizedBox(width: 10),
                         Expanded(
-                          child: Text(
+                                                    child: Text(
                             isAr
-                                ? 'المبلغ القابل للاسترداد بالكامل بدون أي خصومات'
-                                : 'Full refundable amount with zero deduction',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: text,
-                            ),
+                            ? 'المبلغ القابل للاسترداد بالكامل بدون أي خصومات'
+                            : 'Full refundable amount with zero deduction',
+                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: text),
                           ),
                         ),
-                        Text(
+                                                Text(
                           isAr ? '$amountStr ج.م' : '$amountStr EGP',
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.emerald,
-                          ),
+                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.emerald),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Text(
+                                    Text(
                     isAr
-                        ? 'أين ترغب في استرداد قيمة الحجز؟'
-                        : 'Where would you like to receive your refund?',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: text,
-                    ),
+                    ? 'أين ترغب في استرداد قيمة الحجز؟'
+                    : 'Where would you like to receive your refund?',
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: text),
                   ),
                   const SizedBox(height: 10),
                   _refundOptionCard(
@@ -282,15 +262,11 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                         color: AppColors.navy.withValues(alpha: 0.16),
                       ),
                     ),
-                    child: Text(
+                                        child: Text(
                       isAr
-                          ? 'هل أنت متأكد من إلغاء موعد ${widget.doctorName}؟ في حال كان هناك أي مبلغ مسدد، يمكنك اختيار استرداده لحظياً على محفظة التطبيق أو إلى الحساب البنكي.'
-                          : 'Are you sure you want to cancel the appointment with ${widget.doctorName}? If any amount was paid, you can choose to refund it instantly to your app wallet or back to your bank account.',
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        color: text,
-                        height: 1.5,
-                      ),
+                      ? 'هل أنت متأكد من إلغاء موعد ${widget.doctorName}؟ في حال كان هناك أي مبلغ مسدد، يمكنك اختيار استرداده لحظياً على محفظة التطبيق أو إلى الحساب البنكي.'
+                      : 'Are you sure you want to cancel the appointment with ${widget.doctorName}? If any amount was paid, you can choose to refund it instantly to your app wallet or back to your bank account.',
+                      style: TextStyle(fontSize: 12.5, color: text, height: 1.5),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -302,10 +278,10 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                           onSelected: (_) =>
                               setState(() => _selectedRefundTo = 'WALLET'),
                           avatar: const Icon(LucideIcons.wallet, size: 15),
-                          label: Text(
+                                                    label: Text(
                             isAr
-                                ? 'استرداد للمحفظة لحظياً'
-                                : 'Instant Wallet Refund',
+                            ? 'استرداد للمحفظة لحظياً'
+                            : 'Instant Wallet Refund',
                             style: const TextStyle(fontSize: 11.5),
                           ),
                         ),
@@ -317,10 +293,10 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                           onSelected: (_) =>
                               setState(() => _selectedRefundTo = 'BANK'),
                           avatar: const Icon(LucideIcons.landmark, size: 15),
-                          label: Text(
+                                                    label: Text(
                             isAr
-                                ? 'استرداد للحساب البنكي'
-                                : 'Bank Account Refund',
+                            ? 'استرداد للحساب البنكي'
+                            : 'Bank Account Refund',
                             style: const TextStyle(fontSize: 11.5),
                           ),
                         ),
@@ -340,7 +316,7 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
-                        child: Text(
+                                                child: Text(
                           isAr ? 'الاحتفاظ بالحجز' : 'Keep Booking',
                           style: const TextStyle(fontWeight: FontWeight.w800),
                         ),
@@ -371,23 +347,19 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                           size: 16,
                           color: Colors.white,
                         ),
-                        label: Text(
+                                                label: Text(
                           widget.isPaid
-                              ? (_selectedRefundTo == 'WALLET'
-                                    ? (isAr
-                                          ? 'إلغاء واسترداد فوري للمحفظة'
-                                          : 'Cancel & Refund Instantly to Wallet')
-                                    : (isAr
-                                          ? 'إلغاء واسترداد للحساب البنكي'
-                                          : 'Cancel & Refund to Bank Account'))
-                              : (isAr
-                                    ? 'تأكيد إلغاء الموعد'
-                                    : 'Confirm Cancellation'),
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
+                          ? (_selectedRefundTo == 'WALLET'
+                          ? (isAr
+                          ? 'إلغاء واسترداد فوري للمحفظة'
+                          : 'Cancel & Refund Instantly to Wallet')
+                          : (isAr
+                          ? 'إلغاء واسترداد للحساب البنكي'
+                          : 'Cancel & Refund to Bank Account'))
+                          : (isAr
+                          ? 'تأكيد إلغاء الموعد'
+                          : 'Confirm Cancellation'),
+                          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Colors.white),
                         ),
                       ),
                     ),
@@ -456,13 +428,9 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                     runSpacing: 4,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Text(
+                                            Text(
                         title,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: text,
-                        ),
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: text),
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -473,25 +441,17 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                           color: accentColor.withValues(alpha: 0.16),
                           borderRadius: BorderRadius.circular(99),
                         ),
-                        child: Text(
+                                                child: Text(
                           badgeText,
-                          style: TextStyle(
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w700,
-                            color: accentColor,
-                          ),
+                          style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w700, color: accentColor),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 5),
-                  Text(
+                                    Text(
                     subtitle,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: muted,
-                      height: 1.45,
-                    ),
+                    style: TextStyle(fontSize: 11, color: muted, height: 1.45),
                   ),
                 ],
               ),

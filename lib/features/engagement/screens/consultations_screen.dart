@@ -125,36 +125,32 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           isDoctorAccount
-                              ? (_doctorMode == 'doctor'
-                                    ? (isAr
-                                          ? 'استشارات المرضى الواردة'
-                                          : 'Incoming Patient Consultations')
-                                    : (isAr
-                                          ? 'استشاراتي كمريض (خصم 50%)'
-                                          : 'My Consultations as Patient (-50%)'))
-                              : (isAr
-                                    ? 'الاستشارات الطبية أونلاين'
-                                    : 'Online Consultations'),
-                          style: TextStyle(
-                            fontSize: 21,
-                            fontWeight: FontWeight.w700,
-                            color: text,
-                          ),
+                          ? (_doctorMode == 'doctor'
+                          ? (isAr
+                          ? 'استشارات المرضى الواردة'
+                          : 'Incoming Patient Consultations')
+                          : (isAr
+                          ? 'استشاراتي كمريض (خصم 50%)'
+                          : 'My Consultations as Patient (-50%)'))
+                          : (isAr
+                          ? 'الاستشارات الطبية أونلاين'
+                          : 'Online Consultations'),
+                          style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700, color: text),
                         ),
-                        Text(
+                                                Text(
                           isDoctorAccount
-                              ? (_doctorMode == 'doctor'
-                                    ? (isAr
-                                          ? 'الرد على الاستشارات الأونلاين الواردة من المرضى'
-                                          : 'Reply to online consultations sent to you by patients')
-                                    : (isAr
-                                          ? 'احجز وتواصل مع الأطباء الآخرين كمريض بخصم الكادر 50%'
-                                          : 'Consult other doctors as a patient with 50% staff discount'))
-                              : (isAr
-                                    ? 'محادثات فورية مع الأطباء عبر بوابة Paymob المصرية'
-                                    : 'Direct doctor consultations via Paymob Egypt'),
+                          ? (_doctorMode == 'doctor'
+                          ? (isAr
+                          ? 'الرد على الاستشارات الأونلاين الواردة من المرضى'
+                          : 'Reply to online consultations sent to you by patients')
+                          : (isAr
+                          ? 'احجز وتواصل مع الأطباء الآخرين كمريض بخصم الكادر 50%'
+                          : 'Consult other doctors as a patient with 50% staff discount'))
+                          : (isAr
+                          ? 'محادثات فورية مع الأطباء عبر بوابة Paymob المصرية'
+                          : 'Direct doctor consultations via Paymob Egypt'),
                           style: TextStyle(fontSize: 11, color: muted),
                         ),
                       ],
@@ -263,12 +259,12 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
                 error: (error, _) => PulseLiquidGlass(
                   level: GlassLevel.subtle,
                   padding: const EdgeInsets.all(18),
-                  child: Text(
+                                    child: Text(
                     error is EngagementException
-                        ? error.message
-                        : (isAr
-                              ? 'تعذر تحميل الاستشارات.'
-                              : 'Unable to load consultations.'),
+                    ? error.message
+                    : (isAr
+                    ? 'تعذر تحميل الاستشارات.'
+                    : 'Unable to load consultations.'),
                     style: const TextStyle(color: AppColors.error),
                   ),
                 ),
@@ -296,31 +292,26 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
                             color: AppColors.electricCyan,
                           ),
                           const SizedBox(height: 12),
-                          Text(
+                                                    Text(
                             actingAsDoctor
-                                ? (isAr
-                                      ? 'لا توجد استشارات مرضى واردة حاليًا'
-                                      : 'No incoming patient consultations yet')
-                                : (isAr
-                                      ? 'لا توجد استشارات خاصة بك كمريض بعد'
-                                      : 'No personal consultations yet'),
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w800,
-                              color: text,
-                            ),
+                            ? (isAr
+                            ? 'لا توجد استشارات مرضى واردة حاليًا'
+                            : 'No incoming patient consultations yet')
+                            : (isAr
+                            ? 'لا توجد استشارات خاصة بك كمريض بعد'
+                            : 'No personal consultations yet'),
+                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: text),
                           ),
                           const SizedBox(height: 6),
-                          Text(
+                                                    Text(
                             actingAsDoctor
-                                ? (isAr
-                                      ? 'ستظهر هنا فور حجز أي مريض لاستشارة أونلاين معك لتتمكن من الرد عليه مباشرة.'
-                                      : 'Consultations appear here as soon as a patient books an online session with you.')
-                                : (isAr
-                                      ? 'اختر طبيبًا وابدأ استشارة أونلاين عبر بوابة الدفع الإلكتروني (Paymob).'
-                                      : 'Choose a doctor and start an online consultation via Paymob checkout.'),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 11.5, color: muted),
+                            ? (isAr
+                            ? 'ستظهر هنا فور حجز أي مريض لاستشارة أونلاين معك لتتمكن من الرد عليه مباشرة.'
+                            : 'Consultations appear here as soon as a patient books an online session with you.')
+                            : (isAr
+                            ? 'اختر طبيبًا وابدأ استشارة أونلاين عبر بوابة الدفع الإلكتروني (Paymob).'
+                            : 'Choose a doctor and start an online consultation via Paymob checkout.'),
+                            style: TextStyle(fontSize: 11.5, color: muted), textAlign: TextAlign.center,
                           ),
                           if (!actingAsDoctor) ...[
                             const SizedBox(height: 14),
@@ -422,15 +413,9 @@ class _ModeTabButton extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Flexible(
-              child: Text(
+                            child: Text(
                 label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-                  color: selected ? Colors.white : null,
-                ),
+                style: TextStyle(fontSize: 12, fontWeight: selected ? FontWeight.w700 : FontWeight.w600, color: selected ? Colors.white : null), maxLines: 1, overflow: TextOverflow.ellipsis,
               ),
             ),
           ],
@@ -520,14 +505,9 @@ class _PickConsultationDoctorDialogState
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
+                                    child: Text(
                     isAr ? 'اختر الطبيب للاستشارة الأونلاين' : 'Choose Doctor for Online Consultation',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      color: text,
-                    ),
-                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: text), overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 IconButton(
@@ -577,7 +557,7 @@ class _PickConsultationDoctorDialogState
                   ? Padding(
                       padding: const EdgeInsets.symmetric(vertical: 36),
                       child: Center(
-                        child: Text(
+                                                child: Text(
                           isAr ? 'لا يوجد أطباء مطابقين للبحث.' : 'No matching doctors found.',
                           style: TextStyle(fontSize: 13, color: muted),
                         ),
@@ -612,33 +592,21 @@ class _PickConsultationDoctorDialogState
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text(
+                                                                            Text(
                                         d.localizedName(isAr),
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w800,
-                                          color: text,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                                       ),
                                       const SizedBox(height: 2),
-                                      Text(
+                                                                            Text(
                                         '${d.localizedDepartment(isAr)} • ${d.hospitalName.isNotEmpty ? d.hospitalName : (isAr ? "مستشفى نبض" : "PulseOps Hospital")}',
-                                        style: TextStyle(fontSize: 11, color: muted),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(fontSize: 11, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                                       ),
                                       const SizedBox(height: 3),
-                                      Text(
+                                                                            Text(
                                         widget.isStaff
-                                            ? '${payable.toStringAsFixed(0)} ${isAr ? "ج.م (-50% خصم الكادر)" : "EGP (-50% staff)"}'
-                                            : '${payable.toStringAsFixed(0)} ${isAr ? "ج.م" : "EGP"}',
-                                        style: const TextStyle(
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w700,
-                                          color: Color(0xFF10B981),
-                                        ),
+                                        ? '${payable.toStringAsFixed(0)} ${isAr ? "ج.م (-50% خصم الكادر)" : "EGP (-50% staff)"}'
+                                        : '${payable.toStringAsFixed(0)} ${isAr ? "ج.م" : "EGP"}',
+                                        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF10B981)),
                                       ),
                                     ],
                                   ),
@@ -654,12 +622,9 @@ class _PickConsultationDoctorDialogState
                                     ),
                                   ),
                                   onPressed: () => Navigator.of(context).pop(d),
-                                  child: Text(
+                                                                    child: Text(
                                     isAr ? 'اختيار' : 'Select',
-                                    style: const TextStyle(
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w700,
-                                    ),
+                                    style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
                                   ),
                                 ),
                               ],
@@ -730,13 +695,9 @@ class _SessionTile extends StatelessWidget {
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Center(
-                  child: Text(
+                                    child: Text(
                     other.isEmpty ? '?' : other.substring(0, 1),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 16,
-                    ),
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16),
                   ),
                 ),
               ),
@@ -748,15 +709,9 @@ class _SessionTile extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: Text(
+                                                    child: Text(
                             other.isEmpty ? '—' : other,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                              color: text,
-                            ),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         Container(
@@ -769,25 +724,19 @@ class _SessionTile extends StatelessWidget {
                                 .withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(99),
                           ),
-                          child: Text(
+                                                    child: Text(
                             active
-                                ? (isAr ? 'نشطة' : 'Active')
-                                : (isAr ? 'منتهية' : 'Ended'),
-                            style: TextStyle(
-                              fontSize: 9,
-                              fontWeight: FontWeight.w700,
-                              color: active ? AppColors.emerald : muted,
-                            ),
+                            ? (isAr ? 'نشطة' : 'Active')
+                            : (isAr ? 'منتهية' : 'Ended'),
+                            style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: active ? AppColors.emerald : muted),
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 3),
-                    Text(
+                                        Text(
                       subtitle.isEmpty ? '—' : subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 10.5, color: muted),
+                      style: TextStyle(fontSize: 10.5, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
@@ -796,23 +745,19 @@ class _SessionTile extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(
+                                    Text(
                     session.fee.toStringAsFixed(0),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? AppColors.electricCyan : AppColors.navy,
-                    ),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? AppColors.electricCyan : AppColors.navy),
                   ),
-                  Text(
+                                    Text(
                     currencyLabel(session.currency, isAr),
                     style: TextStyle(fontSize: 9, color: muted),
                   ),
                   if (session.lastMessageAt != null)
-                    Text(
+                                        Text(
                       DateFormat(
-                        'hh:mm a',
-                        isAr ? 'ar' : 'en',
+                      'hh:mm a',
+                      isAr ? 'ar' : 'en',
                       ).format(session.lastMessageAt!),
                       style: TextStyle(fontSize: 9, color: muted),
                     ),

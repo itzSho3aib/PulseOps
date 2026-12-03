@@ -150,19 +150,13 @@ class _VitalsDialogState extends ConsumerState<_VitalsDialog> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                                Text(
                   isAr ? 'العلامات الحيوية' : 'Vitals',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: text),
                 ),
-                Text(
+                                Text(
                   widget.patientName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11.5, color: muted),
+                  style: TextStyle(fontSize: 11.5, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
@@ -267,13 +261,9 @@ class _VitalsDialogState extends ConsumerState<_VitalsDialog> {
               ),
               if (_error != null) ...[
                 const SizedBox(height: 8),
-                Text(
+                                Text(
                   _error!,
-                  style: const TextStyle(
-                    color: AppColors.error,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: const TextStyle(color: AppColors.error, fontSize: 12, fontWeight: FontWeight.w600),
                 ),
               ],
             ],

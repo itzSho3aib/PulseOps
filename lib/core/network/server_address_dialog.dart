@@ -36,15 +36,11 @@ Future<bool> showServerAddressDialog(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                                    Text(
                     isAr
-                        ? 'أدخل عنوان الخادم الذي يشغّل واجهة PulseOps API. هذا الإعداد للتطبيقات المثبتة على الأجهزة فقط.'
-                        : 'Enter the server that runs the PulseOps API. This setting is for installed desktop and mobile apps only.',
-                    style: TextStyle(
-                      fontSize: 12,
-                      height: 1.5,
-                      color: isDark ? AppColors.slate400 : AppColors.slate600,
-                    ),
+                    ? 'أدخل عنوان الخادم الذي يشغّل واجهة PulseOps API. هذا الإعداد للتطبيقات المثبتة على الأجهزة فقط.'
+                    : 'Enter the server that runs the PulseOps API. This setting is for installed desktop and mobile apps only.',
+                    style: TextStyle(fontSize: 12, height: 1.5, color: isDark ? AppColors.slate400 : AppColors.slate600),
                   ),
                   const SizedBox(height: 14),
                   TextField(
@@ -61,7 +57,7 @@ Future<bool> showServerAddressDialog(
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
+                                    const Text(
                     'https://pulseops.example.com  •  http://192.168.1.10:8001',
                     style: TextStyle(fontSize: 11, color: AppColors.slate600),
                   ),

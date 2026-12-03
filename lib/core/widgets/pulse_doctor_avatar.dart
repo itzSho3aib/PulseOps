@@ -80,16 +80,9 @@ class PulseDoctorAvatar extends StatelessWidget {
               color: const Color(0xFF0A84FF),
             ),
             const SizedBox(height: 1),
-            Text(
+                        Text(
               initials,
-              style: TextStyle(
-                fontSize: size * 0.22,
-                fontWeight: FontWeight.w800,
-                color: isDark ? Colors.white : const Color(0xFF0B2848),
-                letterSpacing: -0.2,
-              ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: size * 0.22, fontWeight: FontWeight.w800, color: isDark ? Colors.white : const Color(0xFF0B2848), letterSpacing: -0.2), maxLines: 1, overflow: TextOverflow.ellipsis,
             ),
           ],
         ),

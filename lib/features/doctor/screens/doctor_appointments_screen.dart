@@ -215,15 +215,10 @@ class _DoctorAppointmentsScreenState
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: isAr ? Alignment.centerRight : Alignment.centerLeft,
-                        child: Text(
-                      isAr ? 'حجز الطبيب لنفسه' : 'Staff Self-Booking',
-                      maxLines: 1,
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w800,
-                        color: textPrimary,
-                      ),
-                    ),
+                                                child: Text(
+                          isAr ? 'حجز الطبيب لنفسه' : 'Staff Self-Booking',
+                          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: textPrimary), maxLines: 1,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 6),
@@ -233,13 +228,9 @@ class _DoctorAppointmentsScreenState
                         color: AppColors.teal.withAlpha(30),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Text(
+                                            child: Text(
                         isAr ? 'خصم 50%' : '50% Off',
-                        style: const TextStyle(
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.teal,
-                        ),
+                        style: const TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, color: AppColors.teal),
                       ),
                     ),
                   ],
@@ -248,14 +239,10 @@ class _DoctorAppointmentsScreenState
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: isAr ? Alignment.centerRight : Alignment.centerLeft,
-                  child: Text(
-                  '${appt.getLocalizedDoctorName(isAr)} • ${DateFormat('h:mm a', isAr ? 'ar' : 'en').format(appt.dateTime)}',
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: textMuted,
+                                    child: Text(
+                    '${appt.getLocalizedDoctorName(isAr)} • ${DateFormat('h:mm a', isAr ? 'ar' : 'en').format(appt.dateTime)}',
+                    style: TextStyle(fontSize: 11, color: textMuted), maxLines: 1,
                   ),
-                ),
                 ),
               ],
             ),
@@ -271,7 +258,7 @@ class _DoctorAppointmentsScreenState
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
             icon: const Icon(LucideIcons.qrCode, size: 14),
-            label: Text(
+                        label: Text(
               isAr ? 'التذكرة' : 'Pass',
               style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
             ),
@@ -346,16 +333,10 @@ class _DoctorAppointmentsScreenState
               ),
               const SizedBox(width: 5),
               Flexible(
-                child: Text(
-                isAr ? 'بوابة الطبيب' : 'Doctor Portal',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF0A84FF),
+                                child: Text(
+                  isAr ? 'بوابة الطبيب' : 'Doctor Portal',
+                  style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)), maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
-              ),
               ),
             ],
           ),
@@ -376,13 +357,9 @@ class _DoctorAppointmentsScreenState
               ),
             ),
             child: Center(
-              child: Text(
+                            child: Text(
                 _getInitials(doctorName),
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF0A84FF),
-                ),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0A84FF)),
               ),
             ),
           ),
@@ -433,13 +410,9 @@ class _DoctorAppointmentsScreenState
                   color: Color(0xFF0A84FF),
                 ),
                 const SizedBox(width: 6),
-                Text(
+                                Text(
                   isAr ? 'احجز لنفسي' : 'Book for myself',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF0A84FF),
-                  ),
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF0A84FF)),
                 ),
               ],
             ),
@@ -493,15 +466,9 @@ class _DoctorAppointmentsScreenState
                   ),
                   const SizedBox(width: 6),
                   Expanded(
-                    child: Text(
+                                        child: Text(
                       isAr ? 'اليوم، $dateStr' : 'Today, $dateStr',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: textPrimary,
-                      ),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: textPrimary), maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const SizedBox(width: 4),
@@ -523,13 +490,9 @@ class _DoctorAppointmentsScreenState
             color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Text(
+                    child: Text(
             isAr ? '$totalCount موعد' : '$totalCount appts',
-            style: const TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFF0A84FF),
-            ),
+            style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Color(0xFF0A84FF)),
           ),
         ),
       ],
@@ -604,13 +567,9 @@ class _DoctorAppointmentsScreenState
                 : const Color(0xFFCBD5E1),
           ),
         ),
-        child: Text(
+                child: Text(
           label,
-          style: TextStyle(
-            fontSize: 12.5,
-            fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-            color: isSelected ? Colors.white : const Color(0xFF6B7F96),
-          ),
+          style: TextStyle(fontSize: 12.5, fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600, color: isSelected ? Colors.white : const Color(0xFF6B7F96)),
         ),
       ),
     );
@@ -636,7 +595,7 @@ class _DoctorAppointmentsScreenState
           border: Border.all(color: cardBorder),
         ),
         child: Center(
-          child: Text(
+                    child: Text(
             isAr ? 'لا توجد مواعيد في هذا التصنيف' : 'No appointments in this category',
             style: TextStyle(fontSize: 14, color: textMuted),
           ),
@@ -686,15 +645,9 @@ class _DoctorAppointmentsScreenState
             child: FittedBox(
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
-              child: Text(
+                            child: Text(
                 '${item.time} ${item.period}',
-                maxLines: 1,
-                softWrap: false,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  color: textPrimary,
-                ),
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: textPrimary), maxLines: 1, softWrap: false,
               ),
             ),
           ),
@@ -733,13 +686,9 @@ class _DoctorAppointmentsScreenState
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Center(
-                    child: Text(
+                                        child: Text(
                       item.initials,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: item.badgeColor,
-                      ),
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: item.badgeColor),
                     ),
                   ),
                 ),
@@ -748,15 +697,9 @@ class _DoctorAppointmentsScreenState
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                                            Text(
                         item.patientName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w800,
-                          color: textPrimary,
-                        ),
+                        style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: textPrimary), maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 3),
                       Container(
@@ -768,13 +711,9 @@ class _DoctorAppointmentsScreenState
                           color: item.badgeColor.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        child: Text(
+                                                child: Text(
                           item.statusLabel,
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                            color: item.badgeColor,
-                          ),
+                          style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: item.badgeColor),
                         ),
                       ),
                     ],
@@ -800,13 +739,9 @@ class _DoctorAppointmentsScreenState
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: Text(
+                                    child: Text(
                     item.actionLabel,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                      color: item.actionTextColor,
-                    ),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: item.actionTextColor),
                   ),
                 ),
               ],

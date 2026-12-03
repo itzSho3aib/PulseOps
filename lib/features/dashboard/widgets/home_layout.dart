@@ -220,7 +220,7 @@ class _HeroCard extends StatelessWidget {
                       children: [
                         Icon(remaining.icon, size: 12, color: white),
                         const SizedBox(width: 5),
-                        Text(
+                                                Text(
                           remaining.label,
                           style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: white),
                         ),
@@ -252,17 +252,13 @@ class _HeroCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           appt.getLocalizedSpecialty(isAr),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: white),
+                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: white), maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
-                        Text(
+                                                Text(
                           appt.getLocalizedDoctorName(isAr),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: soft),
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: soft), maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ),
@@ -307,11 +303,9 @@ class _HeroCard extends StatelessWidget {
           Icon(icon, size: 13, color: color),
           const SizedBox(width: 6),
           Expanded(
-            child: Text(
+                        child: Text(
               text,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: size, fontWeight: w, color: color),
+              style: TextStyle(fontSize: size, fontWeight: w, color: color), maxLines: 1, overflow: TextOverflow.ellipsis,
             ),
           ),
         ],
@@ -333,15 +327,14 @@ class _EmptyHero extends StatelessWidget {
         children: [
           const PulseIconTile(icon: LucideIcons.calendarPlus, size: 52, iconSize: 25, circle: true),
           const SizedBox(height: 12),
-          Text(
+                    Text(
             isAr ? 'احجز زيارتك القادمة' : 'Book your next visit',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: _text(isDark)),
           ),
           const SizedBox(height: 4),
-          Text(
+                    Text(
             isAr ? 'اختر طبيبك واحجز موعدك في ثوانٍ.' : 'Pick your doctor and book in seconds.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: _muted(isDark)),
+            style: TextStyle(fontSize: 13, color: _muted(isDark)), textAlign: TextAlign.center,
           ),
           const SizedBox(height: 14),
           FilledButton.icon(

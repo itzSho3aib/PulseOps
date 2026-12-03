@@ -49,16 +49,9 @@ class PulsePageHeader extends StatelessWidget {
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,
-                child: Text(
+                                child: Text(
                   title,
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontSize: 28,
-                    height: 1.15,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.6,
-                    color: text,
-                  ),
+                  style: TextStyle(fontSize: 28, height: 1.15, fontWeight: FontWeight.w800, letterSpacing: -0.6, color: text), maxLines: 1,
                 ),
               ),
               if (subtitle != null) ...[

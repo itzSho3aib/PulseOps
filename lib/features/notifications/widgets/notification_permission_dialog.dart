@@ -75,23 +75,14 @@ class NotificationPermissionCard extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       title,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                                        Text(
                       description,
-                      style: TextStyle(
-                        fontSize: 12,
-                        height: 1.4,
-                        color: isDark
-                            ? Colors.white60
-                            : const Color(0xFF64748B),
-                      ),
+                      style: TextStyle(fontSize: 12, height: 1.4, color: isDark ? Colors.white60 : const Color(0xFF64748B)),
                     ),
                   ],
                 ),
@@ -177,15 +168,11 @@ class NotificationPermissionCard extends ConsumerWidget {
               permission.status == AppNotificationPermission.notDetermined)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Text(
+                            child: Text(
                 isAr
-                    ? 'سيسألك المتصفح عن السماح بالإشعارات بعد الضغط على الزر.'
-                    : 'Your browser will ask for permission after you press the button.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 11,
-                  color: isDark ? Colors.white54 : Colors.black54,
-                ),
+                ? 'سيسألك المتصفح عن السماح بالإشعارات بعد الضغط على الزر.'
+                : 'Your browser will ask for permission after you press the button.',
+                style: TextStyle(fontSize: 11, color: isDark ? Colors.white54 : Colors.black54), textAlign: TextAlign.center,
               ),
             ),
         ],

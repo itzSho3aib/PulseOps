@@ -168,29 +168,20 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     ),
                     const SizedBox(height: 22),
 
-                    Text(
+                                        Text(
                       AppStrings.resetPassword(isAr),
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold), textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 10),
-                    Text(
+                                        Text(
                       _codeSent
-                          ? (_channel == 'email'
-                                ? 'أرسلنا كود استعادة كلمة المرور إلى بريدك: $_target'
-                                : 'أرسلنا كود استعادة كلمة المرور عبر رسالة SMS إلى هاتفك: $_target')
-                          : (isAr
-                                ? 'أدخل بريدك الإلكتروني أو رقم هاتفك المسجل لدينا للتحقق وإرسال كود الاستعادة.'
-                                : 'Enter your registered email or mobile phone to receive recovery code.'),
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        color: Colors.grey,
-                        height: 1.5,
-                      ),
-                      textAlign: TextAlign.center,
+                      ? (_channel == 'email'
+                      ? 'أرسلنا كود استعادة كلمة المرور إلى بريدك: $_target'
+                      : 'أرسلنا كود استعادة كلمة المرور عبر رسالة SMS إلى هاتفك: $_target')
+                      : (isAr
+                      ? 'أدخل بريدك الإلكتروني أو رقم هاتفك المسجل لدينا للتحقق وإرسال كود الاستعادة.'
+                      : 'Enter your registered email or mobile phone to receive recovery code.'),
+                      style: const TextStyle(fontSize: 13.5, color: Colors.grey, height: 1.5), textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 28),
 
@@ -213,13 +204,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                             ),
                             const SizedBox(width: 10),
                             Expanded(
-                              child: Text(
+                                                            child: Text(
                                 _errorMessage!,
-                                style: const TextStyle(
-                                  color: AppColors.error,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                                style: const TextStyle(color: AppColors.error, fontSize: 13, fontWeight: FontWeight.w500),
                               ),
                             ),
                           ],
@@ -285,10 +272,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                       const SizedBox(height: 12),
                       TextButton(
                         onPressed: () => setState(() => _codeSent = false),
-                        child: Text(
+                                                child: Text(
                           isAr
-                              ? 'تغيير البريد أو الهاتف المدخل'
-                              : 'Change entered email or phone',
+                          ? 'تغيير البريد أو الهاتف المدخل'
+                          : 'Change entered email or phone',
                           style: const TextStyle(color: AppColors.cyanLight),
                         ),
                       ),
@@ -298,12 +285,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     Center(
                       child: TextButton(
                         onPressed: () => context.pop(),
-                        child: Text(
+                                                child: Text(
                           isAr ? 'العودة لتسجيل الدخول' : 'Back to Login',
-                          style: const TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey,
-                          ),
+                          style: const TextStyle(fontSize: 13, color: Colors.grey),
                         ),
                       ),
                     ),

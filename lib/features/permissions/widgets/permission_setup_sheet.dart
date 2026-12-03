@@ -150,25 +150,16 @@ class PermissionSetupEntryCard extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'أذونات التطبيق' : 'App permissions',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                                        Text(
                       isAr
-                          ? 'نوضح لك سبب كل إذن أولًا، ثم تمنحه بنفسك في خطوة منفصلة.'
-                          : 'We explain every permission first, then you grant it yourself in a separate step.',
-                      style: TextStyle(
-                        fontSize: 12,
-                        height: 1.4,
-                        color: isDark
-                            ? Colors.white60
-                            : const Color(0xFF64748B),
-                      ),
+                      ? 'نوضح لك سبب كل إذن أولًا، ثم تمنحه بنفسك في خطوة منفصلة.'
+                      : 'We explain every permission first, then you grant it yourself in a separate step.',
+                      style: TextStyle(fontSize: 12, height: 1.4, color: isDark ? Colors.white60 : const Color(0xFF64748B)),
                     ),
                   ],
                 ),
@@ -241,13 +232,9 @@ class _StatusPill extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: color),
           const SizedBox(width: 6),
-          Text(
+                    Text(
             label,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
+            style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: color),
           ),
         ],
       ),
@@ -320,25 +307,16 @@ class _PermissionSetupSheetState extends ConsumerState<_PermissionSetupSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                                                Text(
                           isAr ? 'أذونات PulseOps' : 'PulseOps permissions',
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(height: 3),
-                        Text(
+                                                Text(
                           isAr
-                              ? 'الخطوة ${_step + 1} من 2'
-                              : 'Step ${_step + 1} of 2',
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                            color: isDark
-                                ? Colors.white54
-                                : const Color(0xFF64748B),
-                          ),
+                          ? 'الخطوة ${_step + 1} من 2'
+                          : 'Step ${_step + 1} of 2',
+                          style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white54 : const Color(0xFF64748B)),
                         ),
                       ],
                     ),
@@ -403,15 +381,11 @@ class _WhyStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+                Text(
           isAr
-              ? 'قبل أن نطلب أي إذن، هذا سبب احتياجنا إليه:'
-              : 'Before we ask for anything, here is why we need it:',
-          style: TextStyle(
-            fontSize: 13,
-            height: 1.5,
-            color: isDark ? Colors.white70 : const Color(0xFF475569),
-          ),
+          ? 'قبل أن نطلب أي إذن، هذا سبب احتياجنا إليه:'
+          : 'Before we ask for anything, here is why we need it:',
+          style: TextStyle(fontSize: 13, height: 1.5, color: isDark ? Colors.white70 : const Color(0xFF475569)),
         ),
         const SizedBox(height: 14),
         _ReasonTile(
@@ -442,13 +416,9 @@ class _WhyStep extends StatelessWidget {
               const Icon(LucideIcons.lock, size: 16, color: AppColors.teal),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                                child: Text(
                   _platformNote(isAr),
-                  style: const TextStyle(
-                    fontSize: 11.5,
-                    height: 1.45,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: const TextStyle(fontSize: 11.5, height: 1.45, fontWeight: FontWeight.w600),
                 ),
               ),
             ],
@@ -520,21 +490,14 @@ class _ReasonTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                                Text(
                   title,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 4),
-                Text(
+                                Text(
                   body,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    height: 1.45,
-                    color: isDark ? Colors.white60 : const Color(0xFF64748B),
-                  ),
+                  style: TextStyle(fontSize: 11.5, height: 1.45, color: isDark ? Colors.white60 : const Color(0xFF64748B)),
                 ),
               ],
             ),
@@ -556,17 +519,11 @@ class _GrantStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
+                Text(
           isAr
-              ? 'الآن امنح الأذونات التي تحتاجها. كل زر يفتح طلب الإذن الحقيقي من المتصفح أو نظام التشغيل.'
-              : 'Now grant the permissions you need. Each button opens the real browser or OS permission prompt.',
-          style: TextStyle(
-            fontSize: 13,
-            height: 1.5,
-            color: Theme.of(context).brightness == Brightness.dark
-                ? Colors.white70
-                : const Color(0xFF475569),
-          ),
+          ? 'الآن امنح الأذونات التي تحتاجها. كل زر يفتح طلب الإذن الحقيقي من المتصفح أو نظام التشغيل.'
+          : 'Now grant the permissions you need. Each button opens the real browser or OS permission prompt.',
+          style: TextStyle(fontSize: 13, height: 1.5, color: Theme.of(context).brightness == Brightness.dark ? Colors.white70 : const Color(0xFF475569)),
         ),
         const SizedBox(height: 14),
         const NotificationPermissionCard(),
@@ -652,23 +609,14 @@ class _MicrophonePermissionCard extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       title,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                                        Text(
                       description,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        height: 1.45,
-                        color: isDark
-                            ? Colors.white60
-                            : const Color(0xFF64748B),
-                      ),
+                      style: TextStyle(fontSize: 11.5, height: 1.45, color: isDark ? Colors.white60 : const Color(0xFF64748B)),
                     ),
                   ],
                 ),
@@ -746,15 +694,11 @@ class _MicrophonePermissionCard extends ConsumerWidget {
               defaultTargetPlatform == TargetPlatform.windows)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Text(
+                            child: Text(
                 isAr
-                    ? 'قد يفتح ويندوز إعدادات الخصوصية لتفعيل الميكروفون.'
-                    : 'Windows may open Privacy settings to enable the microphone.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 10.5,
-                  color: isDark ? Colors.white54 : Colors.black54,
-                ),
+                ? 'قد يفتح ويندوز إعدادات الخصوصية لتفعيل الميكروفون.'
+                : 'Windows may open Privacy settings to enable the microphone.',
+                style: TextStyle(fontSize: 10.5, color: isDark ? Colors.white54 : Colors.black54), textAlign: TextAlign.center,
               ),
             ),
         ],

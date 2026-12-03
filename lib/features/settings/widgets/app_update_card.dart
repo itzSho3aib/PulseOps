@@ -71,22 +71,16 @@ class AppUpdateCard extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       isAr ? 'تحديثات التطبيق' : 'App updates',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                                        Text(
                       isAr
-                          ? 'الإصدار الحالي ${state.currentVersion} (بناء ${state.currentBuild})'
-                          : 'Current version ${state.currentVersion} (build ${state.currentBuild})',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: isDark ? Colors.white60 : AppColors.slate600,
-                      ),
+                      ? 'الإصدار الحالي ${state.currentVersion} (بناء ${state.currentBuild})'
+                      : 'Current version ${state.currentVersion} (build ${state.currentBuild})',
+                      style: TextStyle(fontSize: 12, color: isDark ? Colors.white60 : AppColors.slate600),
                     ),
                   ],
                 ),
@@ -94,17 +88,9 @@ class AppUpdateCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Text(
+                    Text(
             statusText,
-            style: TextStyle(
-              fontSize: 12,
-              height: 1.4,
-              color: state.errorMessage != null
-                  ? AppColors.rose
-                  : state.isUpToDate
-                  ? statusColor
-                  : (isDark ? Colors.white70 : AppColors.slate600),
-            ),
+            style: TextStyle(fontSize: 12, height: 1.4, color: state.errorMessage != null ? AppColors.rose : state.isUpToDate ? statusColor : (isDark ? Colors.white70 : AppColors.slate600)),
           ),
           const SizedBox(height: 12),
           Wrap(

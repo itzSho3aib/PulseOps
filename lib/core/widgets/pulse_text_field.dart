@@ -63,15 +63,9 @@ class _PulseTextFieldState extends State<PulseTextField> {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (widget.label != null) ...[
-          Text(
+                    Text(
             widget.label!,
-            style: TextStyle(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w600,
-              color: isDark
-                  ? AppColors.textDarkSecondary
-                  : AppColors.textLightSecondary,
-            ),
+            style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary),
           ),
           const SizedBox(height: 8),
         ],

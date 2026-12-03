@@ -159,57 +159,37 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               if (isDesktop) ...[
                 TextButton(
                   onPressed: () => _scrollToKey(_featuresKey),
-                  child: Text(
+                                    child: Text(
                     isAr ? 'المميزات' : 'Features',
-                    style: TextStyle(
-                      color: mutedText,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: mutedText, fontWeight: FontWeight.w700, fontSize: 13),
                   ),
                 ),
                 TextButton(
                   onPressed: () => _scrollToKey(_rolesKey),
-                  child: Text(
+                                    child: Text(
                     isAr ? 'لمن صُمم التطبيق؟' : 'Who It Is For',
-                    style: TextStyle(
-                      color: mutedText,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: mutedText, fontWeight: FontWeight.w700, fontSize: 13),
                   ),
                 ),
                 TextButton(
                   onPressed: () => _scrollToKey(_howItWorksKey),
-                  child: Text(
+                                    child: Text(
                     isAr ? 'كيف يعمل؟' : 'How It Works',
-                    style: TextStyle(
-                      color: mutedText,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: mutedText, fontWeight: FontWeight.w700, fontSize: 13),
                   ),
                 ),
                 TextButton(
                   onPressed: () => _scrollToKey(_downloadsKey),
-                  child: Text(
+                                    child: Text(
                     isAr ? 'تحميل التطبيق' : 'Get The App',
-                    style: TextStyle(
-                      color: mutedText,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: mutedText, fontWeight: FontWeight.w700, fontSize: 13),
                   ),
                 ),
                 TextButton(
                   onPressed: () => _scrollToKey(_faqKey),
-                  child: Text(
+                                    child: Text(
                     isAr ? 'الأسئلة الشائعة' : 'FAQ',
-                    style: TextStyle(
-                      color: mutedText,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: mutedText, fontWeight: FontWeight.w700, fontSize: 13),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -272,13 +252,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                           color: Color(0xFFEF4444),
                         ),
                         const SizedBox(width: 4),
-                        Text(
+                                                Text(
                           isAr ? 'طوارئ' : 'SOS',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: Color(0xFFEF4444),
-                          ),
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFFEF4444)),
                         ),
                       ],
                     ),
@@ -303,25 +279,18 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   ),
                   onPressed: () => context.go('/dashboard'),
                   icon: const Icon(LucideIcons.layoutDashboard, size: 16),
-                  label: Text(
+                                    label: Text(
                     isAr ? 'التطبيق' : 'App',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13,
-                    ),
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                   ),
                 ),
               ] else ...[
                 if (!isMobile) ...[
                   TextButton(
                     onPressed: () => context.go('/login'),
-                    child: Text(
+                                        child: Text(
                       isAr ? 'تسجيل الدخول' : 'Sign In',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13,
-                        color: textColor,
-                      ),
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: textColor),
                     ),
                   ),
                   const SizedBox(width: 6),
@@ -339,12 +308,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                     ),
                   ),
                   onPressed: () => context.go('/login'),
-                  child: Text(
+                                    child: Text(
                     isAr ? 'دخول' : 'Sign In',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13,
-                    ),
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                   ),
                 ),
               ],
@@ -540,24 +506,18 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         fontSize: 11.5,
                       ),
                       const SizedBox(height: 12),
-                      Text(
+                                            Text(
                         isAr
-                            ? 'كيف يخدم PulseOps كل فرد في المنظومة الصحية؟'
-                            : 'How PulseOps Empowers Every Role',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: isDesktop ? 28 : 22,
-                          fontWeight: FontWeight.w700,
-                          color: textColor,
-                        ),
+                        ? 'كيف يخدم PulseOps كل فرد في المنظومة الصحية؟'
+                        : 'How PulseOps Empowers Every Role',
+                        style: TextStyle(fontSize: isDesktop ? 28 : 22, fontWeight: FontWeight.w700, color: textColor), textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 8),
-                      Text(
+                                            Text(
                         isAr
-                            ? 'اختر الفئة للاطلاع على المزايا والتجربة المصممة خصيصاً لها'
-                            : 'Select any role below to explore its tailored benefits and workflow',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 13, color: mutedText),
+                        ? 'اختر الفئة للاطلاع على المزايا والتجربة المصممة خصيصاً لها'
+                        : 'Select any role below to explore its tailored benefits and workflow',
+                        style: TextStyle(fontSize: 13, color: mutedText), textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 26),
 
@@ -642,24 +602,18 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         fontSize: 11.5,
                       ),
                       const SizedBox(height: 12),
-                      Text(
+                                            Text(
                         isAr
-                            ? 'كيف تبدأ رحلتك في 3 خطوات بسيطة؟'
-                            : 'Start Your Visit in 3 Simple Steps',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: isDesktop ? 28 : 22,
-                          fontWeight: FontWeight.w700,
-                          color: textColor,
-                        ),
+                        ? 'كيف تبدأ رحلتك في 3 خطوات بسيطة؟'
+                        : 'Start Your Visit in 3 Simple Steps',
+                        style: TextStyle(fontSize: isDesktop ? 28 : 22, fontWeight: FontWeight.w700, color: textColor), textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 8),
-                      Text(
+                                            Text(
                         isAr
-                            ? 'من حجز الموعد وحتى الانتهاء من الزيارة، كل شيء يتم بسلاسة وراحة تامة'
-                            : 'From instant booking to the end of your visit, everything flows seamlessly',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 13, color: mutedText),
+                        ? 'من حجز الموعد وحتى الانتهاء من الزيارة، كل شيء يتم بسلاسة وراحة تامة'
+                        : 'From instant booking to the end of your visit, everything flows seamlessly',
+                        style: TextStyle(fontSize: 13, color: mutedText), textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 34),
 
@@ -746,24 +700,18 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         fontSize: 11.5,
                       ),
                       const SizedBox(height: 12),
-                      Text(
+                                            Text(
                         isAr
-                            ? 'تجربة رعاية صحية متصلة بين يديك دائماً'
-                            : 'Connected Healthcare, Any Device',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: isDesktop ? 28 : 22,
-                          fontWeight: FontWeight.w700,
-                          color: textColor,
-                        ),
+                        ? 'تجربة رعاية صحية متصلة بين يديك دائماً'
+                        : 'Connected Healthcare, Any Device',
+                        style: TextStyle(fontSize: isDesktop ? 28 : 22, fontWeight: FontWeight.w700, color: textColor), textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 8),
-                      Text(
+                                            Text(
                         isAr
-                            ? 'استمتع بتجربة PulseOps السلسة عبر هاتفك الذكي، جهاز الكمبيوتر في العيادة، أو مباشرة عبر الويب'
-                            : 'Access PulseOps on your mobile phone, clinic workstation, or directly through your web browser',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 13, color: mutedText),
+                        ? 'استمتع بتجربة PulseOps السلسة عبر هاتفك الذكي، جهاز الكمبيوتر في العيادة، أو مباشرة عبر الويب'
+                        : 'Access PulseOps on your mobile phone, clinic workstation, or directly through your web browser',
+                        style: TextStyle(fontSize: 13, color: mutedText), textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 32),
 
@@ -891,16 +839,11 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   constraints: const BoxConstraints(maxWidth: 1200),
                   child: Column(
                     children: [
-                      Text(
+                                            Text(
                         isAr
-                            ? 'كل ما تحتاجه لتجربة صحية متطورة'
-                            : 'Everything Needed for Modern Healthcare',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: isDesktop ? 26 : 20,
-                          fontWeight: FontWeight.w700,
-                          color: textColor,
-                        ),
+                        ? 'كل ما تحتاجه لتجربة صحية متطورة'
+                        : 'Everything Needed for Modern Healthcare',
+                        style: TextStyle(fontSize: isDesktop ? 26 : 20, fontWeight: FontWeight.w700, color: textColor), textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 24),
                       Wrap(
@@ -1020,14 +963,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         fontSize: 11.5,
                       ),
                       const SizedBox(height: 12),
-                      Text(
+                                            Text(
                         isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: isDesktop ? 26 : 20,
-                          fontWeight: FontWeight.w700,
-                          color: textColor,
-                        ),
+                        style: TextStyle(fontSize: isDesktop ? 26 : 20, fontWeight: FontWeight.w700, color: textColor), textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 28),
                       _buildFaqItem(
@@ -1141,27 +1079,18 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               ),
               child: Column(
                 children: [
-                  Text(
+                                    Text(
                     isAr
-                        ? 'جاهز لتجربة رعاية صحية ذكية ومريحة بدون انتظار؟'
-                        : 'Ready for a smarter, queue-free healthcare experience?',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: isDesktop ? 28 : 20,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
+                    ? 'جاهز لتجربة رعاية صحية ذكية ومريحة بدون انتظار؟'
+                    : 'Ready for a smarter, queue-free healthcare experience?',
+                    style: TextStyle(fontSize: isDesktop ? 28 : 20, fontWeight: FontWeight.w700, color: Colors.white), textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 12),
-                  Text(
+                                    Text(
                     isAr
-                        ? 'احجز موعدك أو استشارتك الأونلاين في ثوانٍ، تتبع دورك مباشرة من هاتفك، واستمتع بتجربة علاجية متطورة تلبي جميع تطلعاتك.'
-                        : 'Book your appointment or online consultation in seconds, track your queue turn live, and experience healthcare without the hassle.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      color: Colors.white.withValues(alpha: 0.82),
-                    ),
+                    ? 'احجز موعدك أو استشارتك الأونلاين في ثوانٍ، تتبع دورك مباشرة من هاتفك، واستمتع بتجربة علاجية متطورة تلبي جميع تطلعاتك.'
+                    : 'Book your appointment or online consultation in seconds, track your queue turn live, and experience healthcare without the hassle.',
+                    style: TextStyle(fontSize: 13.5, color: Colors.white.withValues(alpha: 0.82)), textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 24),
                   Wrap(
@@ -1183,14 +1112,11 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         ),
                         onPressed: () => context.go('/login'),
                         icon: const Icon(LucideIcons.sparkles, size: 17),
-                        label: Text(
+                                                label: Text(
                           isAr
-                              ? 'ابدأ تجربتك الآن مجاناً'
-                              : 'Start Your Experience Free',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 13.5,
-                          ),
+                          ? 'ابدأ تجربتك الآن مجاناً'
+                          : 'Start Your Experience Free',
+                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
                         ),
                       ),
                       OutlinedButton.icon(
@@ -1209,12 +1135,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         ),
                         onPressed: () => _scrollToKey(_downloadsKey),
                         icon: const Icon(LucideIcons.download, size: 17),
-                        label: Text(
+                                                label: Text(
                           isAr ? 'تحميل التطبيق لجميع الأجهزة' : 'Download Apps',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13.5,
-                          ),
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
                         ),
                       ),
                     ],
@@ -1229,12 +1152,11 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 28, top: 12),
               child: Center(
-                child: Text(
+                                child: Text(
                   isAr
-                      ? '© 2026 PulseOps • المنظومة الرائدة لتشغيل العيادات والمستشفيات الذكية'
-                      : '© 2026 PulseOps • The Leading Platform for Smart Healthcare Operations',
-                  style: TextStyle(fontSize: 12, color: mutedText),
-                  textAlign: TextAlign.center,
+                  ? '© 2026 PulseOps • المنظومة الرائدة لتشغيل العيادات والمستشفيات الذكية'
+                  : '© 2026 PulseOps • The Leading Platform for Smart Healthcare Operations',
+                  style: TextStyle(fontSize: 12, color: mutedText), textAlign: TextAlign.center,
                 ),
               ),
             ),
@@ -1265,23 +1187,17 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
           fontSize: 11.5,
         ),
         const SizedBox(height: 16),
-        Text(
+                Text(
           isAr
-              ? 'رعايتك الصحية أصبحت أسهل،\nأسرع، وبدون أي انتظار.'
-              : 'Healthcare Made Simple,\nFast & Completely Queue-Free.',
-          style: TextStyle(
-            fontSize: 32,
-            fontWeight: FontWeight.w700,
-            height: 1.25,
-            color: textColor,
-            letterSpacing: -0.5,
-          ),
+          ? 'رعايتك الصحية أصبحت أسهل،\nأسرع، وبدون أي انتظار.'
+          : 'Healthcare Made Simple,\nFast & Completely Queue-Free.',
+          style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, height: 1.25, color: textColor, letterSpacing: -0.5),
         ),
         const SizedBox(height: 16),
-        Text(
+                Text(
           isAr
-              ? 'وداعاً لغرف الانتظار المزدحمة والروتين المرهق. منصة متكاملة تجمع المرضى بنخبة الأطباء والمستشفيات: احجز موعدك في ثوانٍ، تتبع دورك مباشرة من هاتفك، وتواصل مع طبيبك عبر استشارات أونلاين فورية ودفع إلكتروني آمن.'
-              : 'Say goodbye to crowded waiting rooms and paperwork. A unified platform connecting patients with top doctors and clinics: book in seconds, track your queue live from your phone, and enjoy instant online consultations with secure payments.',
+          ? 'وداعاً لغرف الانتظار المزدحمة والروتين المرهق. منصة متكاملة تجمع المرضى بنخبة الأطباء والمستشفيات: احجز موعدك في ثوانٍ، تتبع دورك مباشرة من هاتفك، وتواصل مع طبيبك عبر استشارات أونلاين فورية ودفع إلكتروني آمن.'
+          : 'Say goodbye to crowded waiting rooms and paperwork. A unified platform connecting patients with top doctors and clinics: book in seconds, track your queue live from your phone, and enjoy instant online consultations with secure payments.',
           style: TextStyle(fontSize: 14, height: 1.65, color: mutedText),
         ),
         const SizedBox(height: 24),
@@ -1306,14 +1222,11 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 isAuth ? LucideIcons.layoutDashboard : LucideIcons.sparkles,
                 size: 17,
               ),
-              label: Text(
+                            label: Text(
                 isAuth
-                    ? (isAr ? 'فتح لوحة التحكم' : 'Open Dashboard')
-                    : (isAr ? 'جرّب التطبيق الآن مجاناً' : 'Try The App Now Free'),
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13.5,
-                ),
+                ? (isAr ? 'فتح لوحة التحكم' : 'Open Dashboard')
+                : (isAr ? 'جرّب التطبيق الآن مجاناً' : 'Try The App Now Free'),
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
               ),
             ),
             OutlinedButton.icon(
@@ -1332,12 +1245,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               ),
               onPressed: () => _scrollToKey(_rolesKey),
               icon: const Icon(LucideIcons.compass, size: 17),
-              label: Text(
+                            label: Text(
                 isAr ? 'استكشف المزايا لجميع الفئات' : 'Explore All Features',
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
               ),
             ),
           ],
@@ -1390,13 +1300,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 children: [
                   const PulseOpsMark(size: 26),
                   const SizedBox(width: 8),
-                  Text(
+                                    Text(
                     isAr ? 'تذكرة الحضور الذكية' : 'Smart Live Pass',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 14,
-                      color: textColor,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: textColor),
                   ),
                 ],
               ),
@@ -1436,19 +1342,15 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                        Text(
+                                                Text(
                           isAr ? 'د. يوسف الشريف' : 'Dr. Youssef El-Sherif',
-                          style: TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w700,
-                            color: textColor,
-                          ),
+                          style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: textColor),
                         ),
                         const SizedBox(height: 2),
-                        Text(
+                                                Text(
                           isAr
-                              ? 'استشاري القلب • مستشفى الشفاء الدولي'
-                              : 'Cardiology Consultant • Al-Shifa Hospital',
+                          ? 'استشاري القلب • مستشفى الشفاء الدولي'
+                          : 'Cardiology Consultant • Al-Shifa Hospital',
                           style: TextStyle(fontSize: 11, color: mutedText),
                         ),
                         ],
@@ -1461,13 +1363,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                         color: AppColors.cyan.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Text(
+                                            child: Text(
                         'A-1024',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.cyan,
-                          fontSize: 13,
-                        ),
+                        style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.cyan, fontSize: 13),
                       ),
                     ),
                   ],
@@ -1485,13 +1383,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                               size: 16, color: AppColors.emerald),
                           const SizedBox(width: 6),
                           Flexible(
-                            child: Text(
+                                                        child: Text(
                               isAr ? 'متبقي 6 دقائق فقط' : 'Approx 6 mins remaining',
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.emerald,
-                              ),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.emerald),
                             ),
                           ),
                         ],
@@ -1502,13 +1396,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                       children: [
                         const Icon(LucideIcons.qrCode, size: 16, color: AppColors.teal),
                         const SizedBox(width: 4),
-                        Text(
+                                                Text(
                           isAr ? 'تم تأكيد الوصول' : 'Checked In',
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                            color: textColor,
-                          ),
+                          style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: textColor),
                         ),
                       ],
                     ),
@@ -1563,12 +1453,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               ),
               onPressed: () => context.go('/login'),
               icon: const Icon(LucideIcons.arrowRight, size: 16),
-              label: Text(
+                            label: Text(
                 isAr ? 'جرّب تجربة الحضور الذكية الآن' : 'Experience Smart Pass Now',
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12.5,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5),
               ),
             ),
           ),
@@ -1590,13 +1477,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
         Icon(icon, size: 14, color: iconColor),
         const SizedBox(width: 5),
         Flexible(
-          child: Text(
+                    child: Text(
             text,
-            style: TextStyle(
-                fontSize: 11,
-                height: 1.25,
-                fontWeight: FontWeight.w700,
-                color: textColor),
+            style: TextStyle(fontSize: 11, height: 1.25, fontWeight: FontWeight.w700, color: textColor),
           ),
         ),
       ],
@@ -1624,13 +1507,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+                        Text(
               title,
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                color: textColor,
-              ),
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: textColor),
             ),
             Text(label, style: TextStyle(fontSize: 11, color: mutedText)),
           ],
@@ -1670,15 +1549,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   : (isDark ? AppColors.cyanLight : const Color(0xFF475569)),
             ),
             const SizedBox(width: 8),
-            Text(
+                        Text(
               title,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w700,
-                color: isSelected
-                    ? Colors.white
-                    : (isDark ? Colors.white : const Color(0xFF0F172A)),
-              ),
+              style: TextStyle(fontSize: 13, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w700, color: isSelected ? Colors.white : (isDark ? Colors.white : const Color(0xFF0F172A))),
             ),
           ],
         ),
@@ -1864,16 +1737,12 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                                        Text(
                       title,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        color: textColor,
-                      ),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: textColor),
                     ),
                     const SizedBox(height: 2),
-                    Text(
+                                        Text(
                       subtitle,
                       style: TextStyle(fontSize: 12.5, color: mutedText),
                     ),
@@ -1897,13 +1766,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                     Icon(LucideIcons.checkCircle, size: 16, color: accentColor),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(
+                                            child: Text(
                         bp,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: textColor,
-                          height: 1.4,
-                        ),
+                        style: TextStyle(fontSize: 13, color: textColor, height: 1.4),
                       ),
                     ),
                   ],
@@ -1955,27 +1820,19 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 backgroundColor: accentColor.withValues(alpha: 0.12),
                 child: Icon(icon, color: accentColor, size: 20),
               ),
-              Text(
+                            Text(
                 stepNumber,
-                style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w700,
-                  color: accentColor.withValues(alpha: 0.45),
-                ),
+                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: accentColor.withValues(alpha: 0.45)),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          Text(
+                    Text(
             title,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: textColor,
-            ),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: textColor),
           ),
           const SizedBox(height: 8),
-          Text(
+                    Text(
             description,
             style: TextStyle(fontSize: 12.5, height: 1.5, color: mutedText),
           ),
@@ -2039,16 +1896,12 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             ],
           ),
           const SizedBox(height: 16),
-          Text(
+                    Text(
             title,
-            style: TextStyle(
-              fontSize: 16.5,
-              fontWeight: FontWeight.w700,
-              color: textColor,
-            ),
+            style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: textColor),
           ),
           const SizedBox(height: 6),
-          Text(
+                    Text(
             description,
             style: TextStyle(fontSize: 12.5, height: 1.5, color: mutedText),
           ),
@@ -2062,7 +1915,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   Icon(LucideIcons.check, size: 14, color: accentColor),
                   const SizedBox(width: 6),
                   Expanded(
-                    child: Text(
+                                        child: Text(
                       f,
                       style: TextStyle(fontSize: 11.5, color: textColor),
                     ),
@@ -2095,12 +1948,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 isRouteLaunch ? LucideIcons.externalLink : LucideIcons.download,
                 size: 16,
               ),
-              label: Text(
+                            label: Text(
                 buttonText,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
               ),
             ),
           ),
@@ -2134,19 +1984,12 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
         children: [
           Icon(icon, size: 22, color: iconColor),
           const SizedBox(height: 10),
-          Text(
+                    Text(
             title,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: textColor,
-            ),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: textColor),
           ),
           const SizedBox(height: 4),
-          Text(
-            desc,
-            style: TextStyle(fontSize: 12, height: 1.4, color: mutedText),
-          ),
+                    Text(desc, style: TextStyle(fontSize: 12, height: 1.4, color: mutedText)),
         ],
       ),
     );
@@ -2191,13 +2034,9 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
-                    child: Text(
+                                        child: Text(
                       question,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: textColor,
-                      ),
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: textColor),
                     ),
                   ),
                   Icon(
@@ -2209,7 +2048,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               ),
               if (isOpen) ...[
                 const SizedBox(height: 10),
-                Text(
+                                Text(
                   answer,
                   style: TextStyle(fontSize: 13, height: 1.5, color: mutedText),
                 ),
