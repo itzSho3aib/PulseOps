@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -732,18 +733,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                                     // OR Divider
                                     Row(
-                                      children: const [
-                                        Expanded(
+                                      children: [
+                                        const Expanded(
                                           child: Divider(
                                             color: Color(0xFFE2E8F0),
                                             thickness: 1,
                                           ),
                                         ),
                                         Padding(
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               horizontal: 12),
                                           child: Text(
-                                            'OR',
+                                            isAr ? 'أو' : 'OR',
                                             style: TextStyle(
                                               fontSize: 11,
                                               fontWeight: FontWeight.w700,
@@ -770,26 +771,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                             isDark: isDark,
                                             onTap: () => _showSocialNotice(
                                                 'Google', isAr),
-                                            icon: Container(
-                                              width: 22,
-                                              height: 22,
-                                              alignment: Alignment.center,
-                                              decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                shape: BoxShape.circle,
-                                                border: Border.all(
-                                                  color:
-                                                      const Color(0xFFE2E8F0),
-                                                ),
-                                              ),
-                                              child: const Text(
-                                                'G',
-                                                style: TextStyle(
-                                                  fontSize: 13,
-                                                  fontWeight: FontWeight.w700,
-                                                  color: Color(0xFF4285F4),
-                                                ),
-                                              ),
+                                            icon: Image.asset(
+                                              'assets/brand/google_g.png',
+                                              width: 20,
+                                              height: 20,
+                                              fit: BoxFit.contain,
                                             ),
                                             label: isAr
                                                 ? 'Google'
@@ -802,10 +788,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                             isDark: isDark,
                                             onTap: () => _showSocialNotice(
                                                 'Apple', isAr),
-                                            icon: Icon(
-                                              LucideIcons.apple,
-                                              size: 20,
-                                              color: isDark ? Colors.white : Colors.black,
+                                            icon: SvgPicture.asset(
+                                              'assets/brand/apple_logo.svg',
+                                              width: 18,
+                                              height: 18,
+                                              colorFilter: ColorFilter.mode(
+                                                isDark
+                                                    ? Colors.white
+                                                    : Colors.black,
+                                                BlendMode.srcIn,
+                                              ),
                                             ),
                                             label: isAr
                                                 ? 'Apple'

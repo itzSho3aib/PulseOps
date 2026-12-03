@@ -88,6 +88,7 @@ flutter:
     - assets/images/doctors/
     - assets/fonts/
     - assets/data/
+    - assets/brand/
 
   fonts:
     - family: Cairo
