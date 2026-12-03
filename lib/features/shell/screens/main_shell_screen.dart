@@ -109,28 +109,28 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
     if (role == 'system_admin' || role == 'SYSTEM_ADMIN') {
       return [
         _ShellNavDestination(
-          title: isAr ? 'غرفة القيادة' : 'Central Command',
+          title: isAr ? 'اللوحة' : 'Dashboard',
           icon: LucideIcons.server,
           path: '/dashboard',
         ),
         _ShellNavDestination(
-          title: isAr ? 'شبكة المستشفيات' : 'Hospital Mesh',
+          title: isAr ? 'المستشفيات' : 'Hospitals',
           icon: LucideIcons.building2,
           path: '/hospitals',
         ),
         _ShellNavDestination(
-          title: isAr ? 'الحسابات والأدوار' : 'Accounts & roles',
+          title: isAr ? 'الفريق' : 'Team',
           icon: LucideIcons.userCog,
           path: '/team',
         ),
         _ShellNavDestination(
-          title: isAr ? 'شاشة الطوابير' : 'Queue Board',
+          title: isAr ? 'الطوابير' : 'Queue',
           icon: LucideIcons.listOrdered,
           path: '/queue-board',
           badge: 'LIVE',
         ),
         _ShellNavDestination(
-          title: isAr ? 'استهلاك الذكاء' : 'AI Telemetry',
+          title: isAr ? 'الذكاء' : 'AI',
           icon: LucideIcons.cpu,
           path: '/ai-telemetry',
           badge: 'AI',
@@ -168,18 +168,18 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
     } else if (role == 'admin' || role == 'hospital_admin') {
       return [
         _ShellNavDestination(
-          title: isAr ? 'غرفة العمليات' : 'Command Center',
+          title: isAr ? 'اللوحة' : 'Dashboard',
           icon: LucideIcons.layoutDashboard,
           path: '/dashboard',
         ),
         _ShellNavDestination(
-          title: isAr ? 'شاشة الطوابير المركزية' : 'Hospital Queue Board',
+          title: isAr ? 'الطوابير' : 'Queue',
           icon: LucideIcons.listOrdered,
           path: '/queue-board',
           badge: 'LIVE',
         ),
         _ShellNavDestination(
-          title: isAr ? 'الفريق والأدوار' : 'Team & roles',
+          title: isAr ? 'الفريق' : 'Team',
           icon: LucideIcons.users,
           path: '/team',
         ),
@@ -189,7 +189,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
           path: '/reports',
         ),
         _ShellNavDestination(
-          title: isAr ? 'مساعد العمليات' : 'Operations AI',
+          title: isAr ? 'الذكاء' : 'AI',
           icon: LucideIcons.bot,
           path: '/ai-assistant',
           badge: 'AI',
@@ -198,28 +198,28 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
     } else if (role == 'manager' || role == 'department_manager') {
       return [
         _ShellNavDestination(
-          title: isAr ? 'قيادة القسم' : 'Dept Command',
+          title: isAr ? 'اللوحة' : 'Dashboard',
           icon: LucideIcons.activity,
           path: '/dashboard',
         ),
         _ShellNavDestination(
-          title: isAr ? 'طابور القسم' : 'Dept Queue',
+          title: isAr ? 'الطوابير' : 'Queue',
           icon: LucideIcons.listOrdered,
           path: '/queue-board',
           badge: 'LIVE',
         ),
         _ShellNavDestination(
-          title: isAr ? 'مواعيد القسم اليوم' : 'Dept Schedule',
+          title: isAr ? 'المواعيد' : 'Schedule',
           icon: LucideIcons.calendarCheck,
           path: '/appointments',
         ),
         _ShellNavDestination(
-          title: isAr ? 'تقارير القسم' : 'Dept reports',
+          title: isAr ? 'التقارير' : 'Reports',
           icon: LucideIcons.barChart3,
           path: '/reports',
         ),
         _ShellNavDestination(
-          title: isAr ? 'مساعد القسم' : 'Dept AI',
+          title: isAr ? 'الذكاء' : 'AI',
           icon: LucideIcons.sparkles,
           path: '/ai-assistant',
           badge: 'AI',
@@ -228,17 +228,17 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
     } else if (role == 'receptionist' || role == 'reception') {
       return [
         _ShellNavDestination(
-          title: isAr ? 'مكتب الاستقبال' : 'Reception Desk',
+          title: isAr ? 'الاستقبال' : 'Desk',
           icon: LucideIcons.bellRing,
           path: '/dashboard',
         ),
         _ShellNavDestination(
-          title: isAr ? 'سجل وصول المراجعين' : 'Today Register',
+          title: isAr ? 'السجل' : 'Register',
           icon: LucideIcons.userCheck,
           path: '/appointments',
         ),
         _ShellNavDestination(
-          title: isAr ? 'شاشة الانتظار' : 'Queue Board',
+          title: isAr ? 'الطوابير' : 'Queue',
           icon: LucideIcons.listOrdered,
           path: '/queue-board',
           badge: 'LIVE',
@@ -253,12 +253,12 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
     } else if (role == 'nurse' || role == 'NURSE') {
       return [
         _ShellNavDestination(
-          title: isAr ? 'مكتب التمريض' : 'Triage Desk',
+          title: isAr ? 'الفرز' : 'Triage',
           icon: LucideIcons.heartPulse,
           path: '/dashboard',
         ),
         _ShellNavDestination(
-          title: isAr ? 'طابور العيادات' : 'Clinic Queue',
+          title: isAr ? 'الطوابير' : 'Queue',
           icon: LucideIcons.listOrdered,
           path: '/queue-board',
           badge: 'LIVE',
@@ -269,7 +269,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
           path: '/appointments',
         ),
         _ShellNavDestination(
-          title: isAr ? 'المساعد السريري' : 'Nurse AI',
+          title: isAr ? 'المساعد' : 'AI',
           icon: LucideIcons.bot,
           path: '/ai-assistant',
           badge: 'AI',

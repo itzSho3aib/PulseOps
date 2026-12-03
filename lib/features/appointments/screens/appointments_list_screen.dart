@@ -1388,6 +1388,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                               foregroundColor: const Color(0xFF0A84FF),
                               backgroundColor: Colors.transparent,
                               minimumSize: const Size.fromHeight(42),
+                              padding: const EdgeInsets.symmetric(horizontal: 8),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
                               ),
@@ -1416,6 +1417,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                               foregroundColor: Colors.white,
                               elevation: 0,
                               minimumSize: const Size.fromHeight(42),
+                              padding: const EdgeInsets.symmetric(horizontal: 8),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
                               ),
@@ -1426,12 +1428,16 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(
+                                Flexible(
+                                  child: Text(
                                   isAr ? 'التفاصيل' : 'View details',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                   ),
+                                ),
                                 ),
                                 const SizedBox(width: 4),
                                 Icon(

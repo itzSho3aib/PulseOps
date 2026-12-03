@@ -616,12 +616,16 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                   color: text,
                 ),
               ),
-              const Spacer(),
-              Text(
-                isAr
-                    ? 'يمكن تعديل الدور أو إرجاع العضو لحساب مريض'
-                    : 'Edit role or return member to patient account',
-                style: TextStyle(fontSize: 10, color: muted),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  isAr
+                      ? 'يمكن تعديل الدور أو إرجاع العضو لحساب مريض'
+                      : 'Edit role or return member to patient account',
+                  textAlign: TextAlign.end,
+                  maxLines: 2,
+                  style: TextStyle(fontSize: 10, color: muted),
+                ),
               ),
             ],
           ),

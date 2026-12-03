@@ -852,8 +852,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(18),
-        child: Column(
-          children: children,
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            children: children,
+          ),
         ),
       ),
     );

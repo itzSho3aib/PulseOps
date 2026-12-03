@@ -211,14 +211,16 @@ class _DoctorAppointmentsScreenState
               children: [
                 Row(
                   children: [
-                    Text(
+                    Flexible(child: Text(
                       isAr ? 'حجزك الشخصي ككادر' : 'Staff Self-Booking',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w800,
                         color: textPrimary,
                       ),
-                    ),
+                    )),
                     const SizedBox(width: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -312,7 +314,8 @@ class _DoctorAppointmentsScreenState
       children: [
         const PulseOpsLogo(showText: true, size: 28),
         const SizedBox(width: 10),
-        Container(
+        Flexible(
+          child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
             color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
@@ -330,16 +333,21 @@ class _DoctorAppointmentsScreenState
                 color: Color(0xFF0A84FF),
               ),
               const SizedBox(width: 5),
-              Text(
+              Flexible(
+                child: Text(
                 isAr ? 'بوابة الطبيب' : 'Doctor Portal',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
                   color: Color(0xFF0A84FF),
                 ),
               ),
+              ),
             ],
           ),
+        ),
         ),
         const Spacer(),
         GestureDetector(
