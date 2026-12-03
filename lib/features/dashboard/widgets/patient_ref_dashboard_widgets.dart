@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/material.dart';
+import '../../../core/constants/app_colors.dart';
+import '../../../core/widgets/pulse_surface.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -567,18 +569,11 @@ class _UpcomingEmptyState extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: const BoxDecoration(
-              color: Color(0xFFE5F1FF),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              LucideIcons.calendarPlus,
-              size: 21,
-              color: Color(0xFF0A84FF),
-            ),
+          const PulseIconTile(
+            icon: LucideIcons.calendarPlus,
+            size: 44,
+            iconSize: 21,
+            circle: true,
           ),
           const SizedBox(height: 10),
           Text(
@@ -1278,18 +1273,11 @@ class PatientRefLiveQueueCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFE5F1FF),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    LucideIcons.users,
-                    color: Color(0xFF0A84FF),
-                    size: 15,
-                  ),
+                const PulseIconTile(
+                  icon: LucideIcons.users,
+                  size: 32,
+                  iconSize: 15,
+                  circle: true,
                 ),
                 const SizedBox(width: 7),
                 Expanded(
@@ -1492,15 +1480,7 @@ class _LiveQueueShell extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                color: iconBackground,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(icon, size: 18, color: iconColor),
-            ),
+            PulseIconTile(icon: icon, size: 38, iconSize: 18, color: iconColor),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -1818,15 +1798,7 @@ class _JourneyMessageCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: iconBackground,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, size: 19, color: iconColor),
-          ),
+          PulseIconTile(icon: icon, size: 40, iconSize: 19, color: iconColor, circle: true),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -2017,141 +1989,54 @@ class PatientRefQuickActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tiles = [
+      (LucideIcons.calendarPlus, isAr ? 'حجز موعد' : 'Book\nappointment', '/book', true),
+      (LucideIcons.users, isAr ? 'مواعيدي' : 'My\nappointments', '/appointments', false),
+      (LucideIcons.messagesSquare, isAr ? 'استشارة أونلاين' : 'Online\nConsultation', '/consultations', false),
+    ];
     return Row(
       children: [
-        // 1. Book appointment (Soft cyan card)
-        Expanded(
-          child: _ActionTile(
-            icon: LucideIcons.calendarPlus,
-            iconBg: const Color(0xFFE5F1FF),
-            iconColor: const Color(0xFF0A84FF),
-            cardBg: isDark ? const Color(0xFF0D0D0D) : const Color(0xFFE5F1FF),
-            borderColor: isDark
-                ? const Color(0xFF0A84FF).withValues(alpha: 0.3)
-                : const Color(0xFF9CCBFF),
-            label: isAr ? 'حجز موعد' : 'Book\nappointment',
-            onTap: () => context.push('/book'),
-            isDark: isDark,
-            isAr: isAr,
-          ),
-        ),
-        const SizedBox(width: 8),
-
-        // 2. My appointments (White card)
-        Expanded(
-          child: _ActionTile(
-            icon: LucideIcons.users,
-            iconBg: const Color(0xFFE5F1FF),
-            iconColor: const Color(0xFF0A84FF),
-            cardBg: isDark ? const Color(0xFF0D0D0D) : Colors.white,
-            borderColor: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
-            label: isAr ? 'مواعيدي' : 'My\nappointments',
-            onTap: () => context.push('/appointments'),
-            isDark: isDark,
-            isAr: isAr,
-          ),
-        ),
-        const SizedBox(width: 8),
-
-        // 3. Online Consultation (White card)
-        Expanded(
-          child: _ActionTile(
-            icon: LucideIcons.messagesSquare,
-            iconBg: const Color(0xFFE5F1FF),
-            iconColor: const Color(0xFF0A84FF),
-            cardBg: isDark ? const Color(0xFF0D0D0D) : Colors.white,
-            borderColor: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
-            label: isAr ? 'استشارة أونلاين' : 'Online\nConsultation',
-            onTap: () => context.push('/consultations'),
-            isDark: isDark,
-            isAr: isAr,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ActionTile extends StatelessWidget {
-  final IconData icon;
-  final Color iconBg;
-  final Color iconColor;
-  final Color cardBg;
-  final Color borderColor;
-  final String label;
-  final VoidCallback onTap;
-  final bool isDark;
-  final bool isAr;
-
-  const _ActionTile({
-    required this.icon,
-    required this.iconBg,
-    required this.iconColor,
-    required this.cardBg,
-    required this.borderColor,
-    required this.label,
-    required this.onTap,
-    required this.isDark,
-    required this.isAr,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(13),
-      child: Container(
-        height: 62,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        decoration: BoxDecoration(
-          color: cardBg,
-          borderRadius: BorderRadius.circular(13),
-          border: Border.all(color: borderColor, width: 1.0),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF0B2848).withValues(alpha: isDark ? 0.25 : 0.04),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: iconBg,
-                    borderRadius: BorderRadius.circular(6),
+        for (var i = 0; i < tiles.length; i++) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(
+            child: PulseSurface(
+              height: 62,
+              radius: 13,
+              highlight: tiles[i].$4,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              onTap: () => context.push(tiles[i].$3),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      PulseIconTile(icon: tiles[i].$1),
+                      Icon(
+                        isAr ? LucideIcons.chevronLeft : LucideIcons.chevronRight,
+                        size: 12,
+                        color: AppColors.primary,
+                      ),
+                    ],
                   ),
-                  child: Icon(icon, color: iconColor, size: 13),
-                ),
-                Icon(
-                  isAr ? LucideIcons.chevronLeft : LucideIcons.chevronRight,
-                  size: 12,
-                  color: const Color(0xFF0A84FF),
-                ),
-              ],
-            ),
-            Text(
-              label,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w800,
-                color: isDark ? Colors.white : const Color(0xFF0B2848),
-                height: 1.1,
+                  Text(
+                    tiles[i].$2,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      color: isDark ? Colors.white : const Color(0xFF0B2848),
+                      height: 1.1,
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-      ),
+          ),
+        ],
+      ],
     );
   }
 }
