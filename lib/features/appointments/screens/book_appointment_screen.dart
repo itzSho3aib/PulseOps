@@ -2582,13 +2582,15 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                               ),
                             ),
                             const SizedBox(height: 4),
-                            Wrap(
+                            LayoutBuilder(builder: (context, bc) => Wrap(
                               spacing: 8,
                               runSpacing: 4,
                               crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
                                 if (hospLabel.isNotEmpty)
-                                  Row(
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(maxWidth: bc.maxWidth),
+                                    child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Icon(
@@ -2597,16 +2599,23 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                         color: muted,
                                       ),
                                       const SizedBox(width: 3),
-                                      Text(
+                                      Flexible(
+                                        child: Text(
                                         hospLabel,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
                                           fontSize: 11,
                                           color: muted,
                                         ),
                                       ),
+                                      ),
                                     ],
                                   ),
-                                Row(
+                                  ),
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(maxWidth: bc.maxWidth),
+                                  child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Icon(
@@ -2615,16 +2624,21 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                       color: muted,
                                     ),
                                     const SizedBox(width: 3),
-                                    Text(
+                                    Flexible(
+                                      child: Text(
                                       '${_weekdayLabel(_selectedDate, isAr)}, ${_selectedDate.day} ${_monthLabel(_selectedDate, isAr)}'
                                       '${selected && _selectedSlot != null ? ' • ${_displayTimeString(_selectedSlot!, isAr)}' : ''}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
                                         color: text.withAlpha(210),
                                       ),
                                     ),
+                                    ),
                                   ],
+                                ),
                                 ),
                                 if (rawFee > 0)
                                   Container(
@@ -2648,7 +2662,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                     ),
                                   ),
                               ],
-                            ),
+                            ),),
                           ],
                         ),
                       ),

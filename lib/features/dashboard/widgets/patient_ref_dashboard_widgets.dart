@@ -517,7 +517,7 @@ class _PatientRefUpcomingAppointmentState
             _UpcomingEmptyState(isAr: isAr, isDark: isDark)
           else
             SizedBox(
-              height: widget.isMobile ? 136 : 142,
+              height: widget.isMobile ? 154 : 160,
               child: PageView.builder(
                 controller: _pageController,
                 physics: const BouncingScrollPhysics(),
