@@ -2,6 +2,8 @@ class AppointmentModel {
   final String id;
   final String doctorName;
   final String doctorSpecialty;
+  final String? specialtyAr;
+  final String? specialtyEn;
   final String department;
   final String? patientName;
   final String? patientPhone;
@@ -27,6 +29,8 @@ class AppointmentModel {
     required this.id,
     required this.doctorName,
     required this.doctorSpecialty,
+    this.specialtyAr,
+    this.specialtyEn,
     required this.department,
     this.patientName,
     this.patientPhone,
@@ -107,6 +111,15 @@ class AppointmentModel {
 
   /// Any upcoming unpaid booking can be paid online via Paymob Egypt or Wallet.
   bool get canPayOnline => needsPayment;
+
+  /// The doctor's specialty (title) in the user's language; falls back to the department.
+  String getLocalizedSpecialty(bool isAr) {
+    final byLang = (isAr ? specialtyAr : specialtyEn)?.trim() ?? '';
+    if (byLang.isNotEmpty) return byLang;
+    final any = doctorSpecialty.trim();
+    if (any.isNotEmpty) return any;
+    return getLocalizedDepartment(isAr);
+  }
 
   String getLocalizedDepartment(bool isAr) {
     final lower = department.toLowerCase().trim();
@@ -338,6 +351,8 @@ class AppointmentModel {
     String? id,
     String? doctorName,
     String? doctorSpecialty,
+    String? specialtyAr,
+    String? specialtyEn,
     String? department,
     String? patientName,
     String? patientPhone,
@@ -363,6 +378,8 @@ class AppointmentModel {
       id: id ?? this.id,
       doctorName: doctorName ?? this.doctorName,
       doctorSpecialty: doctorSpecialty ?? this.doctorSpecialty,
+      specialtyAr: specialtyAr ?? this.specialtyAr,
+      specialtyEn: specialtyEn ?? this.specialtyEn,
       department: department ?? this.department,
       patientName: patientName ?? this.patientName,
       patientPhone: patientPhone ?? this.patientPhone,
@@ -452,6 +469,8 @@ class AppointmentModel {
       doctorName: arabicDocName,
       doctorSpecialty:
           doc?['title']?.toString() ?? dept?['name']?.toString() ?? '',
+      specialtyAr: doc?['title_ar']?.toString(),
+      specialtyEn: doc?['title_en']?.toString(),
       department: dept?['name']?.toString() ?? '',
       patientName: patient?['name']?.toString(),
       patientPhone: patient?['phone']?.toString(),
