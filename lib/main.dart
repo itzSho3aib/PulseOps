@@ -1,3 +1,4 @@
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -47,6 +48,11 @@ Future<void> _preloadBundledFonts() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Load the glass shaders before the first frame so the dock does not start
+  // as blurred FakeGlass. A failure here only means the fallback stays.
+  try {
+    await LiquidGlass.precache();
+  } catch (_) {}
   await _preloadBundledFonts();
   final prefs = await SharedPreferences.getInstance();
   // Clear any legacy server overrides so the app is permanently locked to Cloud Firebase
