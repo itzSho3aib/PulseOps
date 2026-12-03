@@ -17,6 +17,8 @@ class FirestoreInterceptor extends Interceptor {
   static String _userBloodType = 'A+';
   static String _userGender = 'أنثى';
   static String _userEmergency = '+20 10 9876 5432';
+  static String _userId = 'pat_current';
+  static String _userRole = 'patient';
   static final List<Map<String, dynamic>> _walletTransactions = [
     {
       'id': 'tx_init_1',
@@ -439,6 +441,37 @@ class FirestoreInterceptor extends Interceptor {
 
       // If user found, return authenticated payload
       if (matchedUser != null) {
+        // Resolve the account role so role-based dashboards route correctly:
+        // prefer the doc's role/roles fields, then infer from the demo email.
+        var matchedRole = (matchedUser['role'] ?? '').toString().trim();
+        if (matchedRole.isEmpty && matchedUser['roles'] is List && (matchedUser['roles'] as List).isNotEmpty) {
+          matchedRole = (matchedUser['roles'] as List).first.toString();
+        }
+        if (matchedRole.isEmpty) {
+          final local = username.split('@').first;
+          if (local.startsWith('doctor')) {
+            matchedRole = 'doctor';
+          } else if (local.startsWith('nurse')) {
+            matchedRole = 'nurse';
+          } else if (local.startsWith('reception')) {
+            matchedRole = 'receptionist';
+          } else if (local.startsWith('admin')) {
+            matchedRole = 'hospital_admin';
+          } else if (local.startsWith('manager')) {
+            matchedRole = 'department_manager';
+          } else if (local.startsWith('sysadmin')) {
+            matchedRole = 'system_admin';
+          } else {
+            matchedRole = 'patient';
+          }
+        }
+        matchedUser['role'] = matchedRole;
+        // Demo consultations thread patient messages under 'pat_current';
+        // keep the patient account id consistent so sent/received bubbles
+        // attribute correctly.
+        if (matchedRole == 'patient') {
+          matchedUser['id'] = 'pat_current';
+        }
         return Response(
           requestOptions: options,
           statusCode: 200,
@@ -447,7 +480,12 @@ class FirestoreInterceptor extends Interceptor {
             'data': {
               'access_token': 'firebase_session_${matchedUser['id']}',
               'refresh_token': 'firebase_refresh_${matchedUser['id']}',
+              'tokens': {
+                'access_token': 'firebase_session_${matchedUser['id']}',
+                'refresh_token': 'firebase_refresh_${matchedUser['id']}',
+              },
               'user': matchedUser,
+              'roles': [matchedRole.toUpperCase()],
             },
           },
         );
@@ -470,7 +508,12 @@ class FirestoreInterceptor extends Interceptor {
           'data': {
             'access_token': 'firebase_session_${fallbackUser['id']}',
             'refresh_token': 'firebase_refresh_${fallbackUser['id']}',
+            'tokens': {
+              'access_token': 'firebase_session_${fallbackUser['id']}',
+              'refresh_token': 'firebase_refresh_${fallbackUser['id']}',
+            },
             'user': fallbackUser,
+            'roles': ['PATIENT'],
           },
         },
       );
@@ -491,6 +534,14 @@ class FirestoreInterceptor extends Interceptor {
         final savedEmail = prefs.getString('pulseops_user_email');
         if (savedEmail != null && savedEmail.trim().isNotEmpty) {
           _userEmail = savedEmail.trim();
+        }
+        final savedRole = prefs.getString('pulseops_user_role');
+        if (savedRole != null && savedRole.trim().isNotEmpty) {
+          _userRole = savedRole.trim();
+        }
+        final savedId = prefs.getString('pulseops_user_id');
+        if (savedId != null && savedId.trim().isNotEmpty) {
+          _userId = savedId.trim();
         }
       } catch (_) {}
       if (method == 'PATCH' || method == 'PUT') {
@@ -522,12 +573,12 @@ class FirestoreInterceptor extends Interceptor {
       }
 
       final userData = {
-        'id': 'current_user',
+        'id': _userId,
         'email': _userEmail,
         'full_name': _userName,
         'name': _userName,
         'phone': _userPhone,
-        'role': 'patient',
+        'role': _userRole,
         'blood_type': _userBloodType,
         'gender': _userGender,
         'emergency_contact': _userEmergency,
@@ -550,7 +601,7 @@ class FirestoreInterceptor extends Interceptor {
           'success': true,
           'data': {
             'user': userData,
-            'roles': ['PATIENT'],
+            'roles': [_userRole.toUpperCase()],
             'permissions': [],
           },
           'user': userData,
