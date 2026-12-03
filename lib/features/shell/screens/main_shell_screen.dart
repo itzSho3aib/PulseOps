@@ -442,21 +442,6 @@ class _MobileFloatingLiquidDock extends StatelessWidget {
           padding: EdgeInsets.only(left: hPadding, right: hPadding, bottom: 12),
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
-            onHorizontalDragEnd: (details) {
-              if (details.primaryVelocity == null) return;
-              final velocity = details.primaryVelocity!;
-              if (velocity.abs() < 90) return;
-              final isRtl = Directionality.of(context) == TextDirection.rtl;
-              // Swiping forward/backward along the bar switches tabs smoothly
-              final int step = (velocity > 0)
-                  ? (isRtl ? -1 : 1)
-                  : (isRtl ? 1 : -1);
-              final targetIdx = clampedIndex + step;
-              if (targetIdx >= 0 && targetIdx < visibleItems.length) {
-                HapticFeedback.selectionClick();
-                onItemTapped(targetIdx);
-              }
-            },
             child: Container(
               width: dockWidth,
               height: dockHeight,
