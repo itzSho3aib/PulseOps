@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../../core/widgets/pulse_page_header.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -111,66 +113,34 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
 
     return Scaffold(
       backgroundColor: bgColor,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            LucideIcons.arrowLeft,
-            color: textColor,
-          ),
-          onPressed: () {
-            if (context.canPop()) {
-              context.pop();
-            } else {
-              context.go('/landing');
-            }
-          },
-        ),
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AnimatedBuilder(
-              animation: _pulseController,
-              builder: (context, child) {
-                return Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: const Color(0xFFEF4444),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFFEF4444)
-                            .withOpacity(0.5 + (_pulseController.value * 0.4)),
-                        blurRadius: 10 * _pulseController.value,
-                        spreadRadius: 3 * _pulseController.value,
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-            const SizedBox(width: 8),
-            Text(
-              isAr ? 'الطوارئ والاستجابة السريعة' : 'Emergency & Fast Triage',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: textColor,
-              ),
-            ),
-          ],
-        ),
-        centerTitle: true,
-      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              PulsePageHeader(
+                leading: IconButton(
+                  tooltip: isAr ? 'رجوع' : 'Back',
+                  icon: Icon(
+                    isAr ? LucideIcons.arrowRight : LucideIcons.arrowLeft,
+                    color: textColor,
+                  ),
+                  onPressed: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go('/landing');
+                    }
+                  },
+                ),
+                title: isAr ? 'الطوارئ والاستجابة السريعة' : 'Emergency & fast triage',
+                subtitle: isAr
+                    ? 'اتصال فوري وحالة أقرب قسم طوارئ'
+                    : 'Instant calling and nearest ER status',
+              ),
+              const SizedBox(height: 14),
+
               // 1. Critical Banner
               Container(
                 padding: const EdgeInsets.all(14),

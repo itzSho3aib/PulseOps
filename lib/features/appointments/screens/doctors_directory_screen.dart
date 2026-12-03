@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../../core/widgets/pulse_page_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -72,47 +74,48 @@ class _DoctorsDirectoryScreenState
     return LiquidGlassBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: Text(
-            isAr ? 'دليل الأطباء' : 'Doctors directory',
-            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
-          ),
-          leading: IconButton(
-            icon: Icon(isAr ? LucideIcons.arrowRight : LucideIcons.arrowLeft),
-            tooltip: isAr ? 'رجوع' : 'Back',
-            onPressed: () {
-              if (Navigator.of(context).canPop()) {
-                Navigator.of(context).pop();
-              } else {
-                context.go('/dashboard');
-              }
-            },
-          ),
-          actions: [
-            IconButton(
-              tooltip: isAr ? 'تحديث' : 'Refresh',
-              onPressed: state.isLoading
-                  ? null
-                  : () => ref.read(doctorsDirectoryProvider.notifier).load(),
-              icon: state.isLoading
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(LucideIcons.refreshCw, size: 19),
-            ),
-            const SizedBox(width: 6),
-          ],
-        ),
         body: RefreshIndicator(
           onRefresh: () => ref.read(doctorsDirectoryProvider.notifier).load(),
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
             children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: PulsePageHeader(
+                  leading: IconButton(
+                    tooltip: isAr ? 'رجوع' : 'Back',
+                    icon: Icon(
+                      isAr ? LucideIcons.arrowRight : LucideIcons.arrowLeft,
+                      size: 20,
+                    ),
+                    onPressed: () {
+                      if (Navigator.of(context).canPop()) {
+                        Navigator.of(context).pop();
+                      } else {
+                        context.go('/dashboard');
+                      }
+                    },
+                  ),
+                  title: isAr ? 'دليل الأطباء' : 'Doctors directory',
+                  subtitle: isAr
+                      ? 'قائمة محدثة من الخادم'
+                      : 'Live directory from the server',
+                  trailing: IconButton(
+                    tooltip: isAr ? 'تحديث' : 'Refresh',
+                    onPressed: state.isLoading
+                        ? null
+                        : () => ref.read(doctorsDirectoryProvider.notifier).load(),
+                    icon: state.isLoading
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(LucideIcons.refreshCw, size: 20),
+                  ),
+                ),
+              ),
               PulseLiquidGlass(
                 level: GlassLevel.subtle,
                 padding: const EdgeInsets.symmetric(
@@ -192,7 +195,15 @@ class _DoctorsDirectoryScreenState
                   ),
                 ),
                 const SizedBox(height: 7),
-                SizedBox(
+                ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (Rect rect) => LinearGradient(
+                    begin: isAr ? Alignment.centerRight : Alignment.centerLeft,
+                    end: isAr ? Alignment.centerLeft : Alignment.centerRight,
+                    colors: const [Colors.white, Colors.white, Colors.transparent],
+                    stops: const [0.0, 0.90, 1.0],
+                  ).createShader(rect),
+                  child: SizedBox(
                   height: 38,
                   child: ListView(
                     scrollDirection: Axis.horizontal,
@@ -226,6 +237,7 @@ class _DoctorsDirectoryScreenState
                       }),
                     ],
                   ),
+                ),
                 ),
                 const SizedBox(height: 12),
               ],

@@ -60,11 +60,15 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   // 1. Top Bar: Back Button + Wave Logo + Doctor Portal
-                  _buildTopBar(context, isAr: isAr),
                   const SizedBox(height: 18),
 
                   // 2. Title & Subtitle
-                  _buildHeader(isAr: isAr, textPrimary: textPrimary, textMuted: textMuted),
+                  _buildHeader(
+                    context: context,
+                    isAr: isAr,
+                    textPrimary: textPrimary,
+                    textMuted: textMuted,
+                  ),
                   const SizedBox(height: 18),
 
                   // 3. Patient Hero Card
@@ -113,66 +117,25 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
     );
   }
 
-  // 1. Top Bar
-  Widget _buildTopBar(BuildContext context, {required bool isAr}) {
-    return Row(
-      children: [
-        IconButton(
-          onPressed: () {
-            if (context.canPop()) {
-              context.pop();
-            } else {
-              context.go('/dashboard');
-            }
-          },
-          icon: Icon(
-            isAr ? LucideIcons.arrowRight : LucideIcons.arrowLeft,
-            size: 20,
-          ),
-        ),
-        const SizedBox(width: 8),
-        PulseOpsLogo(
-          showText: MediaQuery.sizeOf(context).width > 350,
-          size: 26,
-        ),
-        const SizedBox(width: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: BoxDecoration(
-            color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                LucideIcons.stethoscope,
-                size: 13,
-                color: Color(0xFF0A84FF),
-              ),
-              const SizedBox(width: 5),
-              Text(
-                isAr ? 'بوابة الطبيب' : 'Doctor Portal',
-                style: const TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF0A84FF),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
   // 2. Header
   Widget _buildHeader({
+    required BuildContext context,
     required bool isAr,
     required Color textPrimary,
     required Color textMuted,
   }) {
     return PulsePageHeader(
+      leading: IconButton(
+        tooltip: isAr ? 'رجوع' : 'Back',
+        icon: Icon(isAr ? LucideIcons.arrowRight : LucideIcons.arrowLeft, size: 20),
+        onPressed: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.go('/dashboard');
+          }
+        },
+      ),
       title: isAr ? 'مسار المريض' : 'Patient journey',
       subtitle: isAr
               ? 'التفاصيل التشغيلية للزيارة'

@@ -10,6 +10,7 @@ class PulsePageHeader extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.eyebrow,
+    this.leading,
     this.trailing,
     this.showArt = true,
     this.subtitleLines = 2,
@@ -20,6 +21,7 @@ class PulsePageHeader extends StatelessWidget {
   final String? eyebrow;
 
   /// Replaces the art (e.g. a primary action button).
+  final Widget? leading;
   final Widget? trailing;
   final bool showArt;
   final int subtitleLines;
@@ -33,6 +35,10 @@ class PulsePageHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        if (leading != null) ...[
+          leading!,
+          const SizedBox(width: 10),
+        ],
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

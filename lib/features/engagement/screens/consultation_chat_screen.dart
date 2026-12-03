@@ -347,6 +347,14 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
                       muted: muted,
                     ),
                     Expanded(
+                      child: ShaderMask(
+                      blendMode: BlendMode.dstIn,
+                      shaderCallback: (Rect rect) => LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: const [Colors.transparent, Colors.white, Colors.white],
+                        stops: const [0.0, 0.05, 1.0],
+                      ).createShader(rect),
                       child: messages.isEmpty
                           ? _EmptyConversation(isAr: isAr, text: text, muted: muted)
                           : ListView.builder(
@@ -369,6 +377,7 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
                                 );
                               },
                             ),
+                      ),
                     ),
                     if (session.isActive)
                       _Composer(
@@ -407,7 +416,18 @@ class _PaymentStrip extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-      color: AppColors.aqua.withOpacity(0.10),
+      decoration: BoxDecoration(
+        color: Theme.of(context).brightness == Brightness.dark
+            ? AppColors.darkSurface
+            : Colors.white,
+        border: Border(
+          bottom: BorderSide(
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.white12
+                : const Color(0xFFE2E8F0),
+          ),
+        ),
+      ),
       child: Row(
         children: [
           const Icon(
