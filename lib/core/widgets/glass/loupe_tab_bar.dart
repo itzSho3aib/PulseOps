@@ -138,7 +138,7 @@ class _LoupeTabBarState extends State<LoupeTabBar>
 
   /// The resting platter over light glass: 231 over white glass, as on
   /// iOS 27.
-  static const _lightPlatter = [(Color(0x14000000), BlendMode.srcOver)];
+  static const _lightPlatter = [(Color(0x1F0A6FE8), BlendMode.srcOver)];
 
   /// The resting platter over dark glass, which iOS 27 darkens more the
   /// darker the glass is: 185 → 143 over white content and 32 → 10 over

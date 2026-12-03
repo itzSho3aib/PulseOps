@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoTheme, CupertinoThemeData;
 import 'package:flutter/material.dart';
 import '../../../core/widgets/glass/ai_robot_icon.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
@@ -63,8 +64,10 @@ class LiquidGlassDock extends StatelessWidget {
     final hPadding = screenWidth < 360 ? 10.0 : 16.0;
     final maxWidth = screenWidth > hPadding * 2 ? screenWidth - hPadding * 2 : screenWidth;
     final width = maxWidth < 390 ? maxWidth : 390.0;
-    final brightness = isDark ? Brightness.dark : Brightness.light;
-    final accent = isDark ? const Color(0xFF4DA3FF) : const Color(0xFF0A6FE8);
+    // The bar follows the app theme that is showing, not the phone's setting.
+    final brightness = Theme.of(context).brightness;
+    final dark = brightness == Brightness.dark;
+    final accent = dark ? const Color(0xFF4DA3FF) : const Color(0xFF0A6FE8);
 
     return Align(
       alignment: Alignment.bottomCenter,
@@ -75,7 +78,22 @@ class LiquidGlassDock extends StatelessWidget {
           padding: EdgeInsets.only(left: hPadding, right: hPadding, bottom: 12),
           child: SizedBox(
             width: width,
-            child: LiquidGlassLayer(
+            child: CupertinoTheme(
+              data: CupertinoThemeData(brightness: brightness),
+              child: Stack(
+                children: [
+                  // A light base under the glass in light mode, so it never
+                  // reads as a dark bar whatever is behind it.
+                  if (!dark)
+                    Positioned.fill(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: const Color(0xA6FFFFFF),
+                          borderRadius: BorderRadius.circular(33),
+                        ),
+                      ),
+                    ),
+                  LiquidGlassLayer(
               settings: LiquidGlassSettings.ios27Regular(brightness: brightness),
               child: LiquidGlassBlendGroup(
                 blend: 24,
@@ -95,6 +113,9 @@ class LiquidGlassDock extends StatelessWidget {
                     onSelected: (v) => onItemTapped(visualOf(v)),
                   ),
                 ),
+              ),
+            ),
+                ],
               ),
             ),
           ),
