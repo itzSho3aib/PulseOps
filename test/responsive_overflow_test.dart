@@ -3,7 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:pulseops_flutter/core/widgets/pulse_stat_card.dart';
 import 'package:pulseops_flutter/core/widgets/pulseops_logo.dart';
 import 'package:pulseops_flutter/features/dashboard/screens/patient_dashboard_screen.dart';

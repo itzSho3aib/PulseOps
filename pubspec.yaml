@@ -42,7 +42,7 @@ dependencies:
   shared_preferences: ^2.5.6
   fl_chart: ^1.2.0
   intl: ^0.20.3
-  lucide_icons: ^0.257.0
+  lucide_icons_flutter: ^4.0.5
   shimmer: ^3.0.0
   flutter_svg: ^2.3.0
   barcode_widget: ^2.0.4
