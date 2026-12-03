@@ -33,11 +33,12 @@ jobs:
       - name: Build release APK (arm64)
         env:
           API_URL: ${{ github.event.inputs.api_base_url }}
+          TTS_TOKEN: ${{ secrets.TTS_TOKEN }}
         run: |
           if [ -n "$API_URL" ]; then
-            flutter build apk --release --target-platform android-arm64 --dart-define=PULSEOPS_API_BASE_URL="$API_URL"
+            flutter build apk --release --target-platform android-arm64 --dart-define=PULSEOPS_API_BASE_URL="$API_URL" --dart-define=PULSEOPS_TTS_TOKEN="$TTS_TOKEN"
           else
-            flutter build apk --release --target-platform android-arm64
+            flutter build apk --release --target-platform android-arm64 --dart-define=PULSEOPS_TTS_TOKEN="$TTS_TOKEN"
           fi
 
       - uses: actions/upload-artifact@v4
