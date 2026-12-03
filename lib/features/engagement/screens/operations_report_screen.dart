@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/dock_inset.dart';
 import '../../../core/widgets/pulse_page_header.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -89,7 +90,7 @@ class _OperationsReportScreenState
         padding: EdgeInsets.symmetric(
           horizontal: MediaQuery.of(context).size.width < 720 ? 16 : 28,
           vertical: 20,
-        ),
+        ).copyWith(bottom: (20) + dockInset(context)),
         children: [
           PulsePageHeader(
             title: isAr ? 'التقارير التشغيلية' : 'Operational reports',

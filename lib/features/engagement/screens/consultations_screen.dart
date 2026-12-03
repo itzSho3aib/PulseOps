@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/dock_inset.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -103,7 +104,7 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
             ref.invalidate(consultationsByModeProvider(effectiveMode));
           },
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+            padding: EdgeInsets.fromLTRB(20, 16, 20, dockInset(context) + 12),
             children: [
               Row(
                 children: [

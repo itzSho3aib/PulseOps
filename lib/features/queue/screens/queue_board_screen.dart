@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/dock_inset.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -72,7 +73,7 @@ class _QueueBoardScreenState extends ConsumerState<QueueBoardScreen> {
           padding: EdgeInsets.symmetric(
             horizontal: context.isMobile ? 16 : 28,
             vertical: context.isMobile ? 20 : 28,
-          ),
+          ).copyWith(bottom: (context.isMobile ? 20 : 28) + dockInset(context)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

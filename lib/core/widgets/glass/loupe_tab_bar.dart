@@ -763,7 +763,9 @@ class _TabItem extends StatelessWidget {
         ),
         const SizedBox(height: 3),
         layered(
-          (foreground) => Text(
+          (foreground) => FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
             tab.label,
             maxLines: 1,
             softWrap: false,
@@ -775,7 +777,7 @@ class _TabItem extends StatelessWidget {
               fontWeight: FontWeight.w600,
               letterSpacing: 0,
             ),
-          ),
+          )          ),
         ),
       ],
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/dock_inset.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -67,7 +68,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
         padding: EdgeInsets.symmetric(
           horizontal: MediaQuery.of(context).size.width < 720 ? 16 : 28,
           vertical: 20,
-        ),
+        ).copyWith(bottom: (20) + dockInset(context)),
         children: [
           _header(isAr, text, muted),
           const SizedBox(height: 16),

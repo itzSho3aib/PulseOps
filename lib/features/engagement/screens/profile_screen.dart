@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/dock_inset.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -104,7 +105,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       backgroundColor: Colors.transparent,
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 130),
+          padding: EdgeInsets.fromLTRB(16, 12, 16, dockInset(context) + 12),
           children: [
             // Top Header: Title & Subtitle
             _buildTopHeader(context, isAr: isAr, text: text, muted: muted),

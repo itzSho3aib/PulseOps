@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/dock_inset.dart';
 import '../../../core/widgets/pulse_page_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -60,7 +61,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
               context.isMobile ? 16 : 24,
               context.isMobile ? 16 : 24,
               context.isMobile ? 16 : 24,
-              context.isMobile ? 160 : 40,
+              context.isMobile ? dockInset(context) + 12 : 40,
             ),
             child: Center(
               child: ConstrainedBox(
