@@ -19,6 +19,7 @@ import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../../../core/widgets/pulseops_logo.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../settings/widgets/update_prompt_dialog.dart';
+import '../widgets/liquid_glass_dock.dart';
 
 class _KeepAliveWrapper extends StatefulWidget {
   final Widget child;
@@ -399,7 +400,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
   }
 }
 
-/// Exact Nuvio Floating Liquid Glass Navigation Dock (Matching Reference Image)
+/// Phone bottom dock: the glass dock widget fed with this shell's tabs.
 class _MobileFloatingLiquidDock extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onItemTapped;
@@ -415,209 +416,14 @@ class _MobileFloatingLiquidDock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Show up to 5 items on phone screen without squishing
-    final visibleItems = destinations.length > 5
-        ? destinations.sublist(0, 5)
-        : destinations;
-    final clampedIndex = selectedIndex.clamp(0, visibleItems.length - 1);
-
-    final screenWidth = MediaQuery.of(context).size.width;
-    final hPadding = screenWidth < 360 ? 10.0 : 16.0;
-    final maxAllowedWidth = screenWidth > (hPadding * 2)
-        ? screenWidth - (hPadding * 2)
-        : screenWidth;
-    final idealWidth = (visibleItems.length * 68.0 + 24.0).clamp(160.0, 390.0);
-    final double dockWidth = maxAllowedWidth < idealWidth
-        ? maxAllowedWidth
-        : idealWidth;
-    const double dockHeight = 64.0;
-    const double borderRadius = 32.0;
-
-    return Align(
-      alignment: Alignment.bottomCenter,
-      heightFactor: 1.0,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: EdgeInsets.only(left: hPadding, right: hPadding, bottom: 12),
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            child: Container(
-              width: dockWidth,
-              height: dockHeight,
-              decoration: BoxDecoration(
-                color: isDark
-                    ? const Color(0xEE0A0A0A)
-                    : Colors.white.withValues(alpha: 0.86),
-                borderRadius: BorderRadius.circular(borderRadius),
-                border: Border.all(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.12)
-                      : Colors.white.withValues(alpha: 0.95),
-                  width: 1.2,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: isDark
-                        ? Colors.black.withValues(alpha: 0.45)
-                        : const Color(0xFF2A6FA8).withValues(alpha: 0.16),
-                    blurRadius: 28,
-                    offset: const Offset(0, 10),
-                  ),
-                  BoxShadow(
-                    color: (isDark ? AppColors.teal : const Color(0xFF7FD8F7))
-                        .withValues(alpha: isDark ? 0.12 : 0.18),
-                    blurRadius: 22,
-                    spreadRadius: -6,
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(borderRadius),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 4,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: visibleItems.asMap().entries.map((entry) {
-                        final idx = entry.key;
-                        final item = entry.value;
-                        final isSelected = idx == clampedIndex;
-
-                        return Expanded(
-                          child: _NuvioDockItem(
-                            item: item,
-                            isSelected: isSelected,
-                            isDark: isDark,
-                            onTap: () => onItemTapped(idx),
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _NuvioDockItem extends StatefulWidget {
-  final _ShellNavDestination item;
-  final bool isSelected;
-  final bool isDark;
-  final VoidCallback onTap;
-
-  const _NuvioDockItem({
-    required this.item,
-    required this.isSelected,
-    required this.isDark,
-    required this.onTap,
-  });
-
-  @override
-  State<_NuvioDockItem> createState() => _NuvioDockItemState();
-}
-
-class _NuvioDockItemState extends State<_NuvioDockItem> {
-  bool _isPressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final activeColor = widget.isDark
-        ? const Color(0xFF2DD4CF)
-        : const Color(0xFF0E9AA6);
-    final inactiveColor = widget.isDark
-        ? Colors.white.withValues(alpha: 0.50)
-        : const Color(0xFF8FA3C2);
-
-    return GestureDetector(
-      onTapDown: (_) => setState(() => _isPressed = true),
-      onTapUp: (_) {
-        setState(() => _isPressed = false);
-        widget.onTap();
-      },
-      onTapCancel: () => setState(() => _isPressed = false),
-      behavior: HitTestBehavior.opaque,
-      child: AnimatedScale(
-        scale: _isPressed ? 0.90 : 1.0,
-        duration: const Duration(milliseconds: 110),
-        curve: Curves.easeOutCubic,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Icon with subtle soft active capsule glow (Reference design style)
-              Container(
-                constraints: const BoxConstraints(maxWidth: 44),
-                height: 30,
-                decoration: BoxDecoration(
-                  color: widget.isSelected
-                      ? activeColor.withValues(
-                          alpha: widget.isDark ? 0.22 : 0.14,
-                        )
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                alignment: Alignment.center,
-                child: widget.item.badge != null
-                    ? Badge(
-                        label: Text(
-                          widget.item.badge!,
-                          style: const TextStyle(
-                            fontSize: 7.5,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        backgroundColor: widget.item.badge == 'LIVE'
-                            ? AppColors.error
-                            : activeColor,
-                        child: Icon(
-                          widget.item.icon,
-                          size: 19,
-                          color: widget.isSelected
-                              ? activeColor
-                              : inactiveColor,
-                        ),
-                      )
-                    : Icon(
-                        widget.item.icon,
-                        size: 19,
-                        color: widget.isSelected ? activeColor : inactiveColor,
-                      ),
-              ),
-
-              const SizedBox(height: 3),
-
-              // Crisp Label
-              Text(
-                widget.item.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: widget.isSelected
-                      ? FontWeight.bold
-                      : FontWeight.w500,
-                  color: widget.isSelected
-                      ? (widget.isDark ? Colors.white : AppColors.teal)
-                      : inactiveColor,
-                  height: 1.0,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+    return LiquidGlassDock(
+      items: [
+        for (final d in destinations)
+          DockItem(title: d.title, icon: d.icon, badge: d.badge),
+      ],
+      selectedIndex: selectedIndex,
+      onItemTapped: onItemTapped,
+      isDark: isDark,
     );
   }
 }
