@@ -1,75 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/services/notification_service.dart';
 import '../providers/notification_permission_provider.dart';
 
-const _promptKey = 'pulseops_notification_permission_prompt_v1';
-const _promptCooldown = Duration(days: 7);
-
-/// Shows a contextual permission request once the user is signed in. The
-/// actual browser permission is requested from the button handler, which is
-/// required by Chrome, Edge, Firefox and Safari.
-Future<void> maybeShowNotificationPermissionPrompt(
-  BuildContext context,
-  WidgetRef ref,
-) async {
-  final prefs = await SharedPreferences.getInstance();
-  final lastPrompt = prefs.getInt(_promptKey) ?? 0;
-  final elapsed = DateTime.now().millisecondsSinceEpoch - lastPrompt;
-  if (elapsed < _promptCooldown.inMilliseconds) return;
-
-  final status = await ref
-      .read(notificationPermissionProvider.notifier)
-      .refresh();
-  if (status != AppNotificationPermission.notDetermined) return;
-  if (!context.mounted) return;
-
-  await prefs.setInt(_promptKey, DateTime.now().millisecondsSinceEpoch);
-  if (!context.mounted) return;
-
-  await showDialog<void>(
-    context: context,
-    builder: (dialogContext) {
-      final isAr = Directionality.of(dialogContext) == TextDirection.rtl;
-      return AlertDialog(
-        title: Row(
-          children: [
-            const Icon(Icons.notifications_active_rounded, color: Colors.teal),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                isAr ? 'فعّل الإشعارات الفورية' : 'Enable real notifications',
-              ),
-            ),
-          ],
-        ),
-        content: Text(
-          isAr
-              ? 'لكي يصلك تنبيه حقيقي على جهازك عند تحديث موعدك أو حين يحين دورك، اسمح لـ PulseOps بإرسال الإشعارات. لن نرسل إشعارات دعائية.'
-              : 'Allow PulseOps to send real device notifications when your appointment is near or your turn arrives. We never send promotional notifications.',
-          style: const TextStyle(height: 1.5),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(isAr ? 'لاحقاً' : 'Later'),
-          ),
-          FilledButton.icon(
-            onPressed: () async {
-              await ref.read(notificationPermissionProvider.notifier).request();
-              if (dialogContext.mounted) Navigator.of(dialogContext).pop();
-            },
-            icon: const Icon(Icons.notifications_active_rounded, size: 18),
-            label: Text(isAr ? 'تفعيل الآن' : 'Enable now'),
-          ),
-        ],
-      );
-    },
-  );
-}
 
 class NotificationPermissionCard extends ConsumerWidget {
   const NotificationPermissionCard({super.key});

@@ -52,10 +52,6 @@ def load_model():
         return None
 
 
-def build_frame(rows: list) -> pd.DataFrame:
-    return pd.DataFrame(rows)
-
-
 def train_from_dataframe(df: pd.DataFrame) -> dict:
     """df columns: age, lead_time_days, hour, previous_no_shows, previous_cancellations,
     department_code, weekday, insurance_type, reminder_sent, gender, no_show"""

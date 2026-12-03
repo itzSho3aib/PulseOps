@@ -226,8 +226,3 @@ def soft_delete_doctor(db: Session, doctor_id: uuid.UUID, actor) -> None:
                                action="doctor.deleted", resource_type="doctor", resource_id=doctor.id)
     db.commit()
 
-
-def doctors_for_department(db: Session, department_id) -> List[Doctor]:
-    return db.query(Doctor).filter(
-        Doctor.department_id == department_id, Doctor.is_active.is_(True)
-    ).all()

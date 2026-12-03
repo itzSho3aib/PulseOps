@@ -909,14 +909,6 @@ def execute_read_tool(ctx: ToolContext, tool_name: str, arguments: dict) -> dict
     return READ_TOOL_FUNCTIONS[tool_name](ctx, **arguments)
 
 
-def execute_mutating_tool(ctx: ToolContext, tool_name: str, arguments: dict, tool_call_id: uuid.UUID) -> dict:
-    """Called ONLY from the confirmation endpoint after an explicit user action."""
-    function = MUTATING_TOOL_FUNCTIONS.get(tool_name)
-    if function is None:
-        raise PermissionDeniedError(f"Unknown mutating tool: {tool_name}")
-    return function(ctx, **arguments)
-
-
 def run_confirmed_action(ctx: ToolContext, tool_call: AiToolCall) -> dict:
     """Executes a PENDING_CONFIRMATION tool call as the user. The pending snapshot
     was validated at prepare time; slot is re-validated at execution time."""

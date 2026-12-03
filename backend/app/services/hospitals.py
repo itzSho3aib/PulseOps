@@ -123,6 +123,3 @@ def deactivate_hospital(db: Session, hospital_id: uuid.UUID, actor) -> None:
                                action="hospital.deactivated", resource_type="hospital", resource_id=hospital.id)
     db.commit()
 
-
-def hospitals_for_user(db: Session, memberships) -> List[dict]:
-    return [hospital_brief(m.hospital) for m in memberships]

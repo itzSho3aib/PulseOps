@@ -1937,6 +1937,3 @@ def report_csv(report: dict) -> str:
         ])
     return buffer.getvalue()
 
-
-def serialize_payment_for_appointment(payment: Optional[AppointmentPayment]) -> Optional[dict]:
-    return payment_out(payment)

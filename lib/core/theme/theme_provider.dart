@@ -44,7 +44,3 @@ final themeModeProvider = StateNotifierProvider<ThemeModeNotifier, ThemeMode>((
   return ThemeModeNotifier();
 });
 
-final isDarkProvider = Provider<bool>((ref) {
-  final mode = ref.watch(themeModeProvider);
-  return mode == ThemeMode.dark;
-});

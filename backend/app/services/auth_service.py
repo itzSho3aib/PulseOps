@@ -310,17 +310,6 @@ def _generate_otp_code(db: Session, user: User, token_type: str, ttl_minutes: in
     return code
 
 
-def _create_action_token(db: Session, user: User, token_type: str, ttl_minutes: int) -> str:
-    raw = secrets.token_urlsafe(32)
-    db.add(ActionToken(
-        user_id=user.id,
-        token_hash=hash_refresh_token(raw),
-        token_type=token_type,
-        expires_at=datetime.now(timezone.utc) + timedelta(minutes=ttl_minutes),
-    ))
-    return raw
-
-
 def _consume_action_token(db: Session, raw_token: str, token_type: str) -> ActionToken:
     stored = db.query(ActionToken).filter(
         ActionToken.token_hash == hash_refresh_token(raw_token),

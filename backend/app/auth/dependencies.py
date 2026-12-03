@@ -112,12 +112,3 @@ def require_permissions(*perms: str):
         return actor
     return checker
 
-
-def require_roles(*roles: str):
-    def checker(actor: Actor = Depends(get_current_actor)) -> Actor:
-        if actor.is_system_admin and RoleEnum.SYSTEM_ADMIN.value in roles:
-            return actor
-        if not actor.roles.intersection(roles):
-            raise PermissionDeniedError("Your role cannot perform this action.")
-        return actor
-    return checker

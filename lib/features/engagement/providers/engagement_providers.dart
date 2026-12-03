@@ -615,14 +615,6 @@ final adminTeamProvider = FutureProvider.family<List<TeamMember>, String>((
   return ref.watch(engagementApiProvider).team(hospitalId: hospitalId);
 });
 
-final adminTeamCandidatesProvider =
-    FutureProvider.family<List<CandidateUser>, String>((ref, search) {
-      if (search.trim().length < 2) return const [];
-      return ref
-          .watch(engagementApiProvider)
-          .teamCandidates(search.trim());
-    });
-
 final adminHospitalDepartmentsProvider =
     FutureProvider.family<List<DepartmentOption>, String>((ref, hospitalId) {
       if (hospitalId.isEmpty) return const [];

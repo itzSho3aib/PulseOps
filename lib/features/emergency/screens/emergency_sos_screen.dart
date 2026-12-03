@@ -817,19 +817,3 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
   }
 }
 
-/// Helper to show Emergency SOS as an instant modal sheet anywhere
-void showEmergencySosSheet(BuildContext context) {
-  showModalBottomSheet<void>(
-    context: context,
-    useRootNavigator: true,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    builder: (ctx) => FractionallySizedBox(
-      heightFactor: 0.94,
-      child: ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-        child: const EmergencySosScreen(),
-      ),
-    ),
-  );
-}

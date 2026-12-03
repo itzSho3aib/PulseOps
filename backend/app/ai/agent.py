@@ -88,15 +88,6 @@ def get_pending_action(db: Session, actor: Actor, conversation_id: uuid.UUID) ->
     return tool_call
 
 
-def discard_pending_action(db: Session, actor: Actor, conversation_id: uuid.UUID) -> bool:
-    tool_call = get_pending_action(db, actor, conversation_id)
-    if tool_call is None:
-        return False
-    tool_call.status = ToolCallStatus.REJECTED.value
-    db.commit()
-    return True
-
-
 def _normalized(text: str) -> str:
     """Normalise Arabic/English confirmation phrases without altering intent."""
     value = (text or "").strip().lower()

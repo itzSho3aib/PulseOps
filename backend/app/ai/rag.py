@@ -237,10 +237,3 @@ def search_or_empty(db: Session, hospital_id: Optional[uuid.UUID], query: str, k
         logger.warning("RAG search failed: %s", e)
         return {"hospital_id": str(hospital_id), "results": []}
 
-
-def has_ready_documents(db: Session, hospital_id: uuid.UUID) -> bool:
-    return db.query(HospitalDocument).filter(
-        HospitalDocument.hospital_id == hospital_id,
-        HospitalDocument.status == DocumentStatus.READY.value,
-        HospitalDocument.deleted_at.is_(None),
-    ).count() > 0
