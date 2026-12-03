@@ -4,7 +4,7 @@ import 'app_colors.dart';
 class AppGradients {
   // 2026 PulseOps Reference Gradients (soft clinical blue + teal action)
   static const LinearGradient primary = LinearGradient(
-    colors: [Color(0xFF17C3B8), Color(0xFF0FA9B4)],
+    colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -49,7 +49,7 @@ class AppGradients {
   static const LinearGradient refractiveBorderDark = LinearGradient(
     colors: [
       Color(0x99FFFFFF), // Specular light highlight top-left
-      Color(0x6614B8B0), // Teal glare
+      Color(0x660A84FF), // Teal glare
       Color(0x261E3A6E), // Subtle navy fade
       Color(0x05061B33), // Dark transparency bottom-right
     ],
@@ -61,7 +61,7 @@ class AppGradients {
   static const LinearGradient refractiveBorderLight = LinearGradient(
     colors: [
       Colors.white,
-      Color(0x6614B8B0),
+      Color(0x660A84FF),
       Color(0x260A2A4A),
       Color(0x10000000),
     ],
@@ -92,7 +92,7 @@ class AppGradients {
   );
 
   static const LinearGradient cyan = LinearGradient(
-    colors: [Color(0xFF16C7C0), Color(0xFF0E9FA8)],
+    colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
   );
 
   // Aliases for compatibility

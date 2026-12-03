@@ -190,17 +190,17 @@ class _DoctorAppointmentsScreenState
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF0F2B3E) : const Color(0xFFEBF8FA),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF00B4D8).withAlpha(100)),
+        border: Border.all(color: const Color(0xFF0A84FF).withAlpha(100)),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: const Color(0xFF00B4D8).withAlpha(40),
+              color: const Color(0xFF0A84FF).withAlpha(40),
               shape: BoxShape.circle,
             ),
-            child: const Icon(LucideIcons.ticket, size: 18, color: Color(0xFF00B4D8)),
+            child: const Icon(LucideIcons.ticket, size: 18, color: Color(0xFF0A84FF)),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -250,7 +250,7 @@ class _DoctorAppointmentsScreenState
           FilledButton.icon(
             onPressed: () => showCheckInPassSheet(context, appointment: appt),
             style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF00B4D8),
+              backgroundColor: const Color(0xFF0A84FF),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -313,10 +313,10 @@ class _DoctorAppointmentsScreenState
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: const Color(0xFF00B4D8).withValues(alpha: 0.12),
+            color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: const Color(0xFF00B4D8).withValues(alpha: 0.28),
+              color: const Color(0xFF0A84FF).withValues(alpha: 0.28),
             ),
           ),
           child: Row(
@@ -325,7 +325,7 @@ class _DoctorAppointmentsScreenState
               const Icon(
                 LucideIcons.stethoscope,
                 size: 13,
-                color: Color(0xFF00B4D8),
+                color: Color(0xFF0A84FF),
               ),
               const SizedBox(width: 5),
               Text(
@@ -333,7 +333,7 @@ class _DoctorAppointmentsScreenState
                 style: const TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF00B4D8),
+                  color: Color(0xFF0A84FF),
                 ),
               ),
             ],
@@ -347,9 +347,9 @@ class _DoctorAppointmentsScreenState
             height: 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF00B4D8).withValues(alpha: 0.15),
+              color: const Color(0xFF0A84FF).withValues(alpha: 0.15),
               border: Border.all(
-                color: const Color(0xFF00B4D8),
+                color: const Color(0xFF0A84FF),
                 width: 2,
               ),
             ),
@@ -359,7 +359,7 @@ class _DoctorAppointmentsScreenState
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF00B4D8),
+                  color: Color(0xFF0A84FF),
                 ),
               ),
             ),
@@ -426,11 +426,11 @@ class _DoctorAppointmentsScreenState
               color: isDark ? Colors.white.withAlpha(12) : Colors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFF00B4D8).withValues(alpha: 0.4),
+                color: const Color(0xFF0A84FF).withValues(alpha: 0.4),
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF00B4D8).withValues(alpha: 0.08),
+                  color: const Color(0xFF0A84FF).withValues(alpha: 0.08),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -502,7 +502,7 @@ class _DoctorAppointmentsScreenState
                   const Icon(
                     LucideIcons.calendar,
                     size: 15,
-                    color: Color(0xFF00B4D8),
+                    color: Color(0xFF0A84FF),
                   ),
                   const SizedBox(width: 6),
                   Expanded(
@@ -533,7 +533,7 @@ class _DoctorAppointmentsScreenState
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
           decoration: BoxDecoration(
-            color: const Color(0xFF00B4D8).withValues(alpha: 0.12),
+            color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Text(
@@ -541,7 +541,7 @@ class _DoctorAppointmentsScreenState
             style: const TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF00B4D8),
+              color: Color(0xFF0A84FF),
             ),
           ),
         ),
@@ -608,12 +608,12 @@ class _DoctorAppointmentsScreenState
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           color: isSelected
-              ? const Color(0xFF00B4D8)
+              ? const Color(0xFF0A84FF)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected
-                ? const Color(0xFF00B4D8)
+                ? const Color(0xFF0A84FF)
                 : const Color(0xFFCBD5E1),
           ),
         ),
@@ -727,7 +727,7 @@ class _DoctorAppointmentsScreenState
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
                 color: item.statusKey == 'in_consultation'
-                    ? const Color(0xFF00B4D8).withValues(alpha: 0.5)
+                    ? const Color(0xFF0A84FF).withValues(alpha: 0.5)
                     : cardBorder,
                 width: item.statusKey == 'in_consultation' ? 1.5 : 1,
               ),
@@ -866,9 +866,9 @@ class _DoctorAppointmentsScreenState
         initials: _getInitials(p.patientName),
         statusKey: 'in_consultation',
         statusLabel: isAr ? 'قيد الكشف' : 'In consultation',
-        badgeColor: const Color(0xFF00B4D8),
+        badgeColor: const Color(0xFF0A84FF),
         actionLabel: isAr ? 'متابعة' : 'Continue',
-        actionBg: const Color(0xFF00B4D8),
+        actionBg: const Color(0xFF0A84FF),
         actionTextColor: Colors.white,
       ));
     }
@@ -907,7 +907,7 @@ class _DoctorAppointmentsScreenState
       final color = isCompleted
           ? const Color(0xFF10B981)
           : (isInConsult
-              ? const Color(0xFF00B4D8)
+              ? const Color(0xFF0A84FF)
               : (isWaiting ? const Color(0xFFF59E0B) : const Color(0xFF6B7F96)));
       final label = isCompleted
           ? (isAr ? 'مكتمل' : 'Completed')

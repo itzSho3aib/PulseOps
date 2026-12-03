@@ -8,7 +8,7 @@ class AppTheme {
   }) {
     // Fonts are bundled in assets/fonts so Arabic and Latin typography render
     // reliably on web, Android, and Windows without a runtime font download.
-    final family = isArabic ? 'NotoSansArabic' : 'PlusJakartaSans';
+    final family = isArabic ? 'Cairo' : 'PlusJakartaSans';
     var baseTextTheme = ThemeData.dark().textTheme.apply(fontFamily: family);
     if (fontWarmupReady) {
       // A distinct text style invalidates paragraph layouts that were created
@@ -19,19 +19,19 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      fontFamily: isArabic ? 'NotoSansArabic' : 'PlusJakartaSans',
+      fontFamily: isArabic ? 'Cairo' : 'PlusJakartaSans',
       scaffoldBackgroundColor: AppColors.darkBg,
       primaryColor: AppColors.teal,
       colorScheme: const ColorScheme.dark(
-        primary: Color(0xFF2DD4CF),
+        primary: Color(0xFF0A84FF),
         onPrimary: AppColors.navyDeep,
-        primaryContainer: Color(0xFF0F5F5C),
+        primaryContainer: Color(0xFF0066D6),
         onPrimaryContainer: Colors.white,
         secondary: Color(0xFF5B8DEF),
         onSecondary: Colors.white,
         secondaryContainer: AppColors.navyMid,
         onSecondaryContainer: Colors.white,
-        tertiary: Color(0xFF67E8F9),
+        tertiary: Color(0xFF9CCBFF),
         onTertiary: AppColors.navyDeep,
         surface: AppColors.darkSurface,
         onSurface: AppColors.textDarkPrimary,
@@ -69,7 +69,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Color(0xFF2DD4CF), width: 1.5),
+          borderSide: const BorderSide(color: Color(0xFF0A84FF), width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
@@ -110,8 +110,8 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: const Color(0xFF7DE7E2),
-          iconColor: const Color(0xFF7DE7E2),
+          foregroundColor: const Color(0xFF409CFF),
+          iconColor: const Color(0xFF409CFF),
           side: const BorderSide(color: AppColors.darkBorder),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
@@ -159,7 +159,7 @@ class AppTheme {
     bool isArabic = true,
     bool fontWarmupReady = false,
   }) {
-    final family = isArabic ? 'NotoSansArabic' : 'PlusJakartaSans';
+    final family = isArabic ? 'Cairo' : 'PlusJakartaSans';
     var baseTextTheme = ThemeData.light().textTheme.apply(fontFamily: family);
     if (fontWarmupReady) {
       // A distinct text style invalidates paragraph layouts that were created
@@ -170,14 +170,14 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      fontFamily: isArabic ? 'NotoSansArabic' : 'PlusJakartaSans',
+      fontFamily: isArabic ? 'Cairo' : 'PlusJakartaSans',
       scaffoldBackgroundColor: AppColors.lightBg,
       primaryColor: AppColors.teal,
       colorScheme: const ColorScheme.light(
         primary: AppColors.teal,
         onPrimary: Colors.white,
         primaryContainer: Color(0xFFDFF7F5),
-        onPrimaryContainer: Color(0xFF0B6D69),
+        onPrimaryContainer: Color(0xFF0066D6),
         secondary: AppColors.pulseBlue,
         onSecondary: Colors.white,
         secondaryContainer: Color(0xFFE6F0FF),
@@ -257,7 +257,7 @@ class AppTheme {
           backgroundColor: AppColors.teal,
           foregroundColor: Colors.white,
           iconColor: Colors.white,
-          disabledBackgroundColor: const Color(0xFFBFE9E6),
+          disabledBackgroundColor: const Color(0xFF9CCBFF),
           disabledForegroundColor: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
@@ -283,7 +283,7 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.teal,
           iconColor: AppColors.teal,
-          side: const BorderSide(color: Color(0xFFBFE4E2)),
+          side: const BorderSide(color: Color(0xFF9CCBFF)),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
@@ -308,7 +308,7 @@ class AppTheme {
           fontWeight: FontWeight.w700,
         ),
         secondaryLabelStyle: const TextStyle(
-          color: Color(0xFF0B6D69),
+          color: Color(0xFF0066D6),
           fontSize: 12,
           fontWeight: FontWeight.w800,
         ),

@@ -244,10 +244,10 @@ class DoctorDashboardScreen extends ConsumerWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFF00B4D8).withValues(alpha: 0.12),
+              color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFF00B4D8).withValues(alpha: 0.28),
+                color: const Color(0xFF0A84FF).withValues(alpha: 0.28),
               ),
             ),
             child: Row(
@@ -256,7 +256,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                 const Icon(
                   LucideIcons.stethoscope,
                   size: 13,
-                  color: Color(0xFF00B4D8),
+                  color: Color(0xFF0A84FF),
                 ),
                 const SizedBox(width: 5),
                 Flexible(
@@ -266,7 +266,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                     style: const TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF00B4D8),
+                      color: Color(0xFF0A84FF),
                     ),
                   ),
                 ),
@@ -284,9 +284,9 @@ class DoctorDashboardScreen extends ConsumerWidget {
             height: 36,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF00B4D8).withValues(alpha: 0.15),
+              color: const Color(0xFF0A84FF).withValues(alpha: 0.15),
               border: Border.all(
-                color: const Color(0xFF00B4D8),
+                color: const Color(0xFF0A84FF),
                 width: 2,
               ),
             ),
@@ -296,7 +296,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF00B4D8),
+                  color: Color(0xFF0A84FF),
                 ),
               ),
             ),
@@ -365,11 +365,11 @@ class DoctorDashboardScreen extends ConsumerWidget {
               color: isDark ? Colors.white.withAlpha(12) : Colors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFF00B4D8).withValues(alpha: 0.4),
+                color: const Color(0xFF0A84FF).withValues(alpha: 0.4),
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF00B4D8).withValues(alpha: 0.08),
+                  color: const Color(0xFF0A84FF).withValues(alpha: 0.08),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -430,13 +430,13 @@ class DoctorDashboardScreen extends ConsumerWidget {
               width: 56,
               height: 56,
               decoration: BoxDecoration(
-                color: const Color(0xFF00B4D8).withValues(alpha: 0.12),
+                color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 LucideIcons.stethoscope,
                 size: 26,
-                color: Color(0xFF00B4D8),
+                color: Color(0xFF0A84FF),
               ),
             ),
             const SizedBox(height: 12),
@@ -467,7 +467,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                     ref.read(doctorQueueProvider.notifier).performAction(nextPatient.id, 'call');
                   },
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF00B4D8),
+                    backgroundColor: const Color(0xFF0A84FF),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                   icon: const Icon(LucideIcons.phoneCall, size: 17),
@@ -481,7 +481,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
               OutlinedButton.icon(
                 onPressed: () => ref.read(doctorQueueProvider.notifier).refresh(),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF00B4D8),
+                  foregroundColor: const Color(0xFF0A84FF),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                 ),
                 icon: const Icon(LucideIcons.refreshCw, size: 15),
@@ -501,12 +501,12 @@ class DoctorDashboardScreen extends ConsumerWidget {
         color: cardBg,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: const Color(0xFF00B4D8).withValues(alpha: 0.4),
+          color: const Color(0xFF0A84FF).withValues(alpha: 0.4),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00B4D8).withValues(alpha: 0.08),
+            color: const Color(0xFF0A84FF).withValues(alpha: 0.08),
             blurRadius: 24,
             offset: const Offset(0, 8),
           ),
@@ -519,7 +519,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: const Color(0xFF00B4D8).withValues(alpha: 0.08),
+              color: const Color(0xFF0A84FF).withValues(alpha: 0.08),
               borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
             ),
             child: Row(
@@ -579,7 +579,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                       height: 52,
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFF0A84FF), Color(0xFF00B4D8)],
+                          colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
@@ -648,7 +648,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                       label: isAr
                           ? 'مدة الكشف: $waitMin دقيقة'
                           : '$waitMin min',
-                      color: const Color(0xFF00B4D8),
+                      color: const Color(0xFF0A84FF),
                     ),
                   ],
                 ),
@@ -668,7 +668,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                       _openPatientDetails(context, patientName: patientName);
                     },
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF00B4D8),
+                      backgroundColor: const Color(0xFF0A84FF),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
@@ -767,7 +767,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
               trend: 'Today total',
               trendAr: 'إجمالي اليوم',
               icon: LucideIcons.calendar,
-              accentColor: const Color(0xFF00B4D8),
+              accentColor: const Color(0xFF0A84FF),
               cardBg: cardBg,
               cardBorder: cardBorder,
               isDark: isDark,
@@ -939,14 +939,14 @@ class DoctorDashboardScreen extends ConsumerWidget {
                       style: const TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF00B4D8),
+                        color: Color(0xFF0A84FF),
                       ),
                     ),
                     const SizedBox(width: 4),
                     const Icon(
                       LucideIcons.chevronRight,
                       size: 14,
-                      color: Color(0xFF00B4D8),
+                      color: Color(0xFF0A84FF),
                     ),
                   ],
                 ),
@@ -1021,7 +1021,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
           width: 42,
           height: 42,
           decoration: BoxDecoration(
-            color: const Color(0xFF00B4D8).withValues(alpha: 0.12),
+            color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Center(
@@ -1029,7 +1029,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
               _getInitials(name),
               style: const TextStyle(
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF00B4D8),
+                color: Color(0xFF0A84FF),
               ),
             ),
           ),
@@ -1146,14 +1146,14 @@ class DoctorDashboardScreen extends ConsumerWidget {
                       style: const TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF00B4D8),
+                        color: Color(0xFF0A84FF),
                       ),
                     ),
                     const SizedBox(width: 4),
                     const Icon(
                       LucideIcons.chevronRight,
                       size: 14,
-                      color: Color(0xFF00B4D8),
+                      color: Color(0xFF0A84FF),
                     ),
                   ],
                 ),
@@ -1269,12 +1269,12 @@ class DoctorDashboardScreen extends ConsumerWidget {
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF00B4D8).withAlpha(120),
+          color: const Color(0xFF0A84FF).withAlpha(120),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00B4D8).withAlpha(30),
+            color: const Color(0xFF0A84FF).withAlpha(30),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -1288,12 +1288,12 @@ class DoctorDashboardScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00B4D8).withAlpha(40),
+                  color: const Color(0xFF0A84FF).withAlpha(40),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   LucideIcons.ticket,
-                  color: Color(0xFF00B4D8),
+                  color: Color(0xFF0A84FF),
                   size: 20,
                 ),
               ),
@@ -1374,14 +1374,14 @@ class DoctorDashboardScreen extends ConsumerWidget {
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          const Icon(LucideIcons.clock, size: 12, color: Color(0xFF00B4D8)),
+                          const Icon(LucideIcons.clock, size: 12, color: Color(0xFF0A84FF)),
                           const SizedBox(width: 4),
                           Text(
                             DateFormat('EEEE d MMM • h:mm a', isAr ? 'ar' : 'en').format(appt.dateTime),
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF00B4D8),
+                              color: Color(0xFF0A84FF),
                             ),
                           ),
                         ],
@@ -1400,7 +1400,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
               FilledButton.icon(
                 onPressed: () => showCheckInPassSheet(context, appointment: appt),
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF00B4D8),
+                  backgroundColor: const Color(0xFF0A84FF),
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -1523,12 +1523,12 @@ class DoctorDashboardScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00B4D8).withValues(alpha: 0.25),
+                  color: const Color(0xFF0A84FF).withValues(alpha: 0.25),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   LucideIcons.sparkles,
-                  color: Color(0xFF00B4D8),
+                  color: Color(0xFF0A84FF),
                   size: 18,
                 ),
               ),
@@ -1576,7 +1576,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   const Icon(
                     LucideIcons.search,
                     size: 16,
-                    color: Color(0xFF00B4D8),
+                    color: Color(0xFF0A84FF),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -1594,7 +1594,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   const Icon(
                     LucideIcons.arrowRight,
                     size: 14,
-                    color: Color(0xFF00B4D8),
+                    color: Color(0xFF0A84FF),
                   ),
                 ],
               ),

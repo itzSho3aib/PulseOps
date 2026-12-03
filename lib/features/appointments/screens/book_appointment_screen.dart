@@ -1309,7 +1309,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                     child: const Icon(
                       LucideIcons.calendarDays,
                       size: 17,
-                      color: Color(0xFF0E9AA6),
+                      color: Color(0xFF0A84FF),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -1382,7 +1382,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                         decoration: BoxDecoration(
                           gradient: selected
                               ? const LinearGradient(
-                                  colors: [Color(0xFF17C3B8), Color(0xFF0E9AA6)],
+                                  colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
                                 )
@@ -1528,7 +1528,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                         decoration: BoxDecoration(
                           gradient: selected
                               ? const LinearGradient(
-                                  colors: [Color(0xFF17C3B8), Color(0xFF0E9AA6)],
+                                  colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
                                 )
                               : null,
                           color: selected
@@ -1769,7 +1769,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             color: const Color(0xFFE3F8F6),
             borderRadius: BorderRadius.circular(11),
           ),
-          child: Icon(icon, size: 17, color: const Color(0xFF0E9AA6)),
+          child: Icon(icon, size: 17, color: const Color(0xFF0A84FF)),
         ),
         const SizedBox(width: 10),
         Expanded(
@@ -1834,8 +1834,8 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                       gradient: isDone || isActive
                           ? const LinearGradient(
                               colors: [
-                                Color(0xFF17C3B8),
-                                Color(0xFF0E9AA6),
+                                Color(0xFF0A84FF),
+                                Color(0xFF0A84FF),
                               ],
                             )
                           : null,
@@ -1882,7 +1882,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                     child: Container(
                       height: 1.6,
                       color: isDone
-                          ? const Color(0xFF17C3B8)
+                          ? const Color(0xFF0A84FF)
                           : const Color(0xFFDCEAF7),
                     ),
                   ),
@@ -2055,7 +2055,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                           const Icon(
                             LucideIcons.arrowLeftRight,
                             size: 12,
-                            color: Color(0xFF0E9AA6),
+                            color: Color(0xFF0A84FF),
                           ),
                           const SizedBox(width: 4),
                           Text(
@@ -2063,7 +2063,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                             style: const TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF0E9AA6),
+                              color: Color(0xFF0A84FF),
                             ),
                           ),
                         ],
@@ -2099,7 +2099,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                   height: 54,
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFF17C3B8), Color(0xFF0E9AA6)],
+                      colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
@@ -2419,7 +2419,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
       return (bg: const Color(0xFFE0F2FE), fg: const Color(0xFF0284C7));
     }
     if (upper == 'GEN' || iconName == 'stethoscope') {
-      return (bg: const Color(0xFFCCFBF1), fg: const Color(0xFF0D9488));
+      return (bg: const Color(0xFF9CCBFF), fg: const Color(0xFF0066D6));
     }
     if (upper == 'PEDS' || iconName == 'baby') {
       return (bg: const Color(0xFFE0E7FF), fg: const Color(0xFF4F46E5));
@@ -2766,7 +2766,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                     child: Icon(
                       items[i].icon,
                       size: 14,
-                      color: const Color(0xFF0E9AA6),
+                      color: const Color(0xFF0A84FF),
                     ),
                   ),
                   const SizedBox(width: 8),

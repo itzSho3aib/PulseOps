@@ -27,7 +27,7 @@ class PulseOpsMark extends StatelessWidget {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF00B4D8).withValues(alpha: 0.35),
+              color: const Color(0xFF0A84FF).withValues(alpha: 0.35),
               blurRadius: size * 0.4,
               offset: const Offset(0, 2),
             ),
@@ -72,7 +72,7 @@ class PulseOpsLogo extends StatelessWidget {
     final titleColor =
         textColor ?? (effectiveDark ? Colors.white : const Color(0xFF0F172A));
     final opsColor =
-        effectiveDark ? const Color(0xFF2DD4CF) : const Color(0xFF0A84FF);
+        effectiveDark ? const Color(0xFF0A84FF) : const Color(0xFF0A84FF);
 
     if (isStacked) {
       return Directionality(

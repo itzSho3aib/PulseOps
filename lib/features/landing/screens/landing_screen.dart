@@ -1119,7 +1119,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 gradient: const LinearGradient(
                   colors: [
                     Color(0xFF06283D),
-                    Color(0xFF0F4C5C),
+                    Color(0xFF0A3A6B),
                     Color(0xFF0A84FF),
                   ],
                   begin: Alignment.topLeft,

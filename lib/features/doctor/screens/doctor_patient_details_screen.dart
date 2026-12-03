@@ -135,7 +135,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(
-            color: const Color(0xFF00B4D8).withValues(alpha: 0.12),
+            color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(20),
           ),
           child: Row(
@@ -144,7 +144,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
               const Icon(
                 LucideIcons.stethoscope,
                 size: 13,
-                color: Color(0xFF00B4D8),
+                color: Color(0xFF0A84FF),
               ),
               const SizedBox(width: 5),
               Text(
@@ -152,7 +152,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                 style: const TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF00B4D8),
+                  color: Color(0xFF0A84FF),
                 ),
               ),
             ],
@@ -222,7 +222,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                 height: 52,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF0A84FF), Color(0xFF00B4D8)],
+                    colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
                   ),
                   borderRadius: BorderRadius.circular(16),
                 ),
@@ -285,7 +285,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                   label: isAr ? 'الانتظار التقديري' : 'Estimated wait',
                   value: isAr ? '18 دقيقة' : '18 min',
                   icon: LucideIcons.clock,
-                  color: const Color(0xFF00B4D8),
+                  color: const Color(0xFF0A84FF),
                 ),
               ),
               const SizedBox(width: 8),
@@ -414,7 +414,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                   style: const TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF00B4D8),
+                    color: Color(0xFF0A84FF),
                   ),
                 ),
               ),
@@ -503,14 +503,14 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                   color: isDone
                       ? const Color(0xFF10B981)
                       : isCurrent
-                          ? const Color(0xFF00B4D8)
+                          ? const Color(0xFF0A84FF)
                           : Colors.transparent,
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: isDone
                         ? const Color(0xFF10B981)
                         : isCurrent
-                            ? const Color(0xFF00B4D8)
+                            ? const Color(0xFF0A84FF)
                             : const Color(0xFFCBD5E1),
                     width: 2,
                   ),
@@ -563,7 +563,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                                     ? FontWeight.w700
                                     : FontWeight.w500,
                             color: isCurrent
-                                ? const Color(0xFF00B4D8)
+                                ? const Color(0xFF0A84FF)
                                 : isDone
                                     ? textPrimary
                                     : textMuted,
@@ -587,7 +587,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w500,
-                      color: isCurrent ? const Color(0xFF00B4D8) : textMuted,
+                      color: isCurrent ? const Color(0xFF0A84FF) : textMuted,
                     ),
                   ),
                 ],
@@ -615,7 +615,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
               );
             },
             style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF00B4D8),
+              backgroundColor: const Color(0xFF0A84FF),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
               ),
@@ -718,7 +718,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
           const Icon(
             LucideIcons.sparkles,
             size: 18,
-            color: Color(0xFF00B4D8),
+            color: Color(0xFF0A84FF),
           ),
           const SizedBox(width: 12),
           Expanded(

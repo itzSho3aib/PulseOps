@@ -376,7 +376,7 @@ class _LiquidGlassBackgroundImpl extends StatelessWidget {
                   gradient: RadialGradient(
                     colors: [
                       (isDark
-                              ? const Color(0xFF0EA5E9)
+                              ? const Color(0xFF0A84FF)
                               : const Color(0xFF409CFF))
                           .withOpacity(isDark ? 0.10 : 0.13),
                       Colors.transparent,
@@ -425,7 +425,7 @@ class _LiquidGlassBackgroundImpl extends StatelessWidget {
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      const Color(0xFF7FD8F7)
+                      const Color(0xFF9CCBFF)
                           .withOpacity(isDark ? 0.05 : 0.10),
                       Colors.transparent,
                     ],

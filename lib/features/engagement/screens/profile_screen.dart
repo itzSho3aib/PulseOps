@@ -772,7 +772,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               decoration: BoxDecoration(
                 color: isDark
                     ? AppColors.cyan.withValues(alpha: 0.20)
-                    : const Color(0xFFE0F7FA),
+                    : const Color(0xFFE5F1FF),
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,

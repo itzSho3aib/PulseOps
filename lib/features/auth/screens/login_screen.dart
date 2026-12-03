@@ -103,13 +103,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: const Color(0xFF00B4D8).withValues(alpha: 0.12),
+                color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 LucideIcons.scanFace,
                 size: 48,
-                color: Color(0xFF00B4D8),
+                color: Color(0xFF0A84FF),
               ),
             ),
             const SizedBox(height: 20),
@@ -248,7 +248,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Icon(
                   LucideIcons.plus,
                   size: 240,
-                  color: const Color(0xFF00B4D8),
+                  color: const Color(0xFF0A84FF),
                 ),
               ),
             ),
@@ -666,7 +666,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                             style: const TextStyle(
                                               fontSize: 12.5,
                                               fontWeight: FontWeight.w700,
-                                              color: Color(0xFF0090D0),
+                                              color: Color(0xFF0A84FF),
                                             ),
                                           ),
                                         ),
@@ -841,7 +841,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                             style: const TextStyle(
                                               fontSize: 12.5,
                                               fontWeight: FontWeight.bold,
-                                              color: Color(0xFF0090D0),
+                                              color: Color(0xFF0A84FF),
                                             ),
                                           ),
                                         ),

@@ -63,7 +63,7 @@ class PatientRefGreetingHeader extends StatelessWidget {
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.8,
-                      color: isDark ? const Color(0xFF67E8F9) : const Color(0xFF7C93B4),
+                      color: isDark ? const Color(0xFF9CCBFF) : const Color(0xFF7C93B4),
                     ),
                   ),
                   Text(
@@ -171,9 +171,9 @@ class PatientRefMetricsCards extends StatelessWidget {
         Expanded(
           child: _StatCard(
             icon: LucideIcons.calendar,
-            iconBg: const Color(0xFFE0F7FA),
-            iconColor: const Color(0xFF00B4D8),
-            darkIconColor: const Color(0xFF67E8F9),
+            iconBg: const Color(0xFFE5F1FF),
+            iconColor: const Color(0xFF0A84FF),
+            darkIconColor: const Color(0xFF9CCBFF),
             value: countValue,
             subtitle: countSubtitle,
             onTap: () => context.push('/appointments'),
@@ -346,8 +346,8 @@ class _StatCard extends StatelessWidget {
               isAr ? LucideIcons.chevronLeft : LucideIcons.chevronRight,
               size: chevronSize,
               color: isDark
-                  ? const Color(0xFF67E8F9)
-                  : const Color(0xFF00B4D8),
+                  ? const Color(0xFF9CCBFF)
+                  : const Color(0xFF0A84FF),
             ),
           ],
         ),
@@ -486,7 +486,7 @@ class _PatientRefUpcomingAppointmentState
               TextButton(
                 onPressed: () => context.push('/appointments'),
                 style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFF00B4D8),
+                  foregroundColor: const Color(0xFF0A84FF),
                   padding: EdgeInsets.zero,
                   minimumSize: Size.zero,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -571,13 +571,13 @@ class _UpcomingEmptyState extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: const BoxDecoration(
-              color: Color(0xFFE0F7FA),
+              color: Color(0xFFE5F1FF),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               LucideIcons.calendarPlus,
               size: 21,
-              color: Color(0xFF00B4D8),
+              color: Color(0xFF0A84FF),
             ),
           ),
           const SizedBox(height: 10),
@@ -611,7 +611,7 @@ class _UpcomingEmptyState extends StatelessWidget {
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
             ),
             style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF00B4D8),
+              backgroundColor: const Color(0xFF0A84FF),
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
               minimumSize: Size.zero,
@@ -743,7 +743,7 @@ class _UpcomingTicketCard extends StatelessWidget {
                               const Icon(
                                 LucideIcons.calendar,
                                 size: 10.5,
-                                color: Color(0xFF00B4D8),
+                                color: Color(0xFF0A84FF),
                               ),
                               const SizedBox(width: 4),
                               Flexible(
@@ -776,7 +776,7 @@ class _UpcomingTicketCard extends StatelessWidget {
                               const Icon(
                                 LucideIcons.mapPin,
                                 size: 10.5,
-                                color: Color(0xFF00B4D8),
+                                color: Color(0xFF0A84FF),
                               ),
                               const SizedBox(width: 4),
                               Expanded(
@@ -817,7 +817,7 @@ class _UpcomingTicketCard extends StatelessWidget {
                                   ? LucideIcons.chevronLeft
                                   : LucideIcons.chevronRight,
                               size: 13,
-                              color: const Color(0xFF00B4D8),
+                              color: const Color(0xFF0A84FF),
                             ),
                           ],
                         ),
@@ -852,7 +852,7 @@ class _UpcomingTicketCard extends StatelessWidget {
                             height: 5,
                             decoration: BoxDecoration(
                               color: active
-                                  ? const Color(0xFF00B4D8)
+                                  ? const Color(0xFF0A84FF)
                                   : (isDark
                                         ? Colors.white24
                                         : const Color(0xFFCBD5E1)),
@@ -978,9 +978,9 @@ _RemainingTimeInfo _remainingTimeInfo(
 
   return _RemainingTimeInfo(
     label: label,
-    background: isDark ? const Color(0xFF0E3A4A) : const Color(0xFFE0F7FA),
-    border: isDark ? const Color(0xFF155E75) : const Color(0xFFB2EBF2),
-    foreground: isDark ? const Color(0xFF67E8F9) : const Color(0xFF00838F),
+    background: isDark ? const Color(0xFF0A3A6B) : const Color(0xFFE5F1FF),
+    border: isDark ? const Color(0xFF0066D6) : const Color(0xFF9CCBFF),
+    foreground: isDark ? const Color(0xFF9CCBFF) : const Color(0xFF0066D6),
     icon: LucideIcons.clock,
   );
 }
@@ -1219,9 +1219,9 @@ class PatientRefLiveQueueCard extends StatelessWidget {
       locationText = isAr
           ? 'أكّد حضورك بمسح QR في الاستقبال'
           : 'Scan your QR pass at reception';
-      accent = const Color(0xFF00B4D8);
-      badgeBackground = const Color(0xFFE0F7FA);
-      badgeBorder = const Color(0xFFB2EBF2);
+      accent = const Color(0xFF0A84FF);
+      badgeBackground = const Color(0xFFE5F1FF);
+      badgeBorder = const Color(0xFF9CCBFF);
       badgeIcon = LucideIcons.clock;
     } else if (isMissed) {
       statusLabel = isAr ? 'لم يتم الحضور' : 'Not checked in';
@@ -1242,7 +1242,7 @@ class PatientRefLiveQueueCard extends StatelessWidget {
       locationText = isAr
           ? 'امسح QR عند الوصول'
           : 'Scan your QR pass on arrival';
-      accent = const Color(0xFF00B4D8);
+      accent = const Color(0xFF0A84FF);
       badgeBackground = isDark
           ? const Color(0xFF141414)
           : const Color(0xFFF1F5F9);
@@ -1282,12 +1282,12 @@ class PatientRefLiveQueueCard extends StatelessWidget {
                   width: 32,
                   height: 32,
                   decoration: const BoxDecoration(
-                    color: Color(0xFFE0F7FA),
+                    color: Color(0xFFE5F1FF),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     LucideIcons.users,
-                    color: Color(0xFF00B4D8),
+                    color: Color(0xFF0A84FF),
                     size: 15,
                   ),
                 ),
@@ -1364,7 +1364,7 @@ class PatientRefLiveQueueCard extends StatelessWidget {
                 Icon(
                   isAr ? LucideIcons.chevronLeft : LucideIcons.chevronRight,
                   size: 13,
-                  color: const Color(0xFF00B4D8),
+                  color: const Color(0xFF0A84FF),
                 ),
               ],
             ),
@@ -1652,7 +1652,7 @@ class PatientRefJourneyTodayCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF00B4D8),
+                        color: Color(0xFF0A84FF),
                       ),
                     ),
                     const SizedBox(width: 2),
@@ -1661,7 +1661,7 @@ class PatientRefJourneyTodayCard extends StatelessWidget {
                           ? LucideIcons.chevronLeft
                           : LucideIcons.chevronRight,
                       size: 13,
-                      color: const Color(0xFF00B4D8),
+                      color: const Color(0xFF0A84FF),
                     ),
                   ],
                 ),
@@ -1687,8 +1687,8 @@ class PatientRefJourneyTodayCard extends StatelessWidget {
             isAr: isAr,
             isDark: isDark,
             icon: LucideIcons.calendar,
-            iconColor: const Color(0xFF00B4D8),
-            iconBackground: const Color(0xFFE0F7FA),
+            iconColor: const Color(0xFF0A84FF),
+            iconBackground: const Color(0xFFE5F1FF),
             title: isAr ? 'لا توجد رحلة اليوم' : 'No journey today',
             subtitle: isAr
                 ? 'احجز موعدًا لتبدأ رحلتك.'
@@ -1856,7 +1856,7 @@ class _JourneyMessageCard extends StatelessWidget {
           TextButton(
             onPressed: () => context.push('/book'),
             style: TextButton.styleFrom(
-              foregroundColor: const Color(0xFF00B4D8),
+              foregroundColor: const Color(0xFF0A84FF),
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -1901,7 +1901,7 @@ class _StepItem extends StatelessWidget {
           width: 22,
           height: 22,
           decoration: const BoxDecoration(
-            color: Color(0xFF00B4D8),
+            color: Color(0xFF0A84FF),
             shape: BoxShape.circle,
           ),
           child: const Icon(LucideIcons.check, color: Colors.white, size: 13),
@@ -1912,13 +1912,13 @@ class _StepItem extends StatelessWidget {
           width: 22,
           height: 22,
           decoration: BoxDecoration(
-            color: const Color(0xFFE0F7FA),
+            color: const Color(0xFFE5F1FF),
             shape: BoxShape.circle,
-            border: Border.all(color: const Color(0xFF00B4D8), width: 1.5),
+            border: Border.all(color: const Color(0xFF0A84FF), width: 1.5),
           ),
           child: const Icon(
             LucideIcons.clock,
-            color: Color(0xFF00B4D8),
+            color: Color(0xFF0A84FF),
             size: 11,
           ),
         );
@@ -1957,7 +1957,7 @@ class _StepItem extends StatelessWidget {
             fontSize: 9,
             fontWeight: isCompleted ? FontWeight.w800 : FontWeight.w600,
             color: isCompleted
-                ? const Color(0xFF00B4D8)
+                ? const Color(0xFF0A84FF)
                 : (isDark ? Colors.white60 : const Color(0xFF5A7B9A)),
           ),
         ),
@@ -1996,7 +1996,7 @@ class _StepConnector extends StatelessWidget {
           height: 2,
           thickness: 1.5,
           color: isCompleted
-              ? const Color(0xFF00B4D8)
+              ? const Color(0xFF0A84FF)
               : (isDark ? Colors.white12 : const Color(0xFFE2E8F0)),
         ),
       ),
@@ -2023,12 +2023,12 @@ class PatientRefQuickActions extends StatelessWidget {
         Expanded(
           child: _ActionTile(
             icon: LucideIcons.calendarPlus,
-            iconBg: const Color(0xFFE0F7FA),
-            iconColor: const Color(0xFF00B4D8),
-            cardBg: isDark ? const Color(0xFF0D0D0D) : const Color(0xFFE0F7FA),
+            iconBg: const Color(0xFFE5F1FF),
+            iconColor: const Color(0xFF0A84FF),
+            cardBg: isDark ? const Color(0xFF0D0D0D) : const Color(0xFFE5F1FF),
             borderColor: isDark
-                ? const Color(0xFF00B4D8).withValues(alpha: 0.3)
-                : const Color(0xFFB2EBF2),
+                ? const Color(0xFF0A84FF).withValues(alpha: 0.3)
+                : const Color(0xFF9CCBFF),
             label: isAr ? 'حجز موعد' : 'Book\nappointment',
             onTap: () => context.push('/book'),
             isDark: isDark,
@@ -2041,8 +2041,8 @@ class PatientRefQuickActions extends StatelessWidget {
         Expanded(
           child: _ActionTile(
             icon: LucideIcons.users,
-            iconBg: const Color(0xFFE0F7FA),
-            iconColor: const Color(0xFF00B4D8),
+            iconBg: const Color(0xFFE5F1FF),
+            iconColor: const Color(0xFF0A84FF),
             cardBg: isDark ? const Color(0xFF0D0D0D) : Colors.white,
             borderColor: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
             label: isAr ? 'مواعيدي' : 'My\nappointments',
@@ -2057,8 +2057,8 @@ class PatientRefQuickActions extends StatelessWidget {
         Expanded(
           child: _ActionTile(
             icon: LucideIcons.messagesSquare,
-            iconBg: const Color(0xFFE0F7FA),
-            iconColor: const Color(0xFF00B4D8),
+            iconBg: const Color(0xFFE5F1FF),
+            iconColor: const Color(0xFF0A84FF),
             cardBg: isDark ? const Color(0xFF0D0D0D) : Colors.white,
             borderColor: isDark ? Colors.white12 : const Color(0xFFE2EBF5),
             label: isAr ? 'استشارة أونلاين' : 'Online\nConsultation',
@@ -2134,7 +2134,7 @@ class _ActionTile extends StatelessWidget {
                 Icon(
                   isAr ? LucideIcons.chevronLeft : LucideIcons.chevronRight,
                   size: 12,
-                  color: const Color(0xFF00B4D8),
+                  color: const Color(0xFF0A84FF),
                 ),
               ],
             ),

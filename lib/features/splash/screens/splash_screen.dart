@@ -173,7 +173,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                           gradient: RadialGradient(
                             colors: [
                               const Color(
-                                0xFF0D9488,
+                                0xFF0066D6,
                               ).withOpacity(isDark ? 0.22 : 0.12),
                               const Color(
                                 0xFF0284C7,
@@ -220,7 +220,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                               if (isDark)
                                 BoxShadow(
                                   color: const Color(
-                                    0xFF0D9488,
+                                    0xFF0066D6,
                                   ).withOpacity(0.20),
                                   blurRadius: 24,
                                   spreadRadius: -4,
@@ -269,7 +269,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                                       gradient: LinearGradient(
                                         colors: [
                                           Color(0xFF0284C7),
-                                          Color(0xFF0D9488),
+                                          Color(0xFF0066D6),
                                           Color(0xFF34D399),
                                         ],
                                       ),

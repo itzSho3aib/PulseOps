@@ -55,8 +55,8 @@ class PulseDoctorAvatar extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: isDark
-              ? const [Color(0xFF0E3A4E), Color(0xFF071F2C)]
-              : const [Color(0xFFE0F7FA), Color(0xFFB2EBF2)],
+              ? const [Color(0xFF0A3A6B), Color(0xFF071F2C)]
+              : const [Color(0xFFE5F1FF), Color(0xFF9CCBFF)],
         ),
         border: Border.all(
           color: border,
@@ -77,7 +77,7 @@ class PulseDoctorAvatar extends StatelessWidget {
             Icon(
               LucideIcons.stethoscope,
               size: size * 0.38,
-              color: const Color(0xFF0E9AA6),
+              color: const Color(0xFF0A84FF),
             ),
             const SizedBox(height: 1),
             Text(

@@ -247,7 +247,7 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                             size: 220,
                             bracketSize: 24,
                             strokeWidth: 3.5,
-                            color: Color(0xFF00B4D8),
+                            color: Color(0xFF0A84FF),
                           ),
                           // The actual QR code inside
                           Padding(
@@ -273,7 +273,7 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                                         const Icon(
                                           LucideIcons.qrCode,
                                           size: 52,
-                                          color: Color(0xFF00B4D8),
+                                          color: Color(0xFF0A84FF),
                                         ),
                                         const SizedBox(height: 8),
                                         Text(
@@ -303,7 +303,7 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                         Icon(
                           LucideIcons.clock,
                           size: 15,
-                          color: isDark ? const Color(0xFF67E8F9) : const Color(0xFF0284C7),
+                          color: isDark ? const Color(0xFF9CCBFF) : const Color(0xFF0284C7),
                         ),
                         const SizedBox(width: 6),
                         Text(
@@ -318,9 +318,9 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE0F7FA),
+                            color: const Color(0xFFE5F1FF),
                             borderRadius: BorderRadius.circular(99),
-                            border: Border.all(color: const Color(0xFFB2EBF2)),
+                            border: Border.all(color: const Color(0xFF9CCBFF)),
                           ),
                           child: Text(
                             isAr
@@ -329,7 +329,7 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                             style: const TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF00838F),
+                              color: Color(0xFF0066D6),
                             ),
                           ),
                         ),
@@ -398,8 +398,8 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                           ),
                           OutlinedButton(
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: const Color(0xFF00B4D8),
-                              side: const BorderSide(color: Color(0xFF00B4D8), width: 1.2),
+                              foregroundColor: const Color(0xFF0A84FF),
+                              side: const BorderSide(color: Color(0xFF0A84FF), width: 1.2),
                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(99),
@@ -456,8 +456,8 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
               if (appt != null) ...[
                 OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF0E9AA6),
-                    side: const BorderSide(color: Color(0xFF0E9AA6)),
+                    foregroundColor: const Color(0xFF0A84FF),
+                    side: const BorderSide(color: Color(0xFF0A84FF)),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -517,7 +517,7 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                     flex: 5,
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFF00B4D8),
+                        backgroundColor: const Color(0xFF0A84FF),
                         foregroundColor: Colors.white,
                         elevation: 0,
                         padding: const EdgeInsets.symmetric(vertical: 14),
@@ -570,7 +570,7 @@ class _MetaItem extends StatelessWidget {
         Icon(
           icon,
           size: 14,
-          color: const Color(0xFF00B4D8),
+          color: const Color(0xFF0A84FF),
         ),
         const SizedBox(width: 5),
         Text(

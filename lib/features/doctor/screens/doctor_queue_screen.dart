@@ -170,10 +170,10 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFF00B4D8).withValues(alpha: 0.12),
+              color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFF00B4D8).withValues(alpha: 0.28),
+                color: const Color(0xFF0A84FF).withValues(alpha: 0.28),
               ),
             ),
             child: Row(
@@ -182,7 +182,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 const Icon(
                   LucideIcons.stethoscope,
                   size: 13,
-                  color: Color(0xFF00B4D8),
+                  color: Color(0xFF0A84FF),
                 ),
                 const SizedBox(width: 5),
                 Flexible(
@@ -192,7 +192,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                     style: const TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF00B4D8),
+                      color: Color(0xFF0A84FF),
                     ),
                   ),
                 ),
@@ -209,9 +209,9 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
             height: 38,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF00B4D8).withValues(alpha: 0.15),
+              color: const Color(0xFF0A84FF).withValues(alpha: 0.15),
               border: Border.all(
-                color: const Color(0xFF00B4D8),
+                color: const Color(0xFF0A84FF),
                 width: 2,
               ),
             ),
@@ -221,7 +221,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF00B4D8),
+                  color: Color(0xFF0A84FF),
                 ),
               ),
             ),
@@ -352,7 +352,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
           _buildKpiCard(
             label: isAr ? 'حضروا' : 'Arrived',
             value: '3',
-            color: const Color(0xFF00B4D8),
+            color: const Color(0xFF0A84FF),
             cardBg: cardBg,
             cardBorder: cardBorder,
             isDark: isDark,
@@ -448,7 +448,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
           children: [
             Row(
               children: [
-                const Icon(LucideIcons.stethoscope, size: 22, color: Color(0xFF00B4D8)),
+                const Icon(LucideIcons.stethoscope, size: 22, color: Color(0xFF0A84FF)),
                 const SizedBox(width: 8),
                 Text(
                   isAr ? 'العيادة جاهزة لاستقبال المرضى' : 'Clinic Ready for Patients',
@@ -479,7 +479,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                     ref.read(doctorQueueProvider.notifier).performAction(nextPatient.id, 'call');
                   },
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF00B4D8),
+                    backgroundColor: const Color(0xFF0A84FF),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                   icon: const Icon(LucideIcons.phoneCall, size: 16),
@@ -504,12 +504,12 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
         color: cardBg,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: const Color(0xFF00B4D8).withValues(alpha: 0.4),
+          color: const Color(0xFF0A84FF).withValues(alpha: 0.4),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00B4D8).withValues(alpha: 0.08),
+            color: const Color(0xFF0A84FF).withValues(alpha: 0.08),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
@@ -570,7 +570,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 height: 48,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF0A84FF), Color(0xFF00B4D8)],
+                    colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
                   ),
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -622,7 +622,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00B4D8).withValues(alpha: 0.1),
+                  color: const Color(0xFF0A84FF).withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Row(
@@ -631,7 +631,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                     const Icon(
                       LucideIcons.clock,
                       size: 13,
-                      color: Color(0xFF00B4D8),
+                      color: Color(0xFF0A84FF),
                     ),
                     const SizedBox(width: 5),
                     Text(
@@ -639,7 +639,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                       style: const TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF00B4D8),
+                        color: Color(0xFF0A84FF),
                       ),
                     ),
                   ],
@@ -719,7 +719,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF00B4D8),
+                  color: Color(0xFF0A84FF),
                 ),
               ),
             ],
@@ -777,7 +777,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
               width: 28,
               height: 28,
               decoration: BoxDecoration(
-                color: const Color(0xFF00B4D8).withValues(alpha: 0.12),
+                color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
               child: Center(
@@ -786,7 +786,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF00B4D8),
+                    color: Color(0xFF0A84FF),
                   ),
                 ),
               ),
@@ -863,7 +863,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                   );
                 },
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF00B4D8),
+                  backgroundColor: const Color(0xFF0A84FF),
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   minimumSize: Size.zero,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -915,8 +915,8 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
             icon: const Icon(LucideIcons.refreshCw, size: 14),
             label: Text(isAr ? 'تحديث الطابور' : 'Refresh queue'),
             style: OutlinedButton.styleFrom(
-              foregroundColor: const Color(0xFF00B4D8),
-              side: const BorderSide(color: Color(0xFF00B4D8)),
+              foregroundColor: const Color(0xFF0A84FF),
+              side: const BorderSide(color: Color(0xFF0A84FF)),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -962,12 +962,12 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00B4D8).withValues(alpha: 0.25),
+                  color: const Color(0xFF0A84FF).withValues(alpha: 0.25),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   LucideIcons.sparkles,
-                  color: Color(0xFF00B4D8),
+                  color: Color(0xFF0A84FF),
                   size: 18,
                 ),
               ),

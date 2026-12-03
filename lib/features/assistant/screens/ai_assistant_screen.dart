@@ -327,7 +327,7 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                         : LucideIcons.volumeX,
                     size: 18,
                     color: accessibility.voiceReplies
-                        ? const Color(0xFF00B4D8)
+                        ? const Color(0xFF0A84FF)
                         : null,
                   ),
                   tooltip: accessibility.voiceReplies
@@ -358,7 +358,7 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                     ),
                     child: const Icon(
                       LucideIcons.bot,
-                      color: Color(0xFF0096C7),
+                      color: Color(0xFF0A84FF),
                     ),
                   ),
                 ),
@@ -510,13 +510,13 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                         height: 38,
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
-                            colors: [Color(0xFF00B4D8), Color(0xFF0096C7)],
+                            colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
                           ),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
                               color:
-                                  const Color(0xFF00B4D8).withOpacity(0.35),
+                                  const Color(0xFF0A84FF).withOpacity(0.35),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
@@ -647,7 +647,7 @@ class _ChatBubble extends StatelessWidget {
                   const Icon(
                     LucideIcons.check,
                     size: 13,
-                    color: Color(0xFF00B4D8),
+                    color: Color(0xFF0A84FF),
                   ),
                 ],
               ),
@@ -678,14 +678,14 @@ class _ChatBubble extends StatelessWidget {
                 height: 36,
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [Color(0xFFE0F7FA), Color(0xFFB2EBF2)],
+                    colors: [Color(0xFFE5F1FF), Color(0xFF9CCBFF)],
                   ),
                   shape: BoxShape.circle,
                 ),
                 child: const Center(
                   child: Icon(
                     LucideIcons.sparkles,
-                    color: Color(0xFF0096C7),
+                    color: Color(0xFF0A84FF),
                     size: 18,
                   ),
                 ),
@@ -763,7 +763,7 @@ class _ChatBubble extends StatelessWidget {
                                     const Icon(
                                       LucideIcons.volume2,
                                       size: 13,
-                                      color: Color(0xFF0096C7),
+                                      color: Color(0xFF0A84FF),
                                     ),
                                     const SizedBox(width: 4),
                                     Text(
@@ -771,7 +771,7 @@ class _ChatBubble extends StatelessWidget {
                                       style: const TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
-                                        color: Color(0xFF0096C7),
+                                        color: Color(0xFF0A84FF),
                                       ),
                                     ),
                                   ],
@@ -1166,7 +1166,7 @@ class _ChatBubble extends StatelessWidget {
                 height: 50,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFFE0F7F6), Color(0xFFC7F0ED)],
+                    colors: [Color(0xFFE0F7F6), Color(0xFF9CCBFF)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -1372,14 +1372,14 @@ class _QuickSuggestionsCard extends StatelessWidget {
                 height: 38,
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [Color(0xFFE0F7FA), Color(0xFFB2EBF2)],
+                    colors: [Color(0xFFE5F1FF), Color(0xFF9CCBFF)],
                   ),
                   shape: BoxShape.circle,
                 ),
                 child: const Center(
                   child: Icon(
                     LucideIcons.sparkles,
-                    color: Color(0xFF0096C7),
+                    color: Color(0xFF0A84FF),
                     size: 18,
                   ),
                 ),
@@ -1449,7 +1449,7 @@ class _QuickSuggestionsCard extends StatelessWidget {
                               ? LucideIcons.chevronLeft
                               : LucideIcons.chevronRight,
                           size: 16,
-                          color: const Color(0xFF0096C7),
+                          color: const Color(0xFF0A84FF),
                         ),
                       ],
                     ),

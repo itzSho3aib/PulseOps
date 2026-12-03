@@ -26,10 +26,10 @@ import 'features/notifications/providers/notification_realtime_provider.dart';
 Future<void> _preloadBundledFonts() async {
   if (!kIsWeb) return;
   try {
-    final arabic = FontLoader('NotoSansArabic');
+    final arabic = FontLoader('Cairo');
     for (final weight in const [400, 500, 600, 700, 800, 900]) {
       arabic.addFont(
-        rootBundle.load('assets/fonts/NotoSansArabic-$weight.ttf'),
+        rootBundle.load('assets/fonts/Cairo-$weight.ttf'),
       );
     }
     await arabic.load();

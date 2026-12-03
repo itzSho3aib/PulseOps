@@ -268,7 +268,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
         controller: _tabController,
         indicator: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF17C3B8), Color(0xFF0E9AA6)],
+            colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
           ),
           borderRadius: BorderRadius.circular(22),
           boxShadow: [
@@ -337,7 +337,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
       height: 52,
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF17C3B8), Color(0xFF0E9AA6)],
+          colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
         ),
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
@@ -1254,7 +1254,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                                   style: const TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF0E9AA6),
+                                    color: Color(0xFF0A84FF),
                                   ),
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -1364,7 +1364,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF0E9AA6),
+                            color: Color(0xFF0A84FF),
                           ),
                         ),
                       ),
@@ -1498,7 +1498,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                           if (apt.canPayOnline) ...[
                             OutlinedButton.icon(
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: const Color(0xFF0E9AA6),
+                                foregroundColor: const Color(0xFF0A84FF),
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 10,
                                   vertical: 4,
@@ -1516,7 +1516,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                             ),
                             OutlinedButton.icon(
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: const Color(0xFF0E9AA6),
+                                foregroundColor: const Color(0xFF0A84FF),
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 10,
                                   vertical: 4,
@@ -1535,7 +1535,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                           ],
                           OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: const Color(0xFF0E9AA6),
+                              foregroundColor: const Color(0xFF0A84FF),
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 8,
                                 vertical: 4,
@@ -1643,8 +1643,8 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
         icon = LucideIcons.hourglass;
         break;
       case 'completed':
-        bg = const Color(0xFFE0F7FA);
-        fg = const Color(0xFF00838F);
+        bg = const Color(0xFFE5F1FF);
+        fg = const Color(0xFF0066D6);
         label = isAr ? 'مكتمل' : 'Completed';
         icon = LucideIcons.checkCheck;
         break;

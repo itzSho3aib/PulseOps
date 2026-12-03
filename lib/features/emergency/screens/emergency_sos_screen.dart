@@ -330,7 +330,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                           children: [
                             const Icon(
                               LucideIcons.building2,
-                              color: Color(0xFF38BDF8),
+                              color: Color(0xFF409CFF),
                               size: 28,
                             ),
                             const SizedBox(height: 8),
@@ -348,7 +348,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                               style: TextStyle(
                                 fontSize: 28,
                                 fontWeight: FontWeight.w900,
-                                color: Color(0xFF38BDF8),
+                                color: Color(0xFF409CFF),
                                 letterSpacing: 1.5,
                               ),
                             ),
@@ -356,7 +356,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF38BDF8).withOpacity(0.2),
+                                color: const Color(0xFF409CFF).withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(99),
                               ),
                               child: Text(
@@ -364,7 +364,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                                 style: const TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF38BDF8),
+                                  color: Color(0xFF409CFF),
                                 ),
                               ),
                             ),

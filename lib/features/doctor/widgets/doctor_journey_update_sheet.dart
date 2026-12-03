@@ -106,7 +106,7 @@ class _DoctorJourneyUpdateSheetState
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF00B4D8).withValues(alpha: 0.12),
+                          color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Row(
@@ -115,7 +115,7 @@ class _DoctorJourneyUpdateSheetState
                             const Icon(
                               LucideIcons.stethoscope,
                               size: 13,
-                              color: Color(0xFF00B4D8),
+                              color: Color(0xFF0A84FF),
                             ),
                             const SizedBox(width: 5),
                             Text(
@@ -123,7 +123,7 @@ class _DoctorJourneyUpdateSheetState
                               style: const TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF00B4D8),
+                                color: Color(0xFF0A84FF),
                               ),
                             ),
                           ],
@@ -218,7 +218,7 @@ class _DoctorJourneyUpdateSheetState
                       );
                     },
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF00B4D8),
+                      backgroundColor: const Color(0xFF0A84FF),
                       minimumSize: const Size(double.infinity, 50),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -330,7 +330,7 @@ class _DoctorJourneyUpdateSheetState
               _buildMetricChip(
                 label: isAr ? 'الحالة' : 'Status',
                 value: isAr ? 'في الطابور' : 'In queue',
-                color: const Color(0xFF00B4D8),
+                color: const Color(0xFF0A84FF),
               ),
               _buildMetricChip(
                 label: isAr ? 'الانتظار المتوقع' : 'Est. wait',
@@ -402,14 +402,14 @@ class _DoctorJourneyUpdateSheetState
                       color: isDone
                           ? const Color(0xFF10B981)
                           : isCurrent
-                              ? const Color(0xFF00B4D8)
+                              ? const Color(0xFF0A84FF)
                               : Colors.transparent,
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: isDone
                             ? const Color(0xFF10B981)
                             : isCurrent
-                                ? const Color(0xFF00B4D8)
+                                ? const Color(0xFF0A84FF)
                                 : const Color(0xFFCBD5E1),
                         width: 2,
                       ),
@@ -463,7 +463,7 @@ class _DoctorJourneyUpdateSheetState
                                         ? FontWeight.w700
                                         : FontWeight.w500,
                                 color: isCurrent
-                                    ? const Color(0xFF00B4D8)
+                                    ? const Color(0xFF0A84FF)
                                     : isDone
                                         ? textPrimary
                                         : textMuted,
@@ -489,7 +489,7 @@ class _DoctorJourneyUpdateSheetState
                             fontSize: 11.5,
                             fontWeight: FontWeight.w500,
                             color: isCurrent
-                                ? const Color(0xFF00B4D8)
+                                ? const Color(0xFF0A84FF)
                                 : textMuted,
                           ),
                         ),
@@ -577,14 +577,14 @@ class _DoctorJourneyUpdateSheetState
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
                   color: isSelected
-                      ? const Color(0xFF00B4D8).withValues(alpha: 0.1)
+                      ? const Color(0xFF0A84FF).withValues(alpha: 0.1)
                       : isDark
                           ? Colors.white.withAlpha(6)
                           : Colors.white,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: isSelected
-                        ? const Color(0xFF00B4D8)
+                        ? const Color(0xFF0A84FF)
                         : const Color(0xFFE2E8F0),
                     width: isSelected ? 1.5 : 1,
                   ),
@@ -595,7 +595,7 @@ class _DoctorJourneyUpdateSheetState
                       opt.icon,
                       size: 16,
                       color: isSelected
-                          ? const Color(0xFF00B4D8)
+                          ? const Color(0xFF0A84FF)
                           : const Color(0xFF6B7F96),
                     ),
                     const SizedBox(width: 10),
@@ -608,7 +608,7 @@ class _DoctorJourneyUpdateSheetState
                               ? FontWeight.w800
                               : FontWeight.w600,
                           color: isSelected
-                              ? const Color(0xFF00B4D8)
+                              ? const Color(0xFF0A84FF)
                               : textPrimary,
                         ),
                       ),
@@ -619,7 +619,7 @@ class _DoctorJourneyUpdateSheetState
                       onChanged: (val) {
                         if (val != null) setState(() => _selectedNextStep = val);
                       },
-                      activeColor: const Color(0xFF00B4D8),
+                      activeColor: const Color(0xFF0A84FF),
                     ),
                   ],
                 ),

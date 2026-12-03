@@ -50,9 +50,9 @@ class PulseBadge extends StatelessWidget {
         break;
       case PulseBadgeVariant.cyan:
         bg = AppColors.teal.withAlpha(isDark ? 40 : 20);
-        text = isDark ? const Color(0xFF7DE7E2) : const Color(0xFF0B716E);
+        text = isDark ? const Color(0xFF409CFF) : const Color(0xFF0066D6);
         border = AppColors.teal.withAlpha(70);
-        dot = isDark ? const Color(0xFF7DE7E2) : AppColors.teal;
+        dot = isDark ? const Color(0xFF409CFF) : AppColors.teal;
         break;
       case PulseBadgeVariant.neutral:
         bg = isDark ? Colors.white.withAlpha(20) : AppColors.navy.withAlpha(12);

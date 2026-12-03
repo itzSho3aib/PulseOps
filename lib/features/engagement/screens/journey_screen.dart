@@ -378,7 +378,7 @@ class _JourneyBody extends ConsumerWidget {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0096C7),
+                        color: Color(0xFF0A84FF),
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -433,7 +433,7 @@ class _JourneyBody extends ConsumerWidget {
               const Icon(
                 LucideIcons.mapPin,
                 size: 15,
-                color: Color(0xFF00B4D8),
+                color: Color(0xFF0A84FF),
               ),
               const SizedBox(width: 6),
               Expanded(
@@ -833,7 +833,7 @@ class _JourneyBody extends ConsumerWidget {
                   color: step.done
                       ? const Color(0xFFDCFCE7)
                       : (step.active
-                          ? const Color(0xFF00B4D8)
+                          ? const Color(0xFF0A84FF)
                           : (isDark
                               ? Colors.white10
                               : const Color(0xFFF1F5F9))),
@@ -841,7 +841,7 @@ class _JourneyBody extends ConsumerWidget {
                     color: step.done
                         ? const Color(0xFF86EFAC)
                         : (step.active
-                            ? const Color(0xFF00B4D8)
+                            ? const Color(0xFF0A84FF)
                             : const Color(0xFFCBD5E1)),
                     width: step.active ? 2 : 1,
                   ),
@@ -849,7 +849,7 @@ class _JourneyBody extends ConsumerWidget {
                       ? [
                           BoxShadow(
                             color:
-                                const Color(0xFF00B4D8).withOpacity(0.35),
+                                const Color(0xFF0A84FF).withOpacity(0.35),
                             blurRadius: 10,
                             offset: const Offset(0, 2),
                           ),
@@ -876,7 +876,7 @@ class _JourneyBody extends ConsumerWidget {
                     color: step.done
                         ? const Color(0xFF10B981)
                         : (step.active
-                            ? const Color(0xFF00B4D8)
+                            ? const Color(0xFF0A84FF)
                             : const Color(0xFFE2E8F0)),
                   ),
                 ),
@@ -952,10 +952,10 @@ class _JourneyBody extends ConsumerWidget {
               child: OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(
-                    color: Color(0xFF00B4D8),
+                    color: Color(0xFF0A84FF),
                     width: 1.5,
                   ),
-                  foregroundColor: const Color(0xFF00B4D8),
+                  foregroundColor: const Color(0xFF0A84FF),
                   minimumSize: const Size.fromHeight(44),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
@@ -981,7 +981,7 @@ class _JourneyBody extends ConsumerWidget {
             Expanded(
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF00B4D8),
+                  backgroundColor: const Color(0xFF0A84FF),
                   foregroundColor: Colors.white,
                   elevation: 0,
                   minimumSize: const Size.fromHeight(44),
