@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_endpoints.dart';
 import '../models/user_model.dart';
+import '../../../core/utils/display_name.dart';
 
 class AuthState {
   final UserModel? user;
@@ -96,7 +97,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
       final cachedUser = UserModel(
         id: prefs.getString('pulseops_user_id') ?? '',
-        name: prefs.getString('pulseops_user_name') ?? '',
+        name: displayNameFor(
+            prefs.getString('pulseops_user_name') ?? '', savedEmail),
         email: savedEmail,
         phone: prefs.getString('pulseops_user_phone') ?? '',
         role: prefs.getString('pulseops_user_role') ?? 'patient',
@@ -118,7 +120,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
                   savedCustomName != 'Patient User')
               ? savedCustomName
               : updatedUser.name;
-          final finalUser = updatedUser.copyWith(name: effectiveName);
+          final finalUser = updatedUser.copyWith(
+              name: displayNameFor(effectiveName, updatedUser.email));
           await prefs.setString('pulseops_user_id', finalUser.id);
           await prefs.setString('pulseops_user_name', finalUser.name);
           await prefs.setString('pulseops_user_role', updatedUser.role);

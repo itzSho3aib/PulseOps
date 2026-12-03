@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:dio/dio.dart';
+import '../utils/display_name.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -466,6 +467,13 @@ class FirestoreInterceptor extends Interceptor {
           }
         }
         matchedUser['role'] = matchedRole;
+        // Demo/seed docs sometimes carry the email local part as the name
+        // ("patient.sara"): show a real name instead.
+        final prettyName = displayNameFor(
+            (matchedUser['full_name'] ?? matchedUser['name'] ?? '').toString(),
+            username);
+        matchedUser['full_name'] = prettyName;
+        matchedUser['name'] = prettyName;
         // Demo consultations thread patient messages under 'pat_current';
         // keep the patient account id consistent so sent/received bubbles
         // attribute correctly.
@@ -495,7 +503,7 @@ class FirestoreInterceptor extends Interceptor {
       final fallbackUser = {
         'id': 'pat_${DateTime.now().millisecondsSinceEpoch}',
         'email': username,
-        'full_name': username.split('@').first,
+        'full_name': displayNameFor('', username),
         'role': 'patient',
         'is_active': true,
       };

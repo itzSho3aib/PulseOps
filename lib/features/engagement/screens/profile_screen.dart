@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/widgets/pulse_page_header.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/utils/display_name.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/theme_mode_selector.dart';
@@ -94,7 +95,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         : AppColors.textLightSecondary;
     final user = ref.watch(authProvider).user;
     final name = (user != null && user.name.trim().isNotEmpty)
-        ? user.name
+        ? displayNameFor(user.name, user.email)
         : (isAr ? 'أحمد حسن' : 'Ahmed Hassan');
     final email = (user != null && user.email.trim().isNotEmpty)
         ? user.email
@@ -509,7 +510,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         const SizedBox(width: 6),
                         Flexible(
                                                     child: Text(
-                            phone,
+                            // Isolate the number so the RTL layout cannot
+                            // reorder "+20 10 1234 5678" into a jumble.
+                            isAr ? '\u2066$phone\u2069' : phone,
+                            textDirection: TextDirection.ltr,
                             style: TextStyle(fontSize: 11.5, color: muted, fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -523,7 +527,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         const SizedBox(width: 6),
                         Flexible(
                                                     child: Text(
-                            email,
+                            isAr ? '\u2066$email\u2069' : email,
+                            textDirection: TextDirection.ltr,
                             style: TextStyle(fontSize: 11.5, color: muted, fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),

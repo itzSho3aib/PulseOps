@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui';
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 import 'package:flutter/material.dart';
 
 enum GlassLevel {
@@ -58,8 +59,7 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
 
     // Optical blur tuning: Floating nav (strong/pill) & hero modal sheets retain high-fidelity blur,
     // while list cards use hardware-accelerated translucent sheen for 60fps scroll.
-    final bool shouldApplyBlur = (widget.enableBlur ??
-        (!reduceMotion && (widget.level == GlassLevel.strong || widget.level == GlassLevel.hero || widget.level == GlassLevel.pill)));
+    final bool shouldApplyBlur = (widget.enableBlur ?? !reduceMotion);
 
     // True Glass Optical Properties
     double blurSigma;
@@ -70,10 +70,13 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
 
     switch (widget.level) {
       case GlassLevel.subtle:
-        blurSigma = 8;
+        blurSigma = 7;
+        // Translucent in both themes: an almost opaque fill reads as a flat
+        // card, not glass. Dark keeps a slight navy tint so it does not turn
+        // grey over the background.
         glassBaseColor = isDark
-            ? const Color(0xFF0D0D0D)
-            : Colors.white.withValues(alpha: 0.92);
+            ? const Color(0x660B1220)
+            : Colors.white.withValues(alpha: 0.38);
         borderWidth = 1.0;
         borderGradientColors = isDark
             ? [const Color(0xFF262626), const Color(0xFF141414)]
@@ -92,8 +95,8 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
       case GlassLevel.medium:
         blurSigma = 10;
         glassBaseColor = isDark
-            ? const Color(0xFF0D0D0D)
-            : Colors.white.withValues(alpha: 0.96);
+            ? const Color(0x700B1220)
+            : Colors.white.withValues(alpha: 0.42);
         borderWidth = 1.0;
         borderGradientColors = isDark
             ? [const Color(0xFF2A2A2A), const Color(0xFF171717)]
@@ -110,10 +113,10 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
         break;
 
       case GlassLevel.strong:
-        blurSigma = 10;
+        blurSigma = 12;
         glassBaseColor = isDark
-            ? const Color(0xFF0A0A0A)
-            : Colors.white.withValues(alpha: 0.97);
+            ? const Color(0x780B1220)
+            : Colors.white.withValues(alpha: 0.48);
         borderWidth = 1.2;
         borderGradientColors = isDark
             ? [const Color(0xFF333333), const Color(0xFF1F1F1F)]
@@ -130,10 +133,10 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
         break;
 
       case GlassLevel.hero:
-        blurSigma = 10;
+        blurSigma = 14;
         glassBaseColor = isDark
-            ? const Color(0xFF0D0D0D)
-            : Colors.white.withValues(alpha: 0.97);
+            ? const Color(0x780B1220)
+            : Colors.white.withValues(alpha: 0.48);
         borderWidth = 1.4;
         borderGradientColors = isDark
             ? [
@@ -156,10 +159,10 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
         break;
 
       case GlassLevel.pill:
-        blurSigma = 10;
+        blurSigma = 12;
         glassBaseColor = isDark
-            ? const Color(0xFF121212)
-            : Colors.white.withValues(alpha: 0.95);
+            ? const Color(0x780F1729)
+            : Colors.white.withValues(alpha: 0.45);
         borderWidth = 1.0;
         borderGradientColors = isDark
             ? [const Color(0xFF262626), const Color(0xFF141414)]
@@ -216,7 +219,7 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Colors.white.withOpacity(isDark ? 0.14 : 0.28),
+                          Colors.white.withOpacity(isDark ? 0.18 : 0.42),
                           Colors.white.withOpacity(0.0),
                         ],
                       ),
@@ -236,8 +239,17 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
           );
 
           if (shouldApplyBlur) {
-            return BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
+            // Same liquid-glass renderer as the dock, so cards refract the way
+            // the dock does on device instead of only blurring the backdrop.
+            // Where the platform cannot run the shader the package falls back
+            // to its blurred FakeGlass, which still reads as glass.
+            return LiquidGlassLayer(
+              settings: LiquidGlassSettings.ios27Regular(
+                brightness: Theme.of(context).brightness,
+                // Keeps the per-level blur tuning (7 for list cards up to 14
+                // for hero sheets) instead of one flat value for everything.
+                frost: blurSigma,
+              ),
               child: contentStack,
             );
           }
@@ -353,9 +365,9 @@ class _LiquidGlassBackgroundImpl extends StatelessWidget {
                   colors: isDark
                       ? [const Color(0xFF000000), const Color(0xFF000000)]
                       : [
-                          const Color(0xFFE9F6FE),
-                          const Color(0xFFF5FBFF),
-                          const Color(0xFFF9FCFF),
+                          const Color(0xFFDFF1FE),
+                          const Color(0xFFEEF8FF),
+                          const Color(0xFFF6FBFF),
                         ],
                   stops: isDark ? null : const [0.0, 0.55, 1.0],
                 ),
@@ -378,7 +390,7 @@ class _LiquidGlassBackgroundImpl extends StatelessWidget {
                       (isDark
                               ? const Color(0xFF0A84FF)
                               : const Color(0xFF409CFF))
-                          .withOpacity(isDark ? 0.10 : 0.13),
+                          .withOpacity(isDark ? 0.14 : 0.24),
                       Colors.transparent,
                     ],
                     stops: const [0.0, 1.0],
@@ -403,7 +415,7 @@ class _LiquidGlassBackgroundImpl extends StatelessWidget {
                       (isDark
                               ? const Color(0xFF2563EB)
                               : const Color(0xFF6FBBF5))
-                          .withOpacity(isDark ? 0.10 : 0.16),
+                          .withOpacity(isDark ? 0.14 : 0.28),
                       Colors.transparent,
                     ],
                     stops: const [0.0, 1.0],
@@ -426,7 +438,7 @@ class _LiquidGlassBackgroundImpl extends StatelessWidget {
                   gradient: RadialGradient(
                     colors: [
                       const Color(0xFF9CCBFF)
-                          .withOpacity(isDark ? 0.05 : 0.10),
+                          .withOpacity(isDark ? 0.08 : 0.18),
                       Colors.transparent,
                     ],
                     stops: const [0.0, 1.0],

@@ -1363,8 +1363,16 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                                 style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
                               const SizedBox(height: 2),
+                                                            // The email already lives on the profile screen; here it
+                                                            // only repeated the identity, so show the account kind.
                                                             Text(
-                                user?.email ?? '',
+                                switch (user?.role) {
+                                  'doctor' => isAr ? 'حساب طبيب' : 'Doctor account',
+                                  'nurse' => isAr ? 'حساب تمريض' : 'Nurse account',
+                                  'admin' || 'hospital_admin' => isAr ? 'حساب إدارة' : 'Admin account',
+                                  'system_admin' => isAr ? 'حساب إدارة النظام' : 'System admin account',
+                                  _ => isAr ? 'حساب مريض' : 'Patient account',
+                                },
                                 style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 11.5), maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
                             ],
