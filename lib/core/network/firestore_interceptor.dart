@@ -1170,6 +1170,19 @@ class FirestoreInterceptor extends Interceptor {
       final req = options.data is Map ? options.data as Map : {};
       final prompt = (req['message'] ?? '').toString().trim();
       final responseData = _buildAiChatResponse(prompt);
+      // Rewrite the canned reply with Gemini so it follows the user's language
+      // (Egyptian Arabic for Arabic, English for English). On any failure the
+      // canned reply above is returned unchanged.
+      try {
+        final draft = (responseData['message'] as Map)['content'].toString();
+        final res = await _rawDio.post(
+          _chatUrl,
+          data: {'message': prompt, 'draft': draft},
+          options: Options(receiveTimeout: const Duration(seconds: 25)),
+        );
+        final reply = (res.data is Map ? res.data['reply'] : null)?.toString().trim() ?? '';
+        if (reply.isNotEmpty) (responseData['message'] as Map)['content'] = reply;
+      } catch (_) {}
       return Response(
         requestOptions: options,
         statusCode: 200,
@@ -1271,6 +1284,11 @@ class FirestoreInterceptor extends Interceptor {
   }
 
   // --- AI Assistant Intelligence Engine ---
+  static const String _chatUrl = String.fromEnvironment(
+    'PULSEOPS_CHAT_URL',
+    defaultValue: 'https://pulse-ops-eosin.vercel.app/chat',
+  );
+
   static Map<String, dynamic> _buildAiChatResponse(String prompt) {
     final p = prompt.trim().toLowerCase();
 
