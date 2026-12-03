@@ -225,20 +225,20 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       (
         label: isAr ? 'كشف بخصم 50%' : 'Check-up • 50% off',
         icon: LucideIcons.badgePercent,
-        color: AppColors.emerald,
+        color: AppColors.pulseBlue,
         route: '/book?self=1',
       ),
       if (canManageTeam)
         (
           label: isAr ? 'الفريق والصلاحيات' : 'Team & roles',
           icon: LucideIcons.userCog,
-          color: AppColors.emerald,
+          color: AppColors.pulseBlue,
           route: '/team',
         ),
       (
         label: isAr ? 'التقارير' : 'Reports',
         icon: LucideIcons.fileBarChart2,
-        color: AppColors.amber,
+        color: AppColors.pulseBlue,
         route: '/reports',
       ),
       (
