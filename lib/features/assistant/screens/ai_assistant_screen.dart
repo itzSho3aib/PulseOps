@@ -245,13 +245,8 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
               horizontal: context.isMobile ? 16 : 24,
               vertical: 12,
             ),
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF000000) : Colors.white,
-              border: Border(
-                bottom: BorderSide(
-                  color: isDark ? const Color(0xFF222222) : const Color(0xFFE2E8F0),
-                ),
-              ),
+            decoration: const BoxDecoration(
+              color: Colors.transparent,
             ),
             child: Row(
               children: [
