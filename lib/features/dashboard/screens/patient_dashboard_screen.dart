@@ -166,7 +166,7 @@ class _PatientDashboardScreenState
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   HomeGreeting(user: user, isAr: isAr, isDark: isDark),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
 
                   // Next appointment as one hero card (swipe for the others).
                   HomeHero(
@@ -177,21 +177,7 @@ class _PatientDashboardScreenState
                     isAr: isAr,
                     isDark: isDark,
                   ),
-                  const SizedBox(height: 14),
-
-                  // 4. Live Queue Card: only when the selected ticket is the
-                  // one actually in the live queue. A reserved/not-checked-in
-                  // booking belongs in the ticket + journey, not in a fake
-                  // "live" card.
-                  if (queueForSelected != null) ...[
-                    PatientRefLiveQueueCard(
-                      queue: queueForSelected,
-                      appointment: selectedAppt,
-                      isAr: isAr,
-                      isDark: isDark,
-                    ),
-                    const SizedBox(height: 6),
-                  ],
+                  const SizedBox(height: 12),
 
                   // 5. Your Journey Today: only when there is a real visit to
                   // follow. This also prevents a second empty-state card when

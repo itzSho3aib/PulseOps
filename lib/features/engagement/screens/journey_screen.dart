@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/pulse_doctor_avatar.dart';
@@ -94,29 +95,10 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
     );
   }
 
-  Widget _header(bool isAr, Color text, Color muted) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          isAr ? 'رحلتي' : 'My journey',
-          style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.6,
-            color: text,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          isAr
-              ? 'رعايتك الصحية، خطوة بخطوة.'
-              : 'Your care, step by step.',
-          style: TextStyle(fontSize: 13, color: muted, height: 1.4),
-        ),
-      ],
-    );
-  }
+  Widget _header(bool isAr, Color text, Color muted) => PulsePageHeader(
+        title: isAr ? 'رحلتي' : 'My journey',
+        subtitle: isAr ? 'رعايتك الصحية، خطوة بخطوة.' : 'Your care, step by step.',
+      );
 
   Widget _emptyState(bool isAr, Color text, Color muted) {
     return PulseLiquidGlass(

@@ -18,7 +18,7 @@ import '../models/appointment_model.dart';
 import '../providers/appointments_provider.dart';
 import '../screens/checkin_pass_screen.dart';
 import '../widgets/reschedule_appointment_sheet.dart';
-import '../../dashboard/widgets/home_header_art.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 import '../../doctor/screens/doctor_appointments_screen.dart';
 
 class AppointmentsListScreen extends ConsumerStatefulWidget {
@@ -189,55 +189,21 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
             ? 'تأكيد الحضور وتسجيل الوصول ومتابعة حالة كل موعد'
             : 'Confirm, check in, and track every hospital appointment');
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: MediaQuery.of(context).size.width < 600 ? 22 : 26,
-                  fontWeight: FontWeight.w800,
-                  color: isDark ? Colors.white : const Color(0xFF0B2848),
-                  letterSpacing: -0.5,
-                ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                subtitle,
-                style: TextStyle(
-                  fontSize: MediaQuery.of(context).size.width < 600 ? 12.5 : 13.5,
-                  color: isDark ? Colors.white60 : const Color(0xFF5A7B9A),
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (isPatient) ...[
-          const SizedBox(width: 8),
-          HomeHeaderArt(isDark: isDark, height: 56),
-        ] else ...[
-          if (!isPatient) ...[
-            const SizedBox(width: 8),
-            PulseButton(
+    return PulsePageHeader(
+      title: title,
+      subtitle: subtitle,
+      showArt: isPatient,
+      trailing: isPatient
+          ? null
+          : PulseButton(
               text: MediaQuery.of(context).size.width < 500
                   ? (isAr ? 'كشفي -50%' : 'My Visit -50%')
-                  : (isAr
-                      ? 'حجز كشف شخصي (خصم 50%)'
-                      : 'Book my visit (50% off)'),
+                  : (isAr ? 'حجز كشف شخصي (خصم 50%)' : 'Book my visit (50% off)'),
               icon: LucideIcons.badgePercent,
               height: 40,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               onPressed: () => context.push('/book?self=1'),
             ),
-          ],
-        ],
-      ],
     );
   }
 

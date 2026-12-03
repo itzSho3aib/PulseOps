@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/locale_provider.dart';
@@ -443,33 +444,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     required bool isAr,
     required Color text,
     required Color muted,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          isAr ? 'الملف الشخصي' : 'Profile',
-          style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.w700,
-            color: text,
-            letterSpacing: -0.5,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          isAr
-              ? 'إدارة حسابك وتفضيلاتك وبيانات الرعاية الصحية.'
-              : 'Manage your account and preferences.',
-          style: TextStyle(
-            fontSize: 13,
-            color: muted,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-      ],
-    );
-  }
+  }) =>
+      PulsePageHeader(
+        title: isAr ? 'الملف الشخصي' : 'Profile',
+        subtitle: isAr ? 'إدارة حسابك وتفضيلاتك وبيانات الرعاية الصحية.' : 'Manage your account and preferences.',
+      );
 
   Widget _buildHeroProfileCard(
     BuildContext context, {

@@ -13,6 +13,7 @@ import '../../appointments/models/appointment_model.dart';
 import '../../appointments/screens/checkin_pass_screen.dart';
 import '../../auth/models/user_model.dart';
 import 'home_header_art.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 import 'patient_ref_dashboard_widgets.dart';
 
 const _ink = Color(0xFF0B2848);
@@ -39,45 +40,10 @@ class HomeGreeting extends StatelessWidget {
     final hello = h < 12
         ? (isAr ? 'صباح الخير' : 'Good morning')
         : (isAr ? 'مساء الخير' : (h < 17 ? 'Good afternoon' : 'Good evening'));
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                hello,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: _muted(isDark),
-                ),
-              ),
-              Text(
-                first,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 32,
-                  height: 1.15,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.8,
-                  color: _text(isDark),
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                isAr ? 'رحلتك الصحية بنظرة واحدة.' : 'Your healthcare journey at a glance.',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 13, color: _muted(isDark)),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 8),
-        HomeHeaderArt(isDark: isDark),
-      ],
+    return PulsePageHeader(
+      eyebrow: hello,
+      title: first,
+      subtitle: isAr ? 'رحلتك الصحية بنظرة واحدة.' : 'Your healthcare journey at a glance.',
     );
   }
 }
@@ -149,30 +115,6 @@ class _HomeHeroState extends State<HomeHero> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                isAr ? 'موعدك القادم' : 'Next appointment',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: _text(dark)),
-              ),
-            ),
-            TextButton(
-              onPressed: () => context.push('/appointments'),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.primary,
-                padding: EdgeInsets.zero,
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              child: Text(
-                isAr ? 'عرض الكل' : 'View all',
-                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
         if (total == 0)
           _EmptyHero(isAr: isAr, isDark: dark)
         else ...[
@@ -287,7 +229,18 @@ class _HeroCard extends StatelessWidget {
                   ),
                   const Spacer(),
                   if (position != null)
-                    Text(position!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: soft)),
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 10),
+                      child: Text(position!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: soft)),
+                    ),
+                  GestureDetector(
+                    onTap: () => context.push('/appointments'),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Text(isAr ? 'عرض الكل' : 'View all',
+                          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: white)),
+                      Icon(isAr ? LucideIcons.chevronLeft : LucideIcons.chevronRight, size: 14, color: white),
+                    ]),
+                  ),
                 ],
               ),
               const SizedBox(height: 12),

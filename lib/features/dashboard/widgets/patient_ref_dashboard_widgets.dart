@@ -1693,7 +1693,13 @@ class PatientRefJourneyTodayCard extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Row(
+              child: Column(
+                children: [
+                  if (q != null && isCheckedIn) ...[
+                    _QueueSummaryRow(queue: q, isAr: isAr, isDark: isDark),
+                    const SizedBox(height: 10),
+                  ],
+                  Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
@@ -1741,6 +1747,8 @@ class PatientRefJourneyTodayCard extends StatelessWidget {
                       isDark: isDark,
                     ),
                   ),
+                ],
+              ),
                 ],
               ),
             ),
@@ -2024,5 +2032,55 @@ class PatientRefQuickActions extends StatelessWidget {
         ],
       ],
     );
+  }
+}
+
+
+/// Live queue facts (people ahead, estimated wait) as one line inside the
+/// journey card, so the home needs one card instead of two.
+class _QueueSummaryRow extends StatelessWidget {
+  const _QueueSummaryRow({required this.queue, required this.isAr, required this.isDark});
+  final PatientQueueStatus queue;
+  final bool isAr;
+  final bool isDark;
+
+  @override
+  Widget build(BuildContext context) {
+    final ahead = queue.peopleAhead;
+    final wait = queue.estimatedWaitMinutes;
+    final aheadText = ahead == null
+        ? (isAr ? 'دورك مؤكد' : 'Your turn is confirmed')
+        : ahead <= 0
+            ? (isAr ? 'أنت التالي' : "You're next")
+            : (isAr
+                ? '$ahead ${ahead <= 10 ? 'مرضى' : 'مريض'} أمامك'
+                : '$ahead patient${ahead == 1 ? '' : 's'} ahead');
+    final waitText = wait == null
+        ? null
+        : (wait <= 0 ? (isAr ? 'الآن' : 'Now') : (isAr ? '$wait دقيقة' : '$wait min'));
+    final text = isDark ? Colors.white : const Color(0xFF0B2848);
+    Widget chip(IconData icon, String label) => Expanded(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: const Color(0xFF0A84FF).withValues(alpha: isDark ? 0.16 : 0.08),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(children: [
+              Icon(icon, size: 15, color: const Color(0xFF0A84FF)),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: text)),
+              ),
+            ]),
+          ),
+        );
+    return Row(children: [
+      chip(LucideIcons.users, aheadText),
+      if (waitText != null) ...[const SizedBox(width: 8), chip(LucideIcons.clock, waitText)],
+    ]);
   }
 }
