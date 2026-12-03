@@ -16,19 +16,19 @@ class AppGradients {
   );
 
   static const LinearGradient accent = LinearGradient(
-    colors: [Color(0xFF14B8B0), Color(0xFF2F6FE4)],
+    colors: [Color(0xFF409CFF), Color(0xFF2F6FE4)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient ai = LinearGradient(
-    colors: [Color(0xFF2F6FE4), Color(0xFF14B8B0)],
+    colors: [Color(0xFF2F6FE4), Color(0xFF409CFF)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient calmClinical = LinearGradient(
-    colors: [Color(0xFF14B8B0), Color(0xFF2F8FE4)],
+    colors: [Color(0xFF409CFF), Color(0xFF2F8FE4)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );

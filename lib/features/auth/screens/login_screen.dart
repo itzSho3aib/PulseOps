@@ -148,7 +148,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   child: FilledButton(
                     onPressed: () => Navigator.pop(ctx, true),
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF0FA3A3),
+                      backgroundColor: const Color(0xFF0A84FF),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -630,7 +630,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                                   width: 1.5,
                                                 ),
                                                 activeColor:
-                                                    const Color(0xFF0FA3A3),
+                                                    const Color(0xFF0A84FF),
                                               ),
                                             ),
                                             const SizedBox(width: 6),
@@ -684,7 +684,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                             : _handleLogin,
                                         style: FilledButton.styleFrom(
                                           backgroundColor:
-                                              const Color(0xFF0FA3A3),
+                                              const Color(0xFF0A84FF),
                                           foregroundColor: Colors.white,
                                           elevation: 0,
                                           shape: RoundedRectangleBorder(
@@ -866,7 +866,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0FA3A3),
+                                  color: Color(0xFF0A84FF),
                                 ),
                               ),
                             ),

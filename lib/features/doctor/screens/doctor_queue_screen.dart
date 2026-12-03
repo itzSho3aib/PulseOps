@@ -570,7 +570,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                 height: 48,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF0FA3A3), Color(0xFF00B4D8)],
+                    colors: [Color(0xFF0A84FF), Color(0xFF00B4D8)],
                   ),
                   borderRadius: BorderRadius.circular(14),
                 ),

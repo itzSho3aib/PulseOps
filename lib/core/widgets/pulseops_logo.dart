@@ -72,7 +72,7 @@ class PulseOpsLogo extends StatelessWidget {
     final titleColor =
         textColor ?? (effectiveDark ? Colors.white : const Color(0xFF0F172A));
     final opsColor =
-        effectiveDark ? const Color(0xFF2DD4CF) : const Color(0xFF0FA3A3);
+        effectiveDark ? const Color(0xFF2DD4CF) : const Color(0xFF0A84FF);
 
     if (isStacked) {
       return Directionality(

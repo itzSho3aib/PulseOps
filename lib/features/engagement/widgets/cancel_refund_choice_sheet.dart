@@ -122,7 +122,7 @@ class _CancelRefundChoiceSheetState extends State<_CancelRefundChoiceSheet> {
                       height: 46,
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [AppColors.teal, Color(0xFF0B8F8A)],
+                          colors: [AppColors.teal, Color(0xFF0066D6)],
                         ),
                         borderRadius: BorderRadius.circular(14),
                       ),

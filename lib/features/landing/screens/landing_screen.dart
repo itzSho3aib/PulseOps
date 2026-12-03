@@ -1120,7 +1120,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   colors: [
                     Color(0xFF06283D),
                     Color(0xFF0F4C5C),
-                    Color(0xFF0FA3A3),
+                    Color(0xFF0A84FF),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,

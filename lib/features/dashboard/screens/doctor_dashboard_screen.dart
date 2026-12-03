@@ -381,7 +381,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                 const Icon(
                   LucideIcons.calendarPlus,
                   size: 15,
-                  color: Color(0xFF0FA3A3),
+                  color: Color(0xFF0A84FF),
                 ),
                 const SizedBox(width: 6),
                 Text(
@@ -389,7 +389,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0FA3A3),
+                    color: Color(0xFF0A84FF),
                   ),
                 ),
               ],
@@ -540,7 +540,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                     style: const TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0FA3A3),
+                      color: Color(0xFF0A84FF),
                       letterSpacing: 0.3,
                     ),
                   ),
@@ -579,7 +579,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                       height: 52,
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFF0FA3A3), Color(0xFF00B4D8)],
+                          colors: [Color(0xFF0A84FF), Color(0xFF00B4D8)],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
@@ -641,7 +641,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                       label: isAr
                           ? 'تم الحضور • 10:28 ص'
                           : 'Checked in • 10:28 AM',
-                      color: const Color(0xFF0FA3A3),
+                      color: const Color(0xFF0A84FF),
                     ),
                     _buildPillBadge(
                       icon: LucideIcons.clock,
@@ -791,7 +791,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
               trend: 'In progress',
               trendAr: 'قيد الفحص الآن',
               icon: LucideIcons.stethoscope,
-              accentColor: const Color(0xFF0FA3A3),
+              accentColor: const Color(0xFF0A84FF),
               cardBg: cardBg,
               cardBorder: cardBorder,
               isDark: isDark,
@@ -985,7 +985,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
                       ? (isAr ? 'تم النداء' : 'Called')
                       : (isAr ? 'انتظار' : 'Waiting'),
                   statusColor: item.status == 'CALLED'
-                      ? const Color(0xFF0FA3A3)
+                      ? const Color(0xFF0A84FF)
                       : const Color(0xFFF59E0B),
                   actionLabel: isAr ? 'بدء' : 'Start',
                   isDark: isDark,
@@ -1434,8 +1434,8 @@ class DoctorDashboardScreen extends ConsumerWidget {
                   }
                 },
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF0FA3A3),
-                  side: const BorderSide(color: Color(0xFF0FA3A3)),
+                  foregroundColor: const Color(0xFF0A84FF),
+                  side: const BorderSide(color: Color(0xFF0A84FF)),
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),

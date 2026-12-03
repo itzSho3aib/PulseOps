@@ -442,7 +442,7 @@ class _DoctorAppointmentsScreenState
                 const Icon(
                   LucideIcons.calendarPlus,
                   size: 15,
-                  color: Color(0xFF0FA3A3),
+                  color: Color(0xFF0A84FF),
                 ),
                 const SizedBox(width: 6),
                 Text(
@@ -450,7 +450,7 @@ class _DoctorAppointmentsScreenState
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0FA3A3),
+                    color: Color(0xFF0A84FF),
                   ),
                 ),
               ],
@@ -887,9 +887,9 @@ class _DoctorAppointmentsScreenState
         statusLabel: isArrived
             ? (isAr ? 'تم النداء' : 'Called')
             : (isAr ? 'انتظار' : 'Waiting'),
-        badgeColor: isArrived ? const Color(0xFF0FA3A3) : const Color(0xFFF59E0B),
+        badgeColor: isArrived ? const Color(0xFF0A84FF) : const Color(0xFFF59E0B),
         actionLabel: isAr ? 'بدء' : 'Start',
-        actionBg: const Color(0xFF0FA3A3),
+        actionBg: const Color(0xFF0A84FF),
         actionTextColor: Colors.white,
       ));
     }
