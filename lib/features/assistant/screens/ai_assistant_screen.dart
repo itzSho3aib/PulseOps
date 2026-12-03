@@ -8,7 +8,6 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/localization/locale_provider.dart';
-import '../../../core/widgets/glass/ai_robot_icon.dart';
 import '../../../core/services/accessibility_service.dart';
 import '../../../core/services/accessibility_settings_provider.dart';
 import '../../../core/utils/responsive.dart';
@@ -321,15 +320,23 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                   constraints: const BoxConstraints(),
                 ),
                 const SizedBox(width: 4),
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF141414) : const Color(0xFFE0F2FE),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Center(
-                    child: AiRobotIcon(color: Color(0xFF0A84FF), size: 24),
+                Image.asset(
+                  isDark
+                      ? 'assets/images/ai_robot_avatar_dark.png'
+                      : 'assets/images/ai_robot_avatar_light.png',
+                  height: 48,
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF141414) : const Color(0xFFE0F2FE),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      LucideIcons.bot,
+                      color: Color(0xFF0A84FF),
+                    ),
                   ),
                 ),
               ],
