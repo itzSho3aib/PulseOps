@@ -449,7 +449,18 @@ class _JourneyBody extends ConsumerWidget {
     final ahead = queue?.peopleAhead ?? 3;
     final waitMin = queue?.estimatedWaitMinutes ?? 18;
 
-    return SingleChildScrollView(
+    // Horizontal chip row. The trailing edge fades out so a chip that runs
+    // past the screen reads as a scroller, never as a sliced label.
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (Rect rect) => LinearGradient(
+        begin: isAr ? Alignment.centerRight : Alignment.centerLeft,
+        end: isAr ? Alignment.centerLeft : Alignment.centerRight,
+        colors: const [Colors.white, Colors.white, Colors.transparent],
+        stops: const [0.0, 0.90, 1.0],
+      ).createShader(rect),
+      child: SingleChildScrollView(
+      padding: const EdgeInsetsDirectional.only(end: 32),
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
@@ -583,6 +594,7 @@ class _JourneyBody extends ConsumerWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

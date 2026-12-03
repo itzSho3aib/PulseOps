@@ -87,7 +87,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
       body: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.width < 600 ? 16 : 24,
-              vertical: 16,
+              vertical: 10,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -102,7 +102,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
                   canBook: canBook,
                   isDark: isDark,
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 10),
 
                 // 2. Segmented Pill Tab Bar (Upcoming vs Past)
                 _buildSegmentedTabBar(
@@ -112,7 +112,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
                   pastCount: past.length,
                   isDark: isDark,
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 10),
 
                 // 3. Tab Views
                 Expanded(
@@ -140,8 +140,8 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
                 if (canBook)
                   Padding(
                     padding: EdgeInsets.only(
-                      top: 8,
-                      bottom: dockInset(context) + 74,
+                      top: 6,
+                      bottom: dockInset(context) + 2,
                     ),
                     child: Center(
                       child: ConstrainedBox(
@@ -934,11 +934,12 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
       );
     }
 
-    return Column(
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 8),
       children: [
         // Section Header Row: Title on left ("Upcoming"), "Select to cancel" on right
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -1088,28 +1089,23 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
             ),
           ),
 
-        // List of appointment cards matching patient_3 mockup
-        Expanded(
-          child: ListView.separated(
-            padding: const EdgeInsets.only(bottom: 8),
-            itemCount: appointments.length,
-            separatorBuilder: (context, index) => const SizedBox(height: 14),
-            itemBuilder: (context, index) {
-              final apt = appointments[index];
-              final isSelected = _selectedIds.contains(apt.id);
-              final formattedTime = _formatAppointmentDateTime(apt.dateTime, isAr);
-
-              return _buildAppointmentCard(
-                apt: apt,
-                formattedTime: formattedTime,
-                isSelected: isSelected,
-                isDark: isDark,
-                isAr: isAr,
-                isUpcoming: isUpcoming,
-              );
-            },
+        // List of appointment cards matching patient_3 mockup. The section
+        // header scrolls with the cards, so the first card is never cut by the
+        // viewport edge: it sizes to its content.
+        for (var i = 0; i < appointments.length; i++) ...[
+          if (i > 0) const SizedBox(height: 14),
+          _buildAppointmentCard(
+            apt: appointments[i],
+            formattedTime: _formatAppointmentDateTime(
+              appointments[i].dateTime,
+              isAr,
+            ),
+            isSelected: _selectedIds.contains(appointments[i].id),
+            isDark: isDark,
+            isAr: isAr,
+            isUpcoming: isUpcoming,
           ),
-        ),
+        ],
       ],
     );
   }
@@ -1168,7 +1164,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                 }
               : null,
           child: Padding(
-            padding: const EdgeInsets.all(18),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1335,7 +1331,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
 
                 // Payment Status Hint if pending
                 if (apt.needsPayment && !terminal) ...[
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10,
@@ -1375,7 +1371,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
 
                 // Action Buttons matching patient_3 mockup
                 if (isUpcoming && !terminal) ...[
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 12),
                   if (_isPatient || isMySelfBooking) ...[
                     Row(
                       children: [

@@ -787,7 +787,8 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    entry.apptTime,
+                    '${entry.apptTime} • ${entry.waitTime}',
+                    maxLines: 1,
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w500,
@@ -813,17 +814,6 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
                   fontWeight: FontWeight.w700,
                   color: entry.statusColor,
                 ),
-              ),
-            ),
-            const SizedBox(width: 8),
-
-            // Wait time
-            Text(
-              entry.waitTime,
-              style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w600,
-                color: textMuted,
               ),
             ),
             const SizedBox(width: 8),

@@ -475,8 +475,8 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                   onChanged: _onSearch,
                   decoration: InputDecoration(
                     hintText: isAr
-                        ? 'ابحث بالبريد الإلكتروني أو اسم المريض للترقية...'
-                        : 'Search patient by email or name to promote...',
+                        ? 'ابحث بالبريد أو اسم المريض'
+                        : 'Search by email or name',
                     prefixIcon: const Icon(LucideIcons.search, size: 18),
                     isDense: true,
                     suffixIcon: _query.isNotEmpty
@@ -694,8 +694,7 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                           subtitle: Text(
                             '${member.email} • ${_roleLabel(member.role, isAr)}'
                             '${member.departmentId != null && departmentNames[member.departmentId] != null ? ' • ${departmentNames[member.departmentId]}' : ''}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
                             style: TextStyle(fontSize: 10, color: muted),
                           ),
                           trailing: Row(

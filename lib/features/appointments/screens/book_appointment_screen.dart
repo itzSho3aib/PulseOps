@@ -920,7 +920,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             context.isMobile ? 16 : 28,
             context.isMobile ? 20 : 28,
             context.isMobile ? 16 : 28,
-            context.isDesktop ? 60 : dockInset(context) + 80,
+            context.isDesktop ? 60 : dockInset(context) + 8,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

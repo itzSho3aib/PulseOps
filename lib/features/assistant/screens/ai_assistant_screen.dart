@@ -419,7 +419,7 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
               left: 16,
               right: 16,
               top: 6,
-              bottom: keyboardOpen ? 8 : (isDesktop ? 16 : dockInset(context) + 74),
+              bottom: keyboardOpen ? 8 : (isDesktop ? 16 : dockInset(context) + 8),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,

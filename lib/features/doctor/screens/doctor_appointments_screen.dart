@@ -211,16 +211,21 @@ class _DoctorAppointmentsScreenState
               children: [
                 Row(
                   children: [
-                    Flexible(child: Text(
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: isAr ? Alignment.centerRight : Alignment.centerLeft,
+                        child: Text(
                       isAr ? 'حجزك الشخصي ككادر' : 'Staff Self-Booking',
                       maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w800,
                         color: textPrimary,
                       ),
-                    )),
+                    ),
+                      ),
+                    ),
                     const SizedBox(width: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -240,12 +245,17 @@ class _DoctorAppointmentsScreenState
                   ],
                 ),
                 const SizedBox(height: 2),
-                Text(
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: isAr ? Alignment.centerRight : Alignment.centerLeft,
+                  child: Text(
                   '${appt.getLocalizedDoctorName(isAr)} • ${DateFormat('h:mm a', isAr ? 'ar' : 'en').format(appt.dateTime)}',
+                  maxLines: 1,
                   style: TextStyle(
                     fontSize: 11,
                     color: textMuted,
                   ),
+                ),
                 ),
               ],
             ),
@@ -310,13 +320,15 @@ class _DoctorAppointmentsScreenState
     required bool isDark,
     required String doctorName,
   }) {
+    final screenW = MediaQuery.of(context).size.width;
     return Row(
       children: [
-        const PulseOpsLogo(showText: true, size: 28),
-        const SizedBox(width: 10),
+        PulseOpsLogo(showText: screenW > 350, size: 26),
+        const SizedBox(width: 8),
         Flexible(
+          flex: 100,
           child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(
             color: const Color(0xFF0A84FF).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(20),
@@ -666,29 +678,25 @@ class _DoctorAppointmentsScreenState
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Left Column: Time Slot
+        // Left Column: Time Slot, always one line ("10:50 PM")
         SizedBox(
           width: 60,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                item.time,
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                '${item.time} ${item.period}',
+                maxLines: 1,
+                softWrap: false,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
                   color: textPrimary,
                 ),
               ),
-              Text(
-                item.period,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: textMuted,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
         const SizedBox(width: 8),
