@@ -263,7 +263,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
                 Flexible(
                   child: Text(
                     isAr
-                        ? 'المواعيد القادمة ($upcomingCount)'
+                        ? 'القادمة ($upcomingCount)'
                         : 'Upcoming ($upcomingCount)',
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -280,7 +280,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
                 Flexible(
                   child: Text(
                     isAr
-                        ? 'السجل السابق ($pastCount)'
+                        ? 'السابق ($pastCount)'
                         : 'Past ($pastCount)',
                     overflow: TextOverflow.ellipsis,
                   ),
