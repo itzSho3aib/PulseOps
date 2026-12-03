@@ -1220,7 +1220,10 @@ class FirestoreInterceptor extends Interceptor {
         final res = await _rawDio.post(
           _chatUrl,
           data: {'message': prompt, 'draft': draft},
-          options: Options(receiveTimeout: const Duration(seconds: 25)),
+          options: Options(
+            receiveTimeout: const Duration(seconds: 25),
+            headers: _chatToken.isEmpty ? null : {'X-TTS-Token': _chatToken},
+          ),
         );
         final reply = (res.data is Map ? res.data['reply'] : null)?.toString().trim() ?? '';
         if (reply.isNotEmpty) (responseData['message'] as Map)['content'] = reply;
@@ -1330,6 +1333,9 @@ class FirestoreInterceptor extends Interceptor {
     'PULSEOPS_CHAT_URL',
     defaultValue: 'https://pulse-ops-eosin.vercel.app/chat',
   );
+  // Same shared secret the voice service uses: the server checks one token for
+  // both /tts and /chat. Empty means the deployment has not set one yet.
+  static const String _chatToken = String.fromEnvironment('PULSEOPS_TTS_TOKEN');
 
   static Map<String, dynamic> _buildAiChatResponse(String prompt) {
     final p = prompt.trim().toLowerCase();

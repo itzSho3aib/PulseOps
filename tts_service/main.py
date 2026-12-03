@@ -19,6 +19,7 @@ from collections import defaultdict, deque
 
 import httpx
 from fastapi import FastAPI, Header, HTTPException, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 # Tried in order; when one model hits its daily free quota (429) the next one is used.
@@ -37,6 +38,26 @@ PER_MINUTE = int(os.getenv("TTS_PER_MINUTE", "20"))
 DAILY_LIMIT = int(os.getenv("TTS_DAILY_LIMIT", "500"))
 
 app = FastAPI(title="PulseOps voice")
+
+# The web build runs on Firebase Hosting, a different origin from this service,
+# so the browser refuses the response unless it is told it may have it.
+APP_ORIGINS = [
+    o.strip()
+    for o in os.getenv(
+        "TTS_ALLOWED_ORIGINS",
+        "https://pulseops-4ed60.web.app,https://pulseops-4ed60.firebaseapp.com",
+    ).split(",")
+    if o.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=APP_ORIGINS,
+    # localhost on any port, for flutter run -d chrome during development
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_methods=["POST", "OPTIONS"],
+    allow_headers=["Content-Type", "X-TTS-Token"],
+    max_age=600,
+)
 _recent = defaultdict(deque)  # client ip -> timestamps of the last minute
 _day = {"date": "", "count": 0}
 _cache = {}  # text -> wav, so a repeated sentence never costs a Gemini call
