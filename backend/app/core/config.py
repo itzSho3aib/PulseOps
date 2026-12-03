@@ -39,6 +39,9 @@ class Settings(BaseSettings):
     # alive across quota resets.
     gemini_fallback_models: Union[str, List[str]] = "gemini-flash-lite-latest,gemini-3.1-flash-lite,gemini-3.5-flash,gemini-3-flash-preview,gemini-flash-latest,gemini-3.8-flash"
     gemini_embedding_model: str = "gemini-embedding-001"
+    # Natural spoken voice for the assistant (Gemini TTS, key stays server-side).
+    gemini_tts_model: str = "gemini-3.8-flash-lite-tts"
+    gemini_tts_voice: str = "Puck"
     embedding_dim: int = 768
     # 0 disables "thinking" for 2.5-flash models (fast ops-assistant replies);
     # -1 lets the model decide.

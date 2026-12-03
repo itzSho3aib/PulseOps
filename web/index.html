@@ -37,24 +37,6 @@
     }
   </style>
 
-  <script>
-    // PulseOps High-Accessibility Text-To-Speech Reader for Visually Impaired Patients
-    window.pulseopsSpeak = function(text) {
-      try {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(text);
-          const isArabic = /[\u0600-\u06FF]/.test(text);
-          utterance.lang = isArabic ? 'ar-SA' : 'en-US';
-          utterance.rate = 0.95;
-          utterance.pitch = 1.0;
-          window.speechSynthesis.speak(utterance);
-        }
-      } catch (e) {
-        console.warn('Speech synthesis error:', e);
-      }
-    };
-  </script>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>

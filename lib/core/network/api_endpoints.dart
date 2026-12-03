@@ -173,6 +173,7 @@ class ApiEndpoints {
   // AI Assistant
   static const String aiConversations = '/ai/conversations';
   static const String aiChat = '/ai/chat';
+  static const String aiTts = '/ai/tts';
   static String aiActionConfirm(String actionId) =>
       '/ai/actions/$actionId/confirm';
   static String aiActionCancel(String actionId) =>

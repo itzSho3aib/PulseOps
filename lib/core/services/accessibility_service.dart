@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'tts_interface.dart';
-import 'tts_stub.dart' if (dart.library.js_interop) 'tts_web.dart';
+import 'voice_service.dart';
 
 class AccessibilityService {
-  static final TtsHelper _tts = getTtsHelper();
-
   static String cleanSpokenText(String raw) {
     return raw
         .replaceAll(RegExp(r'[*_#`~]'), '')
@@ -31,13 +28,12 @@ class AccessibilityService {
       } catch (_) {}
     }
 
-    // 2. Real audio output. Web uses the browser speechSynthesis bridge;
-    // Android/Windows use flutter_tts through the conditional import.
+    // 2. Real audio output: natural Gemini voice through the backend.
     if (speak) {
       try {
         final clean = cleanSpokenText(text);
         if (clean.isNotEmpty) {
-          _tts.speak(clean);
+          VoiceService.speak(clean);
         }
       } catch (_) {}
     }

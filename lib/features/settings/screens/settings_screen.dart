@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,7 +5,6 @@ import 'package:lucide_icons/lucide_icons.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/localization/locale_provider.dart';
-import '../../../core/network/api_endpoints.dart';
 import '../../../core/network/server_address_dialog.dart';
 import '../../../core/services/accessibility_settings_provider.dart';
 import '../../../core/theme/theme_provider.dart';

@@ -1,16 +1,17 @@
 import uuid
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 
 from app.ai import agent as agent_module
+from app.ai.gemini_client import get_gemini_client
 from app.api import deps
 from app.auth.dependencies import Actor, get_current_actor
 from app.core.exceptions import AppError, NotFoundError, PermissionDeniedError
 from app.core.responses import ok
 from app.models.ai import AiConversation, AiMessage, AiToolCall
 from app.models.enums import RoleEnum
-from app.schemas.ai import ChatRequest, ConversationCreate
+from app.schemas.ai import ChatRequest, ConversationCreate, SpeakRequest
 from app.services.serializers import ai_message_out, conversation_out
 
 router = APIRouter(prefix="/ai", tags=["ai"])
@@ -93,6 +94,15 @@ def chat(payload: ChatRequest, db=Depends(deps.db_session),
     result = agent_module.handle_chat(db, actor, conversation, payload.message,
                                       page_context=payload.page_context)
     return ok(result)
+
+
+@router.post("/tts")
+def text_to_speech(payload: SpeakRequest, actor: Actor = Depends(get_current_actor),
+                   _rl=Depends(deps.rate_limit_ai)):
+    """Spoken version of an assistant reply (Gemini TTS). Returns audio/wav."""
+    actor.require("ai:use")
+    audio = get_gemini_client().synthesize_speech(payload.text)
+    return Response(content=audio, media_type="audio/wav")
 
 
 @router.post("/chat/stream")

@@ -5,7 +5,6 @@ import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/locale_provider.dart';
-import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../models/appointment_model.dart';
 import '../providers/appointments_provider.dart';
 

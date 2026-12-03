@@ -1,9 +1,12 @@
 """Centralized Gemini access. Every Gemini call in the platform goes through
 this module — no other file may import the google SDK or call the HTTP API."""
+import base64
+import io
 import json
 import logging
 import re
 import time
+import wave
 from typing import Any, Dict, List, Optional
 import httpx
 
@@ -290,6 +293,51 @@ class GeminiClient:
         except (httpx.HTTPError, KeyError) as e:
             logger.warning("Embedding failed: %s", e)
             raise AiUnavailableError("Embedding service is unavailable.") from e
+
+    def synthesize_speech(self, text: str) -> bytes:
+        """Text to natural speech via Gemini TTS. Returns WAV bytes (24 kHz mono)."""
+        s = self._settings
+        if not s.gemini_configured:
+            raise AiUnavailableError("AI service is not configured.")
+        payload = {
+            "model": s.gemini_tts_model,
+            "input": [{"type": "user_input", "content": [{"type": "text", "text": text}]}],
+            "response_format": {"type": "audio"},
+            "generation_config": {"speech_config": [{"voice": s.gemini_tts_voice}]},
+        }
+        try:
+            response = _get_http_pool().post(
+                f"{s.gemini_base_url}/v1beta/interactions",
+                headers=self._headers(),
+                json=payload,
+                timeout=s.gemini_timeout_seconds,
+            )
+            response.raise_for_status()
+            return _audio_to_wav(response.json())
+        except (httpx.HTTPError, ValueError, KeyError) as e:
+            logger.warning("TTS failed: %s", e)
+            raise AiUnavailableError("Voice service is unavailable.") from e
+
+
+def _audio_to_wav(data: dict) -> bytes:
+    """Pull the last audio part out of an interaction and make sure it is WAV."""
+    parts = [
+        c for step in data.get("steps", []) if step.get("type") == "model_output"
+        for c in step.get("content", []) if c.get("type") == "audio"
+    ]
+    if not parts:
+        raise ValueError("no audio in response")
+    audio = base64.b64decode(parts[-1]["data"])
+    if audio[:4] == b"RIFF":
+        return audio
+    buf = io.BytesIO()  # raw 16-bit PCM: add the WAV header
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(24000)
+        w.writeframes(audio)
+    return buf.getvalue()
+
 
 def parse_json_object(raw: str) -> dict:
     """Extract the first JSON object from model output (handles ```json fences)."""

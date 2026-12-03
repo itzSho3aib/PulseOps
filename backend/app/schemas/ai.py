@@ -25,6 +25,10 @@ class ChatRequest(BaseModel):
     page_context: Optional[Dict[str, str]] = None
 
 
+class SpeakRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=1500)
+
+
 class Citation(BaseModel):
     document_id: str
     filename: str
