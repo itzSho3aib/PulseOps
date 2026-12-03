@@ -37,6 +37,27 @@ _recent = defaultdict(deque)  # client ip -> timestamps of the last minute
 _day = {"date": "", "count": 0}
 
 
+CHAT_MODELS = os.getenv(
+    "GEMINI_CHAT_MODELS", "gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-3.5-flash"
+).split(",")
+CHAT_RULES = (
+    "You are the PulseOps medical assistant inside a hospital app. "
+    "LANGUAGE RULE: look only at the language of the User message. If it is Arabic, answer in "
+    "casual Egyptian Arabic (Cairo dialect, not formal Modern Standard Arabic). If it is English, "
+    "answer in English, even though the app draft is written in Arabic: translate what you need. "
+    "The app draft is background information only. Use it when it is relevant to the user's "
+    "message, ignore it for greetings or small talk. Be short, warm and clear, plain text only "
+    "(no markdown, no asterisks). Give general guidance only, never a diagnosis, and suggest "
+    "seeing a doctor when it matters. Never invent hospitals, doctors, departments, "
+    "appointments or queue numbers: use only those in the draft."
+)
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+    draft: str = Field(default="", max_length=4000)
+
+
 class TtsRequest(BaseModel):
     text: str = Field(min_length=1, max_length=1500)
 
@@ -107,3 +128,34 @@ def tts(body: TtsRequest, request: Request, x_tts_token: str = Header(default=""
     except (httpx.HTTPError, ValueError, KeyError):
         raise HTTPException(502, "Voice service is unavailable")
     return Response(content=wav, media_type="audio/wav")
+
+
+@app.post("/chat")
+def chat(body: ChatRequest, request: Request, x_tts_token: str = Header(default="")):
+    expected = os.getenv("TTS_TOKEN", "")
+    if expected and not hmac.compare_digest(x_tts_token, expected):
+        raise HTTPException(401, "Unauthorized")
+    key = os.getenv("GEMINI_API_KEY", "")
+    if not key:
+        raise HTTPException(503, "Chat is not configured")
+    _check_limits(request.client.host if request.client else "unknown")
+    prompt = f"User message:\n{body.message}\n\nApp draft (facts to rely on):\n{body.draft}"
+    payload = {
+        "systemInstruction": {"parts": [{"text": CHAT_RULES}]},
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 700},
+    }
+    for model in CHAT_MODELS:
+        try:
+            r = httpx.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                json=payload, headers={"x-goog-api-key": key}, timeout=20,
+            )
+            r.raise_for_status()
+            parts = r.json()["candidates"][0]["content"]["parts"]
+            text = "".join(p.get("text", "") for p in parts).strip()
+            if text:
+                return {"reply": text}
+        except (httpx.HTTPError, KeyError, IndexError, ValueError):
+            continue
+    raise HTTPException(502, "Chat service is unavailable")
