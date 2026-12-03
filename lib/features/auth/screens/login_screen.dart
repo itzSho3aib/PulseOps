@@ -356,6 +356,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   Text(
                                     isAr ? 'English' : 'العربية',
                                     style: TextStyle(
+                                      fontFamily: isAr ? 'Inter' : 'Cairo',
                                       fontSize: 13,
                                       fontWeight: FontWeight.bold,
                                       color: isDark ? Colors.white : const Color(0xFF0B2848),

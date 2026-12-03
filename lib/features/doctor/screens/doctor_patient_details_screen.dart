@@ -368,12 +368,17 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                 child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    isAr ? 'المسار التشغيلي' : 'Operational journey',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: textPrimary,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      isAr ? 'المسار التشغيلي' : 'Operational journey',
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: textPrimary,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -397,7 +402,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                   );
                 },
                 child: Text(
-                  isAr ? 'تحديث المسار >' : 'Update journey >',
+                  isAr ? 'تحديث' : 'Update',
                   style: const TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w800,

@@ -240,7 +240,7 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
                   session.isActive
                       ? (isDoctor
                             ? (isAr ? 'استشارة مدفوعة • جارية' : 'Paid chat • Live')
-                            : '${session.doctorDepartment} • ${isAr ? 'جارية' : 'Live'}')
+                            : (isAr ? 'استشارة جارية' : 'Live consultation'))
                       : (isAr ? 'استشارة منتهية' : 'Consultation ended'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
