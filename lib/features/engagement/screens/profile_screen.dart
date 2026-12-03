@@ -167,7 +167,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         : 'Name: $name\nEmail: $email\nPhone: $phone\nRole: $role',
                   ),
                 ),
-                _buildDivider(isDark),
                 _buildTile(
                   icon: LucideIcons.shieldCheck,
                   title: isAr ? 'الخصوصية والأمان' : 'Privacy & Security',
@@ -185,7 +184,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ),
                 ),
                 if ((user?.hospitalName ?? '').isNotEmpty) ...[
-                  _buildDivider(isDark),
                   _buildTile(
                     icon: LucideIcons.building2,
                     title: isAr ? 'المستشفى التابع له' : 'Registered Hospital',
@@ -242,7 +240,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   activeColor: AppColors.cyan,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14),
                 ),
-                _buildDivider(isDark),
                 // Language Switcher
                 ListTile(
                   leading: Container(
@@ -288,7 +285,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   onTap: () =>
                       ref.read(localeProvider.notifier).toggleLanguage(),
                 ),
-                _buildDivider(isDark),
                 // Notifications Switch
                 SwitchListTile.adaptive(
                   value: _notificationsEnabled,
@@ -343,7 +339,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   muted: muted,
                   onTap: () => context.push('/ai-assistant'),
                 ),
-                _buildDivider(isDark),
                 _buildTile(
                   icon: LucideIcons.mapPin,
                   title: isAr ? 'رحلتي المباشرة' : 'Live Patient Journey',
@@ -354,7 +349,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   muted: muted,
                   onTap: () => context.push('/journey'),
                 ),
-                _buildDivider(isDark),
                 _buildTile(
                   icon: LucideIcons.helpCircle,
                   title: isAr ? 'المساعدة والدعم' : 'Help & Support',
@@ -371,7 +365,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         : 'Support team is available 24/7 via hotline 16789 or at the ground floor help desk.',
                   ),
                 ),
-                _buildDivider(isDark),
                 _buildTile(
                   icon: LucideIcons.info,
                   title: isAr ? 'عن PulseOps' : 'About PulseOps',
@@ -823,16 +816,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
-  Widget _buildDivider(bool isDark) {
-    return Divider(
-      height: 1,
-      thickness: 0.8,
-      color: isDark
-          ? Colors.white.withValues(alpha: 0.08)
-          : Colors.black.withValues(alpha: 0.06),
-      indent: 58,
-    );
-  }
 
   Widget _buildSignOutButton(
     BuildContext context, {
@@ -987,7 +970,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ],
                   ),
                 ),
-                const Divider(height: 1),
                 Expanded(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),

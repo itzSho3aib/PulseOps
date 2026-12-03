@@ -646,12 +646,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
               ],
             ),
           ),
-          Container(
-            width: 1,
-            height: 34,
-            color: isDark ? Colors.white10 : Colors.black12,
-          ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 14),
           // Amount Badge (Editable)
           InkWell(
             onTap: () => _showCustomAmountDialog(isAr),
@@ -1266,7 +1261,6 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                     ),
                   ],
                 ),
-                const Divider(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
