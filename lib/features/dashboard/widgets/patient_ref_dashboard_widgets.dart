@@ -156,7 +156,7 @@ class PatientRefMetricsCards extends StatelessWidget {
     final hasWait = estimatedWaitMinutes > 0;
     final nextLabel = nextAppointment == null
         ? null
-        : _compactRemaining(nextAppointment!, isAr);
+        : compactRemaining(nextAppointment!, isAr);
     final waitValue = hasWait
         ? (isAr ? '$estimatedWaitMinutes دقيقة' : '$estimatedWaitMinutes min')
         : (nextLabel ?? (isAr ? 'لا يوجد' : '—'));
@@ -209,7 +209,7 @@ class PatientRefMetricsCards extends StatelessWidget {
 }
 
 /// Compact, real remaining-time label used by the second metric card.
-String _compactRemaining(DateTime start, bool isAr) {
+String compactRemaining(DateTime start, bool isAr) {
   final diff = start.difference(DateTime.now());
   if (diff.isNegative) return isAr ? 'الآن' : 'Now';
   final minutes = diff.inMinutes;
@@ -675,7 +675,7 @@ class _UpcomingTicketCard extends StatelessWidget {
     final status = appt.status.toLowerCase();
     final isConfirmed =
         status == 'confirmed' || status == 'booked' || status == 'scheduled';
-    final remaining = _remainingTimeInfo(appt, isAr, isDark);
+    final remaining = remainingTimeInfo(appt, isAr, isDark);
 
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
@@ -799,13 +799,13 @@ class _UpcomingTicketCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         if (isConfirmed)
-                          _ConfirmedBadge(isAr: isAr)
+                          ConfirmedBadge(isAr: isAr)
                         else
                           const SizedBox(height: 16),
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            _QrThumb(appointment: appt, onTap: onOpenPass),
+                            QrThumb(appointment: appt, onTap: onOpenPass),
                             const SizedBox(width: 2),
                             Icon(
                               isAr
@@ -881,14 +881,14 @@ class _UpcomingTicketCard extends StatelessWidget {
   }
 }
 
-class _RemainingTimeInfo {
+class RemainingTimeInfo {
   final String label;
   final Color background;
   final Color border;
   final Color foreground;
   final IconData icon;
 
-  const _RemainingTimeInfo({
+  const RemainingTimeInfo({
     required this.label,
     required this.background,
     required this.border,
@@ -897,7 +897,7 @@ class _RemainingTimeInfo {
   });
 }
 
-_RemainingTimeInfo _remainingTimeInfo(
+RemainingTimeInfo remainingTimeInfo(
   AppointmentModel appt,
   bool isAr,
   bool isDark,
@@ -908,7 +908,7 @@ _RemainingTimeInfo _remainingTimeInfo(
   final status = appt.status.toLowerCase();
 
   if (status == 'cancelled' || status == 'completed' || status == 'no_show') {
-    return _RemainingTimeInfo(
+    return RemainingTimeInfo(
       label: isAr ? 'منتهي' : 'Ended',
       background: isDark ? const Color(0xFF141414) : const Color(0xFFF1F5F9),
       border: isDark ? Colors.white12 : const Color(0xFFCBD5E1),
@@ -925,7 +925,7 @@ _RemainingTimeInfo _remainingTimeInfo(
     'serving',
     'in_consultation',
   }.contains(status)) {
-    return _RemainingTimeInfo(
+    return RemainingTimeInfo(
       label: isAr ? 'الآن' : 'Now',
       background: isDark ? const Color(0xFF0E3A2E) : const Color(0xFFE6F9F0),
       border: isDark ? const Color(0xFF166534) : const Color(0xFFA6F4C5),
@@ -935,7 +935,7 @@ _RemainingTimeInfo _remainingTimeInfo(
   }
 
   if (!now.isBefore(end)) {
-    return _RemainingTimeInfo(
+    return RemainingTimeInfo(
       label: isAr ? 'فات الموعد' : 'Missed',
       background: isDark ? const Color(0xFF3B2A12) : const Color(0xFFFFF7E6),
       border: isDark ? const Color(0xFF92400E) : const Color(0xFFFDE68A),
@@ -945,7 +945,7 @@ _RemainingTimeInfo _remainingTimeInfo(
   }
 
   if (!now.isBefore(start)) {
-    return _RemainingTimeInfo(
+    return RemainingTimeInfo(
       label: isAr ? 'الآن' : 'Now',
       background: isDark ? const Color(0xFF0E3A2E) : const Color(0xFFE6F9F0),
       border: isDark ? const Color(0xFF166534) : const Color(0xFFA6F4C5),
@@ -971,7 +971,7 @@ _RemainingTimeInfo _remainingTimeInfo(
     label = isAr ? 'بعد ${diff.inDays} يوم' : 'In ${diff.inDays} days';
   }
 
-  return _RemainingTimeInfo(
+  return RemainingTimeInfo(
     label: label,
     background: isDark ? const Color(0xFF0A3A6B) : const Color(0xFFE5F1FF),
     border: isDark ? const Color(0xFF0066D6) : const Color(0xFF9CCBFF),
@@ -981,7 +981,7 @@ _RemainingTimeInfo _remainingTimeInfo(
 }
 
 class _RemainingTimePill extends StatelessWidget {
-  final _RemainingTimeInfo info;
+  final RemainingTimeInfo info;
 
   const _RemainingTimePill({required this.info});
 
@@ -1017,10 +1017,10 @@ class _RemainingTimePill extends StatelessWidget {
   }
 }
 
-class _ConfirmedBadge extends StatelessWidget {
+class ConfirmedBadge extends StatelessWidget {
   final bool isAr;
 
-  const _ConfirmedBadge({required this.isAr});
+  const ConfirmedBadge({required this.isAr});
 
   @override
   Widget build(BuildContext context) {
@@ -1058,11 +1058,11 @@ class _ConfirmedBadge extends StatelessWidget {
   }
 }
 
-class _QrThumb extends StatelessWidget {
+class QrThumb extends StatelessWidget {
   final AppointmentModel appointment;
   final VoidCallback onTap;
 
-  const _QrThumb({required this.appointment, required this.onTap});
+  const QrThumb({required this.appointment, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -2000,35 +2000,26 @@ class PatientRefQuickActions extends StatelessWidget {
           if (i > 0) const SizedBox(width: 8),
           Expanded(
             child: PulseSurface(
-              height: 62,
-              radius: 13,
+              height: 96,
+              radius: 18,
               highlight: tiles[i].$4,
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
               onTap: () => context.push(tiles[i].$3),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      PulseIconTile(icon: tiles[i].$1),
-                      Icon(
-                        isAr ? LucideIcons.chevronLeft : LucideIcons.chevronRight,
-                        size: 12,
-                        color: AppColors.primary,
-                      ),
-                    ],
-                  ),
+                  PulseIconTile(icon: tiles[i].$1, size: 40, iconSize: 20, circle: true),
+                  const SizedBox(height: 8),
                   Text(
-                    tiles[i].$2,
+                    tiles[i].$2.replaceAll('\n', ' '),
                     maxLines: 2,
+                    textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white : const Color(0xFF0B2848),
-                      height: 1.1,
+                      height: 1.15,
                     ),
                   ),
                 ],

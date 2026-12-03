@@ -8,6 +8,7 @@ import '../../../core/localization/locale_provider.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../../appointments/providers/appointments_provider.dart';
+import '../widgets/home_layout.dart';
 import '../widgets/patient_ref_dashboard_widgets.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../queue/providers/patient_queue_provider.dart';
@@ -164,18 +165,22 @@ class _PatientDashboardScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // 1. Greeting Header with 3D hospital artwork
-                  PatientRefGreetingHeader(
-                    user: user,
+                  HomeGreeting(user: user, isAr: isAr, isDark: isDark),
+                  const SizedBox(height: 16),
+
+                  // Next appointment as one hero card (swipe for the others).
+                  HomeHero(
+                    appointments: effectiveAppointments,
+                    onIndexChanged: (idx) {
+                      setState(() => _selectedTicketIndex = idx);
+                    },
                     isAr: isAr,
                     isDark: isDark,
-                    isMobile: isMobile,
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 14),
 
-                  // 2. Dual side-by-side metric cards: today's/upcoming visits
-                  // and the live wait or time until the next appointment.
-                  PatientRefMetricsCards(
+                  // Visits count and live wait / time to the next visit.
+                  HomeStatusStrip(
                     todayCount: todayAppointments.length,
                     upcomingCount: effectiveAppointments.length,
                     nextAppointment: effectiveAppointments.isEmpty
@@ -187,20 +192,7 @@ class _PatientDashboardScreenState
                     isAr: isAr,
                     isDark: isDark,
                   ),
-                  const SizedBox(height: 6),
-
-                  // 3. Upcoming Appointments Card with Horizontal 2-Ticket Swipe & Remaining Time
-                  PatientRefUpcomingAppointment(
-                    appointments: effectiveAppointments,
-                    onIndexChanged: (idx) {
-                      setState(() => _selectedTicketIndex = idx);
-                    },
-                    isAr: isAr,
-                    isDark: isDark,
-                    isMobile: isMobile,
-                  ),
-                  const SizedBox(height: 6),
-
+                  const SizedBox(height: 14),
                   // 4. Live Queue Card: only when the selected ticket is the
                   // one actually in the live queue. A reserved/not-checked-in
                   // booking belongs in the ticket + journey, not in a fake
@@ -228,7 +220,8 @@ class _PatientDashboardScreenState
                     const SizedBox(height: 6),
                   ],
 
-                  // 6. Quick Action Tiles: Book appointment, My appointments, Online Consultation
+                  HomeSectionTitle(isAr ? 'الوصول السريع' : 'Quick actions', isDark: isDark),
+                  const SizedBox(height: 6),
                   PatientRefQuickActions(
                     isAr: isAr,
                     isDark: isDark,
