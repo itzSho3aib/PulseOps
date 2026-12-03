@@ -84,9 +84,6 @@ class _PatientDashboardScreenState
 
     // Use only genuine appointments booked by the patient.
     final effectiveAppointments = activeAppointments;
-    final todayAppointments = effectiveAppointments
-        .where((appt) => DateUtils.isSameDay(appt.dateTime, now))
-        .toList();
 
     final selectedAppt = effectiveAppointments.isNotEmpty
         ? effectiveAppointments[_selectedTicketIndex.clamp(0, effectiveAppointments.length - 1)]
@@ -142,9 +139,6 @@ class _PatientDashboardScreenState
             (selectedIsCheckedIn || queueMatchesSelected)
         ? queue
         : null;
-    final estimatedWait = queueForSelected != null
-        ? (queueForSelected.estimatedWaitMinutes ?? 0)
-        : 0;
 
     return LiquidGlassBackground(
       child: RefreshIndicator(

@@ -9,7 +9,6 @@ import 'package:screen_brightness/screen_brightness.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/pulse_doctor_avatar.dart';
 import '../../../core/localization/locale_provider.dart';
-import '../../../core/widgets/pulseops_logo.dart';
 import '../../appointments/models/appointment_model.dart';
 import '../../appointments/providers/appointments_provider.dart';
 import '../../engagement/providers/engagement_providers.dart';

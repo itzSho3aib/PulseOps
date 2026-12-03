@@ -13,6 +13,7 @@ import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/theme_mode_selector.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../../auth/providers/auth_provider.dart';
+import '../../../core/services/update_service.dart';
 import '../providers/engagement_providers.dart';
 import '../../../core/utils/money_format.dart';
 
@@ -372,14 +373,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   icon: LucideIcons.info,
                   title: isAr ? 'عن PulseOps' : 'About PulseOps',
                   subtitle: isAr
-                      ? 'الإصدار 2.4.0 • أحدث ترقية تشغيلية'
-                      : 'Version 2.4.0 • Latest Operational Release',
+                      ? 'الإصدار ${ref.watch(updateProvider).currentVersion} • أحدث ترقية تشغيلية'
+                      : 'Version ${ref.watch(updateProvider).currentVersion} • Latest Operational Release',
                   text: text,
                   muted: muted,
                   onTap: () => _showInfoDialog(
                     context,
                     title: isAr ? 'عن التطبيق' : 'About PulseOps',
-                    content: 'PulseOps Intelligent Healthcare Management v2.4.0\n© 2026 PulseOps Systems. All rights reserved.',
+                    content: 'PulseOps Intelligent Healthcare Management v${ref.watch(updateProvider).currentVersion}\n© 2026 PulseOps Systems. All rights reserved.',
                   ),
                 ),
               ],
