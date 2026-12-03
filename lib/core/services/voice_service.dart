@@ -14,6 +14,11 @@ import '../network/api_endpoints.dart';
 /// is still on screen and announced to the screen reader.
 class VoiceService {
   VoiceService._();
+
+  /// Small public voice service (tts_service/). When empty, the app falls back
+  /// to the main backend's /ai/tts. The token is optional (see tts_service).
+  static const String _ttsUrl = String.fromEnvironment('PULSEOPS_TTS_URL');
+  static const String _ttsToken = String.fromEnvironment('PULSEOPS_TTS_TOKEN');
   static final AudioPlayer _player = AudioPlayer();
   static int _request = 0;
 
@@ -21,14 +26,15 @@ class VoiceService {
     final id = ++_request; // a newer request cancels an older one
     try {
       await _player.stop();
-      final res = await ApiClient().dio.post<List<int>>(
-        ApiEndpoints.aiTts,
-        data: {'text': text.length > 1500 ? text.substring(0, 1500) : text},
-        options: Options(
-          responseType: ResponseType.bytes,
-          receiveTimeout: const Duration(seconds: 30),
-        ),
+      final body = {'text': text.length > 1500 ? text.substring(0, 1500) : text};
+      final options = Options(
+        responseType: ResponseType.bytes,
+        receiveTimeout: const Duration(seconds: 60),
+        headers: _ttsToken.isEmpty ? null : {'X-TTS-Token': _ttsToken},
       );
+      final res = _ttsUrl.isNotEmpty
+          ? await Dio().post<List<int>>(_ttsUrl, data: body, options: options)
+          : await ApiClient().dio.post<List<int>>(ApiEndpoints.aiTts, data: body, options: options);
       final bytes = res.data;
       if (id != _request || bytes == null || bytes.isEmpty) return;
       await _player.play(BytesSource(Uint8List.fromList(bytes), mimeType: 'audio/wav'));
