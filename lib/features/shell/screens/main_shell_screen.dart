@@ -345,8 +345,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
   @override
   Widget build(BuildContext context) {
     final isAr = ref.watch(isArabicProvider);
-    final themeMode = ref.watch(themeModeProvider);
-    final isDark = themeMode == ThemeMode.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final authState = ref.watch(authProvider);
     final role = authState.user?.role ?? 'patient';
 
@@ -1350,8 +1349,7 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
     builder: (sheetCtx) => Consumer(
       builder: (ctx, sheetRef, _) {
         final isAr = sheetRef.watch(isArabicProvider);
-        final themeMode = sheetRef.watch(themeModeProvider);
-        final isDark = themeMode == ThemeMode.dark;
+        final isDark = Theme.of(ctx).brightness == Brightness.dark;
         final auth = sheetRef.watch(authProvider);
         final user = auth.user;
         final role = user?.role ?? 'patient';

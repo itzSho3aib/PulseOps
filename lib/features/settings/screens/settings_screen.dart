@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/theme_mode_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -7,7 +8,6 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/network/server_address_dialog.dart';
 import '../../../core/services/accessibility_settings_provider.dart';
-import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/patient_barcode_card.dart';
 import '../../../core/widgets/pulse_badge.dart';
 import '../../../core/widgets/pulse_button.dart';
@@ -65,8 +65,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isAr = ref.watch(isArabicProvider);
-    final themeMode = ref.watch(themeModeProvider);
-    final isDark = themeMode == ThemeMode.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final accessibility = ref.watch(accessibilitySettingsProvider);
     final authState = ref.watch(authProvider);
     final user = authState.user;
@@ -384,127 +383,7 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? Colors.white.withAlpha(10)
-                          : Colors.black.withAlpha(8),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () {
-                              if (isDark) {
-                                ref
-                                    .read(themeModeProvider.notifier)
-                                    .toggleTheme();
-                              }
-                            },
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              decoration: BoxDecoration(
-                                color: !isDark
-                                    ? Colors.white
-                                    : Colors.transparent,
-                                borderRadius: BorderRadius.circular(10),
-                                boxShadow: !isDark
-                                    ? [
-                                        BoxShadow(
-                                          color: Colors.black.withAlpha(15),
-                                          blurRadius: 4,
-                                          offset: const Offset(0, 2),
-                                        ),
-                                      ]
-                                    : null,
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    LucideIcons.sun,
-                                    size: 14,
-                                    color: !isDark
-                                        ? Colors.amber[700]
-                                        : AppColors.slate400,
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    isAr ? 'فاتح (Light)' : 'Clean Light',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: !isDark
-                                          ? FontWeight.w800
-                                          : FontWeight.w600,
-                                      color: !isDark
-                                          ? Colors.black
-                                          : AppColors.slate400,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () {
-                              if (!isDark) {
-                                ref
-                                    .read(themeModeProvider.notifier)
-                                    .toggleTheme();
-                              }
-                            },
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              decoration: BoxDecoration(
-                                color: isDark
-                                    ? AppColors.pulseTeal
-                                    : Colors.transparent,
-                                borderRadius: BorderRadius.circular(10),
-                                boxShadow: isDark
-                                    ? [
-                                        BoxShadow(
-                                          color: Colors.black.withAlpha(15),
-                                          blurRadius: 4,
-                                          offset: const Offset(0, 2),
-                                        ),
-                                      ]
-                                    : null,
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    LucideIcons.moon,
-                                    size: 14,
-                                    color: isDark
-                                        ? Colors.black
-                                        : AppColors.slate400,
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    isAr ? 'داكن (Dark)' : 'Dark Obsidian',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: isDark
-                                          ? FontWeight.w800
-                                          : FontWeight.w600,
-                                      color: isDark
-                                          ? Colors.black
-                                          : AppColors.slate400,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  ThemeModeSelector(isAr: isAr),
                   const SizedBox(height: 20),
 
                   // Hospital Branch (real active hospital from the backend)
