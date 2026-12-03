@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -316,88 +317,52 @@ class DoctorDashboardScreen extends ConsumerWidget {
     required Color textMuted,
     required bool isDark,
   }) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                isAr ? 'صباح الخير،' : 'Good morning,',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: textMuted,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                doctorName,
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  color: textPrimary,
-                  letterSpacing: -0.4,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                isAr
-                    ? 'جاهز ليوم عمل رائع وخدمة متميزة.'
-                    : 'Ready for another day of great care.',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w400,
-                  color: textMuted,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 12),
-        // Book for myself pill
-        InkWell(
-          onTap: () => context.push('/book?self=1'),
+    return PulsePageHeader(
+      eyebrow: isAr ? 'صباح الخير،' : 'Good morning,',
+      title: doctorName,
+      subtitle: isAr
+          ? 'جاهز ليوم عمل رائع وخدمة متميزة.'
+          : 'Ready for another day of great care.',
+      trailing: InkWell(
+      onTap: () => context.push('/book?self=1'),
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: isDark ? Colors.white.withAlpha(12) : Colors.white,
           borderRadius: BorderRadius.circular(16),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: isDark ? Colors.white.withAlpha(12) : Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: const Color(0xFF0A84FF).withValues(alpha: 0.4),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF0A84FF).withValues(alpha: 0.08),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  LucideIcons.calendarPlus,
-                  size: 15,
-                  color: Color(0xFF0A84FF),
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  isAr ? 'احجز لنفسي' : 'Book for myself',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF0A84FF),
-                  ),
-                ),
-              ],
-            ),
+          border: Border.all(
+            color: const Color(0xFF0A84FF).withValues(alpha: 0.4),
           ),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF0A84FF).withValues(alpha: 0.08),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
-      ],
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              LucideIcons.calendarPlus,
+              size: 15,
+              color: Color(0xFF0A84FF),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              isAr ? 'احجز لنفسي' : 'Book for myself',
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF0A84FF),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
     );
   }
 

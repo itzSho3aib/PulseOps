@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -150,76 +151,57 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     Color text,
   ) {
     final updated = analytics.lastUpdated;
-    return Row(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        PulsePageHeader(
+          title: widget.isManager
+              ? (isAr ? 'لوحة مدير القسم' : 'Department Manager')
+              : (isAr ? 'مركز القيادة والتشغيل' : 'Operations Command Center'),
+          subtitle: isAr
+              ? 'مرحباً ${name ?? ''}، البيانات مباشرة من PulseOps.'
+              : 'Welcome ${name ?? ''}. Live data from PulseOps.',
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                widget.isManager
-                    ? (isAr ? 'لوحة مدير القسم' : 'Department Manager')
-                    : (isAr
-                          ? 'مركز القيادة والتشغيل'
-                          : 'Operations Command Center'),
-                style: TextStyle(
-                  fontSize: context.isMobile ? 24 : 30,
-                  fontWeight: FontWeight.w700,
-                  color: text,
-                ),
+              IconButton.filledTonal(
+                tooltip: isAr ? 'تحديث البيانات' : 'Refresh data',
+                onPressed: analytics.isLoading
+                    ? null
+                    : () => ref.read(opsAnalyticsProvider.notifier).refresh(),
+                icon: analytics.isLoading
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(LucideIcons.refreshCw, size: 19),
               ),
-              const SizedBox(height: 6),
-              Text(
-                isAr
-                    ? 'مرحباً ${name ?? ''} — كل الأرقام أدناه من قاعدة بيانات PulseOps مباشرة.'
-                    : 'Welcome ${name ?? ''} — every number below comes directly from PulseOps.',
-                style: TextStyle(fontSize: 13, color: muted),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  PulseBadge(
-                    label: isAr ? 'بيانات حقيقية' : 'Live backend data',
-                    variant: PulseBadgeVariant.success,
-                    icon: LucideIcons.database,
-                  ),
-                  if (updated != null)
-                    PulseBadge(
-                      label: isAr
-                          ? 'آخر تحديث ${DateFormat('HH:mm').format(updated)}'
-                          : 'Updated ${DateFormat('HH:mm').format(updated)}',
-                      variant: PulseBadgeVariant.neutral,
-                    ),
-                ],
+              IconButton.filledTonal(
+                tooltip: isAr ? 'لوحة الطوابير' : 'Queue board',
+                onPressed: () => context.go('/queue-board'),
+                icon: const Icon(LucideIcons.listOrdered, size: 19),
               ),
             ],
           ),
         ),
-        const SizedBox(width: 12),
-        Column(
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: [
-            IconButton.filledTonal(
-              tooltip: isAr ? 'تحديث البيانات' : 'Refresh data',
-              onPressed: analytics.isLoading
-                  ? null
-                  : () => ref.read(opsAnalyticsProvider.notifier).refresh(),
-              icon: analytics.isLoading
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(LucideIcons.refreshCw, size: 19),
+            PulseBadge(
+              label: isAr ? 'بيانات حقيقية' : 'Live backend data',
+              variant: PulseBadgeVariant.success,
+              icon: LucideIcons.database,
             ),
-            const SizedBox(height: 8),
-            IconButton.filledTonal(
-              tooltip: isAr ? 'لوحة الطوابير' : 'Queue board',
-              onPressed: () => context.go('/queue-board'),
-              icon: const Icon(LucideIcons.listOrdered, size: 19),
-            ),
+            if (updated != null)
+              PulseBadge(
+                label: isAr
+                    ? 'آخر تحديث ${DateFormat('HH:mm').format(updated)}'
+                    : 'Updated ${DateFormat('HH:mm').format(updated)}',
+                variant: PulseBadgeVariant.neutral,
+              ),
           ],
         ),
       ],
