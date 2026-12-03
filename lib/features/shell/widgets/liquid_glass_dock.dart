@@ -69,7 +69,7 @@ class LiquidGlassDock extends StatelessWidget {
     final dark = brightness == Brightness.dark;
     final accent = dark ? const Color(0xFF4DA3FF) : const Color(0xFF0A6FE8);
 
-    return Align(
+    final bar = Align(
       alignment: Alignment.bottomCenter,
       heightFactor: 1.0,
       child: SafeArea(
@@ -123,6 +123,33 @@ class LiquidGlassDock extends StatelessWidget {
           ),
         ),
       ),
+    );
+    // A fade behind the bar: whatever scrolls under it is hidden, so the bar
+    // never shows readable text through it.
+    final base = dark ? const Color(0xFF000000) : const Color(0xFFF2F7FD);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 66 + 12 + MediaQuery.of(context).padding.bottom + 28,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: const [0, 0.45, 1],
+                  colors: [base.withValues(alpha: 0), base.withValues(alpha: 0.92), base],
+                ),
+              ),
+            ),
+          ),
+        ),
+        bar,
+      ],
     );
   }
 }

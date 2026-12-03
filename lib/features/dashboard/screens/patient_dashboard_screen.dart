@@ -160,7 +160,7 @@ class _PatientDashboardScreenState
                 left: isMobile ? 12 : 24,
                 right: isMobile ? 12 : 24,
                 top: isMobile ? 8 : 16,
-                bottom: isMobile ? 70 : 90,
+                bottom: isMobile ? 66 + 12 + MediaQuery.of(context).padding.bottom + 24 : 90,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
