@@ -166,7 +166,22 @@ class _PatientDashboardScreenState
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   HomeGreeting(user: user, isAr: isAr, isDark: isDark),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
+
+                  // Appointments today and time to the next appointment.
+                  PatientRefMetricsCards(
+                    todayCount: todayAppointments.length,
+                    upcomingCount: effectiveAppointments.length,
+                    nextAppointment: effectiveAppointments.isEmpty
+                        ? null
+                        : effectiveAppointments
+                              .map((a) => a.dateTime)
+                              .reduce((a, b) => a.isBefore(b) ? a : b),
+                    estimatedWaitMinutes: estimatedWait,
+                    isAr: isAr,
+                    isDark: isDark,
+                  ),
+                  const SizedBox(height: 8),
 
                   // Next appointment as one hero card (swipe for the others).
                   HomeHero(
@@ -178,6 +193,16 @@ class _PatientDashboardScreenState
                     isDark: isDark,
                   ),
                   const SizedBox(height: 12),
+
+                  if (queueForSelected != null) ...[
+                    PatientRefLiveQueueCard(
+                      queue: queueForSelected,
+                      appointment: selectedAppt,
+                      isAr: isAr,
+                      isDark: isDark,
+                    ),
+                    const SizedBox(height: 6),
+                  ],
 
                   // 5. Your Journey Today: only when there is a real visit to
                   // follow. This also prevents a second empty-state card when
@@ -192,8 +217,6 @@ class _PatientDashboardScreenState
                     const SizedBox(height: 6),
                   ],
 
-                  HomeSectionTitle(isAr ? 'الوصول السريع' : 'Quick actions', isDark: isDark),
-                  const SizedBox(height: 6),
                   PatientRefQuickActions(
                     isAr: isAr,
                     isDark: isDark,
