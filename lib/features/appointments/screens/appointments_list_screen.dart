@@ -18,6 +18,7 @@ import '../models/appointment_model.dart';
 import '../providers/appointments_provider.dart';
 import '../screens/checkin_pass_screen.dart';
 import '../widgets/reschedule_appointment_sheet.dart';
+import '../../dashboard/widgets/home_header_art.dart';
 import '../../doctor/screens/doctor_appointments_screen.dart';
 
 class AppointmentsListScreen extends ConsumerStatefulWidget {
@@ -219,15 +220,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
         ),
         if (isPatient) ...[
           const SizedBox(width: 8),
-          Image.asset(
-            isDark
-                ? 'assets/images/hospital_illustration_dark.png'
-                : 'assets/images/hospital_illustration_transparent.png',
-            height: 56,
-            fit: BoxFit.contain,
-            errorBuilder: (context, error, stackTrace) =>
-                const SizedBox.shrink(),
-          ),
+          HomeHeaderArt(isDark: isDark, height: 56),
         ] else ...[
           if (!isPatient) ...[
             const SizedBox(width: 8),

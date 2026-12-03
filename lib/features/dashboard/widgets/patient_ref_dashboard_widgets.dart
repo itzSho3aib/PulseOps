@@ -13,6 +13,7 @@ import '../../appointments/models/appointment_model.dart';
 import '../../appointments/screens/checkin_pass_screen.dart';
 import '../../auth/models/user_model.dart';
 import '../../queue/providers/patient_queue_provider.dart';
+import 'home_header_art.dart';
 import '../../../core/widgets/pulse_doctor_avatar.dart';
 
 /// 1. Top Greeting Header with 3D Hospital Graphic matching 2 - Patient Home Dashboard.png
@@ -98,13 +99,7 @@ class PatientRefGreetingHeader extends StatelessWidget {
             SizedBox(
               width: isMobile ? 88 : 110,
               height: isMobile ? 54 : 70,
-              child: Image.asset(
-                isDark
-                    ? 'assets/images/hospital_illustration_dark.png'
-                    : 'assets/images/hospital_illustration_transparent.png',
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
-              ),
+child: HomeHeaderArt(isDark: isDark, height: isMobile ? 54 : 70),
             ),
           ],
         ),
