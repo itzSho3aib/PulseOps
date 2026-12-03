@@ -2,6 +2,7 @@ import '../../notifications/providers/notifications_provider.dart';
 import '../../notifications/widgets/notifications_sheet.dart';
 import '../../permissions/widgets/permission_setup_sheet.dart';
 import 'dart:ui';
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,6 +21,7 @@ import '../../../core/widgets/pulseops_logo.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../settings/widgets/update_prompt_dialog.dart';
 import '../widgets/liquid_glass_dock.dart';
+import '../widgets/tab_pager.dart';
 
 class _KeepAliveWrapper extends StatefulWidget {
   final Widget child;
@@ -66,6 +68,10 @@ class MainShellScreen extends ConsumerStatefulWidget {
 
 class _MainShellScreenState extends ConsumerState<MainShellScreen>
     with WidgetsBindingObserver {
+  // Page swipe <-> dock lens link.
+  final ValueNotifier<double?> _dragIndex = ValueNotifier<double?>(null);
+  final TabPagerController _pager = TabPagerController();
+
   @override
   void initState() {
     super.initState();
@@ -83,6 +89,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
 
   @override
   void dispose() {
+    _dragIndex.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -386,12 +393,23 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
               body: SafeArea(
                 top: role == 'doctor',
                 bottom: false,
-                child: widget.child,
+                child: TabPager(
+                  index: selectedIndex,
+                  count: destinations.length > 5 ? 5 : destinations.length,
+                  controller: _pager,
+                  dragIndex: _dragIndex,
+                  onChangeIndex: (index) =>
+                      _onItemTapped(index, context, destinations),
+                  child: widget.child,
+                ),
               ),
               bottomNavigationBar: _MobileFloatingLiquidDock(
                 selectedIndex: selectedIndex,
-                onItemTapped: (index) =>
-                    _onItemTapped(index, context, destinations),
+                dragIndex: _dragIndex,
+                onItemTapped: (index) {
+                  if (index == selectedIndex) return;
+                  _pager.goTo(index);
+                },
                 destinations: destinations,
                 isDark: isDark,
               ),
@@ -406,8 +424,10 @@ class _MobileFloatingLiquidDock extends StatelessWidget {
   final ValueChanged<int> onItemTapped;
   final List<_ShellNavDestination> destinations;
   final bool isDark;
+  final ValueListenable<double?> dragIndex;
 
   const _MobileFloatingLiquidDock({
+    required this.dragIndex,
     required this.selectedIndex,
     required this.onItemTapped,
     required this.destinations,
@@ -424,6 +444,7 @@ class _MobileFloatingLiquidDock extends StatelessWidget {
       selectedIndex: selectedIndex,
       onItemTapped: onItemTapped,
       isDark: isDark,
+      dragIndex: dragIndex,
     );
   }
 }

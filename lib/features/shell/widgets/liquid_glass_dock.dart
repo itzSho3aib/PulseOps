@@ -1,5 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 
 /// One tab in the dock.
@@ -11,15 +13,19 @@ class DockItem {
   const DockItem({required this.title, required this.icon, this.badge});
 }
 
-/// Floating bottom dock drawn as glass: it blurs and brightens what is behind
-/// it, has a thin light edge, and the selected tab is a small glass bubble that
-/// slides to the tapped tab. Pure Flutter (BackdropFilter), so it needs no
-/// Flutter GPU and works on every phone.
-class LiquidGlassDock extends StatelessWidget {
+/// Floating bottom dock drawn as glass. The selected tab is a glass lens that
+/// magnifies the icon under it. Put a finger on the dock and the lens follows
+/// it, then settles on the nearest tab. The lens can also be driven from
+/// outside ([dragIndex]) so it follows a page swipe. Pure Flutter
+/// (BackdropFilter), so it needs no Flutter GPU and works on every phone.
+class LiquidGlassDock extends StatefulWidget {
   final List<DockItem> items;
   final int selectedIndex;
   final ValueChanged<int> onItemTapped;
   final bool isDark;
+
+  /// Fractional tab index while a page swipe is in progress, else null.
+  final ValueListenable<double?>? dragIndex;
 
   const LiquidGlassDock({
     super.key,
@@ -27,26 +33,164 @@ class LiquidGlassDock extends StatelessWidget {
     required this.selectedIndex,
     required this.onItemTapped,
     required this.isDark,
+    this.dragIndex,
   });
 
+  @override
+  State<LiquidGlassDock> createState() => _LiquidGlassDockState();
+}
+
+class _LiquidGlassDockState extends State<LiquidGlassDock>
+    with TickerProviderStateMixin {
   static const double _height = 66;
   static const double _radius = 33;
   static const double _inset = 6;
 
+  // Lens position in visual slots (0 = leftmost tab), driven by a spring.
+  late final AnimationController _pos = AnimationController.unbounded(vsync: this);
+  // 0 = resting lens, 1 = lifted lens (finger on the dock or page swipe).
+  late final AnimationController _lift = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 180),
+  );
+
+  bool _fingerDown = false;
+  double _itemWidth = 60;
+  bool _rtl = false;
+  int _count = 1;
+
+  int get _visibleCount => widget.items.length > 5 ? 5 : widget.items.length;
+
+  double _slotOf(double logical) => _rtl ? (_count - 1) - logical : logical;
+  int _logicalOf(int slot) => _rtl ? (_count - 1) - slot : slot;
+
+  @override
+  void initState() {
+    super.initState();
+    _count = _visibleCount;
+    widget.dragIndex?.addListener(_onExternal);
+  }
+
+  @override
+  void didUpdateWidget(LiquidGlassDock old) {
+    super.didUpdateWidget(old);
+    if (old.dragIndex != widget.dragIndex) {
+      old.dragIndex?.removeListener(_onExternal);
+      widget.dragIndex?.addListener(_onExternal);
+    }
+    if (old.selectedIndex != widget.selectedIndex && !_fingerDown) {
+      _settle();
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.dragIndex?.removeListener(_onExternal);
+    _pos.dispose();
+    _lift.dispose();
+    super.dispose();
+  }
+
+  bool _initialised = false;
+
+  void _onExternal() {
+    final v = widget.dragIndex?.value;
+    if (v == null) {
+      if (!_fingerDown) {
+        _lift.reverse();
+        _settle();
+      }
+      return;
+    }
+    _pos.stop();
+    _pos.value = _slotOf(v);
+    _lift.forward();
+  }
+
+  void _settle([double velocity = 0]) {
+    final target = _slotOf(widget.selectedIndex.clamp(0, _count - 1).toDouble());
+    _pos.animateWith(
+      SpringSimulation(
+        const SpringDescription(mass: 1, stiffness: 380, damping: 26),
+        _pos.value,
+        target,
+        velocity,
+      ),
+    );
+  }
+
+  double _slotAtX(double x) =>
+      ((x - _inset) / _itemWidth - 0.5).clamp(0.0, _count - 1.0);
+
+  void _dragStart(DragStartDetails d) {
+    _fingerDown = true;
+    HapticFeedback.selectionClick();
+    _lift.forward();
+    _pos.stop();
+    _pos.value = _slotAtX(d.localPosition.dx);
+  }
+
+  void _dragUpdate(DragUpdateDetails d) {
+    final slot = _slotAtX(d.localPosition.dx);
+    final before = _pos.value.round();
+    _pos.value = slot;
+    if (slot.round() != before) HapticFeedback.selectionClick();
+  }
+
+  void _dragEnd(DragEndDetails d) {
+    _fingerDown = false;
+    final slot = _pos.value.round().clamp(0, _count - 1);
+    final logical = _logicalOf(slot);
+    _lift.reverse();
+    _pos.animateWith(
+      SpringSimulation(
+        const SpringDescription(mass: 1, stiffness: 380, damping: 26),
+        _pos.value,
+        slot.toDouble(),
+        0,
+      ),
+    );
+    if (logical != widget.selectedIndex) widget.onItemTapped(logical);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final visible = items.length > 5 ? items.sublist(0, 5) : items;
-    final index = selectedIndex.clamp(0, visible.length - 1);
+    final isDark = widget.isDark;
+    final visible = widget.items.length > 5 ? widget.items.sublist(0, 5) : widget.items;
+    _count = visible.length;
     final screenWidth = MediaQuery.of(context).size.width;
     final hPadding = screenWidth < 360 ? 10.0 : 16.0;
-    final maxWidth = screenWidth > hPadding * 2
-        ? screenWidth - hPadding * 2
-        : screenWidth;
+    final maxWidth = screenWidth > hPadding * 2 ? screenWidth - hPadding * 2 : screenWidth;
     final ideal = (visible.length * 68.0 + 24.0).clamp(160.0, 390.0);
     final width = maxWidth < ideal ? maxWidth : ideal;
-    final itemWidth = (width - _inset * 2) / visible.length;
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final slot = isRtl ? visible.length - 1 - index : index;
+    _itemWidth = (width - _inset * 2) / visible.length;
+    _rtl = Directionality.of(context) == TextDirection.rtl;
+    if (!_initialised) {
+      _initialised = true;
+      _pos.value = _slotOf(widget.selectedIndex.clamp(0, _count - 1).toDouble());
+    }
+    final rowWidth = width - _inset * 2;
+
+    Widget faces(int active, {required bool interactive}) {
+      return Row(
+        children: [
+          for (var i = 0; i < visible.length; i++)
+            Expanded(
+              child: interactive
+                  ? _DockButton(
+                      item: visible[i],
+                      selected: i == active,
+                      isDark: isDark,
+                      onTap: () {
+                        if (i != widget.selectedIndex) HapticFeedback.selectionClick();
+                        widget.onItemTapped(i);
+                      },
+                    )
+                  : _TabFace(item: visible[i], selected: i == active, isDark: isDark),
+            ),
+        ],
+      );
+    }
 
     return Align(
       alignment: Alignment.bottomCenter,
@@ -58,90 +202,105 @@ class LiquidGlassDock extends StatelessWidget {
           child: SizedBox(
             width: width,
             height: _height,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(_radius),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.55 : 0.22),
-                    blurRadius: 36,
-                    spreadRadius: -2,
-                    offset: const Offset(0, 16),
-                  ),
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.10),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(_radius),
-                child: BackdropFilter(
-                  // Blur, then boost colour a little so the glass looks alive.
-                  filter: ImageFilter.compose(
-                    outer: const ColorFilter.matrix(_saturate),
-                    inner: ImageFilter.blur(sigmaX: 34, sigmaY: 34, tileMode: TileMode.mirror),
-                  ),
-                  child: CustomPaint(
-                    foregroundPainter: _GlassEdgePainter(
-                      isDark: isDark,
-                      radius: _radius,
+            child: GestureDetector(
+              onHorizontalDragStart: _dragStart,
+              onHorizontalDragUpdate: _dragUpdate,
+              onHorizontalDragEnd: _dragEnd,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(_radius),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: isDark ? 0.55 : 0.22),
+                      blurRadius: 36,
+                      spreadRadius: -2,
+                      offset: const Offset(0, 16),
                     ),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: isDark
-                              ? [
-                                  Colors.white.withValues(alpha: 0.20),
-                                  const Color(0xFF0B1220).withValues(alpha: 0.38),
-                                ]
-                              : [
-                                  Colors.white.withValues(alpha: 0.62),
-                                  const Color(0xFFC9D6E6).withValues(alpha: 0.34),
-                                ],
-                        ),
-                      ),
-                      child: Stack(
-                        children: [
-                          // The sliding glass bubble behind the selected tab.
-                          AnimatedPositioned(
-                            duration: const Duration(milliseconds: 320),
-                            curve: Curves.easeOutBack,
-                            left: _inset + slot * itemWidth,
-                            top: 5,
-                            bottom: 5,
-                            width: itemWidth,
-                            child: _Bubble(isDark: isDark),
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.10),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(_radius),
+                  child: BackdropFilter(
+                    filter: ImageFilter.compose(
+                      outer: const ColorFilter.matrix(_saturate),
+                      inner: ImageFilter.blur(sigmaX: 34, sigmaY: 34, tileMode: TileMode.mirror),
+                    ),
+                    child: CustomPaint(
+                      foregroundPainter: _GlassEdgePainter(isDark: isDark, radius: _radius),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: isDark
+                                ? [
+                                    Colors.white.withValues(alpha: 0.20),
+                                    const Color(0xFF0B1220).withValues(alpha: 0.38),
+                                  ]
+                                : [
+                                    Colors.white.withValues(alpha: 0.62),
+                                    const Color(0xFFC9D6E6).withValues(alpha: 0.34),
+                                  ],
                           ),
-                          Positioned.fill(
-                           child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: _inset,
-                            ),
-                            child: Row(
+                        ),
+                        child: AnimatedBuilder(
+                          animation: Listenable.merge([_pos, _lift]),
+                          builder: (context, _) {
+                            final pos = _pos.value;
+                            final lift = Curves.easeOut.transform(_lift.value);
+                            final nearest = _logicalOf(pos.round().clamp(0, _count - 1));
+                            final grow = 5.0 * lift;
+                            final lensLeft = _inset + pos * _itemWidth - grow;
+                            final lensWidth = _itemWidth + grow * 2;
+                            final lensTop = 5.0 - 2.5 * lift;
+                            final lensHeight = _height - 2 * lensTop;
+                            final zoom = 1.12 + 0.26 * lift;
+                            return Stack(
+                              clipBehavior: Clip.none,
                               children: [
-                                for (var i = 0; i < visible.length; i++)
-                                  Expanded(
-                                    child: _DockButton(
-                                      item: visible[i],
-                                      selected: i == index,
+                                Positioned(
+                                  left: _inset,
+                                  top: 0,
+                                  width: rowWidth,
+                                  height: _height,
+                                  child: faces(nearest, interactive: true),
+                                ),
+                                Positioned(
+                                  left: lensLeft,
+                                  top: lensTop,
+                                  width: lensWidth,
+                                  height: lensHeight,
+                                  child: IgnorePointer(
+                                    child: _Lens(
                                       isDark: isDark,
-                                      onTap: () {
-                                        if (i != index) {
-                                          HapticFeedback.selectionClick();
-                                        }
-                                        onItemTapped(i);
-                                      },
+                                      lift: lift,
+                                      child: Transform.scale(
+                                        scale: zoom,
+                                        child: Stack(
+                                          clipBehavior: Clip.none,
+                                          children: [
+                                            Positioned(
+                                              left: _inset - lensLeft,
+                                              top: -lensTop,
+                                              width: rowWidth,
+                                              height: _height,
+                                              child: faces(nearest, interactive: false),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                     ),
                                   ),
+                                ),
                               ],
-                            ),
-                          ),
-                          ),
-                        ],
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ),
@@ -163,11 +322,13 @@ class LiquidGlassDock extends StatelessWidget {
 }
 
 /// The selection: a clear glass lens. It re-blurs and brightens what is under
-/// it, has a bright rim, a soft inner glow at the bottom and a small
-/// specular highlight on top, so it reads as glass and not a white pill.
-class _Bubble extends StatelessWidget {
+/// it, has a bright rim, a soft inner glow and a specular highlight, and it
+/// shows a magnified copy of the tab under it (see [LiquidGlassDock]).
+class _Lens extends StatelessWidget {
   final bool isDark;
-  const _Bubble({required this.isDark});
+  final double lift;
+  final Widget child;
+  const _Lens({required this.isDark, required this.lift, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -177,9 +338,9 @@ class _Bubble extends StatelessWidget {
         borderRadius: r,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.40 : 0.16),
-            blurRadius: 14,
-            offset: const Offset(0, 5),
+            color: Colors.black.withValues(alpha: (isDark ? 0.40 : 0.16) + 0.10 * lift),
+            blurRadius: 14 + 8 * lift,
+            offset: Offset(0, 5 + 3 * lift),
           ),
         ],
       ),
@@ -198,16 +359,11 @@ class _Bubble extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: isDark
-                      ? [
-                          Colors.white.withValues(alpha: 0.16),
-                          Colors.white.withValues(alpha: 0.05),
-                        ]
-                      : [
-                          Colors.white.withValues(alpha: 0.30),
-                          Colors.white.withValues(alpha: 0.08),
-                        ],
+                      ? [Colors.white.withValues(alpha: 0.16), Colors.white.withValues(alpha: 0.05)]
+                      : [Colors.white.withValues(alpha: 0.30), Colors.white.withValues(alpha: 0.08)],
                 ),
               ),
+              child: child,
             ),
           ),
         ),
@@ -215,7 +371,6 @@ class _Bubble extends StatelessWidget {
     );
   }
 
-  // Slightly brighter and more saturated than the dock behind it.
   static const List<double> _lift = [
     1.25, -0.10, -0.05, 0, 14, //
     -0.05, 1.20, -0.05, 0, 14, //
@@ -281,6 +436,54 @@ class _LensPainter extends CustomPainter {
   bool shouldRepaint(_LensPainter old) => old.isDark != isDark;
 }
 
+/// Icon and label of one tab. No gestures, so the lens can show a magnified
+/// copy of it.
+class _TabFace extends StatelessWidget {
+  final DockItem item;
+  final bool selected;
+  final bool isDark;
+  const _TabFace({required this.item, required this.selected, required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    final active = isDark ? const Color(0xFF4DA3FF) : const Color(0xFF0A6FE8);
+    final inactive = isDark
+        ? Colors.white.withValues(alpha: 0.72)
+        : const Color(0xFF3B4A63);
+    final color = selected ? active : inactive;
+    final icon = Icon(item.icon, size: 21, color: color);
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        item.badge != null
+            ? Badge(
+                label: Text(
+                  item.badge!,
+                  style: const TextStyle(fontSize: 7.5, fontWeight: FontWeight.bold),
+                ),
+                textColor: Colors.white,
+                backgroundColor: item.badge == 'LIVE' ? const Color(0xFFE5484D) : active,
+                child: icon,
+              )
+            : icon,
+        const SizedBox(height: 4),
+        Text(
+          item.title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 10,
+            height: 1.0,
+            fontWeight: selected ? FontWeight.bold : FontWeight.w500,
+            color: color,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _DockButton extends StatefulWidget {
   final DockItem item;
   final bool selected;
@@ -303,14 +506,6 @@ class _DockButtonState extends State<_DockButton> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = widget.isDark;
-    final active = isDark ? const Color(0xFF4DA3FF) : const Color(0xFF0A6FE8);
-    final inactive = isDark
-        ? Colors.white.withValues(alpha: 0.72)
-        : const Color(0xFF3B4A63);
-    final color = widget.selected ? active : inactive;
-    final icon = Icon(widget.item.icon, size: 21, color: color);
-
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTapDown: (_) => setState(() => _pressed = true),
@@ -323,40 +518,7 @@ class _DockButtonState extends State<_DockButton> {
         scale: _pressed ? 0.88 : 1.0,
         duration: const Duration(milliseconds: 110),
         curve: Curves.easeOutCubic,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            widget.item.badge != null
-                ? Badge(
-                    label: Text(
-                      widget.item.badge!,
-                      style: const TextStyle(
-                        fontSize: 7.5,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    textColor: Colors.white,
-                    backgroundColor: widget.item.badge == 'LIVE'
-                        ? const Color(0xFFE5484D)
-                        : active,
-                    child: icon,
-                  )
-                : icon,
-            const SizedBox(height: 4),
-            Text(
-              widget.item.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 10,
-                height: 1.0,
-                fontWeight: widget.selected ? FontWeight.bold : FontWeight.w500,
-                color: color,
-              ),
-            ),
-          ],
-        ),
+        child: _TabFace(item: widget.item, selected: widget.selected, isDark: widget.isDark),
       ),
     );
   }
