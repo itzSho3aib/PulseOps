@@ -1267,7 +1267,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                           Text(
                             showPatient
                                 ? patientName
-                                : apt.getLocalizedDepartment(isAr),
+                                : apt.getLocalizedSpecialty(isAr),
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w800,

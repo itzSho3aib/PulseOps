@@ -714,7 +714,7 @@ class _UpcomingTicketCard extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            appt.getLocalizedDepartment(isAr),
+                            appt.getLocalizedSpecialty(isAr),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
