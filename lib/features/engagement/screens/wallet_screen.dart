@@ -425,7 +425,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
     final currentBalance = walletAsync.valueOrNull?.balance ?? 540.0;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF000000) : const Color(0xFFF6F8FB),
+      backgroundColor: Colors.transparent,
       appBar: _buildTopAppBar(context, isAr: isAr, isDark: isDark),
       body: SafeArea(
         child: RefreshIndicator(

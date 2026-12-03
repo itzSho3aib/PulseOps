@@ -1538,8 +1538,21 @@ class PatientRefJourneyTodayCard extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  if (q != null && isCheckedIn) ...[
-                    _QueueSummaryRow(queue: q, isAr: isAr, isDark: isDark),
+                  if (q != null) ...[
+                    _QueueSummaryRow(
+                      queue: q,
+                      isAr: isAr,
+                      isDark: isDark,
+                      checkedIn: isCheckedIn,
+                    ),
+                    const SizedBox(height: 10),
+                  ] else if (appt != null && !isCheckedIn) ...[
+                    _QueueSummaryRow(
+                      appointment: appt,
+                      isAr: isAr,
+                      isDark: isDark,
+                      checkedIn: false,
+                    ),
                     const SizedBox(height: 10),
                   ],
                   Row(
@@ -1806,13 +1819,14 @@ class PatientRefQuickActions extends StatelessWidget {
       (LucideIcons.users, isAr ? 'مواعيدي' : 'My\nappointments', '/appointments', false),
       (LucideIcons.messagesSquare, isAr ? 'استشارة أونلاين' : 'Online\nConsultation', '/consultations', false),
     ];
-    return Row(
-      children: [
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
         for (var i = 0; i < tiles.length; i++) ...[
           if (i > 0) const SizedBox(width: 8),
           Expanded(
             child: PulseSurface(
-              height: 96,
               radius: 18,
               highlight: tiles[i].$4,
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
@@ -1831,7 +1845,8 @@ class PatientRefQuickActions extends StatelessWidget {
             ),
           ),
         ],
-      ],
+        ],
+      ),
     );
   }
 }
@@ -1840,25 +1855,41 @@ class PatientRefQuickActions extends StatelessWidget {
 /// Live queue facts (people ahead, estimated wait) as one line inside the
 /// journey card, so the home needs one card instead of two.
 class _QueueSummaryRow extends StatelessWidget {
-  const _QueueSummaryRow({required this.queue, required this.isAr, required this.isDark});
-  final PatientQueueStatus queue;
+  const _QueueSummaryRow({
+    this.queue,
+    this.appointment,
+    required this.isAr,
+    required this.isDark,
+    required this.checkedIn,
+  });
+  final PatientQueueStatus? queue;
+  final AppointmentModel? appointment;
   final bool isAr;
   final bool isDark;
+  final bool checkedIn;
 
   @override
   Widget build(BuildContext context) {
-    final ahead = queue.peopleAhead;
-    final wait = queue.estimatedWaitMinutes;
+    final ahead = queue?.peopleAhead;
+    final wait = queue?.estimatedWaitMinutes;
+    final until = queue?.timeUntilAppointmentMinutes ??
+        (appointment != null
+            ? appointment!.dateTime.difference(DateTime.now()).inMinutes
+            : null);
     final aheadText = ahead == null
-        ? (isAr ? 'دورك مؤكد' : 'Your turn is confirmed')
+        ? (checkedIn
+            ? (isAr ? 'دورك مؤكد' : 'Your turn is confirmed')
+            : (isAr ? 'تم تأكيد الحجز' : 'Booking confirmed'))
         : ahead <= 0
             ? (isAr ? 'أنت التالي' : "You're next")
             : (isAr
                 ? '$ahead ${ahead <= 10 ? 'مرضى' : 'مريض'} أمامك'
                 : '$ahead patient${ahead == 1 ? '' : 's'} ahead');
-    final waitText = wait == null
-        ? null
-        : (wait <= 0 ? (isAr ? 'الآن' : 'Now') : (isAr ? '$wait دقيقة' : '$wait min'));
+    final waitText = wait != null
+        ? (wait <= 0 ? (isAr ? 'الآن' : 'Now') : (isAr ? '$wait دقيقة' : '$wait min'))
+        : (until != null && until > 0
+            ? (isAr ? 'خلال $until دقيقة' : 'In $until min')
+            : null);
     final text = isDark ? Colors.white : const Color(0xFF0B2848);
     Widget chip(IconData icon, String label) => Expanded(
           child: Container(
@@ -1871,10 +1902,13 @@ class _QueueSummaryRow extends StatelessWidget {
               Icon(icon, size: 15, color: const Color(0xFF0A84FF)),
               const SizedBox(width: 6),
               Expanded(
-                child: Text(label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: text)),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(label,
+                      maxLines: 1,
+                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: text)),
+                ),
               ),
             ]),
           ),

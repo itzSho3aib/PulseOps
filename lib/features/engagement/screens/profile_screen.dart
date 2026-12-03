@@ -10,6 +10,7 @@ import '../../../core/widgets/pulse_page_header.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/theme/theme_provider.dart';
+import '../../../core/widgets/theme_mode_selector.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../providers/engagement_providers.dart';
@@ -206,39 +207,41 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             _buildGroupCard(
               isDark: isDark,
               children: [
-                // Appearance / Dark mode
-                SwitchListTile.adaptive(
-                  value: isDark,
-                  onChanged: (_) =>
-                      ref.read(themeModeProvider.notifier).toggleTheme(),
-                  secondary: Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? AppColors.cyan.withValues(alpha: 0.15)
-                          : AppColors.navy.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    alignment: Alignment.center,
-                    child: Icon(
-                      isDark ? LucideIcons.moon : LucideIcons.sun,
-                      size: 18,
-                      color: isDark ? AppColors.cyanLight : AppColors.navy,
-                    ),
+                // Appearance: Light / Dark / System segmented selector
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            width: 36,
+                            height: 36,
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? AppColors.cyan.withValues(alpha: 0.15)
+                                  : AppColors.navy.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            alignment: Alignment.center,
+                            child: Icon(
+                              isDark ? LucideIcons.moon : LucideIcons.sun,
+                              size: 18,
+                              color: isDark ? AppColors.cyanLight : AppColors.navy,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Text(
+                            isAr ? 'المظهر' : 'Appearance',
+                            style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: text),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      ThemeModeSelector(isAr: isAr),
+                    ],
                   ),
-                                    title: Text(
-                    isAr ? 'المظهر (الوضع الليلي)' : 'Appearance (Dark mode)',
-                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: text),
-                  ),
-                                    subtitle: Text(
-                    isDark
-                    ? (isAr ? 'مفعّل حالياً' : 'Dark theme active')
-                    : (isAr ? 'الوضع النهاري' : 'Light theme active'),
-                    style: TextStyle(fontSize: 11, color: muted),
-                  ),
-                  activeColor: AppColors.cyan,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 14),
                 ),
                 // Language Switcher
                 ListTile(

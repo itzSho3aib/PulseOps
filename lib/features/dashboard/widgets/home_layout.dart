@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -91,6 +92,16 @@ class _HomeHeroState extends State<HomeHero> {
   Timer? _clock;
   int _index = 0;
 
+  double _heroHeight = 216;
+
+  void _measureHero(Size s) {
+    if (s.height <= _heroHeight + 0.5) return;
+    _heroHeight = s.height;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -118,8 +129,12 @@ class _HomeHeroState extends State<HomeHero> {
         if (total == 0)
           _EmptyHero(isAr: isAr, isDark: dark)
         else ...[
+          LayoutBuilder(
+            builder: (context, constraints) => Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
           SizedBox(
-            height: 216,
+            height: _heroHeight,
             child: PageView.builder(
               controller: _page,
               itemCount: total,
@@ -130,13 +145,61 @@ class _HomeHeroState extends State<HomeHero> {
               },
               itemBuilder: (_, i) => Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 2),
-                child: _HeroCard(
-                  appt: appts[i],
-                  isAr: isAr,
-                  isDark: dark,
-                  position: total > 1 ? '${i + 1}/$total' : null,
+                child: ClipRect(
+                  child: OverflowBox(
+                    minHeight: 0,
+                    maxHeight: double.infinity,
+                    alignment: Alignment.topCenter,
+                    child: _HeroCard(
+                      appt: appts[i],
+                      isAr: isAr,
+                      isDark: dark,
+                      position: total > 1 ? '${i + 1}/$total' : null,
+                    ),
+                  ),
                 ),
               ),
+            ),
+          ),
+          // Hidden pass that measures each card at its natural height, so
+          // the pager never clips a taller (localized/scaled) card with
+          // square corners.
+          SizedBox(
+            height: 0,
+            width: double.infinity,
+            child: OverflowBox(
+              minHeight: 0,
+              maxHeight: double.infinity,
+              alignment: Alignment.topCenter,
+              child: SizedBox(
+                width: constraints.maxWidth,
+                child: IgnorePointer(
+                  child: Opacity(
+                    opacity: 0,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var i = 0; i < total; i++)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
+                            child: _SizeReporter(
+                              onSize: _measureHero,
+                              child: _HeroCard(
+                                appt: appts[i],
+                                isAr: isAr,
+                                isDark: dark,
+                                position: total > 1 ? '${i + 1}/$total' : null,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+              ],
             ),
           ),
           if (total > 1) ...[
@@ -205,6 +268,7 @@ class _HeroCard extends StatelessWidget {
             ],
           ),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
@@ -227,7 +291,7 @@ class _HeroCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Spacer(),
+                  const SizedBox(height: 12),
                   if (position != null)
                     Padding(
                       padding: const EdgeInsetsDirectional.only(end: 10),
@@ -254,11 +318,11 @@ class _HeroCard extends StatelessWidget {
                       children: [
                                                 Text(
                           appt.getLocalizedSpecialty(isAr),
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: white), maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: white, height: 1.15), maxLines: 2, overflow: TextOverflow.ellipsis,
                         ),
                                                 Text(
                           appt.getLocalizedDoctorName(isAr),
-                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: soft), maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: soft), maxLines: 2, overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ),
@@ -269,7 +333,7 @@ class _HeroCard extends StatelessWidget {
               _line(LucideIcons.calendar, _whenLabel(appt, isAr), white, 13.5, FontWeight.w700),
               const SizedBox(height: 4),
               _line(LucideIcons.mapPin, place.isEmpty ? '—' : place, soft, 12, FontWeight.w500),
-              const Spacer(),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   Expanded(
@@ -299,13 +363,17 @@ class _HeroCard extends StatelessWidget {
   }
 
   Widget _line(IconData icon, String text, Color color, double size, FontWeight w) => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 13, color: color),
+          Padding(
+            padding: const EdgeInsets.only(top: 1.5),
+            child: Icon(icon, size: 13, color: color),
+          ),
           const SizedBox(width: 6),
           Expanded(
                         child: Text(
               text,
-              style: TextStyle(fontSize: size, fontWeight: w, color: color), maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: size, fontWeight: w, color: color), maxLines: 2, overflow: TextOverflow.ellipsis,
             ),
           ),
         ],
@@ -438,4 +506,30 @@ class HomeSectionTitle extends StatelessWidget {
         padding: const EdgeInsets.only(top: 6, bottom: 2),
         child: Text(text, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: _text(isDark))),
       );
+}
+
+/// Reports its child's laid-out size (used to size the hero pager to the
+/// tallest card's natural height).
+class _SizeReporter extends SingleChildRenderObjectWidget {
+  const _SizeReporter({required this.onSize, required super.child});
+  final ValueChanged<Size> onSize;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _SizeReporterRenderBox(onSize);
+}
+
+class _SizeReporterRenderBox extends RenderProxyBox {
+  _SizeReporterRenderBox(this.onSize);
+  final ValueChanged<Size> onSize;
+  Size? _old;
+
+  @override
+  void performLayout() {
+    super.performLayout();
+    if (_old != size) {
+      _old = size;
+      onSize(size);
+    }
+  }
 }

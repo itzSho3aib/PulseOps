@@ -356,7 +356,9 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
                               itemCount: messages.length,
                               itemBuilder: (context, index) {
                                 final message = messages[index];
-                                final mine = message.senderId == auth.user?.id;
+                                final viewerId = auth.user?.id ?? '';
+                                final mine = viewerId.isNotEmpty &&
+                                    message.senderId == viewerId;
                                 return _MessageBubble(
                                   message: message,
                                   mine: mine,

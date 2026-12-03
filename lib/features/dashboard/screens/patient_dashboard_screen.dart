@@ -95,7 +95,10 @@ class _PatientDashboardScreenState
     // The metric is the real clinic queue estimate, not the time left until
     // the appointment. If the patient has not checked in there is no honest
     // queue estimate yet, so show 0 (rendered as an em dash).
-    final queueIsActive = queue?.isActive == true;
+    // Active (checked-in) and reserved (booked, not yet checked-in) queue
+    // rows both carry facts the journey card can show.
+    final queueIsActive =
+        queue != null && (queue.isActive || queue.isReserved);
 
     // The queue payload is a single active visit. When the patient has more
     // than one ticket, make sure the live queue / journey only follow the
