@@ -13,6 +13,7 @@ import '../../../core/localization/locale_provider.dart';
 import '../../../core/widgets/pulse_button.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../engagement/providers/engagement_providers.dart';
+import '../../engagement/widgets/bulk_cancel_sheet.dart';
 import '../../engagement/widgets/cancel_refund_choice_sheet.dart';
 import '../models/appointment_model.dart';
 import '../providers/appointments_provider.dart';
@@ -557,40 +558,44 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
   Future<void> _cancelSelected() async {
     if (_selectedIds.isEmpty) return;
     final isAr = widget.isAr;
-    final count = _selectedIds.length;
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(
-          isAr ? 'إلغاء المواعيد المحددة' : 'Cancel Selected Appointments',
-        ),
-        content: Text(
-          isAr
-              ? 'هل أنت متأكد من رغبتك في إلغاء $count موعد محدد؟'
-              : 'Are you sure you want to cancel $count selected appointments?',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(isAr ? 'تراجع' : 'Keep'),
+    final chosen = widget.appointments
+        .where((a) => _selectedIds.contains(a.id))
+        .toList();
+    final decision = await showBulkCancelSheet(
+      context,
+      isAr: isAr,
+      items: [
+        for (final a in chosen)
+          BulkCancelItem(
+            doctorName: a.getLocalizedDoctorName(isAr),
+            departmentName: a.getLocalizedDepartment(isAr),
+            whenLabel: _formatAppointmentDateTime(a.dateTime, isAr),
+            paidAmount:
+                a.isPaid ? (a.paymentAmount ?? a.fee) : 0.0,
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(
-              isAr ? 'تأكيد الإلغاء' : 'Confirm Cancel',
-              style: const TextStyle(color: AppColors.rose),
-            ),
-          ),
-        ],
-      ),
+      ],
     );
-
-    if (confirm == true) {
+    final confirm = decision?.confirmed == true;
+    if (confirm) {
       try {
-        final idsToCancel = _selectedIds.toList();
-        final cancelled = await ref
-            .read(appointmentsProvider.notifier)
-            .cancelAppointmentsBatch(idsToCancel);
+        // Paid appointments go through the single-cancel path so the refund
+        // goes where the patient chose; unpaid ones use the bulk call.
+        final paidIds = {for (final a in chosen) if (a.isPaid) a.id};
+        final notifier = ref.read(appointmentsProvider.notifier);
+        var cancelled = 0;
+        for (final a in chosen.where((a) => paidIds.contains(a.id))) {
+          await notifier.cancelAppointment(
+            a.id,
+            reason: 'Patient cancellation',
+            refundTo: decision!.refundTo,
+          );
+          cancelled++;
+        }
+        final rest = _selectedIds.where((id) => !paidIds.contains(id)).toList();
+        if (rest.isNotEmpty) {
+          cancelled += await notifier.cancelAppointmentsBatch(rest);
+        }
+        if (paidIds.isNotEmpty) ref.invalidate(walletProvider);
         setState(() {
           _selectedIds.clear();
           _isSelectMode = false;
@@ -1203,6 +1208,14 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                     } else {
                       _selectedIds.add(apt.id);
                     }
+                  });
+                }
+              : null,
+          onLongPress: (!_isSelectMode && isUpcoming && _isPatient)
+              ? () {
+                  setState(() {
+                    _isSelectMode = true;
+                    _selectedIds.add(apt.id);
                   });
                 }
               : null,
