@@ -21,7 +21,11 @@ import httpx
 from fastapi import FastAPI, Header, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
-MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts")
+# Tried in order; when one model hits its daily free quota (429) the next one is used.
+MODELS = os.getenv(
+    "GEMINI_TTS_MODELS",
+    "gemini-3.8-flash-lite-tts,gemini-3.8-flash-tts,gemini-3.1-flash-tts-preview",
+).split(",")
 VOICE = os.getenv("GEMINI_TTS_VOICE", "Puck")
 STYLE = os.getenv(
     "GEMINI_TTS_STYLE",
@@ -35,6 +39,7 @@ DAILY_LIMIT = int(os.getenv("TTS_DAILY_LIMIT", "500"))
 app = FastAPI(title="PulseOps voice")
 _recent = defaultdict(deque)  # client ip -> timestamps of the last minute
 _day = {"date": "", "count": 0}
+_cache = {}  # text -> wav, so a repeated sentence never costs a Gemini call
 
 
 CHAT_MODELS = os.getenv(
@@ -110,23 +115,40 @@ def tts(body: TtsRequest, request: Request, x_tts_token: str = Header(default=""
     key = os.getenv("GEMINI_API_KEY", "")
     if not key:
         raise HTTPException(503, "Voice is not configured")
+    if body.text in _cache:
+        return Response(content=_cache[body.text], media_type="audio/wav")
     _check_limits(request.client.host if request.client else "unknown")
-    payload = {
-        "model": MODEL,
-        "input": [{"type": "user_input", "content": [{
-            "type": "text",
-            "text": body.text,
-            "annotations": [{"type": "speech_metadata", "style": STYLE}],
-        }]}],
-        "response_format": {"type": "audio"},
-        "generation_config": {"speech_config": [{"voice": VOICE}]},
-    }
-    try:
-        r = httpx.post(URL, json=payload, headers={"x-goog-api-key": key}, timeout=60)
-        r.raise_for_status()
-        wav = _to_wav(r.json())
-    except (httpx.HTTPError, ValueError, KeyError):
-        raise HTTPException(502, "Voice service is unavailable")
+    def build(model: str, with_style: bool) -> dict:
+        part = {"type": "text", "text": body.text}
+        if with_style:
+            part["annotations"] = [{"type": "speech_metadata", "style": STYLE}]
+        return {
+            "model": model,
+            "input": [{"type": "user_input", "content": [part]}],
+            "response_format": {"type": "audio"},
+            "generation_config": {"speech_config": [{"voice": VOICE}]},
+        }
+
+    wav, last = None, "unknown"
+    for model in MODELS:
+        for with_style in (True, False):
+            try:
+                r = httpx.post(URL, json=build(model, with_style), headers={"x-goog-api-key": key}, timeout=25)
+                r.raise_for_status()
+                wav = _to_wav(r.json())
+                break
+            except httpx.HTTPStatusError as e:
+                last = f"{model}: upstream {e.response.status_code}"
+                if e.response.status_code == 429:
+                    break  # quota used up on this model: go to the next model
+            except (httpx.HTTPError, ValueError, KeyError) as e:
+                last = f"{model}: {type(e).__name__}"
+        if wav is not None:
+            break
+    if wav is None:
+        raise HTTPException(502, f"Voice service is unavailable ({last})")
+    if len(_cache) < 50:
+        _cache[body.text] = wav
     return Response(content=wav, media_type="audio/wav")
 
 
