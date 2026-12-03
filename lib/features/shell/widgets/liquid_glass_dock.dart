@@ -63,9 +63,15 @@ class LiquidGlassDock extends StatelessWidget {
                 borderRadius: BorderRadius.circular(_radius),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.18),
-                    blurRadius: 30,
-                    offset: const Offset(0, 12),
+                    color: Colors.black.withValues(alpha: isDark ? 0.55 : 0.22),
+                    blurRadius: 36,
+                    spreadRadius: -2,
+                    offset: const Offset(0, 16),
+                  ),
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.10),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
                   ),
                 ],
               ),
@@ -75,7 +81,7 @@ class LiquidGlassDock extends StatelessWidget {
                   // Blur, then boost colour a little so the glass looks alive.
                   filter: ImageFilter.compose(
                     outer: const ColorFilter.matrix(_saturate),
-                    inner: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+                    inner: ImageFilter.blur(sigmaX: 34, sigmaY: 34, tileMode: TileMode.mirror),
                   ),
                   child: CustomPaint(
                     foregroundPainter: _GlassEdgePainter(
@@ -85,16 +91,16 @@ class LiquidGlassDock extends StatelessWidget {
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
                           colors: isDark
                               ? [
-                                  Colors.white.withValues(alpha: 0.16),
-                                  Colors.white.withValues(alpha: 0.05),
+                                  Colors.white.withValues(alpha: 0.20),
+                                  const Color(0xFF0B1220).withValues(alpha: 0.38),
                                 ]
                               : [
-                                  Colors.white.withValues(alpha: 0.55),
-                                  Colors.white.withValues(alpha: 0.22),
+                                  Colors.white.withValues(alpha: 0.62),
+                                  const Color(0xFFC9D6E6).withValues(alpha: 0.34),
                                 ],
                         ),
                       ),
@@ -149,51 +155,130 @@ class LiquidGlassDock extends StatelessWidget {
   }
 
   static const List<double> _saturate = [
-    1.35, -0.18, -0.17, 0, 0, //
-    -0.12, 1.29, -0.17, 0, 0, //
-    -0.12, -0.18, 1.30, 0, 0, //
+    1.75, -0.45, -0.30, 0, 0, //
+    -0.25, 1.55, -0.30, 0, 0, //
+    -0.25, -0.45, 1.70, 0, 0, //
     0, 0, 0, 1, 0,
   ];
 }
 
+/// The selection: a clear glass lens. It re-blurs and brightens what is under
+/// it, has a bright rim, a soft inner glow at the bottom and a small
+/// specular highlight on top, so it reads as glass and not a white pill.
 class _Bubble extends StatelessWidget {
   final bool isDark;
   const _Bubble({required this.isDark});
 
   @override
   Widget build(BuildContext context) {
+    final r = BorderRadius.circular(28);
     return DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: isDark
-              ? [
-                  Colors.white.withValues(alpha: 0.26),
-                  Colors.white.withValues(alpha: 0.10),
-                ]
-              : [
-                  Colors.white.withValues(alpha: 0.95),
-                  Colors.white.withValues(alpha: 0.55),
-                ],
-        ),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: isDark ? 0.30 : 0.9),
-          width: 1,
-        ),
+        borderRadius: r,
         boxShadow: [
           BoxShadow(
-            color: (isDark ? Colors.black : const Color(0xFF2A6FA8)).withValues(
-              alpha: isDark ? 0.30 : 0.14,
-            ),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
+            color: Colors.black.withValues(alpha: isDark ? 0.40 : 0.16),
+            blurRadius: 14,
+            offset: const Offset(0, 5),
           ),
         ],
       ),
+      child: ClipRRect(
+        borderRadius: r,
+        child: BackdropFilter(
+          filter: ImageFilter.compose(
+            outer: const ColorFilter.matrix(_lift),
+            inner: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+          ),
+          child: CustomPaint(
+            foregroundPainter: _LensPainter(isDark: isDark),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: isDark
+                      ? [
+                          Colors.white.withValues(alpha: 0.16),
+                          Colors.white.withValues(alpha: 0.05),
+                        ]
+                      : [
+                          Colors.white.withValues(alpha: 0.30),
+                          Colors.white.withValues(alpha: 0.08),
+                        ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
+
+  // Slightly brighter and more saturated than the dock behind it.
+  static const List<double> _lift = [
+    1.25, -0.10, -0.05, 0, 14, //
+    -0.05, 1.20, -0.05, 0, 14, //
+    -0.05, -0.10, 1.25, 0, 14, //
+    0, 0, 0, 1, 0,
+  ];
+}
+
+class _LensPainter extends CustomPainter {
+  final bool isDark;
+  const _LensPainter({required this.isDark});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final rr = RRect.fromRectAndRadius(rect.deflate(0.5), Radius.circular(size.height / 2));
+    // Rim: bright top, faint sides, medium bottom.
+    canvas.drawRRect(
+      rr,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: isDark ? 0.75 : 1.0),
+            Colors.white.withValues(alpha: isDark ? 0.10 : 0.35),
+            Colors.white.withValues(alpha: isDark ? 0.45 : 0.85),
+          ],
+          stops: const [0, 0.5, 1],
+        ).createShader(rect),
+    );
+    // Inner glow along the bottom.
+    canvas.save();
+    canvas.clipRRect(rr);
+    canvas.drawRRect(
+      rr.shift(const Offset(0, -2.5)).inflate(0),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4)
+        ..color = Colors.white.withValues(alpha: isDark ? 0.22 : 0.55),
+    );
+    canvas.restore();
+    // Specular highlight on the upper half.
+    final hl = Rect.fromLTWH(size.width * 0.22, 3.5, size.width * 0.56, size.height * 0.26);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(hl, Radius.circular(hl.height / 2)),
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: isDark ? 0.40 : 0.85),
+            Colors.white.withValues(alpha: 0),
+          ],
+        ).createShader(hl),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_LensPainter old) => old.isDark != isDark;
 }
 
 class _DockButton extends StatefulWidget {
@@ -219,10 +304,10 @@ class _DockButtonState extends State<_DockButton> {
   @override
   Widget build(BuildContext context) {
     final isDark = widget.isDark;
-    final active = isDark ? const Color(0xFF2DD4CF) : const Color(0xFF0B7F8A);
+    final active = isDark ? const Color(0xFF4DA3FF) : const Color(0xFF0A6FE8);
     final inactive = isDark
-        ? Colors.white.withValues(alpha: 0.62)
-        : const Color(0xFF4A6182);
+        ? Colors.white.withValues(alpha: 0.72)
+        : const Color(0xFF3B4A63);
     final color = widget.selected ? active : inactive;
     final icon = Icon(widget.item.icon, size: 21, color: color);
 
@@ -303,6 +388,27 @@ class _GlassEdgePainter extends CustomPainter {
         stops: const [0.0, 0.55, 1.0],
       ).createShader(rect);
     canvas.drawRRect(rrect, paint);
+    // Inner highlight: a second, fainter rim just inside the first.
+    final inner = RRect.fromRectAndRadius(
+      (Offset.zero & size).deflate(2.6),
+      Radius.circular(radius - 2),
+    );
+    canvas.drawRRect(
+      inner,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: isDark ? 0.28 : 0.75),
+            Colors.white.withValues(alpha: 0),
+            Colors.white.withValues(alpha: isDark ? 0.10 : 0.30),
+          ],
+          stops: const [0, 0.5, 1],
+        ).createShader(rect),
+    );
   }
 
   @override
