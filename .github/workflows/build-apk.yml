@@ -30,18 +30,18 @@ jobs:
 
       - run: flutter pub get
 
-      - name: Build debug APK
+      - name: Build release APK (arm64)
         env:
           API_URL: ${{ github.event.inputs.api_base_url }}
         run: |
           if [ -n "$API_URL" ]; then
-            flutter build apk --debug --dart-define=PULSEOPS_API_BASE_URL="$API_URL"
+            flutter build apk --release --target-platform android-arm64 --dart-define=PULSEOPS_API_BASE_URL="$API_URL"
           else
-            flutter build apk --debug
+            flutter build apk --release --target-platform android-arm64
           fi
 
       - uses: actions/upload-artifact@v4
         with:
-          name: pulseops-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: pulseops-release-arm64-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
