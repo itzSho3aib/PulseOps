@@ -241,6 +241,7 @@ class DoctorDashboardScreen extends ConsumerWidget {
         const SizedBox(width: 8),
         // Doctor Portal Badge
         Flexible(
+          flex: 100,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(

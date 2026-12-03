@@ -1139,11 +1139,15 @@ class _MobileHeader extends ConsumerWidget {
         titleSpacing: screenWidth < 360 ? 8 : 16,
         title: Align(
           alignment: AlignmentDirectional.centerStart,
-          child: PulseOpsLogo(
-            size: screenWidth < 360 ? 28 : 32,
-            showText: showLogoText,
-            isDark: isDark,
-            subtitle: '',
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: PulseOpsLogo(
+              size: screenWidth < 360 ? 28 : 32,
+              showText: showLogoText,
+              isDark: isDark,
+              subtitle: '',
+            ),
           ),
         ),
         actions: [

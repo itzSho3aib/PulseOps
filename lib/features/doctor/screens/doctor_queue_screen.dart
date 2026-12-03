@@ -167,6 +167,7 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
         PulseOpsLogo(showText: screenW > 350, size: 26),
         const SizedBox(width: 8),
         Flexible(
+          flex: 100,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
