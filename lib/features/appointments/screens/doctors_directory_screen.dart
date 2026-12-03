@@ -201,7 +201,7 @@ class _DoctorsDirectoryScreenState
                     begin: isAr ? Alignment.centerRight : Alignment.centerLeft,
                     end: isAr ? Alignment.centerLeft : Alignment.centerRight,
                     colors: const [Colors.white, Colors.white, Colors.transparent],
-                    stops: const [0.0, 0.90, 1.0],
+                    stops: const [0.0, 0.82, 1.0],
                   ).createShader(rect),
                   child: SizedBox(
                   height: 38,
@@ -251,7 +251,15 @@ class _DoctorsDirectoryScreenState
                   ),
                 ),
                 const SizedBox(height: 7),
-                SizedBox(
+                ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (Rect rect) => LinearGradient(
+                    begin: isAr ? Alignment.centerRight : Alignment.centerLeft,
+                    end: isAr ? Alignment.centerLeft : Alignment.centerRight,
+                    colors: const [Colors.white, Colors.white, Colors.transparent],
+                    stops: const [0.0, 0.82, 1.0],
+                  ).createShader(rect),
+                  child: SizedBox(
                   height: 38,
                   child: ListView(
                     scrollDirection: Axis.horizontal,
@@ -285,6 +293,7 @@ class _DoctorsDirectoryScreenState
                       }),
                     ],
                   ),
+                ),
                 ),
               ],
               const SizedBox(height: 16),
