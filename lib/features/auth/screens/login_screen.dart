@@ -498,7 +498,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         decoration: InputDecoration(
                                           hintText: isAr
                                               ? 'البريد أو الهاتف أو الرقم القومي'
-                                              : 'Email, Phone, or National ID',
+                                              : 'Email, phone or ID',
                                           hintStyle: const TextStyle(
                                             color: Color(0xFF94A3B8),
                                             fontSize: 13.5,

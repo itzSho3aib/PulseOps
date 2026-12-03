@@ -68,7 +68,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
 
   // Card Form Controllers
   final TextEditingController _cardNumberController =
-      TextEditingController(text: '4532  8921  7430  9128');
+      TextEditingController(text: '4532 8921 7430 9128');
   final TextEditingController _expiryController =
       TextEditingController(text: '08 / 28');
   final TextEditingController _cvvController =
@@ -543,11 +543,13 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           }
         },
       ),
-      title: PulseOpsLogo(
-        size: 28,
-        showText: true,
-        isDark: isDark,
-        subtitle: '',
+      title: Text(
+        isAr ? 'الدفع' : 'Payment',
+        style: TextStyle(
+          fontSize: 17,
+          fontWeight: FontWeight.w800,
+          color: isDark ? AppColors.textDarkPrimary : const Color(0xFF0B2848),
+        ),
       ),
       centerTitle: true,
       actions: const [
@@ -958,10 +960,10 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
             keyboardType: TextInputType.number,
             textDirection: TextDirection.ltr,
             style: TextStyle(
-              fontSize: 14,
+              fontSize: 13,
               fontWeight: FontWeight.w700,
               color: textPrimary,
-              letterSpacing: 1.2,
+              letterSpacing: 0.2,
             ),
             decoration: InputDecoration(
               prefixIcon: const Icon(LucideIcons.creditCard, size: 18),

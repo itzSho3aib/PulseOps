@@ -439,7 +439,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                               ),
                               const SizedBox(width: 5),
                               Text(
-                                isAr ? 'شاغر ومستعد' : 'Ready & Open',
+                                isAr ? 'متاح' : 'Ready',
                                 style: const TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w800,
@@ -486,7 +486,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                               const Icon(LucideIcons.navigation, size: 15, color: AppColors.teal),
                               const SizedBox(width: 6),
                               Text(
-                                isAr ? 'المسافة: 2.4 كم (حوالي 8 دقائق)' : 'Distance: 2.4 km (~8 mins)',
+                                isAr ? 'المسافة: 2.4 كم (8 دقائق)' : 'Distance: 2.4 km (~8 mins)',
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
@@ -496,7 +496,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                             ],
                           ),
                           Text(
-                            isAr ? 'حركة مرور سالكة' : 'Traffic: Light',
+                            isAr ? 'حركة سالكة' : 'Traffic: Light',
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,

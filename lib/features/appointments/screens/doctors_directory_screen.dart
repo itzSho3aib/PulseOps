@@ -80,7 +80,7 @@ class _DoctorsDirectoryScreenState
             style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
           ),
           leading: IconButton(
-            icon: const Icon(LucideIcons.arrowRight),
+            icon: Icon(isAr ? LucideIcons.arrowRight : LucideIcons.arrowLeft),
             tooltip: isAr ? 'رجوع' : 'Back',
             onPressed: () {
               if (Navigator.of(context).canPop()) {
@@ -201,6 +201,7 @@ class _DoctorsDirectoryScreenState
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: _filterChip(
+                          isAr: isAr,
                           isDark: isDark,
                           selected: _selectedHospitalId == null,
                           label: isAr ? 'كل المستشفيات' : 'All hospitals',
@@ -213,6 +214,7 @@ class _DoctorsDirectoryScreenState
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: _filterChip(
+                            isAr: isAr,
                             isDark: isDark,
                             selected: selected,
                             label: hospital.localizedName(isAr),
@@ -246,6 +248,7 @@ class _DoctorsDirectoryScreenState
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: _filterChip(
+                          isAr: isAr,
                           isDark: isDark,
                           selected: _selectedDepartmentCode == null,
                           label: isAr ? 'جميع التخصصات' : 'All specialties',
@@ -258,6 +261,7 @@ class _DoctorsDirectoryScreenState
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: _filterChip(
+                            isAr: isAr,
                             isDark: isDark,
                             selected: selected,
                             label: entry.value,
@@ -343,7 +347,7 @@ class _DoctorsDirectoryScreenState
                 Text(
                   isAr
                       ? '${doctors.length} طبيب متاح • ${doctors.map((d) => d.hospitalId).toSet().length} مستشفى'
-                      : '${doctors.length} doctors available • ${doctors.map((d) => d.hospitalId).toSet().length} hospitals',
+                      : '${doctors.length} doctors available • ${doctors.map((d) => d.hospitalId).toSet().length} ${doctors.map((d) => d.hospitalId).toSet().length == 1 ? 'hospital' : 'hospitals'}',
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.bold,
@@ -374,6 +378,7 @@ class _DoctorsDirectoryScreenState
   }
 
   Widget _filterChip({
+    required bool isAr,
     required bool isDark,
     required bool selected,
     required String label,
@@ -383,6 +388,7 @@ class _DoctorsDirectoryScreenState
       selected: selected,
       label: Text(label),
       labelStyle: TextStyle(
+        fontFamily: isAr ? 'Cairo' : 'Inter',
         fontSize: 12,
         fontWeight: FontWeight.bold,
         color: selected

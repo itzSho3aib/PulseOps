@@ -131,7 +131,10 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(width: 8),
-        const PulseOpsLogo(showText: false, size: 26),
+        PulseOpsLogo(
+          showText: MediaQuery.sizeOf(context).width > 350,
+          size: 26,
+        ),
         const SizedBox(width: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -264,7 +267,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
             children: [
               Expanded(
                 child: _buildMetricTile(
-                  label: isAr ? 'الانتظار التقديري' : 'Estimated wait',
+                  label: isAr ? 'الانتظار' : 'Est. wait',
                   value: isAr ? '18 دقيقة' : '18 min',
                   icon: LucideIcons.clock,
                   color: const Color(0xFF0A84FF),
@@ -273,8 +276,8 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _buildMetricTile(
-                  label: isAr ? 'حالة الدخول' : 'Check-in status',
-                  value: isAr ? 'تم الدخول' : 'Entrance check-in complete',
+                  label: isAr ? 'الدخول' : 'Check-in',
+                  value: isAr ? 'تم' : 'Complete',
                   icon: LucideIcons.checkCircle2,
                   color: const Color(0xFF10B981),
                 ),
@@ -282,7 +285,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _buildMetricTile(
-                  label: isAr ? 'الترتيب في الطابور' : 'Queue position',
+                  label: isAr ? 'الترتيب' : 'Position',
                   value: '#3',
                   icon: LucideIcons.listOrdered,
                   color: const Color(0xFFF59E0B),
@@ -361,7 +364,8 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
+              Expanded(
+                child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -382,6 +386,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                     ),
                   ),
                 ],
+                ),
               ),
               TextButton(
                 onPressed: () {
@@ -408,7 +413,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
           _buildJourneyStepRow(
             title: isAr ? 'تسجيل الدخول والاستقبال' : 'Check-in',
             subtitle: isAr ? 'تم تأكيد الدخول في الاستقبال' : 'Entrance check-in complete',
-            time: '10:05 AM',
+            time: isAr ? '10:05 ص' : '10:05 AM',
             isDone: true,
             isCurrent: false,
             isAr: isAr,
@@ -418,7 +423,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
           _buildJourneyStepRow(
             title: isAr ? 'الانتظار في العيادة' : 'Waiting',
             subtitle: isAr ? 'منطقة انتظار قسم القلب' : 'Cardiology waiting area',
-            time: '10:05 AM - now',
+            time: isAr ? '10:05 ص - الآن' : '10:05 AM - now',
             isDone: false,
             isCurrent: true,
             isAr: isAr,
@@ -553,12 +558,16 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                         ),
                       ),
                       if (time != null)
-                        Text(
-                          time,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: textMuted,
+                        Flexible(
+                          child: Text(
+                            time,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: textMuted,
+                            ),
                           ),
                         ),
                     ],

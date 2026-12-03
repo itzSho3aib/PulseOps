@@ -598,7 +598,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               const Icon(LucideIcons.droplet, size: 11, color: Color(0xFFEF4444)),
                               const SizedBox(width: 4),
                               Text(
-                                isAr ? 'فصيلة: $bloodType' : 'Blood: $bloodType',
+                                isAr
+                                    ? 'فصيلة: \u2066$bloodType\u2069'
+                                    : 'Blood: $bloodType',
                                 style: const TextStyle(
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w700,
@@ -623,7 +625,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               const Icon(LucideIcons.user, size: 11, color: AppColors.cyan),
                               const SizedBox(width: 4),
                               Text(
-                                gender,
+                                isAr ? gender : (gender == 'أنثى' ? 'Female' : 'Male'),
                                 style: const TextStyle(
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w700,
@@ -649,7 +651,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 const Icon(LucideIcons.phoneCall, size: 11, color: Color(0xFFF59E0B)),
                                 const SizedBox(width: 4),
                                 Text(
-                                  isAr ? 'طوارئ: ' : 'SOS: ',
+                                  isAr
+                                      ? 'طوارئ: \u2066$emergencyContact\u2069'
+                                      : 'SOS: $emergencyContact',
                                   style: const TextStyle(
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w700,
@@ -780,7 +784,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   Text(
                     isAr
                         ? 'عرض رصيدك المتاح وسجل المعاملات.'
-                        : 'View your available PulseOps balance.',
+                        : 'Balance',
                     style: TextStyle(fontSize: 11, color: muted),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
