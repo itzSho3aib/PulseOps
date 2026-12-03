@@ -800,9 +800,7 @@ class _DesktopHeader extends ConsumerWidget {
       height: 65,
       padding: EdgeInsets.symmetric(horizontal: compact ? 14 : 24),
       decoration: BoxDecoration(
-        color: isDark
-            ? const Color(0xFF071A33).withValues(alpha: 0.35)
-            : Colors.white.withValues(alpha: 0.20),
+        color: Colors.transparent,
       ),
       child: Row(
         children: [
@@ -1132,9 +1130,7 @@ class _MobileHeader extends ConsumerWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: (isDark ? const Color(0xFF071A33) : Colors.white).withValues(
-          alpha: isDark ? 0.35 : 0.18,
-        ),
+        color: Colors.transparent,
       ),
       child: AppBar(
         backgroundColor: Colors.transparent,
