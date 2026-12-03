@@ -35,6 +35,7 @@ DAILY_LIMIT = int(os.getenv("TTS_DAILY_LIMIT", "500"))
 app = FastAPI(title="PulseOps voice")
 _recent = defaultdict(deque)  # client ip -> timestamps of the last minute
 _day = {"date": "", "count": 0}
+_cache = {}  # text -> wav, so a repeated sentence never costs a Gemini call
 
 
 CHAT_MODELS = os.getenv(
@@ -110,6 +111,8 @@ def tts(body: TtsRequest, request: Request, x_tts_token: str = Header(default=""
     key = os.getenv("GEMINI_API_KEY", "")
     if not key:
         raise HTTPException(503, "Voice is not configured")
+    if body.text in _cache:
+        return Response(content=_cache[body.text], media_type="audio/wav")
     _check_limits(request.client.host if request.client else "unknown")
     def build(with_style: bool) -> dict:
         part = {"type": "text", "text": body.text}
@@ -124,7 +127,7 @@ def tts(body: TtsRequest, request: Request, x_tts_token: str = Header(default=""
 
     wav, last = None, "unknown"
     # Gemini sometimes fails on a call: retry, and finally try without the style note.
-    for with_style in (True, True, False, False):
+    for with_style in (True, True, True, False):
         try:
             r = httpx.post(URL, json=build(with_style), headers={"x-goog-api-key": key}, timeout=25)
             r.raise_for_status()
@@ -132,12 +135,14 @@ def tts(body: TtsRequest, request: Request, x_tts_token: str = Header(default=""
             break
         except httpx.HTTPStatusError as e:
             last = f"upstream {e.response.status_code}"
-            time.sleep(0.4)
+            time.sleep(1.5)
         except (httpx.HTTPError, ValueError, KeyError) as e:
             last = type(e).__name__
             time.sleep(0.4)
     if wav is None:
         raise HTTPException(502, f"Voice service is unavailable ({last})")
+    if len(_cache) < 50:
+        _cache[body.text] = wav
     return Response(content=wav, media_type="audio/wav")
 
 
