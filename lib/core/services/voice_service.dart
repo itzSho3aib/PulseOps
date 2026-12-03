@@ -17,7 +17,10 @@ class VoiceService {
 
   /// Small public voice service (tts_service/). When empty, the app falls back
   /// to the main backend's /ai/tts. The token is optional (see tts_service).
-  static const String _ttsUrl = String.fromEnvironment('PULSEOPS_TTS_URL');
+  static const String _ttsUrl = String.fromEnvironment(
+    'PULSEOPS_TTS_URL',
+    defaultValue: 'https://pulse-ops-eosin.vercel.app/tts',
+  );
   static const String _ttsToken = String.fromEnvironment('PULSEOPS_TTS_TOKEN');
   static final AudioPlayer _player = AudioPlayer();
   static int _request = 0;
