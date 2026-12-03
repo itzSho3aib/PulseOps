@@ -1818,7 +1818,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
         final isDone = step < activeStep || completed;
         final isActive = step == activeStep && !completed;
         final color = isDone || isActive
-            ? const Color(0xFF0FA3A3)
+            ? const Color(0xFF0A84FF)
             : const Color(0xFFC7D8EC);
         return Expanded(
           child: Row(

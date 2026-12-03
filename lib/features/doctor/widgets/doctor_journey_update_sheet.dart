@@ -239,8 +239,8 @@ class _DoctorJourneyUpdateSheetState
                       _showTransferDialog(context, isAr);
                     },
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF0FA3A3),
-                      side: const BorderSide(color: Color(0xFF0FA3A3)),
+                      foregroundColor: const Color(0xFF0A84FF),
+                      side: const BorderSide(color: Color(0xFF0A84FF)),
                       minimumSize: const Size(double.infinity, 48),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),

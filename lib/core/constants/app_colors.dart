@@ -1,31 +1,31 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // 2026 PulseOps Master Palette (OLED Black + Clinical Teal & Slate)
+  // 2026 PulseOps Master Palette (OLED Black + Apple blue accent)
   static const Color navy = Color(0xFF0B2848); // Deep Slate Navy (Typography / Headers in Light mode)
   static const Color navyDeep = Color(0xFF06182C);
   static const Color navyMid = Color(0xFF133256);
   static const Color navyRoyal = Color(0xFF1A4574);
-  static const Color navyBright = Color(0xFF0FA3A3); // Pulse Teal
+  static const Color navyBright = Color(0xFF0A84FF); // Pulse Teal
   static const Color navySoft = Color(0xFFEAF3FC);
 
-  static const Color pulseBlue = Color(0xFF2F6FE4);
-  static const Color electricCyan = Color(0xFF14B8B0);
-  static const Color pulseTeal = Color(0xFF0FA3A3);
+  static const Color pulseBlue = Color(0xFF0A84FF);
+  static const Color electricCyan = Color(0xFF409CFF);
+  static const Color pulseTeal = Color(0xFF0A84FF);
   static const Color deepNavy = Color(0xFF0A0A0A);
   static const Color midnight = Color(0xFF000000); // Pure OLED Black
   static const Color softIce = Color(0xFFF3F9FE);
   static const Color pureWhite = Color(0xFFFFFFFF);
-  static const Color aqua = Color(0xFF14B8B0);
+  static const Color aqua = Color(0xFF409CFF);
 
   // Brand Primary & Accents
-  static const Color primary = Color(0xFF0FA3A3); // Pulse Teal
-  static const Color primaryLight = Color(0xFF14B8B0);
-  static const Color primaryDark = Color(0xFF0B8F8A);
+  static const Color primary = Color(0xFF0A84FF); // Pulse Teal
+  static const Color primaryLight = Color(0xFF409CFF);
+  static const Color primaryDark = Color(0xFF0066D6);
 
   static const Color cyan = electricCyan;
-  static const Color cyanLight = Color(0xFF86E7E2);
-  static const Color cyanDark = Color(0xFF0B8F8A);
+  static const Color cyanLight = Color(0xFF9CCBFF);
+  static const Color cyanDark = Color(0xFF0066D6);
 
   static const Color blue = pulseBlue;
   static const Color indigo = Color(0xFF4F46E5);
@@ -40,16 +40,16 @@ class AppColors {
   static const Color darkCardHover = Color(0xFF171717); // Subtle Card Hover
   static const Color darkBorder = Color(0x26FFFFFF); // 15% White Specular Border
   static const Color darkBorderMuted = Color(0x14FFFFFF); // 8% White Border
-  static const Color darkGlow = Color(0x1F14B8B0); // Gentle Teal Ambient Glow
+  static const Color darkGlow = Color(0x1F0A84FF); // Gentle Teal Ambient Glow
 
   // Light Theme Backgrounds (Reference soft blue canvas + white cards)
-  static const Color lightBg = Color(0xFFF2F8FE);
+  static const Color lightBg = Color(0xFFF2F2F7);
   static const Color lightSurface = Colors.white;
   static const Color lightCard = Colors.white;
-  static const Color lightCardHover = Color(0xFFF4FBFF);
-  static const Color lightBorder = Color(0xFFDCEAF7);
-  static const Color lightBorderMuted = Color(0xFFEDF5FC);
-  static const Color lightGlow = Color(0x1F14B8B0);
+  static const Color lightCardHover = Color(0xFFF7F8FA);
+  static const Color lightBorder = Color(0xFFE0E4EA);
+  static const Color lightBorderMuted = Color(0xFFEEF0F4);
+  static const Color lightGlow = Color(0x1F0A84FF);
 
   // Text Colors
   static const Color textDarkPrimary = Color(0xFFF8FAFC);
@@ -67,7 +67,7 @@ class AppColors {
   static const Color warningLight = Color(0xFFFEF3C7);
   static const Color error = Color(0xFFEF4444);
   static const Color errorLight = Color(0xFFFEE2E2);
-  static const Color info = Color(0xFF2F6FE4);
+  static const Color info = Color(0xFF0A84FF);
   static const Color infoLight = Color(0xFFE8F1FF);
 
   // Overlay & Glass
@@ -75,9 +75,9 @@ class AppColors {
   static const Color glassLight = Color(0xF2FFFFFF);
 
   // Ergonomic Color Aliases
-  static const Color teal = Color(0xFF0FA3A3);
+  static const Color teal = Color(0xFF0A84FF);
   static const Color rose = Color(0xFFF43F5E);
-  static const Color sky = Color(0xFF2F6FE4);
+  static const Color sky = Color(0xFF0A84FF);
   static const Color charcoal = Color(0xFF0F172A);
   static const Color slate400 = Color(0xFF94A3B8);
   static const Color slate600 = Color(0xFF475569);

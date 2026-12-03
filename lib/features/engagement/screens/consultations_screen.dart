@@ -406,7 +406,7 @@ class _ModeTabButton extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: selected
               ? const LinearGradient(
-                  colors: [AppColors.teal, Color(0xFF0B8F8A)],
+                  colors: [AppColors.teal, Color(0xFF0066D6)],
                 )
               : null,
           borderRadius: BorderRadius.circular(12),
@@ -724,7 +724,7 @@ class _SessionTile extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [AppColors.teal, Color(0xFF0B8F8A)],
+                    colors: [AppColors.teal, Color(0xFF0066D6)],
                   ),
                   borderRadius: BorderRadius.circular(13),
                 ),

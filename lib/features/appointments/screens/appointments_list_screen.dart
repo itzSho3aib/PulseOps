@@ -342,7 +342,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF14B8B0).withOpacity(0.32),
+            color: const Color(0xFF409CFF).withOpacity(0.32),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
@@ -1179,7 +1179,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isSelected
-              ? const Color(0xFF0FA3A3)
+              ? const Color(0xFF0A84FF)
               : (isDark ? Colors.white12 : const Color(0xFFE2E8F0)),
           width: isSelected ? 2 : 1,
         ),
@@ -1218,7 +1218,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                     if (_isSelectMode) ...[
                       Checkbox(
                         value: isSelected,
-                        activeColor: const Color(0xFF0FA3A3),
+                        activeColor: const Color(0xFF0A84FF),
                         onChanged: (val) {
                           setState(() {
                             if (val == true) {
@@ -1318,7 +1318,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                     const Icon(
                       LucideIcons.mapPin,
                       size: 15,
-                      color: Color(0xFF0FA3A3),
+                      color: Color(0xFF0A84FF),
                     ),
                     const SizedBox(width: 6),
                     Expanded(
@@ -1423,10 +1423,10 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                           child: OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
                               side: const BorderSide(
-                                color: Color(0xFF0FA3A3),
+                                color: Color(0xFF0A84FF),
                                 width: 1.5,
                               ),
-                              foregroundColor: const Color(0xFF0FA3A3),
+                              foregroundColor: const Color(0xFF0A84FF),
                               backgroundColor: Colors.transparent,
                               minimumSize: const Size.fromHeight(42),
                               shape: RoundedRectangleBorder(
@@ -1453,7 +1453,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                         Expanded(
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF0FA3A3),
+                              backgroundColor: const Color(0xFF0A84FF),
                               foregroundColor: Colors.white,
                               elevation: 0,
                               minimumSize: const Size.fromHeight(42),

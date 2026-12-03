@@ -222,7 +222,7 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                 height: 52,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF0FA3A3), Color(0xFF00B4D8)],
+                    colors: [Color(0xFF0A84FF), Color(0xFF00B4D8)],
                   ),
                   borderRadius: BorderRadius.circular(16),
                 ),
@@ -645,8 +645,8 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
                   _showTransferDialog(context, isAr);
                 },
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF0FA3A3),
-                  side: const BorderSide(color: Color(0xFF0FA3A3)),
+                  foregroundColor: const Color(0xFF0A84FF),
+                  side: const BorderSide(color: Color(0xFF0A84FF)),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),

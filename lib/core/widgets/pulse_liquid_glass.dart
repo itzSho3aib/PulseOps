@@ -137,11 +137,11 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
         borderWidth = 1.4;
         borderGradientColors = isDark
             ? [
-                const Color(0xFF14B8B0).withOpacity(0.4),
+                const Color(0xFF409CFF).withOpacity(0.4),
                 const Color(0xFF262626),
               ]
             : [
-                const Color(0xFF14B8B0).withOpacity(0.35),
+                const Color(0xFF409CFF).withOpacity(0.35),
                 const Color(0xFFDCEFFA),
               ];
         shadows = [
@@ -377,7 +377,7 @@ class _LiquidGlassBackgroundImpl extends StatelessWidget {
                     colors: [
                       (isDark
                               ? const Color(0xFF0EA5E9)
-                              : const Color(0xFF14B8B0))
+                              : const Color(0xFF409CFF))
                           .withOpacity(isDark ? 0.10 : 0.13),
                       Colors.transparent,
                     ],

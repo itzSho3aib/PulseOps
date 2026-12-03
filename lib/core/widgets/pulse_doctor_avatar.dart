@@ -44,7 +44,7 @@ class PulseDoctorAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final initials = _getInitials(name);
-    final border = borderColor ?? (isDark ? const Color(0xFF0FA3A3).withOpacity(0.4) : const Color(0xFFBAE6FD));
+    final border = borderColor ?? (isDark ? const Color(0xFF0A84FF).withOpacity(0.4) : const Color(0xFFBAE6FD));
 
     return Container(
       width: size,
