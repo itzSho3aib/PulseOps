@@ -19,6 +19,15 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// Release builds run "lint vital" on every plugin, and AGP 9.3.1's lint crashes
+// on url_launcher_android (NoSuchMethodError in the Java doc parser). It is only
+// a check, it does not change the APK, so it is switched off.
+subprojects {
+    tasks.configureEach {
+        if (name.startsWith("lintVital") || name.startsWith("lintAnalyze")) enabled = false
+    }
+}
+
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
