@@ -102,6 +102,27 @@ class FirestoreInterceptor extends Interceptor {
   static const String firestoreBase =
       'https://firestore.googleapis.com/v1/projects/$projectId/databases/(default)/documents';
 
+  /// Saves "cancelled" on the appointment document in Firestore so it stays
+  /// cancelled after the app restarts. Returns false if the write failed.
+  Future<bool> _saveCancelled(String appId) async {
+    try {
+      await _rawDio.patch(
+        '$firestoreBase/appointments/$appId'
+        '?updateMask.fieldPaths=status&updateMask.fieldPaths=payment_status'
+        '&currentDocument.exists=true',
+        data: {
+          'fields': {
+            'status': {'stringValue': 'cancelled'},
+            'payment_status': {'stringValue': 'REFUNDED'},
+          },
+        },
+      );
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   final Dio _rawDio = Dio(
     BaseOptions(
       connectTimeout: const Duration(seconds: 10),
@@ -663,9 +684,24 @@ class FirestoreInterceptor extends Interceptor {
       for (final app in _localAppointments) {
         if (body['all_mine'] == true || ids.contains(app['id'])) {
           app['status'] = 'cancelled';
+          await _saveCancelled(app['id'].toString());
           count++;
         }
       }
+      // Appointments that only live in Firestore: cancel them there too.
+      try {
+        final res = await _rawDio.get('$firestoreBase/appointments?pageSize=100');
+        for (final d in (res.data['documents'] as List? ?? [])) {
+          final r = decodeFirestoreDocument(d as Map<String, dynamic>);
+          final id = r['id'].toString();
+          final already = _localAppointments.any((x) => x['id'] == id);
+          if (!already &&
+              r['status'] != 'cancelled' &&
+              (body['all_mine'] == true || ids.contains(id))) {
+            if (await _saveCancelled(id)) count++;
+          }
+        }
+      } catch (_) {}
       return Response(
         requestOptions: options,
         statusCode: 200,
@@ -704,6 +740,12 @@ class FirestoreInterceptor extends Interceptor {
       // A. Cancel & Refund
       if (action == 'cancel' || cleanPath.endsWith('/cancel')) {
         app['status'] = 'cancelled';
+        final saved = await _saveCancelled(appId);
+        // An appointment that only lives in Firestore got an empty placeholder
+        // above: drop it, the list is then read back from Firestore (cancelled).
+        if (saved && app['doctor'] == null && app['date'] == null) {
+          _localAppointments.remove(app);
+        }
         final p = app['payment'] is Map ? Map<String, dynamic>.from(app['payment'] as Map) : <String, dynamic>{};
         p['status'] = 'REFUNDED';
         app['payment'] = p;
