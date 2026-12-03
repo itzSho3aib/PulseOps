@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/pulse_doctor_avatar.dart';
+import '../../../core/widgets/dock_inset.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/widgets/pulse_button.dart';
@@ -83,9 +84,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Stack(
-        children: [
-          Padding(
+      body: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.width < 600 ? 16 : 24,
               vertical: 16,
@@ -135,27 +134,30 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
                     ],
                   ),
                 ),
+
+                // 4. "Book new appointment >" pill below the list: it never
+                // overlaps a card and always clears the floating dock.
+                if (canBook)
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: 8,
+                      bottom: dockInset(context) + 74,
+                    ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 300),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: _buildBookAppointmentButton(
+                            context,
+                            isAr: isAr,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             ),
-          ),
-
-          // 4. Floating "Book new appointment >" pill for patients
-          if (canBook)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 96,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 300),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: _buildBookAppointmentButton(context, isAr: isAr),
-                  ),
-                ),
-              ),
-            ),
-        ],
       ),
     );
   }
@@ -1089,7 +1091,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
         // List of appointment cards matching patient_3 mockup
         Expanded(
           child: ListView.separated(
-            padding: const EdgeInsets.only(bottom: 120),
+            padding: const EdgeInsets.only(bottom: 8),
             itemCount: appointments.length,
             separatorBuilder: (context, index) => const SizedBox(height: 14),
             itemBuilder: (context, index) {

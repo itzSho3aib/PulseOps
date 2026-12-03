@@ -12,6 +12,7 @@ import '../../../core/services/accessibility_service.dart';
 import '../../../core/services/accessibility_settings_provider.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
+import '../../../core/widgets/dock_inset.dart';
 import '../models/chat_message_model.dart';
 import '../providers/assistant_provider.dart';
 import '../../auth/providers/auth_provider.dart';
@@ -418,7 +419,7 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
               left: 16,
               right: 16,
               top: 6,
-              bottom: keyboardOpen ? 8 : (isDesktop ? 16 : 84),
+              bottom: keyboardOpen ? 8 : (isDesktop ? 16 : dockInset(context) + 74),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,

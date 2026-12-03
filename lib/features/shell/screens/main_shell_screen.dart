@@ -144,7 +144,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
           path: '/dashboard',
         ),
         _ShellNavDestination(
-          title: isAr ? 'المواعيد' : 'Appointments',
+          title: isAr ? 'المواعيد' : 'Visits',
           icon: LucideIcons.calendar,
           path: '/appointments',
         ),
@@ -276,7 +276,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
         ),
       ];
     } else {
-      // Patient dock: 5 items (Home, Appointments, Journey, AI Assistant, Profile)
+      // Patient dock: 5 items (Home, Visits, Journey, AI Assistant, Profile)
       return [
         _ShellNavDestination(
           title: isAr ? 'الرئيسية' : 'Home',
@@ -284,7 +284,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
           path: '/dashboard',
         ),
         _ShellNavDestination(
-          title: isAr ? 'مواعيدي' : 'Appointments',
+          title: isAr ? 'مواعيدي' : 'Visits',
           icon: LucideIcons.calendarDays,
           path: '/appointments',
         ),
