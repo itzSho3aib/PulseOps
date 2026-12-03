@@ -12,6 +12,7 @@ class PulsePageHeader extends StatelessWidget {
     this.eyebrow,
     this.trailing,
     this.showArt = true,
+    this.subtitleLines = 2,
   });
 
   final String title;
@@ -21,6 +22,7 @@ class PulsePageHeader extends StatelessWidget {
   /// Replaces the art (e.g. a primary action button).
   final Widget? trailing;
   final bool showArt;
+  final int subtitleLines;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +58,7 @@ class PulsePageHeader extends StatelessWidget {
               if (subtitle != null) ...[
                 const SizedBox(height: 3),
                 Text(subtitle!,
-                    maxLines: 2,
+                    maxLines: subtitleLines,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: muted)),
               ],

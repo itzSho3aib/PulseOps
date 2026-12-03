@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -168,30 +169,11 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
     required Color textPrimary,
     required Color textMuted,
   }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          isAr ? 'مسار المريض' : 'Patient journey',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-            color: textPrimary,
-            letterSpacing: -0.4,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Text(
-          isAr
+    return PulsePageHeader(
+      title: isAr ? 'مسار المريض' : 'Patient journey',
+      subtitle: isAr
               ? 'التفاصيل التشغيلية للزيارة'
               : 'Operational visit details',
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w500,
-            color: textMuted,
-          ),
-        ),
-      ],
     );
   }
 

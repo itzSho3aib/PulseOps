@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -90,32 +91,18 @@ class _OperationsReportScreenState
           vertical: 20,
         ),
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isAr ? 'التقارير التشغيلية' : 'Operational reports',
-                      style: TextStyle(
-                        fontSize: 25,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.5,
-                        color: text,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      isAr
+          PulsePageHeader(
+            title: isAr ? 'التقارير التشغيلية' : 'Operational reports',
+            subtitle: isAr
                           ? 'ملخص لحظي للأداء والانتظار والاختناقات — دون أي تشخيص طبي.'
                           : 'Live performance, waiting and bottlenecks — without any medical diagnosis.',
-                      style: TextStyle(fontSize: 11.5, color: muted),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
+            subtitleLines: 3,
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
               OutlinedButton.icon(
                 onPressed: _pickDate,
                 icon: const Icon(LucideIcons.calendar, size: 15),
@@ -124,7 +111,6 @@ class _OperationsReportScreenState
                   style: const TextStyle(fontSize: 11),
                 ),
               ),
-              const SizedBox(width: 8),
               FilledButton.icon(
                 onPressed: _exporting ? null : () => _copyCsv(isAr),
                 style: FilledButton.styleFrom(
@@ -143,7 +129,7 @@ class _OperationsReportScreenState
                       )
                     : const Icon(LucideIcons.download, size: 15),
                 label: Text(isAr ? 'CSV' : 'CSV'),
-              ),
+              )
             ],
           ),
           const SizedBox(height: 18),

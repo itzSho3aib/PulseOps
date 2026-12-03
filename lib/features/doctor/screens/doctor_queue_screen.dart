@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -243,38 +244,12 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
   }) {
     final dateStr = DateFormat('MMM d, yyyy').format(_selectedDate);
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                isAr ? 'طابور المرضى' : 'Patient queue',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  color: textPrimary,
-                  letterSpacing: -0.4,
-                ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                isAr
+    return PulsePageHeader(
+      title: isAr ? 'طابور المرضى' : 'Patient queue',
+      subtitle: isAr
                     ? 'التدفق المباشر للمرضى في عيادتك.'
                     : 'Live flow for your clinic.',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w400,
-                  color: textMuted,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 12),
-        InkWell(
+      trailing: InkWell(
           onTap: () async {
             final picked = await showDatePicker(
               context: context,
@@ -315,7 +290,6 @@ class _DoctorQueueScreenState extends ConsumerState<DoctorQueueScreen> {
             ),
           ),
         ),
-      ],
     );
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -377,47 +378,13 @@ class _DoctorAppointmentsScreenState
     required Color textMuted,
     required bool isDark,
   }) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                isAr ? 'صباح الخير،' : 'Good morning,',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: textMuted,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                isAr ? 'مواعيدي' : 'My appointments',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  color: textPrimary,
-                  letterSpacing: -0.4,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                isAr
+    return PulsePageHeader(
+      eyebrow: isAr ? 'صباح الخير،' : 'Good morning,',
+      title: isAr ? 'مواعيدي' : 'My appointments',
+      subtitle: isAr
                     ? 'إدارة زيارات المرضى المجدولة اليوم.'
                     : 'Manage today\'s patient visits.',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w400,
-                  color: textMuted,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 12),
-        InkWell(
+      trailing: InkWell(
           onTap: () => context.push('/book?self=1'),
           borderRadius: BorderRadius.circular(16),
           child: Container(
@@ -457,7 +424,6 @@ class _DoctorAppointmentsScreenState
             ),
           ),
         ),
-      ],
     );
   }
 

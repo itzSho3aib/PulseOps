@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -347,36 +348,19 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
           vertical: 20,
         ),
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isAr
+          PulsePageHeader(
+            title: isAr
                           ? 'إدارة الحسابات وترقية الأدوار'
                           : 'Accounts & Role Promotions',
-                      style: TextStyle(
-                        fontSize: 25,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.5,
-                        color: text,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      isAr
+            subtitle: isAr
                           ? 'رقِّ حساب أي مريض إلى طبيب أو تمريض أو استقبال أو مدير قسم أو مدير مستشفى أو مدير نظام.'
                           : 'Promote any patient account to Doctor, Nurse, Receptionist, Dept Manager, Hospital Admin, or System Admin.',
-                      style: TextStyle(fontSize: 12, color: muted, height: 1.5),
-                    ),
-                  ],
-                ),
-              ),
-              if (isSystemAdmin) ...[
-                const SizedBox(width: 12),
-                FilledButton.icon(
+            subtitleLines: 4,
+            showArt: false,
+          ),
+          if (isSystemAdmin) ...[
+            const SizedBox(height: 10),
+            Align(alignment: AlignmentDirectional.centerStart, child: FilledButton.icon(
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.teal,
                     foregroundColor: Colors.white,
@@ -386,10 +370,8 @@ class _TeamRolesScreenState extends ConsumerState<TeamRolesScreen> {
                   label: Text(
                     isAr ? 'إدارة وإضافة المستشفيات' : 'Manage Hospitals',
                   ),
-                ),
-              ],
-            ],
-          ),
+                )),
+          ],
           const SizedBox(height: 16),
 
           // System Admin Hospital Context Selector

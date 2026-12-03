@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/pulse_page_header.dart';
 import '../../../core/widgets/theme_mode_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -84,23 +85,11 @@ class SettingsScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Page Header
-            Text(
-              AppStrings.settings(isAr),
-              style: const TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.5,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              isAr
+            PulsePageHeader(
+              title: AppStrings.settings(isAr),
+              subtitle: isAr
                   ? 'تخصيص اللغة، المظهر، والهوية الطبية المعتمدة'
                   : 'Preferences, theme, language & clinical profile',
-              style: TextStyle(
-                fontSize: 13,
-                color: isDark ? AppColors.slate400 : AppColors.slate600,
-              ),
             ),
             const SizedBox(height: 20),
 

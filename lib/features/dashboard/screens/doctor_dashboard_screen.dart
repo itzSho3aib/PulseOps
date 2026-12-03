@@ -1230,8 +1230,8 @@ class DoctorDashboardScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: isDark
-              ? [const Color(0xFF0F2B3E), const Color(0xFF0D2233)]
-              : [const Color(0xFFEBF8FA), const Color(0xFFF0FDF4)],
+              ? [const Color(0xFF0F2238), const Color(0xFF0D1B2E)]
+              : [const Color(0xFFE8F2FF), const Color(0xFFF2F8FF)],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
