@@ -111,22 +111,33 @@ def tts(body: TtsRequest, request: Request, x_tts_token: str = Header(default=""
     if not key:
         raise HTTPException(503, "Voice is not configured")
     _check_limits(request.client.host if request.client else "unknown")
-    payload = {
-        "model": MODEL,
-        "input": [{"type": "user_input", "content": [{
-            "type": "text",
-            "text": body.text,
-            "annotations": [{"type": "speech_metadata", "style": STYLE}],
-        }]}],
-        "response_format": {"type": "audio"},
-        "generation_config": {"speech_config": [{"voice": VOICE}]},
-    }
-    try:
-        r = httpx.post(URL, json=payload, headers={"x-goog-api-key": key}, timeout=60)
-        r.raise_for_status()
-        wav = _to_wav(r.json())
-    except (httpx.HTTPError, ValueError, KeyError):
-        raise HTTPException(502, "Voice service is unavailable")
+    def build(with_style: bool) -> dict:
+        part = {"type": "text", "text": body.text}
+        if with_style:
+            part["annotations"] = [{"type": "speech_metadata", "style": STYLE}]
+        return {
+            "model": MODEL,
+            "input": [{"type": "user_input", "content": [part]}],
+            "response_format": {"type": "audio"},
+            "generation_config": {"speech_config": [{"voice": VOICE}]},
+        }
+
+    wav, last = None, "unknown"
+    # Gemini sometimes fails on a call: retry, and finally try without the style note.
+    for with_style in (True, True, False, False):
+        try:
+            r = httpx.post(URL, json=build(with_style), headers={"x-goog-api-key": key}, timeout=25)
+            r.raise_for_status()
+            wav = _to_wav(r.json())
+            break
+        except httpx.HTTPStatusError as e:
+            last = f"upstream {e.response.status_code}"
+            time.sleep(0.4)
+        except (httpx.HTTPError, ValueError, KeyError) as e:
+            last = type(e).__name__
+            time.sleep(0.4)
+    if wav is None:
+        raise HTTPException(502, f"Voice service is unavailable ({last})")
     return Response(content=wav, media_type="audio/wav")
 
 
