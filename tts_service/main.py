@@ -23,6 +23,11 @@ from pydantic import BaseModel, Field
 
 MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts")
 VOICE = os.getenv("GEMINI_TTS_VOICE", "Puck")
+STYLE = os.getenv(
+    "GEMINI_TTS_STYLE",
+    "Casual spoken Egyptian Arabic, Cairo dialect, not formal Modern Standard Arabic. "
+    "Relaxed, warm, friendly, natural Egyptian pronunciation and rhythm, like talking to a friend.",
+)
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 PER_MINUTE = int(os.getenv("TTS_PER_MINUTE", "20"))
 DAILY_LIMIT = int(os.getenv("TTS_DAILY_LIMIT", "500"))
@@ -87,7 +92,11 @@ def tts(body: TtsRequest, request: Request, x_tts_token: str = Header(default=""
     _check_limits(request.client.host if request.client else "unknown")
     payload = {
         "model": MODEL,
-        "input": [{"type": "user_input", "content": [{"type": "text", "text": body.text}]}],
+        "input": [{"type": "user_input", "content": [{
+            "type": "text",
+            "text": body.text,
+            "annotations": [{"type": "speech_metadata", "style": STYLE}],
+        }]}],
         "response_format": {"type": "audio"},
         "generation_config": {"speech_config": [{"voice": VOICE}]},
     }
