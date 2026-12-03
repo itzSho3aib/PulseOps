@@ -45,10 +45,9 @@ class AppStrings {
 
   // Verification 2-step
   static String step1EmailTitle(bool isAr) =>
-      isAr ? 'الخطوة 1 من 2: تأكيد البريد' : 'Step 1 of 2: Email Verification';
-  static String step2PhoneTitle(bool isAr) => isAr
-      ? 'الخطوة 2 من 2: تأكيد الموبايل'
-      : 'Step 2 of 2: Mobile SMS Verification';
+      isAr ? 'تأكيد البريد' : 'Email Verification';
+  static String step2PhoneTitle(bool isAr) =>
+      isAr ? 'تأكيد الموبايل' : 'SMS Verification';
   static String verifyEmailDesc(bool isAr) => isAr
       ? 'أرسلنا كود تحقق مكوّن من 6 أرقام إلى بريدك الإلكتروني.'
       : 'We sent a 6-digit verification code to your email inbox.';
@@ -62,11 +61,11 @@ class AppStrings {
   static String resendIn(bool isAr, int sec) =>
       isAr ? 'إعادة الإرسال بعد ($sec ث)' : 'Resend in (${sec}s)';
   static String verifyAndContinue(bool isAr) => isAr
-      ? 'تأكيد البريد والمتابعة لـ SMS →'
-      : 'Verify Email & Continue to SMS →';
+      ? 'تأكيد البريد والمتابعة لـ SMS'
+      : 'Verify Email & Continue to SMS';
   static String verifyAndActivate(bool isAr) => isAr
-      ? 'تأكيد رقم الموبايل وتفعيل الحساب ✓'
-      : 'Verify Mobile & Activate Account ✓';
+      ? 'تأكيد رقم الموبايل وتفعيل الحساب'
+      : 'Verify Mobile & Activate Account';
 
   // Queue & Waiting logic
   static String liveQueueTitle(bool isAr) =>

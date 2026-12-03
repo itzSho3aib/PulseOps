@@ -325,7 +325,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                                                                             child: Text(
                                                 isAr
                                                 ? 'تسجيل آمن وتفعيل ثنائي (Email + SMS)'
-                                                : '2-Step Secure Sign Up (Email + SMS)',
+                                                : 'Secure 2-Step Sign Up',
                                                 style: TextStyle(fontSize: 12, color: isDark ? AppColors.electricCyan : AppColors.pulseBlue, fontWeight: FontWeight.bold), overflow: TextOverflow.ellipsis,
                                               ),
                                             ),
@@ -416,7 +416,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                     PulseTextField(
                                       controller: _phoneController,
                                       label: AppStrings.phone(isAr),
-                                      hint: '+20 10 1234 5678',
+                                      hint: '\u2066+20 10 1234 5678\u2069',
+                                      textDirection: TextDirection.ltr,
                                       prefixIcon: LucideIcons.phone,
                                       keyboardType: TextInputType.phone,
                                       validator: (val) {
@@ -470,8 +471,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                     // Submit Button
                                     PulseButton(
                                       text: isAr
-                                          ? 'متابعة لتأكيد البريد (خطوة 1) →'
-                                          : 'Continue to Email Verification →',
+                                          ? 'متابعة لتأكيد البريد (خطوة 1)'
+                                          : 'Continue to Email Verification',
+                                      icon: LucideIcons.arrowRight,
+                                      isIconTrailing: true,
                                       isLoading: authState.isLoading,
                                       onPressed: _handleRegister,
                                       height: 50,

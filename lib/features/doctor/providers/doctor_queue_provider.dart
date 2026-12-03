@@ -100,14 +100,14 @@ class DoctorQueueNotifier extends StateNotifier<DoctorQueueState> {
       if (token == null || token.isEmpty) {
         state = state.copyWith(
           isLoading: false,
-          error: 'سجّل الدخول لعرض قائمة عيادتك الحقيقية.',
+          error: 'auth_required',
         );
         return;
       }
       if (doctorName == null || doctorName!.trim().isEmpty) {
         state = state.copyWith(
           isLoading: false,
-          error: 'تعذر تحديد اسم الطبيب من الحساب الحالي.',
+          error: 'doctor_name_missing',
         );
         return;
       }
@@ -195,7 +195,7 @@ class DoctorQueueNotifier extends StateNotifier<DoctorQueueState> {
     } catch (_) {
       state = state.copyWith(
         isLoading: false,
-        error: 'تعذر تحميل قائمة العيادة من الخادم.',
+        error: 'queue_load_failed',
       );
     }
   }

@@ -178,16 +178,11 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
           },
         ),
         centerTitle: true,
-        title: PulseOpsLogo(
-          size: 26,
-          showText: true,
-          isDark: isDark,
-          subtitle: '',
-        ),
+        title: const SizedBox.shrink(),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          padding: const EdgeInsets.only(left: 20, right: 20, top: 12, bottom: 120),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -284,20 +279,27 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                     const SizedBox(height: 20),
 
                     // Validity & Countdown row
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 12,
+                      runSpacing: 6,
                       children: [
-                        Icon(
-                          LucideIcons.clock,
-                          size: 15,
-                          color: isDark ? const Color(0xFF9CCBFF) : const Color(0xFF0284C7),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              LucideIcons.clock,
+                              size: 15,
+                              color: isDark ? const Color(0xFF9CCBFF) : const Color(0xFF0284C7),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              isAr ? 'صالحة حتى $validUntilTime' : 'Valid until $validUntilTime',
+                              style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)),
+                            ),
+                          ],
                         ),
-                        const SizedBox(width: 6),
-                                                Text(
-                          isAr ? 'صالحة حتى $validUntilTime' : 'Valid until $validUntilTime',
-                          style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: isDark ? Colors.white : const Color(0xFF0B2848)),
-                        ),
-                        const SizedBox(width: 12),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(

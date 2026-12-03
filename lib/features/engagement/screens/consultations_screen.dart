@@ -9,6 +9,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/pulse_doctor_avatar.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/utils/currency.dart';
+import '../../../core/utils/money_format.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../../appointments/models/appointment_model.dart';
 import '../../appointments/providers/doctors_directory_provider.dart';
@@ -122,63 +123,77 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                                                Text(
-                          isDoctorAccount
-                          ? (_doctorMode == 'doctor'
-                          ? (isAr
-                          ? 'استشارات المرضى الواردة'
-                          : 'Incoming Patient Consultations')
-                          : (isAr
-                          ? 'استشاراتي كمريض (خصم 50%)'
-                          : 'My Consultations as Patient (-50%)'))
-                          : (isAr
-                          ? 'الاستشارات الطبية أونلاين'
-                          : 'Online Consultations'),
-                          style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700, color: text),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        isDoctorAccount
+                            ? (_doctorMode == 'doctor'
+                                  ? (isAr
+                                        ? 'استشارات المرضى الواردة'
+                                        : 'Incoming Patient Consultations')
+                                  : (isAr
+                                        ? 'استشاراتي كمريض (خصم 50%)'
+                                        : 'My Consultations as Patient (-50%)'))
+                            : (isAr
+                                  ? 'الاستشارات الطبية أونلاين'
+                                  : 'Online Consultations'),
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.w700,
+                          color: text,
                         ),
-                                                Text(
-                          isDoctorAccount
-                          ? (_doctorMode == 'doctor'
-                          ? (isAr
-                          ? 'الرد على الاستشارات الأونلاين الواردة من المرضى'
-                          : 'Reply to online consultations sent to you by patients')
-                          : (isAr
-                          ? 'احجز وتواصل مع الأطباء الآخرين كمريض بخصم الكادر 50%'
-                          : 'Consult other doctors as a patient with 50% staff discount'))
-                          : (isAr
-                          ? 'محادثات فورية مع الأطباء عبر بوابة Paymob المصرية'
-                          : 'Direct doctor consultations via Paymob Egypt'),
-                          style: TextStyle(fontSize: 11, color: muted),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-                  if (!isDoctorAccount || _doctorMode == 'patient')
-                    FilledButton.icon(
-                      onPressed: _starting
-                          ? null
-                          : () => _startNewConsultation(
-                              context,
-                              isAr: isAr,
-                              isStaff: isStaff,
-                              currentUserId: auth.user?.id,
-                            ),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.teal,
-                        foregroundColor: Colors.white,
-                        visualDensity: VisualDensity.compact,
-                      ),
-                      icon: const Icon(LucideIcons.plus, size: 15),
-                      label: Text(
-                        isStaff
-                            ? (isAr ? 'استشارة جديدة (-50%)' : 'New (-50%)')
-                            : (isAr ? 'استشارة جديدة' : 'New'),
+                  if (!isDoctorAccount || _doctorMode == 'patient') ...[
+                    const SizedBox(width: 8),
+                    SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: FilledButton(
+                        onPressed: _starting
+                            ? null
+                            : () => _startNewConsultation(
+                                context,
+                                isAr: isAr,
+                                isStaff: isStaff,
+                                currentUserId: auth.user?.id,
+                              ),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.teal,
+                          foregroundColor: Colors.white,
+                          padding: EdgeInsets.zero,
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: const Icon(LucideIcons.plus, size: 18),
                       ),
                     ),
+                  ],
                 ],
+              ),
+              const SizedBox(height: 6),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 39),
+                child: Text(
+                  isDoctorAccount
+                      ? (_doctorMode == 'doctor'
+                            ? (isAr
+                                  ? 'الرد على الاستشارات الأونلاين الواردة من المرضى'
+                                  : 'Reply to online consultations sent to you by patients')
+                            : (isAr
+                                  ? 'احجز وتواصل مع الأطباء الآخرين كمريض بخصم الكادر 50%'
+                                  : 'Consult other doctors as a patient with 50% staff discount'))
+                      : (isAr
+                            ? 'محادثات فورية مع الأطباء عبر بوابة Paymob المصرية'
+                            : 'Direct doctor consultations via Paymob Egypt'),
+                  style: TextStyle(fontSize: 11, color: muted),
+                ),
               ),
 
               // Dual Mode Switcher for Doctors (طبيب vs مريض)
@@ -225,8 +240,8 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
                   isDense: true,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   hintText: isAr
-                      ? 'ابحث باسم الطبيب، المريض، أو التخصص...'
-                      : 'Search by doctor, patient, or department...',
+                      ? 'ابحث عن طبيب أو قسم...'
+                      : 'Search doctors or departments',
                   hintStyle: TextStyle(fontSize: 12.5, color: muted),
                   prefixIcon: const Icon(LucideIcons.search, size: 18, color: AppColors.teal),
                   suffixIcon: _searchQuery.isNotEmpty
@@ -530,8 +545,8 @@ class _PickConsultationDoctorDialogState
                 isDense: true,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                 hintText: isAr
-                    ? 'ابحث باسم الطبيب، التخصص، أو المستشفى...'
-                    : 'Search by doctor, department, or hospital...',
+                    ? 'ابحث عن طبيب أو قسم...'
+                    : 'Search doctors or departments',
                 hintStyle: TextStyle(fontSize: 12, color: muted),
                 prefixIcon: const Icon(LucideIcons.search, size: 17, color: AppColors.teal),
                 suffixIcon: _filter.isNotEmpty
@@ -744,14 +759,13 @@ class _SessionTile extends StatelessWidget {
               const SizedBox(width: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                                     Text(
-                    session.fee.toStringAsFixed(0),
+                    moneyLabel(session.fee, isAr),
+                    maxLines: 1,
+                    softWrap: false,
                     style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? AppColors.electricCyan : AppColors.navy),
-                  ),
-                                    Text(
-                    currencyLabel(session.currency, isAr),
-                    style: TextStyle(fontSize: 9, color: muted),
                   ),
                   if (session.lastMessageAt != null)
                                         Text(
@@ -759,6 +773,8 @@ class _SessionTile extends StatelessWidget {
                       'hh:mm a',
                       isAr ? 'ar' : 'en',
                       ).format(session.lastMessageAt!),
+                      maxLines: 1,
+                      softWrap: false,
                       style: TextStyle(fontSize: 9, color: muted),
                     ),
                 ],

@@ -169,7 +169,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     const SizedBox(height: 22),
 
                                         Text(
-                      AppStrings.resetPassword(isAr),
+                      isAr ? 'استعادة الحساب' : 'Account Recovery',
                       style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold), textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 10),
@@ -220,9 +220,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                       PulseTextField(
                         controller: _identifierController,
                         label: AppStrings.emailOrPhone(isAr),
-                        hint: isAr
-                            ? 'البريد أو رقم الهاتف المسجل لدينا'
-                            : 'Registered email or phone',
+                        hint: isAr ? 'البريد أو الموبايل' : 'Email or phone',
                         prefixIcon: LucideIcons.userCheck,
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.done,

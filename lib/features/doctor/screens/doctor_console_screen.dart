@@ -8,6 +8,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/utils/currency.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/widgets/dock_inset.dart';
 import '../../../core/widgets/pulse_badge.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../../auth/providers/auth_provider.dart';
@@ -49,9 +50,11 @@ class DoctorConsoleScreen extends ConsumerWidget {
           },
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(
-              horizontal: context.isMobile ? 16 : 24,
-              vertical: context.isMobile ? 18 : 24,
+            padding: EdgeInsets.only(
+              left: context.isMobile ? 16 : 24,
+              right: context.isMobile ? 16 : 24,
+              top: context.isMobile ? 18 : 24,
+              bottom: dockInset(context) + (context.isMobile ? 18 : 24),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -165,8 +168,8 @@ class DoctorConsoleScreen extends ConsumerWidget {
               const SizedBox(height: 4),
                             Text(
                 isAr
-                ? '${doctorName.isEmpty ? 'الطبيب' : doctorName} — قائمة مرضاك من /queues مباشرة.'
-                : '${doctorName.isEmpty ? 'Doctor' : doctorName} — your patients directly from /queues.',
+                ? 'عيادتك ومرضاك في مكان واحد — \u2066${doctorName.isEmpty ? 'الطبيب' : doctorName}\u2069'
+                : '${doctorName.isEmpty ? 'Doctor' : doctorName} — your clinic and your patients in one place.',
                 style: TextStyle(fontSize: 12.5, color: muted),
               ),
               const SizedBox(height: 10),
@@ -1375,6 +1378,25 @@ class DoctorConsoleScreen extends ConsumerWidget {
     );
   }
 
+  String _localizedError(bool isAr, String code) {
+    switch (code) {
+      case 'auth_required':
+        return isAr
+            ? 'سجّل الدخول لعرض قائمة عيادتك الحقيقية.'
+            : 'Sign in to see your real clinic queue.';
+      case 'doctor_name_missing':
+        return isAr
+            ? 'تعذر تحديد اسم الطبيب من الحساب الحالي.'
+            : 'Could not read the doctor name from this account.';
+      case 'queue_load_failed':
+        return isAr
+            ? 'تعذر تحميل قائمة العيادة من الخادم.'
+            : 'Could not load the clinic queue from the server.';
+      default:
+        return code;
+    }
+  }
+
   Widget _errorBanner(bool isAr, String error, WidgetRef ref) {
     return Container(
       width: double.infinity,
@@ -1388,7 +1410,12 @@ class DoctorConsoleScreen extends ConsumerWidget {
         children: [
           const Icon(LucideIcons.wifiOff, color: AppColors.rose, size: 17),
           const SizedBox(width: 8),
-          Expanded(child: Text(error, style: const TextStyle(fontSize: 12))),
+          Expanded(
+            child: Text(
+              _localizedError(isAr, error),
+              style: const TextStyle(fontSize: 12),
+            ),
+          ),
           TextButton(
             onPressed: () => ref.read(doctorQueueProvider.notifier).refresh(),
             child: Text(isAr ? 'إعادة المحاولة' : 'Retry'),

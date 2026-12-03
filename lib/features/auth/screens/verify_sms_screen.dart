@@ -81,6 +81,7 @@ class _VerifySmsScreenState extends ConsumerState<VerifySmsScreen> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: Text(AppStrings.step2PhoneTitle(isAr)),
         centerTitle: true,
@@ -128,8 +129,8 @@ class _VerifySmsScreenState extends ConsumerState<VerifySmsScreen> {
                             const SizedBox(width: 6),
                                                         Text(
                               isAr
-                              ? 'الخطوة 2 من 2: تأكيد الهاتف SMS'
-                              : 'Step 2 of 2: SMS Mobile Verification',
+                              ? 'الخطوة 2 من 2'
+                              : 'Step 2 of 2',
                               style: const TextStyle(color: AppColors.success, fontWeight: FontWeight.bold, fontSize: 12),
                             ),
                           ],
@@ -172,6 +173,7 @@ class _VerifySmsScreenState extends ConsumerState<VerifySmsScreen> {
                     const SizedBox(height: 6),
                                         Text(
                       targetPhone,
+                      textDirection: TextDirection.ltr,
                       style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.cyanLight), textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 30),
@@ -211,6 +213,8 @@ class _VerifySmsScreenState extends ConsumerState<VerifySmsScreen> {
                     // Submit Button
                     PulseButton(
                       text: AppStrings.verifyAndActivate(isAr),
+                      icon: LucideIcons.check,
+                      isIconTrailing: true,
                       isLoading: authState.isLoading,
                       variant: PulseButtonVariant.primary,
                       onPressed: _handleVerify,

@@ -76,6 +76,7 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: Text(AppStrings.step1EmailTitle(isAr)),
         centerTitle: true,
@@ -197,6 +198,8 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
                     // Submit Button
                     PulseButton(
                       text: AppStrings.verifyAndContinue(isAr),
+                      icon: LucideIcons.arrowRight,
+                      isIconTrailing: true,
                       isLoading: authState.isLoading,
                       onPressed: _handleVerify,
                       height: 52,

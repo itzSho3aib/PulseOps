@@ -291,7 +291,7 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                                             Text(
                         isAr
                         ? 'إرشادات تنظيمية لزيارتك في المستشفى'
-                        : 'Operational guidance for your hospital visit',
+                        : 'Guidance for your hospital visit',
                         style: TextStyle(fontSize: context.isMobile ? 11.5 : 12.5, fontWeight: FontWeight.w500, color: isDark ? Colors.white60 : const Color(0xFF5A7B9A)), maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
                     ],

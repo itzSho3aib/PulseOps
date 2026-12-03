@@ -211,9 +211,18 @@ class _PulseButtonState extends State<PulseButton> {
                               const SizedBox(width: 6),
                             ],
                             Flexible(
-                                                            child: Text(
-                                widget.text,
-                                style: TextStyle(color: textColor, fontSize: 13.5, fontWeight: FontWeight.w600, letterSpacing: 0.2), maxLines: 1, overflow: TextOverflow.ellipsis,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  widget.text,
+                                  maxLines: 1,
+                                  style: TextStyle(
+                                    color: textColor,
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: 0.2,
+                                  ),
+                                ),
                               ),
                             ),
                             if (widget.icon != null &&
