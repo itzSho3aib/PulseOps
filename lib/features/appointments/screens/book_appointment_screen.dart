@@ -9,6 +9,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/pulse_doctor_avatar.dart';
+import '../../../core/widgets/dock_inset.dart';
 import '../../../core/localization/locale_provider.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/pulse_badge.dart';
@@ -919,7 +920,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
             context.isMobile ? 16 : 28,
             context.isMobile ? 20 : 28,
             context.isMobile ? 16 : 28,
-            context.isDesktop ? 60 : 180,
+            context.isDesktop ? 60 : dockInset(context) + 80,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -931,27 +932,34 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Wrap(
-                          spacing: 10,
-                          runSpacing: 6,
-                          crossAxisAlignment: WrapCrossAlignment.center,
+                        Row(
                           children: [
-                            Text(
-                              isAr
-                                  ? (selfBooking
-                                        ? 'حجز موعد لنفسي'
-                                        : 'احجز موعداً')
-                                  : (selfBooking
-                                        ? 'Book appointment for myself'
-                                        : 'Book an appointment'),
-                              style: TextStyle(
-                                fontSize: context.isMobile ? 24 : 30,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: -0.6,
-                                color: text,
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: isAr
+                                    ? Alignment.centerRight
+                                    : Alignment.centerLeft,
+                                child: Text(
+                                  isAr
+                                      ? (selfBooking
+                                            ? 'حجز موعد لنفسي'
+                                            : 'احجز موعداً')
+                                      : (selfBooking
+                                            ? 'Book appointment for myself'
+                                            : 'Book an appointment'),
+                                  maxLines: 1,
+                                  style: TextStyle(
+                                    fontSize: context.isMobile ? 24 : 30,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: -0.6,
+                                    color: text,
+                                  ),
+                                ),
                               ),
                             ),
-                            if (selfBooking)
+                            if (selfBooking) ...[
+                              const SizedBox(width: 10),
                               PulseBadge(
                                 label: isAr
                                     ? 'خصم الكادر 50%'
@@ -959,6 +967,7 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                                 variant: PulseBadgeVariant.success,
                                 icon: LucideIcons.badgePercent,
                               ),
+                            ],
                           ],
                         ),
                         const SizedBox(height: 4),
