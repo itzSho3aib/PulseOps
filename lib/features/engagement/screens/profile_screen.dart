@@ -13,6 +13,7 @@ import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../providers/engagement_providers.dart';
+import '../../../core/utils/money_format.dart';
 
 /// Pixel-accurate profile screen matching patient_8___Profile.png.
 /// Includes responsive scaling, RTL/LTR localization, wallet summary,
@@ -720,7 +721,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }) {
     final walletAsync = ref.watch(walletProvider);
     final balanceText = walletAsync.maybeWhen(
-      data: (w) => '${w.balance.toStringAsFixed(2)} ${isAr ? 'ج.م' : 'EGP'}',
+      data: (w) => moneyLabel(w.balance, isAr, decimals: 2),
       orElse: () => isAr ? '250.00 ج.م' : '250.00 EGP',
     );
 

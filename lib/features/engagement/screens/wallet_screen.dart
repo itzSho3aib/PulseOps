@@ -11,6 +11,7 @@ import '../../appointments/models/appointment_model.dart';
 import '../../appointments/providers/appointments_provider.dart';
 import '../models/engagement_models.dart';
 import '../providers/engagement_providers.dart';
+import '../../../core/utils/money_format.dart';
 
 /// Pixel-perfect redesign matching images:
 /// - 9 - PulseOps Payment Details — Profile Active.png (Card payment mode)
@@ -663,7 +664,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${NumberFormat("#,##0.00").format(currentBalance)} ${isAr ? "ج.م" : "EGP"}',
+                  moneyLabel(currentBalance, isAr, decimals: 2),
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -1342,7 +1343,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                       style: TextStyle(fontSize: 12, color: textSecondary),
                     ),
                     Text(
-                      '${currentBalance.toStringAsFixed(2)} ${isAr ? 'ج.م' : 'EGP'}',
+                      moneyLabel(currentBalance, isAr, decimals: 2),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -1360,7 +1361,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                       style: TextStyle(fontSize: 12, color: textSecondary),
                     ),
                     Text(
-                      '−${_amount.toStringAsFixed(2)} ${isAr ? 'ج.م' : 'EGP'}',
+                      '−${moneyLabel(_amount, isAr, decimals: 2)}',
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
@@ -1382,7 +1383,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                       ),
                     ),
                     Text(
-                      '${(hasEnough ? balanceAfter : 0.0).toStringAsFixed(2)} ${isAr ? 'ج.م' : 'EGP'}',
+                      moneyLabel(hasEnough ? balanceAfter : 0.0, isAr, decimals: 2),
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,

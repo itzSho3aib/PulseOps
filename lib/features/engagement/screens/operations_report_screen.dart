@@ -11,6 +11,7 @@ import '../../../core/localization/locale_provider.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
 import '../models/engagement_models.dart';
 import '../providers/engagement_providers.dart';
+import '../../../core/utils/money_format.dart';
 
 class OperationsReportScreen extends ConsumerStatefulWidget {
   const OperationsReportScreen({super.key});
@@ -219,13 +220,13 @@ class _ReportBody extends StatelessWidget {
               ),
               _Kpi(
                 label: isAr ? 'الإيراد' : 'Revenue',
-                value: '${report.revenue.toStringAsFixed(0)} ${isAr ? 'ج' : 'EGP'}',
+                value: moneyLabel(report.revenue, isAr),
                 icon: LucideIcons.banknote,
                 color: AppColors.emerald,
               ),
               _Kpi(
                 label: isAr ? 'الاستردادات' : 'Refunds',
-                value: '${report.refunds.toStringAsFixed(0)} ${isAr ? 'ج' : 'EGP'}',
+                value: moneyLabel(report.refunds, isAr),
                 icon: LucideIcons.rotateCcw,
                 color: AppColors.error,
               ),

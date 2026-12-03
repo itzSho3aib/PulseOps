@@ -216,7 +216,7 @@ class _DoctorAppointmentsScreenState
                         fit: BoxFit.scaleDown,
                         alignment: isAr ? Alignment.centerRight : Alignment.centerLeft,
                         child: Text(
-                      isAr ? 'حجزك الشخصي ككادر' : 'Staff Self-Booking',
+                      isAr ? 'حجز الطبيب لنفسه' : 'Staff Self-Booking',
                       maxLines: 1,
                       style: TextStyle(
                         fontSize: 12.5,
@@ -573,7 +573,7 @@ class _DoctorAppointmentsScreenState
           _buildFilterChip(
             id: 'completed',
             label: isAr
-                ? 'مكتملة ($completedCount)'
+                ? 'مكتمل ($completedCount)'
                 : 'Completed ($completedCount)',
             isSelected: _selectedFilter == 'completed',
           ),

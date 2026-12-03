@@ -87,7 +87,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
       body: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.width < 600 ? 16 : 24,
-              vertical: 10,
+              vertical: 6,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -102,7 +102,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
                   canBook: canBook,
                   isDark: isDark,
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 6),
 
                 // 2. Segmented Pill Tab Bar (Upcoming vs Past)
                 _buildSegmentedTabBar(
@@ -112,7 +112,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
                   pastCount: past.length,
                   isDark: isDark,
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 6),
 
                 // 3. Tab Views
                 Expanded(
@@ -140,21 +140,10 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
                 if (canBook)
                   Padding(
                     padding: EdgeInsets.only(
-                      top: 6,
-                      bottom: dockInset(context) + 2,
+                      top: 0,
+                      bottom: dockInset(context),
                     ),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 300),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: _buildBookAppointmentButton(
-                            context,
-                            isAr: isAr,
-                          ),
-                        ),
-                      ),
-                    ),
+                    child: _buildBookFooter(context, isAr),
                   ),
               ],
             ),
@@ -217,7 +206,7 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
     required bool isDark,
   }) {
     return Container(
-      height: 46,
+      height: 44,
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF0D0D0D) : Colors.white,
         borderRadius: BorderRadius.circular(24),
@@ -293,9 +282,23 @@ class _AppointmentsListScreenState extends ConsumerState<AppointmentsListScreen>
     );
   }
 
+  /// The Book appointment pill sits in flow below the list: it never covers a
+  /// card and always clears the floating dock.
+  Widget _buildBookFooter(BuildContext context, bool isAr) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 300),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: _buildBookAppointmentButton(context, isAr: isAr),
+        ),
+      ),
+    );
+  }
+
   Widget _buildBookAppointmentButton(BuildContext context, {required bool isAr}) {
     return Container(
-      height: 52,
+      height: 48,
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
@@ -935,11 +938,11 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
     }
 
     return ListView(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: EdgeInsets.zero,
       children: [
         // Section Header Row: Title on left ("Upcoming"), "Select to cancel" on right
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -948,7 +951,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                     ? (isAr ? 'المواعيد القادمة' : 'Upcoming')
                     : (isAr ? 'الزيارات السابقة' : 'Past visits'),
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 16,
                   fontWeight: FontWeight.w800,
                   color: isDark ? Colors.white : const Color(0xFF0B2848),
                 ),
@@ -1164,7 +1167,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                 }
               : null,
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1192,7 +1195,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
                     // Modern clinical doctor avatar badge
                     PulseDoctorAvatar(
                       name: apt.getLocalizedDoctorName(isAr),
-                      size: 50,
+                      size: 46,
                       isDark: isDark,
                     ),
                     const SizedBox(width: 12),
@@ -1331,7 +1334,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
 
                 // Payment Status Hint if pending
                 if (apt.needsPayment && !terminal) ...[
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10,
@@ -1371,7 +1374,7 @@ class _AppointmentsListViewState extends ConsumerState<_AppointmentsListView>
 
                 // Action Buttons matching patient_3 mockup
                 if (isUpcoming && !terminal) ...[
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   if (_isPatient || isMySelfBooking) ...[
                     Row(
                       children: [
