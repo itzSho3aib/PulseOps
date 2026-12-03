@@ -12,6 +12,7 @@ import '../../../core/services/accessibility_service.dart';
 import '../../../core/services/accessibility_settings_provider.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/pulse_liquid_glass.dart';
+import '../../../core/widgets/glass/ai_robot_mascot.dart';
 import '../../../core/widgets/dock_inset.dart';
 import '../models/chat_message_model.dart';
 import '../providers/assistant_provider.dart';
@@ -320,23 +321,17 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                   constraints: const BoxConstraints(),
                 ),
                 const SizedBox(width: 4),
-                Image.asset(
-                  isDark
-                      ? 'assets/images/ai_robot_avatar_dark.png'
-                      : 'assets/images/ai_robot_avatar_light.png',
-                  height: 48,
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    width: 42,
-                    height: 42,
-                    decoration: BoxDecoration(
-                      color: isDark ? const Color(0xFF141414) : const Color(0xFFE0F2FE),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      LucideIcons.bot,
-                      color: Color(0xFF0A84FF),
-                    ),
+                // Vector mascot (mix of the "Friendly Classic" and "Happy"
+                // concepts the user picked). Antenna colour follows the theme.
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF141414) : const Color(0xFFE0F2FE),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Center(
+                    child: AiRobotMascot(size: 26),
                   ),
                 ),
               ],
