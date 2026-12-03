@@ -8,7 +8,7 @@ class AppTheme {
   }) {
     // Fonts are bundled in assets/fonts so Arabic and Latin typography render
     // reliably on web, Android, and Windows without a runtime font download.
-    final family = isArabic ? 'Cairo' : 'PlusJakartaSans';
+    final family = isArabic ? 'Cairo' : 'Inter';
     var baseTextTheme = ThemeData.dark().textTheme.apply(fontFamily: family);
     if (fontWarmupReady) {
       // A distinct text style invalidates paragraph layouts that were created
@@ -19,7 +19,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      fontFamily: isArabic ? 'Cairo' : 'PlusJakartaSans',
+      fontFamily: isArabic ? 'Cairo' : 'Inter',
       scaffoldBackgroundColor: AppColors.darkBg,
       primaryColor: AppColors.teal,
       colorScheme: const ColorScheme.dark(
@@ -159,7 +159,7 @@ class AppTheme {
     bool isArabic = true,
     bool fontWarmupReady = false,
   }) {
-    final family = isArabic ? 'Cairo' : 'PlusJakartaSans';
+    final family = isArabic ? 'Cairo' : 'Inter';
     var baseTextTheme = ThemeData.light().textTheme.apply(fontFamily: family);
     if (fontWarmupReady) {
       // A distinct text style invalidates paragraph layouts that were created
@@ -170,7 +170,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      fontFamily: isArabic ? 'Cairo' : 'PlusJakartaSans',
+      fontFamily: isArabic ? 'Cairo' : 'Inter',
       scaffoldBackgroundColor: AppColors.lightBg,
       primaryColor: AppColors.teal,
       colorScheme: const ColorScheme.light(

@@ -33,10 +33,10 @@ Future<void> _preloadBundledFonts() async {
       );
     }
     await arabic.load();
-    final latin = FontLoader('PlusJakartaSans');
+    final latin = FontLoader('Inter');
     for (final weight in const [400, 500, 600, 700, 800]) {
       latin.addFont(
-        rootBundle.load('assets/fonts/PlusJakartaSans-$weight.ttf'),
+        rootBundle.load('assets/fonts/Inter-$weight.ttf'),
       );
     }
     await latin.load();
