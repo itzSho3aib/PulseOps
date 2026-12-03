@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../constants/app_colors.dart';
 import '../theme/theme_provider.dart';
 
 /// Light / Dark / System choice. System follows the phone; the app resolves
@@ -34,13 +35,13 @@ class ThemeModeSelector extends ConsumerWidget {
                   duration: const Duration(milliseconds: 160),
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
-                    color: mode == m ? cs.primary : Colors.transparent,
+                    color: mode == m ? AppColors.primary : Colors.transparent,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(icon, size: 14, color: mode == m ? cs.onPrimary : cs.onSurface.withAlpha(150)),
+                      Icon(icon, size: 14, color: mode == m ? Colors.white : cs.onSurface.withAlpha(150)),
                       const SizedBox(width: 6),
                       Flexible(
                         child: Text(
@@ -49,7 +50,7 @@ class ThemeModeSelector extends ConsumerWidget {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: mode == m ? FontWeight.w800 : FontWeight.w600,
-                            color: mode == m ? cs.onPrimary : cs.onSurface.withAlpha(150),
+                            color: mode == m ? Colors.white : cs.onSurface.withAlpha(150),
                           ),
                         ),
                       ),
