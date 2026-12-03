@@ -395,7 +395,6 @@ class HomeStatusStrip extends StatelessWidget {
             Expanded(
               child: _cell(context, LucideIcons.calendar, AppColors.primary, countValue, countSub, '/appointments'),
             ),
-            VerticalDivider(width: 1, thickness: 1, color: isDark ? Colors.white12 : const Color(0xFFE2EBF5)),
             Expanded(
               child: _cell(context, LucideIcons.clock, const Color(0xFF12B76A), waitValue, waitSub, '/journey'),
             ),

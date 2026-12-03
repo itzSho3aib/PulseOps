@@ -388,10 +388,6 @@ class _CheckInPassScreenState extends ConsumerState<CheckInPassScreen> {
                         ],
                       ),
                       const SizedBox(height: 14),
-                      Divider(
-                        color: isDark ? Colors.white10 : const Color(0xFFEEF2F6),
-                        height: 1,
-                      ),
                       const SizedBox(height: 14),
 
                       // Meta attributes row (Time, Room, ID)

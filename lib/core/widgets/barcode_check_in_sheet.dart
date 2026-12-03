@@ -287,7 +287,6 @@ class _LookupConfirmation extends StatelessWidget {
               ),
             ],
           ),
-          const Divider(height: 24),
                     Text(
             '${isAr ? 'الطبيب' : 'Doctor'}: ${lookup.doctorName.isEmpty ? '—' : lookup.doctorName}',
             style: const TextStyle(fontSize: 12),

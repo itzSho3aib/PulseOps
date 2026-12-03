@@ -2656,12 +2656,6 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                 ],
               ),
             ),
-            if (i < items.length - 1)
-              Divider(
-                height: 1,
-                thickness: 1,
-                color: isDark ? Colors.white12 : const Color(0xFFEDF5FC),
-              ),
           ],
         ],
       ),
@@ -3030,10 +3024,6 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
           ],
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Divider(
-              height: 1,
-              color: isDark ? Colors.white10 : const Color(0xFFDCEAF7),
-            ),
           ),
           _amountRow(
             isAr ? 'المبلغ المستحق' : 'Amount due',

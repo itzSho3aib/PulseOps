@@ -690,7 +690,6 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
             ),
             if (isExpanded) ...[
               const SizedBox(height: 12),
-              const Divider(height: 1),
               const SizedBox(height: 10),
               ...steps.map((step) => Padding(
                     padding: const EdgeInsets.only(bottom: 6),

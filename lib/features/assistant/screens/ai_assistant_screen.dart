@@ -1147,11 +1147,6 @@ class _ChatBubble extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Divider(
-            height: 1,
-            thickness: 0.8,
-            color: isDark ? const Color(0xFF222222) : const Color(0xFFE2E8F0),
-          ),
           const SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

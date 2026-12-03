@@ -111,7 +111,6 @@ class NotificationsSheet extends ConsumerWidget {
             ),
           ),
 
-          const Divider(height: 1),
 
           // Real OS permission state. The action is only shown when there is
           // still something the user can do about it.
@@ -161,7 +160,6 @@ class NotificationsSheet extends ConsumerWidget {
               ),
             ),
 
-          const Divider(height: 1),
 
           // Notifications List
           Expanded(

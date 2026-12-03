@@ -1783,13 +1783,6 @@ class _StepConnector extends StatelessWidget {
       padding: const EdgeInsets.only(top: 10),
       child: SizedBox(
         width: 12,
-        child: Divider(
-          height: 2,
-          thickness: 1.5,
-          color: isCompleted
-              ? const Color(0xFF0A84FF)
-              : (isDark ? Colors.white12 : const Color(0xFFE2E8F0)),
-        ),
       ),
     );
   }

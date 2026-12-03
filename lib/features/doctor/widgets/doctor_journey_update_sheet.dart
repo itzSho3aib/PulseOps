@@ -289,7 +289,6 @@ class _DoctorJourneyUpdateSheetState
               ),
             ],
           ),
-          const Divider(height: 18),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [

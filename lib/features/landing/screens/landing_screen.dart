@@ -1371,7 +1371,6 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                   ],
                 ),
                 const SizedBox(height: 14),
-                const Divider(height: 1),
                 const SizedBox(height: 14),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1752,7 +1751,6 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
             ],
           ),
           const SizedBox(height: 22),
-          const Divider(height: 1),
           const SizedBox(height: 20),
           Wrap(
             spacing: 24,

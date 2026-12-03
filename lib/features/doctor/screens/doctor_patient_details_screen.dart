@@ -207,7 +207,6 @@ class DoctorPatientDetailsScreen extends ConsumerWidget {
             : 'Today 10:30 AM • Cardiology • $doctorName',
             style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: textMuted),
           ),
-          const Divider(height: 24),
 
           // 3 KPI Badges Row
           Row(

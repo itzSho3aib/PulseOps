@@ -859,7 +859,6 @@ class DoctorDashboardScreen extends ConsumerWidget {
             )
           else ...[
             for (int i = 0; i < queueState.waitingQueue.take(3).length; i++) ...[
-              if (i > 0) const Divider(height: 18),
               Builder(builder: (ctx) {
                 final item = queueState.waitingQueue[i];
                 return _buildQueuePreviewItem(

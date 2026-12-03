@@ -563,7 +563,6 @@ class _DesktopSidebar extends ConsumerWidget {
           ),
 
           const SizedBox(height: 14),
-          const Divider(height: 1),
           const SizedBox(height: 10),
 
           // Navigation Links
@@ -1474,7 +1473,6 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: text),
                           ),
                         ),
-                        Divider(height: 1, color: muted.withValues(alpha: 0.14)),
                         ListTile(
                           dense: true,
                           leading: const Icon(
@@ -1504,7 +1502,6 @@ void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
                               .read(localeProvider.notifier)
                               .toggleLanguage(),
                         ),
-                        Divider(height: 1, color: muted.withValues(alpha: 0.14)),
                         ListTile(
                           dense: true,
                           leading: const Icon(
