@@ -95,6 +95,8 @@ class LiquidGlassDock extends StatelessWidget {
                     ),
                   LiquidGlassLayer(
               settings: LiquidGlassSettings.ios27Regular(brightness: brightness),
+              // Without this the glass uses the PHONE's brightness, not the app's.
+              defaultAppearance: LiquidGlassAppearance.ios27Regular(brightness: brightness),
               child: LiquidGlassBlendGroup(
                 blend: 24,
                 child: Directionality(
