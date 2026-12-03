@@ -399,12 +399,15 @@ class AppointmentModel {
         .replaceFirst(RegExp(r'^(?!د\.)'), 'د. ');
   }
 
+  static Map<String, dynamic>? _asMap(Object? v) =>
+      v is Map ? Map<String, dynamic>.from(v) : null;
+
   factory AppointmentModel.fromBackendJson(Map<String, dynamic> json) {
-    final doc = json['doctor'] as Map<String, dynamic>?;
-    final dept = json['department'] as Map<String, dynamic>?;
-    final clinic = json['clinic'] as Map<String, dynamic>?;
-    final hosp = json['hospital'] as Map<String, dynamic>?;
-    final patient = json['patient'] as Map<String, dynamic>?;
+    final doc = _asMap(json['doctor']);
+    final dept = _asMap(json['department']);
+    final clinic = _asMap(json['clinic']);
+    final hosp = _asMap(json['hospital']);
+    final patient = _asMap(json['patient']);
     final dateStr = json['date']?.toString();
     final timeStr = json['start_time']?.toString() ?? '';
     DateTime dt = DateTime.now();
