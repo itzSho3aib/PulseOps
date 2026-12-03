@@ -1259,8 +1259,8 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
       children: [
         PulseBadge(
           label: isAr
-              ? '✨ منظومة الرعاية الصحية الذكية • تجربة رقمية بلا انتظار'
-              : '✨ Smart Healthcare Platform • Queue-Free Digital Experience',
+              ? 'رعاية صحية ذكية • زيارات بلا انتظار'
+              : 'Smart healthcare • Queue-free visits',
           variant: PulseBadgeVariant.cyan,
           fontSize: 11.5,
         ),
@@ -1432,9 +1432,10 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                         Text(
                           isAr ? 'د. يوسف الشريف' : 'Dr. Youssef El-Sherif',
                           style: TextStyle(
@@ -1450,8 +1451,10 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                               : 'Cardiology Consultant • Al-Shifa Hospital',
                           style: TextStyle(fontSize: 11, color: mutedText),
                         ),
-                      ],
+                        ],
+                      ),
                     ),
+                    const SizedBox(width: 10),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(
@@ -1475,20 +1478,26 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        const Icon(LucideIcons.clock, size: 16, color: AppColors.emerald),
-                        const SizedBox(width: 6),
-                        Text(
-                          isAr ? 'متبقي 6 دقائق فقط' : 'Approx 6 mins remaining',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.emerald,
+                    Expanded(
+                      child: Row(
+                        children: [
+                          const Icon(LucideIcons.clock,
+                              size: 16, color: AppColors.emerald),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              isAr ? 'متبقي 6 دقائق فقط' : 'Approx 6 mins remaining',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.emerald,
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     Row(
                       children: [
                         const Icon(LucideIcons.qrCode, size: 16, color: AppColors.teal),
@@ -1512,25 +1521,30 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
 
           // Features Ticker
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildMicroFeature(
-                isAr ? 'تأكيد فوري' : 'Instant Confirm',
-                LucideIcons.checkCircle2,
-                AppColors.emerald,
-                textColor,
+              Expanded(
+                child: _buildMicroFeature(
+                  isAr ? 'تأكيد فوري' : 'Instant Confirm',
+                  LucideIcons.checkCircle2,
+                  AppColors.emerald,
+                  textColor,
+                ),
               ),
-              _buildMicroFeature(
-                isAr ? 'استشارة أونلاين' : 'Online Consult',
-                LucideIcons.messageSquare,
-                AppColors.cyan,
-                textColor,
+              Expanded(
+                child: _buildMicroFeature(
+                  isAr ? 'استشارة أونلاين' : 'Online Consult',
+                  LucideIcons.messageSquare,
+                  AppColors.cyan,
+                  textColor,
+                ),
               ),
-              _buildMicroFeature(
-                isAr ? 'دفع آمن' : 'Secure Pay',
-                LucideIcons.shieldCheck,
-                AppColors.indigo,
-                textColor,
+              Expanded(
+                child: _buildMicroFeature(
+                  isAr ? 'دفع آمن' : 'Secure Pay',
+                  LucideIcons.shieldCheck,
+                  AppColors.indigo,
+                  textColor,
+                ),
               ),
             ],
           ),
@@ -1571,12 +1585,19 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
   ) {
     return Row(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(icon, size: 14, color: iconColor),
         const SizedBox(width: 5),
-        Text(
-          text,
-          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: textColor),
+        Flexible(
+          child: Text(
+            text,
+            style: TextStyle(
+                fontSize: 11,
+                height: 1.25,
+                fontWeight: FontWeight.w700,
+                color: textColor),
+          ),
         ),
       ],
     );
