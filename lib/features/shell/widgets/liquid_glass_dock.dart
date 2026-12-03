@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/glass/ai_robot_icon.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 import '../../../core/widgets/glass/loupe_tab_bar.dart';
@@ -9,7 +10,8 @@ class DockItem {
   final IconData icon;
   final String? badge;
 
-  const DockItem({required this.title, required this.icon, this.badge});
+  final bool robot;
+  const DockItem({required this.title, required this.icon, this.badge, this.robot = false});
 }
 
 /// Floating bottom dock built on liquid_glass_renderer, as in the reel: a
@@ -52,6 +54,9 @@ class LiquidGlassDock extends StatelessWidget {
         BottomBarTab(
           icon: visible[rtl ? n - 1 - v : v].icon,
           label: visible[rtl ? n - 1 - v : v].title,
+          iconBuilder: visible[rtl ? n - 1 - v : v].robot
+              ? (c, f) => Center(child: AiRobotIcon(color: c, foreground: f, size: 26))
+              : null,
         ),
     ];
     final screenWidth = MediaQuery.of(context).size.width;

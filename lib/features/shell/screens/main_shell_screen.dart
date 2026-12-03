@@ -439,7 +439,12 @@ class _MobileFloatingLiquidDock extends StatelessWidget {
     return LiquidGlassDock(
       items: [
         for (final d in destinations)
-          DockItem(title: d.title, icon: d.icon, badge: d.badge),
+          DockItem(
+              title: d.title,
+              icon: d.icon,
+              badge: d.badge,
+              robot: d.path == '/ai-assistant',
+            ),
       ],
       selectedIndex: selectedIndex,
       onItemTapped: onItemTapped,

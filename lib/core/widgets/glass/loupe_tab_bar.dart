@@ -11,7 +11,10 @@ import 'package:motor/motor.dart';
 
 @immutable
 class BottomBarTab {
-  const BottomBarTab({required this.icon, required this.label});
+  const BottomBarTab({required this.icon, required this.label, this.iconBuilder});
+
+  /// Draws a custom glyph instead of [icon] (used for the robot-with-AI mark).
+  final Widget Function(Color color, Paint? foreground)? iconBuilder;
 
   final IconData icon;
   final String label;
@@ -737,7 +740,9 @@ class _TabItem extends StatelessWidget {
         SizedBox.square(
           dimension: 24,
           child: layered(
-            (foreground) => Center(
+            (foreground) => tab.iconBuilder != null
+                ? tab.iconBuilder!(color, foreground)
+                : Center(
               child: Text(
                 String.fromCharCode(icon.codePoint),
                 overflow: TextOverflow.visible,
