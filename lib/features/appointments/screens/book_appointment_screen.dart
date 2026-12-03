@@ -1923,6 +1923,14 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
     required Color muted,
   }) {
     final selectedHospital = state.selectedHospital;
+    final hospitalAddress = selectedHospital == null
+        ? ''
+        : [
+            if (selectedHospital.localizedAddress(isAr).isNotEmpty)
+              selectedHospital.localizedAddress(isAr),
+            if (selectedHospital.localizedCity(isAr).isNotEmpty)
+              selectedHospital.localizedCity(isAr),
+          ].join(' • ');
     return _bookingCard(
       isDark: isDark,
       child: Column(
@@ -2016,95 +2024,91 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen>
                       ),
                     ],
             ),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 64,
-                  height: 54,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    LucideIcons.building,
-                    size: 28,
-                    color: Colors.white.withAlpha(230),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                                            Text(
-                        selectedHospital.localizedName(isAr),
-                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text),
+                Row(
+                  children: [
+                    Container(
+                      width: 64,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF0A84FF), Color(0xFF0A84FF)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      const SizedBox(height: 4),
-                      Row(
+                      child: Icon(
+                        LucideIcons.building,
+                        size: 28,
+                        color: Colors.white.withAlpha(230),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        selectedHospital.localizedName(isAr),
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: text,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.emerald.withAlpha(24),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(LucideIcons.mapPin, size: 13, color: muted),
+                          const Icon(
+                            LucideIcons.checkCircle2,
+                            size: 13,
+                            color: AppColors.emerald,
+                          ),
                           const SizedBox(width: 4),
-                          Expanded(
-                                                        child: Text(
-                              [
-                              if (selectedHospital
-                              .localizedAddress(isAr)
-                              .isNotEmpty)
-                              selectedHospital.localizedAddress(isAr),
-                              if (selectedHospital
-                              .localizedCity(isAr)
-                              .isNotEmpty)
-                              selectedHospital.localizedCity(isAr),
-                              ].join(' • ').isNotEmpty
-                              ? [
-                              if (selectedHospital
-                              .localizedAddress(isAr)
-                              .isNotEmpty)
-                              selectedHospital.localizedAddress(isAr),
-                              if (selectedHospital
-                              .localizedCity(isAr)
-                              .isNotEmpty)
-                              selectedHospital.localizedCity(isAr),
-                              ].join(' • ')
-                              : (isAr ? 'القاهرة، مصر' : 'Cairo, Egypt'),
-                              style: TextStyle(fontSize: 11.5, color: muted), maxLines: 1, overflow: TextOverflow.ellipsis,
+                          Text(
+                            isAr ? 'محدد' : 'Selected',
+                            style: const TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.emerald,
                             ),
                           ),
                         ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.emerald.withAlpha(24),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        LucideIcons.checkCircle2,
-                        size: 13,
-                        color: AppColors.emerald,
+                const SizedBox(height: 10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: Icon(LucideIcons.mapPin, size: 13, color: muted),
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        hospitalAddress.isNotEmpty
+                            ? hospitalAddress
+                            : (isAr ? 'القاهرة، مصر' : 'Cairo, Egypt'),
+                        style: TextStyle(fontSize: 11.5, color: muted),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(width: 4),
-                                            Text(
-                        isAr ? 'محدد' : 'Selected',
-                        style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: AppColors.emerald),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ],
             ),

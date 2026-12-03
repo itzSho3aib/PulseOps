@@ -36,7 +36,6 @@ class _RescheduleAppointmentSheetState
   String? _selectedSlot;
   List<AvailableSlot> _slots = const [];
   bool _slotsLoading = false;
-  String? _slotError;
   bool _submitting = false;
 
   @override
@@ -70,7 +69,6 @@ class _RescheduleAppointmentSheetState
 
     setState(() {
       _slotsLoading = true;
-      _slotError = null;
     });
 
     try {
@@ -84,12 +82,9 @@ class _RescheduleAppointmentSheetState
         final available = slots.where((s) => s.available).toList();
         _selectedSlot = available.isNotEmpty ? available.first.start : null;
       });
-    } catch (err) {
+    } catch (_) {
       if (!mounted) return;
-      setState(() {
-        _slotsLoading = false;
-        _slotError = err.toString();
-      });
+      setState(() => _slotsLoading = false);
     }
   }
 

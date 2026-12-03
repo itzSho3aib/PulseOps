@@ -40,29 +40,6 @@ class SettingsScreen extends ConsumerWidget {
     }
   }
 
-  static Future<void> _editServerAddress(
-    BuildContext context,
-    WidgetRef ref,
-    bool isAr,
-  ) async {
-    final changed = await showServerAddressDialog(context, isAr: isAr);
-    if (!changed || !context.mounted) return;
-
-    // Tokens are issued by a specific backend, so changing servers must end the
-    // old session before the app talks to the new one.
-    await ref.read(authProvider.notifier).logout();
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          isAr
-              ? 'تم تحديث عنوان الخادم. سجّل الدخول من جديد.'
-              : 'Server address updated. Please sign in again.',
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isAr = ref.watch(isArabicProvider);
