@@ -160,7 +160,7 @@ class _PatientDashboardScreenState
                 left: isMobile ? 12 : 24,
                 right: isMobile ? 12 : 24,
                 top: isMobile ? 8 : 16,
-                bottom: isMobile ? 66 + 12 + MediaQuery.of(context).padding.bottom + 24 : 90,
+                bottom: isMobile ? MediaQuery.of(context).padding.bottom + 4 : 90,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -179,20 +179,6 @@ class _PatientDashboardScreenState
                   ),
                   const SizedBox(height: 14),
 
-                  // Visits count and live wait / time to the next visit.
-                  HomeStatusStrip(
-                    todayCount: todayAppointments.length,
-                    upcomingCount: effectiveAppointments.length,
-                    nextAppointment: effectiveAppointments.isEmpty
-                        ? null
-                        : effectiveAppointments
-                              .map((a) => a.dateTime)
-                              .reduce((a, b) => a.isBefore(b) ? a : b),
-                    estimatedWaitMinutes: estimatedWait,
-                    isAr: isAr,
-                    isDark: isDark,
-                  ),
-                  const SizedBox(height: 14),
                   // 4. Live Queue Card: only when the selected ticket is the
                   // one actually in the live queue. A reserved/not-checked-in
                   // booking belongs in the ticket + journey, not in a fake

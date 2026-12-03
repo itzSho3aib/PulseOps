@@ -12,6 +12,7 @@ import '../../../core/widgets/pulse_surface.dart';
 import '../../appointments/models/appointment_model.dart';
 import '../../appointments/screens/checkin_pass_screen.dart';
 import '../../auth/models/user_model.dart';
+import 'home_header_art.dart';
 import 'patient_ref_dashboard_widgets.dart';
 
 const _ink = Color(0xFF0B2848);
@@ -75,17 +76,7 @@ class HomeGreeting extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        SizedBox(
-          width: 96,
-          height: 60,
-          child: Image.asset(
-            isDark
-                ? 'assets/images/hospital_illustration_dark.png'
-                : 'assets/images/hospital_illustration_transparent.png',
-            fit: BoxFit.contain,
-            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-          ),
-        ),
+        HomeHeaderArt(isDark: isDark),
       ],
     );
   }
