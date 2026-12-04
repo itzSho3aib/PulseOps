@@ -1,3 +1,4 @@
+import 'dart:ui' show ImageFilter;
 import 'package:flutter/cupertino.dart' show CupertinoTheme, CupertinoThemeData;
 import 'package:flutter/material.dart';
 import '../../../core/widgets/glass/ai_robot_icon.dart';
@@ -84,6 +85,27 @@ class LiquidGlassDock extends StatelessWidget {
                 children: [
                   // A light base under the glass in light mode, so it never
                   // reads as a dark bar whatever is behind it.
+                  // Frosted body, same on every screen: blurred content shows
+                  // softly through, with a dark translucent fill and a thin rim.
+                  if (dark)
+                    Positioned.fill(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(33),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: const Color(0x8C0B0F14),
+                              borderRadius: BorderRadius.circular(33),
+                              border: Border.all(
+                                color: const Color(0x1FFFFFFF),
+                                width: 0.8,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   if (!dark)
                     Positioned.fill(
                       child: DecoratedBox(
