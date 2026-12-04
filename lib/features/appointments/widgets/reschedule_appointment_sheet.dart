@@ -12,7 +12,7 @@ Future<bool?> showRescheduleAppointmentSheet(
   BuildContext context, {
   required AppointmentModel appointment,
 }) {
-  return showModalBottomSheet<bool>(
+  return showModalBottomSheet<bool>(useRootNavigator: true, 
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,

@@ -1273,7 +1273,7 @@ class _MobileHeader extends ConsumerWidget {
 }
 
 void _showAccountQuickSheet(BuildContext context, WidgetRef ref) {
-  showModalBottomSheet<void>(
+  showModalBottomSheet<void>(useRootNavigator: true, 
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,

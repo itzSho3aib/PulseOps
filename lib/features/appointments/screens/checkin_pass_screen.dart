@@ -590,7 +590,7 @@ void showCheckInPassSheet(
   BuildContext context, {
   AppointmentModel? appointment,
 }) {
-  showModalBottomSheet<void>(
+  showModalBottomSheet<void>(useRootNavigator: true, 
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,

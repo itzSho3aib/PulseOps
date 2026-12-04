@@ -487,7 +487,7 @@ class _ReceptionistDashboardScreenState
   }
 
   Future<void> _openBarcodeSheet(bool isAr) async {
-    await showModalBottomSheet<void>(
+    await showModalBottomSheet<void>(useRootNavigator: true, 
       context: context,
       isScrollControlled: true,
       showDragHandle: true,

@@ -12,7 +12,7 @@ import '../providers/notification_permission_provider.dart';
 import '../providers/notifications_provider.dart';
 
 void showNotificationsModal(BuildContext context) {
-  showModalBottomSheet<void>(
+  showModalBottomSheet<void>(useRootNavigator: true, 
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
