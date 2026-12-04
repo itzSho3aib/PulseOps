@@ -1,24 +1,24 @@
 {
   "app_name": "PulseOps",
-  "version": "2.3.36",
-  "build_number": 52,
+  "version": "2.3.37",
+  "build_number": 53,
   "release_date": "2026-12-04",
-  "release_name": "PulseOps 2.3.36 - إصلاح محادثة الاستشارة",
+  "release_name": "PulseOps 2.3.37 - تنظيف بيانات محادثات الاستشارات",
   "updatable": true,
   "notes_ar": [
-    "تم إصلاح المحادثة: رسائل الدكتور والمريض كل واحدة في جهتها الصحيحة",
-    "ظهور اسم الطرف الآخر على رسائله في المحادثة",
+    "تم مسح بيانات محادثات الاستشارات القديمة وإعادة تجهيزها بشكل صحيح",
+    "رسائل الدكتور والمريض كل واحدة في جهتها الصحيحة مع اسم الطرف الآخر",
     "ظهور الاسم الحقيقي لكل مريض في قائمة استشارات الدكتور",
-    "تم إصلاح دخول حساب الأدمن والمدير ومدير النظام والاستقبال والتمريض لتفتح كل واحدة لوحتها الصحيحة"
+    "دخول كل حساب (أدمن/مدير/استقبال/تمريض/مدير النظام) على لوحته الصحيحة"
   ],
   "notes_en": [
-    "Chat fixed: doctor and patient messages now sit on their correct sides",
-    "The other party's name now shows on their messages",
-    "The doctor's consultation list shows each patient's real name",
-    "Admin, manager, system admin, reception and nurse logins open their own dashboards"
+    "Old consultation chat data was cleared and reseeded correctly",
+    "Doctor and patient messages sit on their correct sides with the other party's name",
+    "Real patient names in the doctor's consultation list",
+    "Each role (admin/manager/reception/nurse/system admin) opens its own dashboard"
   ],
   "downloads": {
-    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.36-b52/PulseOps-2.3.36.apk",
+    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.37-b53/PulseOps-2.3.37.apk",
     "web": "https://pulseops-4ed60.web.app/app/"
   }
 }
