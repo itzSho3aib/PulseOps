@@ -487,7 +487,10 @@ class AppointmentModel {
       hospitalId: hosp?['id']?.toString(),
       hospitalName: hosp?['name']?.toString(),
       doctorId: doc?['id']?.toString(),
-      paymentStatus: paymentJson?['status']?.toString(),
+      paymentStatus: paymentJson?['status']?.toString() ??
+          (json['payment_status']?.toString().isNotEmpty == true
+              ? json['payment_status'].toString()
+              : null),
       paymentAmount: (paymentJson?['amount'] as num?)?.toDouble(),
       paymentOriginalAmount: (paymentJson?['original_amount'] as num?)
           ?.toDouble(),

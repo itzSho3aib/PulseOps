@@ -132,6 +132,26 @@ class FirestoreInterceptor extends Interceptor {
     }
   }
 
+  /// Saves "PAID" on the appointment document in Firestore so the paid state
+  /// survives list reloads and app restarts. Returns false if the write failed.
+  Future<bool> _savePaid(String appId) async {
+    try {
+      await _rawDio.patch(
+        '$firestoreBase/appointments/$appId'
+        '?updateMask.fieldPaths=payment_status'
+        '&currentDocument.exists=true',
+        data: {
+          'fields': {
+            'payment_status': {'stringValue': 'PAID'},
+          },
+        },
+      );
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   final Dio _rawDio = Dio(
     BaseOptions(
       connectTimeout: const Duration(seconds: 10),
@@ -954,6 +974,12 @@ class FirestoreInterceptor extends Interceptor {
         app['payment'] = p;
         app['payment_status'] = 'PAID';
         app['status'] = 'confirmed';
+        final savedPaid = await _savePaid(appId);
+        // An appointment that only lives in Firestore got an empty placeholder
+        // above: drop it, the list is then read back from Firestore (paid).
+        if (savedPaid && app['doctor'] == null && app['date'] == null) {
+          _localAppointments.remove(app);
+        }
         return Response(
           requestOptions: options,
           statusCode: 200,
