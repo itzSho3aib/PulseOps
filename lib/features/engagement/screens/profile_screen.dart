@@ -321,6 +321,30 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   activeColor: AppColors.cyan,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14),
                 ),
+                // All app settings (moved here from the old account sheet).
+                ListTile(
+                  leading: Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: AppColors.cyan.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    alignment: Alignment.center,
+                    child: const Icon(LucideIcons.settings, size: 18, color: AppColors.cyan),
+                  ),
+                  title: Text(
+                    isAr ? 'الإعدادات' : 'Settings',
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: text),
+                  ),
+                  subtitle: Text(
+                    isAr ? 'الصوت وإمكانية الوصول وخيارات التطبيق' : 'Voice, accessibility and app options',
+                    style: TextStyle(fontSize: 11, color: muted),
+                  ),
+                  trailing: Icon(isAr ? LucideIcons.chevronLeft : LucideIcons.chevronRight, size: 18, color: muted),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                  onTap: () => context.push('/settings'),
+                ),
               ],
             ),
             const SizedBox(height: 20),

@@ -1194,7 +1194,9 @@ class _MobileHeader extends ConsumerWidget {
           // 3. Clean Role & Account Quick Menu Pill
           PulseBounce(
             child: InkWell(
-              onTap: () => _showAccountQuickSheet(context, ref),
+              // The account tab is the one account surface: the avatar goes
+              // straight to it (theme, language, settings, logout live there).
+              onTap: () => context.go('/profile'),
               borderRadius: BorderRadius.circular(99),
               child: Container(
                 padding: EdgeInsets.symmetric(
