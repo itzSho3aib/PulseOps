@@ -161,10 +161,24 @@ class UpdateNotifier extends StateNotifier<UpdateState> {
         ),
       );
 
-      final response = await dio.get(
-        'https://pulseops-4ed60.web.app/version.json',
-        cancelToken: _cancelToken,
-      );
+      // Primary feed: the manifest published with every build (GitHub, so a
+      // new build shows the update popup right away). Falls back to the
+      // hosted manifest if GitHub is unreachable.
+      Response<dynamic> response;
+      try {
+        response = await dio.get(
+          'https://raw.githubusercontent.com/itzSho3aib/PulseOps/updates/version.json?t=${DateTime.now().millisecondsSinceEpoch}',
+          cancelToken: _cancelToken,
+        );
+        if (response.statusCode != 200 || response.data == null) {
+          throw Exception('feed unavailable');
+        }
+      } catch (_) {
+        response = await dio.get(
+          'https://pulseops-4ed60.web.app/version.json',
+          cancelToken: _cancelToken,
+        );
+      }
       if (_disposed) return;
       if (response.statusCode != 200 || response.data == null) {
         state = state.copyWith(
