@@ -138,18 +138,14 @@ class _LoupeTabBarState extends State<LoupeTabBar>
 
   /// The resting platter over light glass: 231 over white glass, as on
   /// iOS 27.
-  static const _lightPlatter = [(Color(0x1F0A6FE8), BlendMode.srcOver)];
+  static const List<(Color, BlendMode)> _lightPlatter = [];
 
   /// The resting platter over dark glass, which iOS 27 darkens more the
   /// darker the glass is: 185 → 143 over white content and 32 → 10 over
   /// black. Multiplying by 0.87 and then taking the difference to 0.07
   /// reproduces both.
-  static const _darkPlatter = [
-    // Fixed dark plate (srcOver). The old multiply+difference blend made
-    // the plate's color depend on what was behind the dock, so it looked
-    // different per screen (e.g. account tab vs journey).
-    (Color(0x66000000), BlendMode.srcOver),
-  ];
+  // Plate removed at the user's request: icon + label only.
+  static const List<(Color, BlendMode)> _darkPlatter = [];
 
   /// Pulling past either end stretches the bar sideways by at most
   /// `1 / _stretchResistance` points, 10–12 pt for a long pull as on iOS 27.
