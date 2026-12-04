@@ -38,7 +38,7 @@ class FirestoreInterceptor extends Interceptor {
       'doctor_name': 'د. هبة مجدي',
       'doctor_department': 'المخ والأعصاب',
       'patient_id': 'pat_current',
-      'patient_name': 'محمد أحمد',
+      'patient_name': 'سارة أحمد',
       'appointment_id': null,
       'status': 'ACTIVE',
       'fee': 200.0,
@@ -72,7 +72,7 @@ class FirestoreInterceptor extends Interceptor {
       'doctor_name': 'د. زياد البنا',
       'doctor_department': 'جراحة العظام والمفاصل',
       'patient_id': 'pat_current',
-      'patient_name': 'محمد أحمد',
+      'patient_name': 'سارة أحمد',
       'appointment_id': null,
       'status': 'ACTIVE',
       'fee': 200.0,
@@ -1095,13 +1095,19 @@ class FirestoreInterceptor extends Interceptor {
           });
         }
 
+        String newPatientName = 'سارة أحمد';
+        try {
+          final pn = await SharedPreferences.getInstance();
+          final sn = (pn.getString('pulseops_user_name') ?? '').trim();
+          if (sn.isNotEmpty && sn != 'Patient User') newPatientName = sn;
+        } catch (_) {}
         final newSession = {
           'id': 'cs_${DateTime.now().millisecondsSinceEpoch}',
           'doctor_id': docId,
           'doctor_name': docName,
           'doctor_department': docDept,
           'patient_id': 'pat_current',
-          'patient_name': 'محمد أحمد',
+          'patient_name': newPatientName,
           'appointment_id': reqData['appointment_id'],
           'status': 'ACTIVE',
           'fee': fee,
