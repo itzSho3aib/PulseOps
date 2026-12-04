@@ -204,8 +204,9 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
         if (session.doctorUserId != null && currentUserId != null) {
           return session.doctorUserId == currentUserId;
         }
-        if (session.patientUserId != null && currentUserId != null) {
-          return session.patientUserId != currentUserId;
+        if (session.patientUserId != null && currentUserId != null &&
+            session.patientUserId == currentUserId) {
+          return false;
         }
         return auth.user?.role == 'doctor';
       },

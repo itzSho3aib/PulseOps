@@ -35,8 +35,8 @@ class FirestoreInterceptor extends Interceptor {
     {
       'id': 'cs_live_01',
       'doctor_id': '8446d0f7-6b18-42d2-a61d-af957d599bad',
-      'doctor_name': 'د. هبة مجدي',
-      'doctor_department': 'المخ والأعصاب',
+      'doctor_name': 'د. يوسف الشريف',
+      'doctor_department': 'القلب والأوعية الدموية',
       'patient_id': 'pat_current',
       'patient_name': 'سارة أحمد',
       'appointment_id': null,
@@ -50,7 +50,7 @@ class FirestoreInterceptor extends Interceptor {
           'id': 'm_01',
           'sender_id': '8446d0f7-6b18-42d2-a61d-af957d599bad',
           'sender_role': 'doctor',
-          'body': 'أهلاً بك يا فندم. معك د. هبة مجدي استشاري المخ والأعصاب. أنا متواجدة للرد على أي استفسار طبي.',
+          'body': 'أهلاً بك يا فندم. معك د. يوسف الشريف استشاري القلب والأوعية الدموية. أنا متواجد للرد على أي استفسار طبي.',
           'created_at': DateTime.now().subtract(const Duration(hours: 3)).toIso8601String(),
         },
         {
@@ -1068,6 +1068,15 @@ class FirestoreInterceptor extends Interceptor {
 
         String docName = 'د. استشاري PulseOps';
         String docDept = 'الاستشارات العامة';
+        for (final d in _cachedDoctors) {
+          if (d['id']?.toString() == docId) {
+            final nm = (d['name_ar'] ?? d['name'] ?? '').toString().trim();
+            if (nm.isNotEmpty) docName = nm.startsWith('د.') ? nm : 'د. $nm';
+            final dp = (d['department'] ?? '').toString().trim();
+            if (dp.isNotEmpty) docDept = dp;
+            break;
+          }
+        }
         for (final app in _localAppointments) {
           if (app['doctor_id'] == docId || (app['doctor'] is Map && app['doctor']['id'] == docId)) {
             docName = app['doctor_name'] ?? (app['doctor'] is Map ? app['doctor']['name'] : docName);
