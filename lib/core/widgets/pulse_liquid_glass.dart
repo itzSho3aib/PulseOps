@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 import 'dart:ui';
-import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 import 'package:flutter/material.dart';
 
 enum GlassLevel {
@@ -239,17 +238,12 @@ class _PulseLiquidGlassState extends State<PulseLiquidGlass> {
           );
 
           if (shouldApplyBlur) {
-            // Same liquid-glass renderer as the dock, so cards refract the way
-            // the dock does on device instead of only blurring the backdrop.
-            // Where the platform cannot run the shader the package falls back
-            // to its blurred FakeGlass, which still reads as glass.
-            return LiquidGlassLayer(
-              settings: LiquidGlassSettings.ios27Regular(
-                brightness: Theme.of(context).brightness,
-                // Keeps the per-level blur tuning (7 for list cards up to 14
-                // for hero sheets) instead of one flat value for everything.
-                frost: blurSigma,
-              ),
+            // Real backdrop blur over a translucent fill. (A bare
+            // LiquidGlassLayer draws nothing without a LiquidGlass shape
+            // inside it, which is why the previous attempt looked unchanged
+            // on device.)
+            return BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
               child: contentStack,
             );
           }

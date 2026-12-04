@@ -36,8 +36,8 @@ class VoiceService {
 
   /// First clip is kept short so playback starts fast; later clips are bigger
   /// (fewer round trips) since they are prefetched while audio is playing.
-  static const int _firstChunk = 90;
-  static const int _nextChunk = 220;
+  static const int _firstChunk = 120;
+  static const int _nextChunk = 700;
 
   static Future<void> speak(String text) async {
     final id = ++_request; // a newer request cancels an older one
@@ -123,7 +123,7 @@ class VoiceService {
       // A very long sentence is cut at a comma so it is still spoken soon.
       while (sentence.length > _nextChunk) {
         var cut = sentence.lastIndexOf(RegExp(r'[،,؛;:]'),
-            sentence.length > 160 ? 160 : sentence.length - 1);
+            sentence.length > 600 ? 600 : sentence.length - 1);
         if (cut < 40) cut = _nextChunk - 1;
         chunks.add(sentence.substring(0, cut + 1).trim());
         sentence = sentence.substring(cut + 1).trim();

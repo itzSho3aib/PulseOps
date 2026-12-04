@@ -625,30 +625,15 @@ class _ChatBubble extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Robot avatar (transparent PNG according to mode)
-            Image.asset(
-              isDark
-                  ? 'assets/images/ai_robot_avatar_dark.png'
-                  : 'assets/images/ai_robot_avatar_light.png',
+            // Same vector mascot as the header.
+            Container(
               width: 36,
               height: 36,
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) => Container(
-                width: 36,
-                height: 36,
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Color(0xFFE5F1FF), Color(0xFF9CCBFF)],
-                  ),
-                  shape: BoxShape.circle,
-                ),
-                child: const Center(
-                  child: Icon(
-                    LucideIcons.sparkles,
-                    color: Color(0xFF0A84FF),
-                    size: 18,
-                  ),
-                ),
+              decoration: BoxDecoration(
+                color: isDark ? const Color(0xFF141414) : const Color(0xFFE0F2FE),
+                shape: BoxShape.circle,
               ),
+              child: const Center(child: AiRobotMascot(size: 24)),
             ),
             const SizedBox(width: 10),
             Expanded(
