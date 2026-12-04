@@ -145,8 +145,9 @@ class _LoupeTabBarState extends State<LoupeTabBar>
   /// black. Multiplying by 0.87 and then taking the difference to 0.07
   /// reproduces both.
   static const _darkPlatter = [
-    (Color(0xFFDEDEDE), BlendMode.multiply),
-    (Color(0xFF121212), BlendMode.difference),
+    // A soft brand-blue wash instead of a black slab, so the active tab
+    // reads as lit glass rather than a dark rectangle.
+    (Color(0x334DA3FF), BlendMode.srcOver),
   ];
 
   /// Pulling past either end stretches the bar sideways by at most
