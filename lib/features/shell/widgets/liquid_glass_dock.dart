@@ -144,8 +144,7 @@ class LiquidGlassDock extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   stops: const [0, 0.45, 1],
-                  // No solid band behind the dock: it stays transparent glass.
-                  colors: [base.withValues(alpha: 0), base.withValues(alpha: 0), base.withValues(alpha: 0)],
+                  colors: [base.withValues(alpha: 0), base.withValues(alpha: 0.92), base],
                 ),
               ),
             ),
