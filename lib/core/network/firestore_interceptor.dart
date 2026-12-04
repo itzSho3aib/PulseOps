@@ -1168,12 +1168,12 @@ class FirestoreInterceptor extends Interceptor {
         final sentByDoctor = sendRole == 'doctor';
         final userMsg = {
           'id': 'm_${DateTime.now().millisecondsSinceEpoch}',
-          'sender_id': sentByDoctor ? (session['doctor_id'] ?? 'doctor') : 'pat_current',
+          'sender_id': sentByDoctor ? (session['doctor_id'] ?? 'doctor').toString() : 'pat_current',
           'sender_role': sentByDoctor ? 'doctor' : 'patient',
           'body': userBody,
           'created_at': DateTime.now().toIso8601String(),
         };
-        final msgs = session['messages'] is List ? (session['messages'] as List) : [];
+        final msgs = session['messages'] is List ? List<dynamic>.from(session['messages'] as List) : <dynamic>[];
         msgs.add(userMsg);
         session['messages'] = msgs;
         session['last_message_at'] = DateTime.now().toIso8601String();
