@@ -1,26 +1,20 @@
 {
   "app_name": "PulseOps",
-  "version": "2.3.39",
-  "build_number": 55,
-  "release_date": "2026-12-04",
-  "release_name": "PulseOps 2.3.39 - إصلاح إرسال رسائل الاستشارة وأسماء الأطباء",
+  "version": "2.3.40",
+  "build_number": 56,
+  "release_date": "2026-12-05",
+  "release_name": "PulseOps 2.3.40 - إصلاح حالة الدفع في المواعيد",
   "updatable": true,
   "notes_ar": [
-    "تم إصلاح إرسال الرسائل في محادثة الاستشارة للمريض والدكتور",
-    "ظهور اسم الدكتور الحقيقي (د. يوسف الشريف) في الاستشارات والمحادثة",
-    "رسالة الترحيب من الدكتور تظهر في جهة الاستقبال عند المريض",
-    "رسائل كل طرف في جهتها الصحيحة مع اسم الطرف الآخر",
-    "الاسم الحقيقي لكل مريض في قائمة الدكتور"
+    "تم إصلاح ظهور (بانتظار السداد) بعد الدفع: الموعد المدفوع يظل مدفوعًا بعد تحديث القائمة",
+    "إصلاح إرسال رسائل الاستشارة وأسماء الأطباء الحقيقية"
   ],
   "notes_en": [
-    "Sending messages in the consultation chat is fixed for patient and doctor",
-    "Real doctor name (Dr. Youssef El-Sherif) shows in consultations and the chat",
-    "The doctor's welcome message sits on the receiving side for the patient",
-    "Each party's messages on the correct side with the other party's name",
-    "Real patient name in the doctor's list"
+    "Fixed 'awaiting payment' still showing after paying: a paid appointment stays paid after the list reloads",
+    "Consultation chat sending and real doctor names fixed"
   ],
   "downloads": {
-    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.39-b55/PulseOps-2.3.39.apk",
+    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.40-b56/PulseOps-2.3.40.apk",
     "web": "https://pulseops-4ed60.web.app/app/"
   }
 }
