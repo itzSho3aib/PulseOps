@@ -1139,9 +1139,16 @@ class FirestoreInterceptor extends Interceptor {
       if (parts.length > 1 && parts[1] == 'messages' && method == 'POST') {
         final reqData = options.data is Map ? options.data as Map : {};
         final userBody = reqData['body']?.toString() ?? '';
+        String sendRole = 'patient';
+        try {
+          final pr = await SharedPreferences.getInstance();
+          sendRole = (pr.getString('pulseops_user_role') ?? 'patient').toLowerCase();
+        } catch (_) {}
+        final sentByDoctor = sendRole == 'doctor';
         final userMsg = {
           'id': 'm_${DateTime.now().millisecondsSinceEpoch}',
-          'sender_id': 'pat_current',
+          'sender_id': sentByDoctor ? (session['doctor_id'] ?? 'doctor') : 'pat_current',
+          'sender_role': sentByDoctor ? 'doctor' : 'patient',
           'body': userBody,
           'created_at': DateTime.now().toIso8601String(),
         };
