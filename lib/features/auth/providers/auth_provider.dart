@@ -359,6 +359,19 @@ class AuthNotifier extends StateNotifier<AuthState> {
           hospitalName: 'Al-Shifa International Hospital',
           token: 'demo-token-admin',
         );
+      case 'manager.cardio.alshifa@pulseops.dev':
+      case 'manager':
+        return const UserModel(
+          id: 'demo-manager-cardio',
+          name: 'Cardiology Manager',
+          email: 'manager.cardio.alshifa@pulseops.dev',
+          phone: '+20 105 678 9012',
+          role: 'manager',
+          isEmailVerified: true,
+          isPhoneVerified: true,
+          hospitalName: 'Al-Shifa International Hospital',
+          token: 'demo-token-manager',
+        );
       case 'sysadmin@pulseops.dev':
       case 'sysadmin':
         return const UserModel(

@@ -466,6 +466,28 @@ class FirestoreInterceptor extends Interceptor {
             matchedRole = 'patient';
           }
         }
+        // Staff test accounts are named by role (doctor.*, nurse.*, ...). A seed
+        // doc with a generic or wrong role field ('user', 'staff', 'patient')
+        // used to send every such account to the same experience, so the email
+        // prefix wins for those accounts.
+        {
+          final local = username.split('@').first;
+          String? byEmail;
+          if (local.startsWith('sysadmin')) {
+            byEmail = 'system_admin';
+          } else if (local.startsWith('manager')) {
+            byEmail = 'department_manager';
+          } else if (local.startsWith('admin')) {
+            byEmail = 'hospital_admin';
+          } else if (local.startsWith('doctor')) {
+            byEmail = 'doctor';
+          } else if (local.startsWith('nurse')) {
+            byEmail = 'nurse';
+          } else if (local.startsWith('reception')) {
+            byEmail = 'receptionist';
+          }
+          if (byEmail != null) matchedRole = byEmail;
+        }
         matchedUser['role'] = matchedRole;
         // Demo/seed docs sometimes carry the email local part as the name
         // ("patient.sara"): show a real name instead.
