@@ -49,18 +49,21 @@ class FirestoreInterceptor extends Interceptor {
         {
           'id': 'm_01',
           'sender_id': '8446d0f7-6b18-42d2-a61d-af957d599bad',
+          'sender_role': 'doctor',
           'body': 'أهلاً بك يا فندم. معك د. هبة مجدي استشاري المخ والأعصاب. أنا متواجدة للرد على أي استفسار طبي.',
           'created_at': DateTime.now().subtract(const Duration(hours: 3)).toIso8601String(),
         },
         {
           'id': 'm_02',
           'sender_id': 'pat_current',
+          'sender_role': 'patient',
           'body': 'شكراً دكتورة، كنت محتاج استشارة بخصوص الصداع المستمر مع إرهاق خفيف.',
           'created_at': DateTime.now().subtract(const Duration(hours: 1)).toIso8601String(),
         },
         {
           'id': 'm_03',
           'sender_id': '8446d0f7-6b18-42d2-a61d-af957d599bad',
+          'sender_role': 'doctor',
           'body': 'سلامتك ألف سلامة. هل الصداع نابض أو شادد على الرقبة؟ وهل فحصت ضغط الدم مؤخراً؟',
           'created_at': DateTime.now().subtract(const Duration(minutes: 25)).toIso8601String(),
         },
@@ -83,18 +86,21 @@ class FirestoreInterceptor extends Interceptor {
         {
           'id': 'm_10',
           'sender_id': '09405a69-6796-4a11-9965-3d7cc93af3d7',
+          'sender_role': 'doctor',
           'body': 'مرحباً بك. معك د. زياد البنا استشاري جراحة العظام والعمود الفقري. كيف يمكنني مساعدتك اليوم؟',
           'created_at': DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
         },
         {
           'id': 'm_11',
           'sender_id': 'pat_current',
+          'sender_role': 'patient',
           'body': 'عندي ألم في أسفل الظهر عند الجلوس لفترات طويلة في العمل.',
           'created_at': DateTime.now().subtract(const Duration(hours: 5)).toIso8601String(),
         },
         {
           'id': 'm_12',
           'sender_id': '09405a69-6796-4a11-9965-3d7cc93af3d7',
+          'sender_role': 'doctor',
           'body': 'غالباً شد عضلي مع إجهاد فقرات. أنصحك بالوقوف كل 45 دقيقة مع وضع وسادة لدعم الفقرات القطنية، وسأحدد لك تمارين إطالة مناسبة.',
           'created_at': DateTime.now().subtract(const Duration(hours: 4)).toIso8601String(),
         },
