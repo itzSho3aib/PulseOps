@@ -521,12 +521,36 @@ class FirestoreInterceptor extends Interceptor {
         );
       }
 
-      // Fallback patient session if new email
+      // No seed doc for this email. Staff test accounts (doctor.*, nurse.*,
+      // reception.*, admin.*, manager.*, sysadmin*) still get their OWN role
+      // and demo name; anything else is a new patient.
+      final fbLocal = username.split('@').first;
+      var fbRole = 'patient';
+      String? fbName;
+      if (fbLocal.startsWith('sysadmin')) {
+        fbRole = 'system_admin';
+        fbName = 'System Administrator';
+      } else if (fbLocal.startsWith('manager')) {
+        fbRole = 'department_manager';
+        fbName = 'Cardiology Manager';
+      } else if (fbLocal.startsWith('admin')) {
+        fbRole = 'hospital_admin';
+        fbName = 'Ahmed Radwan';
+      } else if (fbLocal.startsWith('doctor')) {
+        fbRole = 'doctor';
+        fbName = fbLocal.contains('youssef') ? 'Dr. Youssef El-Sherif' : null;
+      } else if (fbLocal.startsWith('nurse')) {
+        fbRole = 'nurse';
+        fbName = 'Huda Nasser';
+      } else if (fbLocal.startsWith('reception')) {
+        fbRole = 'receptionist';
+        fbName = 'Karim Mostafa';
+      }
       final fallbackUser = {
-        'id': 'pat_${DateTime.now().millisecondsSinceEpoch}',
+        'id': fbRole == 'patient' ? 'pat_${DateTime.now().millisecondsSinceEpoch}' : 'demo_${fbRole}_$fbLocal',
         'email': username,
-        'full_name': displayNameFor('', username),
-        'role': 'patient',
+        'full_name': fbName ?? displayNameFor('', username),
+        'role': fbRole,
         'is_active': true,
       };
 
@@ -543,7 +567,7 @@ class FirestoreInterceptor extends Interceptor {
               'refresh_token': 'firebase_refresh_${fallbackUser['id']}',
             },
             'user': fallbackUser,
-            'roles': ['PATIENT'],
+            'roles': [fbRole.toUpperCase()],
           },
         },
       );

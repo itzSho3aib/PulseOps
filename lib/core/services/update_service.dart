@@ -17,6 +17,8 @@ class AppUpdateInfo {
   final String? exeUrl;
   final String? webUrl;
   final bool hasUpdate;
+  final List<String> notesAr;
+  final List<String> notesEn;
 
   const AppUpdateInfo({
     required this.version,
@@ -27,7 +29,13 @@ class AppUpdateInfo {
     this.exeUrl,
     this.webUrl,
     this.hasUpdate = false,
+    this.notesAr = const [],
+    this.notesEn = const [],
   });
+
+  static List<String> _notes(dynamic v) => v is List
+      ? v.map((e) => e.toString().trim()).where((e) => e.isNotEmpty).toList()
+      : const <String>[];
 
   factory AppUpdateInfo.fromJson(Map<String, dynamic> json, int currentBuild) {
     final downloads = json['downloads'] is Map
@@ -60,6 +68,8 @@ class AppUpdateInfo {
       exeUrl: downloads['exe']?.toString() ?? windows['url']?.toString(),
       webUrl: downloads['web']?.toString() ?? web['url']?.toString(),
       hasUpdate: buildNum > currentBuild,
+      notesAr: _notes(json['notes_ar']),
+      notesEn: _notes(json['notes_en']),
     );
   }
 }

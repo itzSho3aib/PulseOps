@@ -59,7 +59,7 @@ Future<void> maybeShowUpdatePrompt(BuildContext context, WidgetRef ref) async {
               ),
             ],
           ),
-          content: Column(
+          content: SingleChildScrollView(child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -69,6 +69,31 @@ Future<void> maybeShowUpdatePrompt(BuildContext context, WidgetRef ref) async {
                 : 'Version ${info.version} (build ${info.buildNumber}) is available. Update to get the latest fixes and improvements.',
                 style: const TextStyle(fontSize: 13.5, height: 1.6),
               ),
+              if ((isAr ? info.notesAr : info.notesEn).isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(
+                  isAr ? 'ماذا يحل هذا التحديث:' : 'What this update fixes:',
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 6),
+                for (final note in (isAr ? info.notesAr : info.notesEn))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.only(top: 3),
+                          child: Icon(LucideIcons.check, size: 14, color: AppColors.teal),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(note, style: const TextStyle(fontSize: 12.5, height: 1.5)),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
               if (info.releaseName.trim().isNotEmpty) ...[
                 const SizedBox(height: 10),
                                 Text(
@@ -106,7 +131,7 @@ Future<void> maybeShowUpdatePrompt(BuildContext context, WidgetRef ref) async {
                 ),
               ),
             ],
-          ),
+          )),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
