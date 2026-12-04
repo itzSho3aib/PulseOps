@@ -145,9 +145,10 @@ class _LoupeTabBarState extends State<LoupeTabBar>
   /// black. Multiplying by 0.87 and then taking the difference to 0.07
   /// reproduces both.
   static const _darkPlatter = [
-    // A soft brand-blue wash instead of a black slab, so the active tab
-    // reads as lit glass rather than a dark rectangle.
-    (Color(0x334DA3FF), BlendMode.srcOver),
+    // Fixed dark plate (srcOver). The old multiply+difference blend made
+    // the plate's color depend on what was behind the dock, so it looked
+    // different per screen (e.g. account tab vs journey).
+    (Color(0x66000000), BlendMode.srcOver),
   ];
 
   /// Pulling past either end stretches the bar sideways by at most

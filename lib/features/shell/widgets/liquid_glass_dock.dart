@@ -144,10 +144,7 @@ class LiquidGlassDock extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   stops: const [0, 0.45, 1],
-                  // Softer fade (was solid at the bottom): content now shows
-                  // through the glass bar instead of being hidden behind a
-                  // black slab, which is what made the dock read as opaque.
-                  colors: [base.withValues(alpha: 0), base.withValues(alpha: 0.35), base.withValues(alpha: 0.5)],
+                  colors: [base.withValues(alpha: 0), base.withValues(alpha: 0.92), base],
                 ),
               ),
             ),
