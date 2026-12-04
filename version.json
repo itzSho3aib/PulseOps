@@ -1,0 +1,12 @@
+{
+  "app_name": "PulseOps",
+  "version": "2.3.33",
+  "build_number": 49,
+  "release_date": "2026-12-04",
+  "release_name": "PulseOps 2.3.33 - in-app updates, dock/sheet/search/role fixes",
+  "updatable": true,
+  "downloads": {
+    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.33-b49/PulseOps-2.3.33.apk",
+    "web": "https://pulseops-4ed60.web.app/app/"
+  }
+}
