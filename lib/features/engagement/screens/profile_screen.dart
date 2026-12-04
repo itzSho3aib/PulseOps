@@ -107,7 +107,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: SafeArea(
+      body: SafeArea(bottom: false,
         child: ListView(
           padding: EdgeInsets.fromLTRB(16, 12, 16, dockInset(context) + 12),
           children: [

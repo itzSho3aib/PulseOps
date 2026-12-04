@@ -99,6 +99,7 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
+        bottom: false,
         child: RefreshIndicator(
           onRefresh: () async {
             ref.invalidate(consultationsProvider);
