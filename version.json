@@ -1,12 +1,22 @@
 {
   "app_name": "PulseOps",
-  "version": "2.3.33",
-  "build_number": 49,
+  "version": "2.3.34",
+  "build_number": 50,
   "release_date": "2026-12-04",
-  "release_name": "PulseOps 2.3.33 - in-app updates, dock/sheet/search/role fixes",
+  "release_name": "PulseOps 2.3.34 - إصلاح لوحات الأدمن وباقي الأدوار",
   "updatable": true,
+  "notes_ar": [
+    "تم إصلاح دخول حساب الأدمن والمدير ومدير النظام والاستقبال والتمريض لتفتح كل واحدة لوحتها الصحيحة",
+    "تم إصلاح البحث عن الأطباء في الاستشارات ليشمل كل الأطباء",
+    "تم إصلاح زر تحويل لقسم آخر ليظهر فوق الشريط السفلي"
+  ],
+  "notes_en": [
+    "Admin, manager, system admin, reception and nurse logins now open their own dashboards",
+    "Doctor search in consultations now covers all doctors",
+    "The transfer-department button now appears above the dock"
+  ],
   "downloads": {
-    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.33-b49/PulseOps-2.3.33.apk",
+    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.34-b50/PulseOps-2.3.34.apk",
     "web": "https://pulseops-4ed60.web.app/app/"
   }
 }
