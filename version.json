@@ -1,18 +1,22 @@
 {
   "app_name": "PulseOps",
-  "version": "2.3.41",
-  "build_number": 57,
+  "version": "2.3.42",
+  "build_number": 58,
   "release_date": "2026-12-05",
-  "release_name": "PulseOps 2.3.41 - إصلاح حالة الدفع بعد إعادة التشغيل",
+  "release_name": "PulseOps 2.3.42 - مراجعة شاملة: حفظ المحفظة والدفع",
   "updatable": true,
   "notes_ar": [
-    "تم إصلاح ظهور (بانتظار السداد) بعد الدفع وإعادة فتح التطبيق: الموعد المدفوع يظل مدفوعًا"
+    "المحفظة وسداد المواعيد يُحفظان بعد إعادة تشغيل التطبيق: الرصيد يُخصم مرة واحدة ولا يتكرر الدفع",
+    "حماية الصفحات الخاصة بالموظفين عن حساب المريض",
+    "الموعد المدفوع لا يظهر عليه بانتظار السداد"
   ],
   "notes_en": [
-    "Fixed 'awaiting payment' showing after paying and reopening the app: a paid appointment stays paid"
+    "Wallet and paid appointments now persist after an app restart: balance is charged once, no double payment",
+    "Staff-only pages are blocked for patient accounts",
+    "A paid appointment no longer shows awaiting payment"
   ],
   "downloads": {
-    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.41-b57/PulseOps-2.3.41.apk",
+    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.42-b58/PulseOps-2.3.42.apk",
     "web": "https://pulseops-4ed60.web.app/app/"
   }
 }

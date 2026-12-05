@@ -1,0 +1,4 @@
+{
+  "git": { "deploymentEnabled": { "updates": false } },
+  "ignoreCommand": "exit 0"
+}
