@@ -487,10 +487,9 @@ class AppointmentModel {
       hospitalId: hosp?['id']?.toString(),
       hospitalName: hosp?['name']?.toString(),
       doctorId: doc?['id']?.toString(),
-      paymentStatus: paymentJson?['status']?.toString() ??
-          (json['payment_status']?.toString().isNotEmpty == true
-              ? json['payment_status'].toString()
-              : null),
+      paymentStatus: _resolvePaymentStatus(
+          paymentJson?['status']?.toString(),
+          json['payment_status']?.toString()),
       paymentAmount: (paymentJson?['amount'] as num?)?.toDouble(),
       paymentOriginalAmount: (paymentJson?['original_amount'] as num?)
           ?.toDouble(),
@@ -820,4 +819,14 @@ class DoctorModel {
     }
     return _doctorPortraitAssets[hash % _doctorPortraitAssets.length];
   }
+}
+
+/// The saved top-level payment_status (written when a payment completes)
+/// wins over a stale nested payment.status that still says PENDING.
+String? _resolvePaymentStatus(String? nested, String? top) {
+  final t = (top ?? '').trim().toUpperCase();
+  final n = (nested ?? '').trim().toUpperCase();
+  if (t.isNotEmpty && t != 'PENDING') return t;
+  if (n.isNotEmpty) return n;
+  return t.isEmpty ? null : t;
 }

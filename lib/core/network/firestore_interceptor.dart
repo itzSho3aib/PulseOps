@@ -139,10 +139,18 @@ class FirestoreInterceptor extends Interceptor {
       await _rawDio.patch(
         '$firestoreBase/appointments/$appId'
         '?updateMask.fieldPaths=payment_status'
+        '&updateMask.fieldPaths=payment.status'
         '&currentDocument.exists=true',
         data: {
           'fields': {
             'payment_status': {'stringValue': 'PAID'},
+            'payment': {
+              'mapValue': {
+                'fields': {
+                  'status': {'stringValue': 'PAID'},
+                },
+              },
+            },
           },
         },
       );
