@@ -1,20 +1,18 @@
 {
   "app_name": "PulseOps",
-  "version": "2.3.40",
-  "build_number": 56,
+  "version": "2.3.41",
+  "build_number": 57,
   "release_date": "2026-12-05",
-  "release_name": "PulseOps 2.3.40 - إصلاح حالة الدفع في المواعيد",
+  "release_name": "PulseOps 2.3.41 - إصلاح حالة الدفع بعد إعادة التشغيل",
   "updatable": true,
   "notes_ar": [
-    "تم إصلاح ظهور (بانتظار السداد) بعد الدفع: الموعد المدفوع يظل مدفوعًا بعد تحديث القائمة",
-    "إصلاح إرسال رسائل الاستشارة وأسماء الأطباء الحقيقية"
+    "تم إصلاح ظهور (بانتظار السداد) بعد الدفع وإعادة فتح التطبيق: الموعد المدفوع يظل مدفوعًا"
   ],
   "notes_en": [
-    "Fixed 'awaiting payment' still showing after paying: a paid appointment stays paid after the list reloads",
-    "Consultation chat sending and real doctor names fixed"
+    "Fixed 'awaiting payment' showing after paying and reopening the app: a paid appointment stays paid"
   ],
   "downloads": {
-    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.40-b56/PulseOps-2.3.40.apk",
+    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.41-b57/PulseOps-2.3.41.apk",
     "web": "https://pulseops-4ed60.web.app/app/"
   }
 }
