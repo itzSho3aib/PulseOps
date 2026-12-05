@@ -204,8 +204,43 @@ class FirestoreInterceptor extends Interceptor {
     return handler.next(options);
   }
 
+  static bool _walletLoaded = false;
+  static final Set<String> _paidAppointmentIds = {};
+
+  /// Loads the demo wallet (balance, history, paid appointments) saved on the
+  /// phone so a restart does not give the money back or ask for payment again.
+  Future<void> _loadWallet() async {
+    if (_walletLoaded) return;
+    _walletLoaded = true;
+    try {
+      final pr = await SharedPreferences.getInstance();
+      final bal = pr.getDouble('pulseops_wallet_balance');
+      if (bal != null) _walletBalance = bal;
+      final tx = pr.getString('pulseops_wallet_tx');
+      if (tx != null && tx.isNotEmpty) {
+        final list = jsonDecode(tx);
+        if (list is List) {
+          _walletTransactions
+            ..clear()
+            ..addAll(list.whereType<Map>().map((m) => Map<String, dynamic>.from(m)));
+        }
+      }
+      _paidAppointmentIds.addAll(pr.getStringList('pulseops_paid_appts') ?? const []);
+    } catch (_) {}
+  }
+
+  Future<void> _saveWallet() async {
+    try {
+      final pr = await SharedPreferences.getInstance();
+      await pr.setDouble('pulseops_wallet_balance', _walletBalance);
+      await pr.setString('pulseops_wallet_tx', jsonEncode(_walletTransactions));
+      await pr.setStringList('pulseops_paid_appts', _paidAppointmentIds.toList());
+    } catch (_) {}
+  }
+
   Future<Response?> _handleFirestoreRequest(RequestOptions options) async {
     final path = options.path;
+    await _loadWallet();
     var cleanPath = path.startsWith('/') ? path.substring(1) : path;
     if (cleanPath.startsWith('api/v1/')) {
       cleanPath = cleanPath.substring('api/v1/'.length);
@@ -711,6 +746,14 @@ class FirestoreInterceptor extends Interceptor {
         }
       } catch (_) {}
 
+      for (final it in items) {
+        if (_paidAppointmentIds.contains(it['id']?.toString())) {
+          it['payment_status'] = 'PAID';
+          if (it['payment'] is Map) {
+            it['payment'] = {...Map<String, dynamic>.from(it['payment'] as Map), 'status': 'PAID'};
+          }
+        }
+      }
       return Response(
         requestOptions: options,
         statusCode: 200,
@@ -947,6 +990,22 @@ class FirestoreInterceptor extends Interceptor {
 
       // D. Payment (online, collect, wallet)
       if (cleanPath.contains('/payment')) {
+        if (_paidAppointmentIds.contains(appId) || app['payment_status'] == 'PAID') {
+          // Already paid: never charge twice.
+          return Response(
+            requestOptions: options,
+            statusCode: 200,
+            data: {
+              'success': true,
+              'data': {
+                'status': 'PAID',
+                'appointment_id': appId,
+                'payment': app['payment'] is Map ? app['payment'] : {'status': 'PAID'},
+                'balance': _walletBalance,
+              },
+            },
+          );
+        }
         final rawFee = (app['fee'] as num?)?.toDouble() ?? 350.0;
         final p = app['payment'] is Map ? Map<String, dynamic>.from(app['payment'] as Map) : <String, dynamic>{};
         final isWallet = cleanPath.contains('wallet') || (options.data is Map && options.data['method'] == 'WALLET');
@@ -974,6 +1033,7 @@ class FirestoreInterceptor extends Interceptor {
             'description': 'سداد كشف طبي - ${app['doctor_name'] ?? 'العيادة'}',
             'created_at': DateTime.now().toIso8601String(),
           });
+          await _saveWallet();
           p['method'] = 'WALLET';
         }
 
@@ -981,6 +1041,8 @@ class FirestoreInterceptor extends Interceptor {
         p['amount'] = rawFee;
         app['payment'] = p;
         app['payment_status'] = 'PAID';
+        _paidAppointmentIds.add(appId);
+        await _saveWallet();
         app['status'] = 'confirmed';
         final savedPaid = await _savePaid(appId);
         // An appointment that only lives in Firestore got an empty placeholder
@@ -1059,6 +1121,7 @@ class FirestoreInterceptor extends Interceptor {
           'description': reqData['description']?.toString() ?? 'شحن رصيد المحفظة',
           'created_at': DateTime.now().toIso8601String(),
         });
+        await _saveWallet();
       }
       return Response(
         requestOptions: options,
@@ -1142,6 +1205,7 @@ class FirestoreInterceptor extends Interceptor {
             'description': 'سداد استشارة طبية أونلاين - $docName',
             'created_at': DateTime.now().toIso8601String(),
           });
+          await _saveWallet();
         }
 
         String newPatientName = 'سارة أحمد';

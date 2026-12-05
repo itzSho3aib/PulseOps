@@ -114,6 +114,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           path == '/forgot-password') {
         return '/dashboard';
       }
+
+      // A patient never reaches staff-only screens, not even by a direct link.
+      final userRole = (auth.user?.role ?? 'patient').toLowerCase();
+      if (userRole == 'patient' &&
+          (path.startsWith('/doctor') ||
+              path.startsWith('/team') ||
+              path.startsWith('/reports'))) {
+        return '/dashboard';
+      }
       return null;
     },
     routes: [
