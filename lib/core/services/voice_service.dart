@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:dio/dio.dart';
 
@@ -38,11 +38,21 @@ class VoiceService {
   /// The phone's own voice. Used when the Gemini voice cannot answer: its free
   /// quota is used up, the backend is down, or the phone is offline. Replies
   /// are still heard, in a plainer voice. The Gemini voice is tried again after
-  /// [_geminiRetry], so a new day (or a working connection) brings it back.
+  /// [geminiRetry], so a new day (or a working connection) brings it back.
   static FlutterTts? _deviceVoice;
   static bool _deviceConfigured = false;
   static DateTime? _geminiPausedUntil;
-  static const Duration _geminiRetry = Duration(minutes: 10);
+
+  /// How long the Gemini voice is skipped after it fails. A test sets it short
+  /// to exercise the retry; the app always uses ten minutes.
+  @visibleForTesting
+  static Duration geminiRetry = const Duration(minutes: 10);
+
+  /// Test seam: when set, replaces the network call to the voice service so a
+  /// test can simulate a quota or network failure without a phone. Never set
+  /// in the app, where it stays null.
+  @visibleForTesting
+  static Future<Uint8List?> Function(String text)? debugFetch;
 
   /// First clip is kept short so playback starts fast; later clips are bigger
   /// (fewer round trips) since they are prefetched while audio is playing.
@@ -71,18 +81,13 @@ class VoiceService {
       final cached = _cache[key];
       if (cached != null) return cached;
       try {
-        final res = await _dio.post<List<int>>(
-          _ttsUrl.isNotEmpty ? _ttsUrl : ApiEndpoints.aiTts,
-          data: {'text': key},
-          options: Options(
-            responseType: ResponseType.bytes,
-            receiveTimeout: const Duration(seconds: 30),
-            headers: _ttsToken.isEmpty ? null : {'X-TTS-Token': _ttsToken},
-          ),
-        );
-        final bytes = res.data;
-        if (bytes == null || bytes.isEmpty) return null;
-        final clip = Uint8List.fromList(bytes);
+        final seam = debugFetch;
+        final clip = seam != null ? await seam(key) : await _download(key);
+        if (clip == null || clip.isEmpty) {
+          // An empty answer is a failure too: fall back for a while.
+          _pauseGemini();
+          return null;
+        }
         if (_cache.length >= 120) _cache.clear();
         _cache[key] = clip;
         return clip;
@@ -116,13 +121,41 @@ class VoiceService {
     }
   }
 
+  /// One request to the voice service. Throws when it cannot answer.
+  static Future<Uint8List?> _download(String text) async {
+    final res = await _dio.post<List<int>>(
+      _ttsUrl.isNotEmpty ? _ttsUrl : ApiEndpoints.aiTts,
+      data: {'text': text},
+      options: Options(
+        responseType: ResponseType.bytes,
+        receiveTimeout: const Duration(seconds: 30),
+        headers: _ttsToken.isEmpty ? null : {'X-TTS-Token': _ttsToken},
+      ),
+    );
+    final bytes = res.data;
+    if (bytes == null || bytes.isEmpty) return null;
+    return Uint8List.fromList(bytes);
+  }
+
   static bool get _geminiPaused {
     final until = _geminiPausedUntil;
     return until != null && DateTime.now().isBefore(until);
   }
 
   static void _pauseGemini() {
-    _geminiPausedUntil = DateTime.now().add(_geminiRetry);
+    _geminiPausedUntil = DateTime.now().add(geminiRetry);
+  }
+
+  /// True while the Gemini voice is being skipped.
+  @visibleForTesting
+  static bool get geminiPausedForTest => _geminiPaused;
+
+  /// Clears the cooldown and the clip cache between tests.
+  @visibleForTesting
+  static void resetVoiceStateForTest() {
+    _geminiPausedUntil = null;
+    _cache.clear();
+    geminiRetry = const Duration(minutes: 10);
   }
 
   /// Speaks with the phone's own TTS engine, in the reply's language. Stays
