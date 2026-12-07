@@ -1,22 +1,22 @@
 {
   "app_name": "PulseOps",
-  "version": "2.3.42",
-  "build_number": 58,
-  "release_date": "2026-12-05",
-  "release_name": "PulseOps 2.3.42 - مراجعة شاملة: حفظ المحفظة والدفع",
+  "version": "2.3.43",
+  "build_number": 59,
+  "release_date": "2026-12-07",
+  "release_name": "PulseOps 2.3.43 - الصوت يرجع تلقائيًا لصوت الجهاز لو كوتا Gemini خلصت",
   "updatable": true,
   "notes_ar": [
-    "المحفظة وسداد المواعيد يُحفظان بعد إعادة تشغيل التطبيق: الرصيد يُخصم مرة واحدة ولا يتكرر الدفع",
-    "حماية الصفحات الخاصة بالموظفين عن حساب المريض",
-    "الموعد المدفوع لا يظهر عليه بانتظار السداد"
+    "الصوت الجديد Gemini شغال زي ما هو، ولو الكوتا المجانية خلصت التطبيق بيرجع لوحده لصوت الجهاز بدل ما يسكت",
+    "التطبيق بيجرب صوت Gemini تاني لوحده بعد 10 دقايق",
+    "كل إصلاحات الأدوار والشات والشيت وحالة الدفع من التحديثات السابقة"
   ],
   "notes_en": [
-    "Wallet and paid appointments now persist after an app restart: balance is charged once, no double payment",
-    "Staff-only pages are blocked for patient accounts",
-    "A paid appointment no longer shows awaiting payment"
+    "The new Gemini voice stays as is; when its free quota runs out the app switches to the device voice instead of going silent",
+    "The app retries the Gemini voice by itself after 10 minutes",
+    "All earlier fixes: role dashboards, consultation chat, sheets and payment status"
   ],
   "downloads": {
-    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.42-b58/PulseOps-2.3.42.apk",
+    "apk": "https://github.com/itzSho3aib/PulseOps/releases/download/v2.3.43-b59/PulseOps-2.3.43.apk",
     "web": "https://pulseops-4ed60.web.app/app/"
   }
 }
