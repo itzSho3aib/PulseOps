@@ -57,5 +57,10 @@
         <intent>
             <action android:name="android.speech.RecognitionService"/>
         </intent>
+        <!-- Required by flutter_tts: the device voice used when the Gemini
+             voice is unavailable (free quota used up, offline). -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
     </queries>
 </manifest>
