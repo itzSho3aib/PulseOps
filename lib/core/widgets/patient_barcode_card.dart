@@ -110,7 +110,7 @@ class PatientBarcodeCard extends ConsumerWidget {
   }
 
   void _showQr(BuildContext context, PatientBarcode value) {
-    showModalBottomSheet<void>(
+    showModalBottomSheet<void>(useRootNavigator: true, 
       context: context,
       isScrollControlled: true,
       showDragHandle: true,

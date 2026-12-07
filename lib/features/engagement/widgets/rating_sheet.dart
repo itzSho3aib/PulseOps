@@ -13,7 +13,7 @@ Future<bool> showRatingSheet(
   required String? doctorId,
   String? doctorName,
 }) async {
-  final result = await showModalBottomSheet<bool>(
+  final result = await showModalBottomSheet<bool>(useRootNavigator: true, 
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,

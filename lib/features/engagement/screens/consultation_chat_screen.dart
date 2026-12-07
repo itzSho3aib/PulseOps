@@ -204,8 +204,9 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
         if (session.doctorUserId != null && currentUserId != null) {
           return session.doctorUserId == currentUserId;
         }
-        if (session.patientUserId != null && currentUserId != null) {
-          return session.patientUserId != currentUserId;
+        if (session.patientUserId != null && currentUserId != null &&
+            session.patientUserId == currentUserId) {
+          return false;
         }
         return auth.user?.role == 'doctor';
       },
@@ -356,12 +357,18 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
                               itemCount: messages.length,
                               itemBuilder: (context, index) {
                                 final message = messages[index];
-                                final viewerId = auth.user?.id ?? '';
-                                final mine = viewerId.isNotEmpty &&
-                                    message.senderId == viewerId;
+                                final sentByDoctor = message.senderRole.isNotEmpty
+                                    ? message.senderRole == 'doctor'
+                                    : message.senderId == session.doctorId;
+                                final mine = sentByDoctor == isDoctor;
                                 return _MessageBubble(
                                   message: message,
                                   mine: mine,
+                                  senderName: mine
+                                      ? ''
+                                      : (isDoctor
+                                          ? session.patientName
+                                          : session.doctorName),
                                   isAr: isAr,
                                   isDark: isDark,
                                 );
@@ -610,12 +617,14 @@ class _EndedStrip extends StatelessWidget {
 class _MessageBubble extends StatelessWidget {
   final ConsultationMessage message;
   final bool mine;
+  final String senderName;
   final bool isAr;
   final bool isDark;
 
   const _MessageBubble({
     required this.message,
     required this.mine,
+    this.senderName = '',
     required this.isAr,
     required this.isDark,
   });
@@ -657,6 +666,14 @@ class _MessageBubble extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (senderName.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 3),
+                child: Text(
+                  senderName,
+                  style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary),
+                ),
+              ),
                         Text(
               message.body,
               style: TextStyle(fontSize: 12.5, height: 1.45, color: mine ? Colors.white : (isDark ? AppColors.textDarkPrimary : AppColors.textLightPrimary)),

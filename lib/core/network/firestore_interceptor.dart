@@ -35,10 +35,10 @@ class FirestoreInterceptor extends Interceptor {
     {
       'id': 'cs_live_01',
       'doctor_id': '8446d0f7-6b18-42d2-a61d-af957d599bad',
-      'doctor_name': 'د. هبة مجدي',
-      'doctor_department': 'المخ والأعصاب',
+      'doctor_name': 'د. يوسف الشريف',
+      'doctor_department': 'القلب والأوعية الدموية',
       'patient_id': 'pat_current',
-      'patient_name': 'محمد أحمد',
+      'patient_name': 'سارة أحمد',
       'appointment_id': null,
       'status': 'ACTIVE',
       'fee': 200.0,
@@ -49,18 +49,21 @@ class FirestoreInterceptor extends Interceptor {
         {
           'id': 'm_01',
           'sender_id': '8446d0f7-6b18-42d2-a61d-af957d599bad',
-          'body': 'أهلاً بك يا فندم. معك د. هبة مجدي استشاري المخ والأعصاب. أنا متواجدة للرد على أي استفسار طبي.',
+          'sender_role': 'doctor',
+          'body': 'أهلاً بك يا فندم. معك د. يوسف الشريف استشاري القلب والأوعية الدموية. أنا متواجد للرد على أي استفسار طبي.',
           'created_at': DateTime.now().subtract(const Duration(hours: 3)).toIso8601String(),
         },
         {
           'id': 'm_02',
           'sender_id': 'pat_current',
+          'sender_role': 'patient',
           'body': 'شكراً دكتورة، كنت محتاج استشارة بخصوص الصداع المستمر مع إرهاق خفيف.',
           'created_at': DateTime.now().subtract(const Duration(hours: 1)).toIso8601String(),
         },
         {
           'id': 'm_03',
           'sender_id': '8446d0f7-6b18-42d2-a61d-af957d599bad',
+          'sender_role': 'doctor',
           'body': 'سلامتك ألف سلامة. هل الصداع نابض أو شادد على الرقبة؟ وهل فحصت ضغط الدم مؤخراً؟',
           'created_at': DateTime.now().subtract(const Duration(minutes: 25)).toIso8601String(),
         },
@@ -72,7 +75,7 @@ class FirestoreInterceptor extends Interceptor {
       'doctor_name': 'د. زياد البنا',
       'doctor_department': 'جراحة العظام والمفاصل',
       'patient_id': 'pat_current',
-      'patient_name': 'محمد أحمد',
+      'patient_name': 'سارة أحمد',
       'appointment_id': null,
       'status': 'ACTIVE',
       'fee': 200.0,
@@ -83,18 +86,21 @@ class FirestoreInterceptor extends Interceptor {
         {
           'id': 'm_10',
           'sender_id': '09405a69-6796-4a11-9965-3d7cc93af3d7',
+          'sender_role': 'doctor',
           'body': 'مرحباً بك. معك د. زياد البنا استشاري جراحة العظام والعمود الفقري. كيف يمكنني مساعدتك اليوم؟',
           'created_at': DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
         },
         {
           'id': 'm_11',
           'sender_id': 'pat_current',
+          'sender_role': 'patient',
           'body': 'عندي ألم في أسفل الظهر عند الجلوس لفترات طويلة في العمل.',
           'created_at': DateTime.now().subtract(const Duration(hours: 5)).toIso8601String(),
         },
         {
           'id': 'm_12',
           'sender_id': '09405a69-6796-4a11-9965-3d7cc93af3d7',
+          'sender_role': 'doctor',
           'body': 'غالباً شد عضلي مع إجهاد فقرات. أنصحك بالوقوف كل 45 دقيقة مع وضع وسادة لدعم الفقرات القطنية، وسأحدد لك تمارين إطالة مناسبة.',
           'created_at': DateTime.now().subtract(const Duration(hours: 4)).toIso8601String(),
         },
@@ -117,6 +123,34 @@ class FirestoreInterceptor extends Interceptor {
           'fields': {
             'status': {'stringValue': 'cancelled'},
             'payment_status': {'stringValue': 'REFUNDED'},
+          },
+        },
+      );
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Saves "PAID" on the appointment document in Firestore so the paid state
+  /// survives list reloads and app restarts. Returns false if the write failed.
+  Future<bool> _savePaid(String appId) async {
+    try {
+      await _rawDio.patch(
+        '$firestoreBase/appointments/$appId'
+        '?updateMask.fieldPaths=payment_status'
+        '&updateMask.fieldPaths=payment.status'
+        '&currentDocument.exists=true',
+        data: {
+          'fields': {
+            'payment_status': {'stringValue': 'PAID'},
+            'payment': {
+              'mapValue': {
+                'fields': {
+                  'status': {'stringValue': 'PAID'},
+                },
+              },
+            },
           },
         },
       );
@@ -170,8 +204,43 @@ class FirestoreInterceptor extends Interceptor {
     return handler.next(options);
   }
 
+  static bool _walletLoaded = false;
+  static final Set<String> _paidAppointmentIds = {};
+
+  /// Loads the demo wallet (balance, history, paid appointments) saved on the
+  /// phone so a restart does not give the money back or ask for payment again.
+  Future<void> _loadWallet() async {
+    if (_walletLoaded) return;
+    _walletLoaded = true;
+    try {
+      final pr = await SharedPreferences.getInstance();
+      final bal = pr.getDouble('pulseops_wallet_balance');
+      if (bal != null) _walletBalance = bal;
+      final tx = pr.getString('pulseops_wallet_tx');
+      if (tx != null && tx.isNotEmpty) {
+        final list = jsonDecode(tx);
+        if (list is List) {
+          _walletTransactions
+            ..clear()
+            ..addAll(list.whereType<Map>().map((m) => Map<String, dynamic>.from(m)));
+        }
+      }
+      _paidAppointmentIds.addAll(pr.getStringList('pulseops_paid_appts') ?? const []);
+    } catch (_) {}
+  }
+
+  Future<void> _saveWallet() async {
+    try {
+      final pr = await SharedPreferences.getInstance();
+      await pr.setDouble('pulseops_wallet_balance', _walletBalance);
+      await pr.setString('pulseops_wallet_tx', jsonEncode(_walletTransactions));
+      await pr.setStringList('pulseops_paid_appts', _paidAppointmentIds.toList());
+    } catch (_) {}
+  }
+
   Future<Response?> _handleFirestoreRequest(RequestOptions options) async {
     final path = options.path;
+    await _loadWallet();
     var cleanPath = path.startsWith('/') ? path.substring(1) : path;
     if (cleanPath.startsWith('api/v1/')) {
       cleanPath = cleanPath.substring('api/v1/'.length);
@@ -466,6 +535,28 @@ class FirestoreInterceptor extends Interceptor {
             matchedRole = 'patient';
           }
         }
+        // Staff test accounts are named by role (doctor.*, nurse.*, ...). A seed
+        // doc with a generic or wrong role field ('user', 'staff', 'patient')
+        // used to send every such account to the same experience, so the email
+        // prefix wins for those accounts.
+        {
+          final local = username.split('@').first;
+          String? byEmail;
+          if (local.startsWith('sysadmin')) {
+            byEmail = 'system_admin';
+          } else if (local.startsWith('manager')) {
+            byEmail = 'department_manager';
+          } else if (local.startsWith('admin')) {
+            byEmail = 'hospital_admin';
+          } else if (local.startsWith('doctor')) {
+            byEmail = 'doctor';
+          } else if (local.startsWith('nurse')) {
+            byEmail = 'nurse';
+          } else if (local.startsWith('reception')) {
+            byEmail = 'receptionist';
+          }
+          if (byEmail != null) matchedRole = byEmail;
+        }
         matchedUser['role'] = matchedRole;
         // Demo/seed docs sometimes carry the email local part as the name
         // ("patient.sara"): show a real name instead.
@@ -499,12 +590,36 @@ class FirestoreInterceptor extends Interceptor {
         );
       }
 
-      // Fallback patient session if new email
+      // No seed doc for this email. Staff test accounts (doctor.*, nurse.*,
+      // reception.*, admin.*, manager.*, sysadmin*) still get their OWN role
+      // and demo name; anything else is a new patient.
+      final fbLocal = username.split('@').first;
+      var fbRole = 'patient';
+      String? fbName;
+      if (fbLocal.startsWith('sysadmin')) {
+        fbRole = 'system_admin';
+        fbName = 'System Administrator';
+      } else if (fbLocal.startsWith('manager')) {
+        fbRole = 'department_manager';
+        fbName = 'Cardiology Manager';
+      } else if (fbLocal.startsWith('admin')) {
+        fbRole = 'hospital_admin';
+        fbName = 'Ahmed Radwan';
+      } else if (fbLocal.startsWith('doctor')) {
+        fbRole = 'doctor';
+        fbName = fbLocal.contains('youssef') ? 'Dr. Youssef El-Sherif' : null;
+      } else if (fbLocal.startsWith('nurse')) {
+        fbRole = 'nurse';
+        fbName = 'Huda Nasser';
+      } else if (fbLocal.startsWith('reception')) {
+        fbRole = 'receptionist';
+        fbName = 'Karim Mostafa';
+      }
       final fallbackUser = {
-        'id': 'pat_${DateTime.now().millisecondsSinceEpoch}',
+        'id': fbRole == 'patient' ? 'pat_${DateTime.now().millisecondsSinceEpoch}' : 'demo_${fbRole}_$fbLocal',
         'email': username,
-        'full_name': displayNameFor('', username),
-        'role': 'patient',
+        'full_name': fbName ?? displayNameFor('', username),
+        'role': fbRole,
         'is_active': true,
       };
 
@@ -521,7 +636,7 @@ class FirestoreInterceptor extends Interceptor {
               'refresh_token': 'firebase_refresh_${fallbackUser['id']}',
             },
             'user': fallbackUser,
-            'roles': ['PATIENT'],
+            'roles': [fbRole.toUpperCase()],
           },
         },
       );
@@ -631,6 +746,14 @@ class FirestoreInterceptor extends Interceptor {
         }
       } catch (_) {}
 
+      for (final it in items) {
+        if (_paidAppointmentIds.contains(it['id']?.toString())) {
+          it['payment_status'] = 'PAID';
+          if (it['payment'] is Map) {
+            it['payment'] = {...Map<String, dynamic>.from(it['payment'] as Map), 'status': 'PAID'};
+          }
+        }
+      }
       return Response(
         requestOptions: options,
         statusCode: 200,
@@ -867,6 +990,22 @@ class FirestoreInterceptor extends Interceptor {
 
       // D. Payment (online, collect, wallet)
       if (cleanPath.contains('/payment')) {
+        if (_paidAppointmentIds.contains(appId) || app['payment_status'] == 'PAID') {
+          // Already paid: never charge twice.
+          return Response(
+            requestOptions: options,
+            statusCode: 200,
+            data: {
+              'success': true,
+              'data': {
+                'status': 'PAID',
+                'appointment_id': appId,
+                'payment': app['payment'] is Map ? app['payment'] : {'status': 'PAID'},
+                'balance': _walletBalance,
+              },
+            },
+          );
+        }
         final rawFee = (app['fee'] as num?)?.toDouble() ?? 350.0;
         final p = app['payment'] is Map ? Map<String, dynamic>.from(app['payment'] as Map) : <String, dynamic>{};
         final isWallet = cleanPath.contains('wallet') || (options.data is Map && options.data['method'] == 'WALLET');
@@ -894,6 +1033,7 @@ class FirestoreInterceptor extends Interceptor {
             'description': 'سداد كشف طبي - ${app['doctor_name'] ?? 'العيادة'}',
             'created_at': DateTime.now().toIso8601String(),
           });
+          await _saveWallet();
           p['method'] = 'WALLET';
         }
 
@@ -901,7 +1041,15 @@ class FirestoreInterceptor extends Interceptor {
         p['amount'] = rawFee;
         app['payment'] = p;
         app['payment_status'] = 'PAID';
+        _paidAppointmentIds.add(appId);
+        await _saveWallet();
         app['status'] = 'confirmed';
+        final savedPaid = await _savePaid(appId);
+        // An appointment that only lives in Firestore got an empty placeholder
+        // above: drop it, the list is then read back from Firestore (paid).
+        if (savedPaid && app['doctor'] == null && app['date'] == null) {
+          _localAppointments.remove(app);
+        }
         return Response(
           requestOptions: options,
           statusCode: 200,
@@ -973,6 +1121,7 @@ class FirestoreInterceptor extends Interceptor {
           'description': reqData['description']?.toString() ?? 'شحن رصيد المحفظة',
           'created_at': DateTime.now().toIso8601String(),
         });
+        await _saveWallet();
       }
       return Response(
         requestOptions: options,
@@ -1016,6 +1165,15 @@ class FirestoreInterceptor extends Interceptor {
 
         String docName = 'د. استشاري PulseOps';
         String docDept = 'الاستشارات العامة';
+        for (final d in _cachedDoctors) {
+          if (d['id']?.toString() == docId) {
+            final nm = (d['name_ar'] ?? d['name'] ?? '').toString().trim();
+            if (nm.isNotEmpty) docName = nm.startsWith('د.') ? nm : 'د. $nm';
+            final dp = (d['department'] ?? '').toString().trim();
+            if (dp.isNotEmpty) docDept = dp;
+            break;
+          }
+        }
         for (final app in _localAppointments) {
           if (app['doctor_id'] == docId || (app['doctor'] is Map && app['doctor']['id'] == docId)) {
             docName = app['doctor_name'] ?? (app['doctor'] is Map ? app['doctor']['name'] : docName);
@@ -1047,15 +1205,22 @@ class FirestoreInterceptor extends Interceptor {
             'description': 'سداد استشارة طبية أونلاين - $docName',
             'created_at': DateTime.now().toIso8601String(),
           });
+          await _saveWallet();
         }
 
+        String newPatientName = 'سارة أحمد';
+        try {
+          final pn = await SharedPreferences.getInstance();
+          final sn = (pn.getString('pulseops_user_name') ?? '').trim();
+          if (sn.isNotEmpty && sn != 'Patient User') newPatientName = sn;
+        } catch (_) {}
         final newSession = {
           'id': 'cs_${DateTime.now().millisecondsSinceEpoch}',
           'doctor_id': docId,
           'doctor_name': docName,
           'doctor_department': docDept,
           'patient_id': 'pat_current',
-          'patient_name': 'محمد أحمد',
+          'patient_name': newPatientName,
           'appointment_id': reqData['appointment_id'],
           'status': 'ACTIVE',
           'fee': fee,
@@ -1093,13 +1258,20 @@ class FirestoreInterceptor extends Interceptor {
       if (parts.length > 1 && parts[1] == 'messages' && method == 'POST') {
         final reqData = options.data is Map ? options.data as Map : {};
         final userBody = reqData['body']?.toString() ?? '';
+        String sendRole = 'patient';
+        try {
+          final pr = await SharedPreferences.getInstance();
+          sendRole = (pr.getString('pulseops_user_role') ?? 'patient').toLowerCase();
+        } catch (_) {}
+        final sentByDoctor = sendRole == 'doctor';
         final userMsg = {
           'id': 'm_${DateTime.now().millisecondsSinceEpoch}',
-          'sender_id': 'pat_current',
+          'sender_id': sentByDoctor ? (session['doctor_id'] ?? 'doctor').toString() : 'pat_current',
+          'sender_role': sentByDoctor ? 'doctor' : 'patient',
           'body': userBody,
           'created_at': DateTime.now().toIso8601String(),
         };
-        final msgs = session['messages'] is List ? (session['messages'] as List) : [];
+        final msgs = session['messages'] is List ? List<dynamic>.from(session['messages'] as List) : <dynamic>[];
         msgs.add(userMsg);
         session['messages'] = msgs;
         session['last_message_at'] = DateTime.now().toIso8601String();

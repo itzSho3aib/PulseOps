@@ -81,12 +81,14 @@ class WalletSummary {
 class ConsultationMessage {
   final String id;
   final String senderId;
+  final String senderRole;
   final String body;
   final DateTime? createdAt;
 
   const ConsultationMessage({
     required this.id,
     required this.senderId,
+    this.senderRole = '',
     required this.body,
     this.createdAt,
   });
@@ -95,6 +97,7 @@ class ConsultationMessage {
     return ConsultationMessage(
       id: json['id']?.toString() ?? '',
       senderId: json['sender_id']?.toString() ?? '',
+      senderRole: json['sender_role']?.toString().toLowerCase() ?? '',
       body: json['body']?.toString() ?? '',
       createdAt: _asDate(json['created_at']),
     );

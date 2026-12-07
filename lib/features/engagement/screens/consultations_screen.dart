@@ -50,12 +50,16 @@ class _ConsultationsScreenState extends ConsumerState<ConsultationsScreen> {
     await aptNotifier.loadHospitals();
     final aptState = ref.read(appointmentsProvider);
 
-    List<DoctorModel> availableDoctors = aptState.doctors.where((d) => d.id.isNotEmpty).toList();
+    // Consultations are not tied to the hospital picked in the booking flow:
+    // use the FULL doctors directory (every hospital). aptState.doctors only
+    // holds the selected hospital's doctors, which hid e.g. Dr. Youssef
+    // El-Sherif (Al-Shifa) whenever another hospital was selected.
+    await ref.read(doctorsDirectoryProvider.notifier).load();
+    if (!context.mounted) return;
+    final dirState = ref.read(doctorsDirectoryProvider);
+    var availableDoctors = dirState.doctors.where((d) => d.id.isNotEmpty).toList();
     if (availableDoctors.isEmpty) {
-      await ref.read(doctorsDirectoryProvider.notifier).load();
-      if (!context.mounted) return;
-      final dirState = ref.read(doctorsDirectoryProvider);
-      availableDoctors = dirState.doctors.where((d) => d.id.isNotEmpty).toList();
+      availableDoctors = aptState.doctors.where((d) => d.id.isNotEmpty).toList();
     }
 
     final pickedDoctor = await showDialog<DoctorModel>(

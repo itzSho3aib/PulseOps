@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:dio/dio.dart';
 
 import '../network/api_endpoints.dart';
@@ -34,6 +35,15 @@ class VoiceService {
   /// Synthesised clips, so a repeated sentence never costs a round trip.
   static final Map<String, Uint8List> _cache = {};
 
+  /// The phone's own voice. Used when the Gemini voice cannot answer: its free
+  /// quota is used up, the backend is down, or the phone is offline. Replies
+  /// are still heard, in a plainer voice. The Gemini voice is tried again after
+  /// [_geminiRetry], so a new day (or a working connection) brings it back.
+  static FlutterTts? _deviceVoice;
+  static bool _deviceConfigured = false;
+  static DateTime? _geminiPausedUntil;
+  static const Duration _geminiRetry = Duration(minutes: 10);
+
   /// First clip is kept short so playback starts fast; later clips are bigger
   /// (fewer round trips) since they are prefetched while audio is playing.
   static const int _firstChunk = 120;
@@ -43,10 +53,17 @@ class VoiceService {
     final id = ++_request; // a newer request cancels an older one
     try {
       await _player.stop();
+      await _deviceVoice?.stop();
     } catch (_) {}
 
     final chunks = _split(text);
     if (chunks.isEmpty) return;
+
+    // The Gemini quota is known to be used up: speak on the device right away.
+    if (_geminiPaused) {
+      await _speakOnDevice(chunks.join(' '), id);
+      return;
+    }
 
     Future<Uint8List?> fetch(int i) async {
       if (i >= chunks.length) return null;
@@ -70,7 +87,9 @@ class VoiceService {
         _cache[key] = clip;
         return clip;
       } catch (_) {
-        return null; // one failed sentence must not kill the whole reply
+        // Gemini could not answer: fall back to the device voice for a while.
+        _pauseGemini();
+        return null;
       }
     }
 
@@ -79,8 +98,9 @@ class VoiceService {
       final clip = await pending;
       if (id != _request) return; // a newer reply took over
       if (clip == null) {
-        pending = fetch(i + 1);
-        continue;
+        // No Gemini audio for this sentence: finish the reply on the device.
+        await _speakOnDevice(chunks.sublist(i).join(' '), id);
+        return;
       }
       pending = fetch(i + 1); // prefetch while this clip plays
       try {
@@ -88,11 +108,57 @@ class VoiceService {
         await _player.play(BytesSource(clip, mimeType: 'audio/wav'));
         await done.timeout(const Duration(seconds: 90));
       } catch (_) {
+        // Playback failed: keep the reply audible with the device voice.
+        await _speakOnDevice(chunks.sublist(i).join(' '), id);
         return;
       }
       if (id != _request) return;
     }
   }
+
+  static bool get _geminiPaused {
+    final until = _geminiPausedUntil;
+    return until != null && DateTime.now().isBefore(until);
+  }
+
+  static void _pauseGemini() {
+    _geminiPausedUntil = DateTime.now().add(_geminiRetry);
+  }
+
+  /// Speaks with the phone's own TTS engine, in the reply's language. Stays
+  /// silent (never throws) when the phone has no usable voice installed.
+  static Future<void> _speakOnDevice(String text, int id) async {
+    final clean = text.trim();
+    if (clean.isEmpty || id != _request) return;
+    try {
+      final tts = _deviceVoice ??= FlutterTts();
+      await tts.stop();
+      if (!_deviceConfigured) {
+        _deviceConfigured = true;
+        try {
+          await tts.setSpeechRate(0.5);
+        } catch (_) {}
+        try {
+          await tts.setPitch(1.0);
+        } catch (_) {}
+        try {
+          await tts.setVolume(1.0);
+        } catch (_) {}
+      }
+      final lang = _isArabic(clean) ? 'ar-EG' : 'en-US';
+      try {
+        if (await tts.isLanguageAvailable(lang) == true) {
+          await tts.setLanguage(lang);
+        }
+      } catch (_) {}
+      await tts.speak(clean);
+    } catch (_) {
+      // No device voice on this phone: the reply stays on screen.
+    }
+  }
+
+  static bool _isArabic(String text) =>
+      RegExp(r'[\u0600-\u06FF]').hasMatch(text);
 
   /// Splits a reply into speakable clips: sentences first, then short
   /// sentences are merged up to the chunk budget so each request stays small.

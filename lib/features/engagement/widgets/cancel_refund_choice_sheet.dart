@@ -25,7 +25,7 @@ Future<CancelRefundDecision?> showCancelRefundChoiceSheet(
   required bool isPaid,
   String? departmentName,
 }) {
-  return showModalBottomSheet<CancelRefundDecision>(
+  return showModalBottomSheet<CancelRefundDecision>(useRootNavigator: true, 
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,

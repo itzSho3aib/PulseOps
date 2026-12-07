@@ -22,7 +22,7 @@ class DoctorJourneyUpdateSheet extends ConsumerStatefulWidget {
     String patientName = 'Ahmed Hassan',
     int currentStepIndex = 1,
   }) {
-    return showModalBottomSheet<void>(
+    return showModalBottomSheet<void>(useRootNavigator: true, 
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
